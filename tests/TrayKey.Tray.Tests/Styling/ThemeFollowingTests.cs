@@ -59,7 +59,7 @@ public class ThemeFollowingTests
             using var window = new WelcomeWindow(new WelcomeFacts(true, null, null), new TraySettings(), startWithWindows: false);
             _ = window.Handle;
             PictureBox sketch = window.Controls.Find("TaskbarSketch", searchAllChildren: true).OfType<PictureBox>().Single();
-            Assert.Equal(WindowsTheme.Of(dark: false).Surface, window.BackColor);
+            Assert.Equal(WindowsTheme.Of(dark: false).Base, window.BackColor);      // the base ground: each page's stage is the card
             using (var light = new Bitmap(sketch.Image!))
             {
                 Assert.Equal(WindowsTheme.Of(dark: false).Fill.ToArgb(), light.GetPixel(100, 6).ToArgb());
@@ -67,7 +67,7 @@ public class ThemeFollowingTests
 
             ChangeTheme(dark: true);
 
-            Assert.Equal(WindowsTheme.Of(dark: true).Surface, window.BackColor);
+            Assert.Equal(WindowsTheme.Of(dark: true).Base, window.BackColor);
             using var dark = new Bitmap(sketch.Image!);
             Assert.Equal(WindowsTheme.Of(dark: true).Fill.ToArgb(), dark.GetPixel(100, 6).ToArgb());
         });

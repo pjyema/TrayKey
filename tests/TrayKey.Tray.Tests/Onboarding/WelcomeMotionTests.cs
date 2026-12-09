@@ -272,7 +272,8 @@ public class WelcomeMotionTests
         Label certainty = TextWalk.Descendants(window).OfType<Label>().Single(label => label.Name == "HeardCertainty");
 
         Assert.Equal(new Size(window.LogicalToDeviceUnits(96), window.LogicalToDeviceUnits(96)), tile.Size);
-        Assert.Equal(new Size(window.LogicalToDeviceUnits(512), window.LogicalToDeviceUnits(72)), notes.Size);
+        // The notes fill the stage: the content's 512 less the stage's inset of 16 on each side.
+        Assert.Equal(new Size(window.LogicalToDeviceUnits(480), window.LogicalToDeviceUnits(72)), notes.Size);
         Assert.Equal(Typeface.Title, name.Font.SizeInPoints);
         Assert.True(name.Font.Bold);
         Assert.Equal(Typeface.Subtitle, tempo.Font.SizeInPoints);
@@ -293,7 +294,7 @@ public class WelcomeMotionTests
         Point notesAt = window.PointToClient(notes.PointToScreen(Point.Empty));
         Point nameAt = window.PointToClient(name.PointToScreen(Point.Empty));
 
-        Assert.Equal(window.LogicalToDeviceUnits(24), tileAt.X);
+        Assert.Equal(window.LogicalToDeviceUnits(24 + 16), tileAt.X);      // the window's gutter, then the stage's inset
         Assert.Equal(tileAt.X, notesAt.X);
         Assert.True(notesAt.Y >= tileAt.Y + tile.Height, "the notes are under the tile");
         Assert.True(nameAt.X >= tileAt.X + tile.Width, "the words are to the right of the tile");

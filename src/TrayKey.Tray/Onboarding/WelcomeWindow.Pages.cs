@@ -167,7 +167,7 @@ internal sealed partial class WelcomeWindow
         footer.AutoSize = true;
         footer.Dock = DockStyle.Fill;
         // The band starts a gutter's worth above the foot (FooterBand), so the gap over it is what this margin has beyond that.
-        footer.Margin = new Padding(0, Spacing.L + Spacing.L, 0, 0);
+        footer.Margin = new Padding(0, Spacing.L + Spacing.M, 0, 0);
 
         dots.Count = WelcomeContent.PageCount;
         dots.AutoSize = true;      // a control of no size of its own is laid out at none: the dots measure themselves
@@ -212,12 +212,13 @@ internal sealed partial class WelcomeWindow
         Stage stage = NewStage(new Padding(StageInset));
         stage.Add(hero.Header, new Padding(0, 0, 0, Spacing.M));
         stage.Add(hero.Notes, Padding.Empty);
-        Stack(page, stage, new Padding(0, 0, 0, Spacing.L));
+        Stack(page, stage, new Padding(0, 0, 0, Spacing.M));
 
         Stack(page, Body(() => WelcomeContent.Intro), new Padding(0, 0, 0, Spacing.S));
         if (content.ModelMissing is not null)
         {
-            Stack(page, Body(() => content.ModelMissing ?? string.Empty), new Padding(0, 0, 0, Spacing.S));
+            // The page's tallest case: the gap under this note is the smallest, so the window stays within 560 logical pixels.
+            Stack(page, Body(() => content.ModelMissing ?? string.Empty), new Padding(0, 0, 0, Spacing.Xs));
         }
 
         Stack(page, PrivacyLine(), Padding.Empty);
