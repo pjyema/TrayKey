@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 TrayKey contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+
+name: Something is wrong
+description: The key or BPM is off, the app stops listening, or something looks broken.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. The quickest way to a fix is the app's own report: right-click the tray
+        icon, choose **Copy diagnostics**, and paste it below. It holds the version, the audio device and the
+        app's last events, and never a song title.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: music
+    attributes:
+      label: The music
+      description: For a wrong key or BPM, the song and artist, the player (Spotify, a browser, ...) and the key or BPM you expected.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Copy diagnostics
+      description: Paste what "Copy diagnostics" put on the clipboard.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you run it
+      options:
+        - The installer
+        - The portable ZIP
+        - Built from source
+    validations:
+      required: true

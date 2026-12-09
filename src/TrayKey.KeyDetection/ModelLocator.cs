@@ -1,0 +1,240 @@
+// SPDX-FileCopyrightText: 2026 TrayKey contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+// With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+
+using System.Diagnostics.CodeAnalysis;
+using TrayKey.Core.Chords;
+
+namespace TrayKey.KeyDetection;
+
+/// <summary>
+/// Finds the <c>models/</c> directory at runtime, and loads only the files <see cref="KnownModels"/> pins. Model files are fetched, not committed
+/// or bundled, so their place differs between a checkout (repo root) and a published build (beside the executable); resolving that here keeps
+/// the difference out of every caller. No other folder is searched, so a file planted in a parent of the app's folder is never picked up.
+/// </summary>
+public static class ModelLocator
+{
+    /// <summary>Overrides the search entirely. Useful for tests and unusual installs.</summary>
+    public const string DirectoryEnvironmentVariable = "TRAYKEY_MODELS";
+
+    public const string SKeyModelFileName = "skey.onnx";
+    public const string SKeyLabelsFileName = "skey-keys.json";
+
+    /// <summary>madmom's key network: optional, beside S-KEY's files.</summary>
+    public const string MadmomModelFileName = "madmom-key.onnx";
+    public const string MadmomLabelsFileName = "madmom-key-keys.json";
+
+    public const string BeatModelFileName = "madmom-beats.json";
+
+    /// <summary>madmom's chord network: optional too, three files beside the key's.</summary>
+    public const string ChordFrontEndFileName = "madmom-chords-frontend.onnx";
+    public const string ChordNetworkFileName = "madmom-chords.onnx";
+    public const string ChordCrfFileName = "madmom-chords-crf.json";
+
+    /// <summary>The file that marks the root of a source checkout, whose <c>models/</c> folder a development build uses.</summary>
+    public const string SolutionFileName = "TrayKey.slnx";
+
+    public static string? FindDirectory() =>
+        FindDirectory(Environment.GetEnvironmentVariable(DirectoryEnvironmentVariable), AppContext.BaseDirectory);
+
+    /// <summary>
+    /// The folder the models are read from: the environment override if it names a folder; else <c>models</c> beside the executable (a published
+    /// build); else the <c>models</c> folder of the source checkout the executable was built in, which is the nearest parent that holds
+    /// <see cref="SolutionFileName"/>. A folder with no S-KEY model is not one.
+    /// </summary>
+    internal static string? FindDirectory(string? fromEnvironment, string baseDirectory)
+    {
+        if (!string.IsNullOrWhiteSpace(fromEnvironment) && Directory.Exists(fromEnvironment))
+        {
+            return fromEnvironment;
+        }
+
+        string beside = Path.Combine(baseDirectory, "models");
+        if (File.Exists(Path.Combine(beside, SKeyModelFileName)))
+        {
+            return beside;
+        }
+
+        for (var directory = new DirectoryInfo(baseDirectory); directory is not null; directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, SolutionFileName)))
+            {
+                string checkout = Path.Combine(directory.FullName, "models");
+                return File.Exists(Path.Combine(checkout, SKeyModelFileName)) ? checkout : null;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Creates an S-KEY detector if its model files are present and are the ones pinned; otherwise <c>null</c>, with the reason.</summary>
+    public static SKeyOnnxKeyDetector? TryCreateSKeyDetector(out string reason) =>
+        TryCreateSKeyDetector(FindDirectory(), out reason);
+
+    /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
+    public static SKeyOnnxKeyDetector? TryCreateSKeyDetector(string? directory, out string reason)
+    {
+        if (directory is null)
+        {
+            reason = $"No models directory containing {SKeyModelFileName} was found. " +
+                     "Run models/fetch-models.ps1.";
+            return null;
+        }
+
+        // FindDirectory honours the environment override without inspecting it, so the model may
+        // still be absent here. Report that as "not available" rather than letting the detector's
+        // constructor throw - a missing optional model is an expected state, not a failure.
+        string modelPath = Path.Combine(directory, SKeyModelFileName);
+        if (!File.Exists(modelPath))
+        {
+            reason = $"No {SKeyModelFileName} in '{directory}'. Run models/fetch-models.ps1.";
+            return null;
+        }
+
+        string labelsPath = Path.Combine(directory, SKeyLabelsFileName);
+        if (!File.Exists(labelsPath))
+        {
+            reason = $"Found {SKeyModelFileName} in '{directory}' but no {SKeyLabelsFileName}. " +
+                     "Re-run models/fetch-models.ps1 so the class-order mapping is available.";
+            return null;
+        }
+
+        // The bytes that were hashed are the ones loaded: reading the file again for the session would trust a file that may have changed.
+        if (!KnownModels.TryRead(modelPath, out byte[]? model, out reason) || !KnownModels.TryRead(labelsPath, out byte[]? labels, out reason))
+        {
+            return null;
+        }
+
+        return new SKeyOnnxKeyDetector(model, labels, SKeyLabelsFileName);
+    }
+
+    /// <summary>Creates madmom's key detector if its files sit beside S-KEY's. It is optional: without it the app runs S-KEY alone, an expected
+    /// state reported in <paramref name="reason"/>, not an error.</summary>
+    public static MadmomOnnxKeyDetector? TryCreateMadmomDetector(out string reason) =>
+        TryCreateMadmomDetector(FindDirectory(), out reason);
+
+    /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
+    public static MadmomOnnxKeyDetector? TryCreateMadmomDetector(string? directory, out string reason)
+    {
+        if (directory is null)
+        {
+            reason = "No models directory was found. Run models/fetch-models.ps1.";
+            return null;
+        }
+
+        string modelPath = Path.Combine(directory, MadmomModelFileName);
+        string labelsPath = Path.Combine(directory, MadmomLabelsFileName);
+        if (!File.Exists(modelPath) || !File.Exists(labelsPath))
+        {
+            reason = $"No {MadmomModelFileName} and {MadmomLabelsFileName} in '{directory}'. Run models/fetch-models.ps1.";
+            return null;
+        }
+
+        if (!KnownModels.TryRead(modelPath, out byte[]? model, out reason) || !KnownModels.TryRead(labelsPath, out byte[]? labels, out reason))
+        {
+            return null;
+        }
+
+        return new MadmomOnnxKeyDetector(model, labels, MadmomLabelsFileName);
+    }
+
+    /// <summary>Finds madmom's beat model beside the key's files (one JSON file) and checks it is the pinned one. It is optional: without it the
+    /// light follows the energy and the peaks and finds no beat, an expected state reported in <paramref name="reason"/>, not an error. To
+    /// load the model use <see cref="TryReadBeatModel(out string, out string)"/>, which does not open the file a second time.</summary>
+    public static string? TryFindBeatModel(out string reason) =>
+        TryFindBeatModel(FindDirectory(), out reason);
+
+    /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
+    public static string? TryFindBeatModel(string? directory, out string reason) =>
+        TryReadBeatModelFile(directory, out string path, out _, out reason) ? path : null;
+
+    /// <summary>The beat model's text, read once and checked against its pin: what a caller parses is what was checked. When it is not found or
+    /// is not the pinned file, false, and <paramref name="reason"/> says why.</summary>
+    public static bool TryReadBeatModel(out string json, out string reason) =>
+        TryReadBeatModel(FindDirectory(), out json, out reason);
+
+    /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
+    public static bool TryReadBeatModel(string? directory, out string json, out string reason)
+    {
+        bool read = TryReadBeatModelFile(directory, out _, out byte[]? content, out reason);
+        json = read ? KnownModels.Text(content!) : string.Empty;
+        return read;
+    }
+
+    /// <summary>Whether the three chord model files are all there: a look at the folder, not a read, so a menu can ask it at every start. This
+    /// is how the app knows the song analyser was left out of the install (setup's component, <c>installer/TrayKey.iss</c>); a file that is
+    /// there but wrong is still the rarer case <see cref="TryReadChordModel(out ChordModelData?, out string)"/> reports.</summary>
+    public static bool HasChordModelFiles() => HasChordModelFiles(FindDirectory());
+
+    /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
+    public static bool HasChordModelFiles(string? directory) =>
+        directory is not null
+        && new[] { ChordFrontEndFileName, ChordNetworkFileName, ChordCrfFileName }.All(name => File.Exists(Path.Combine(directory, name)));
+
+    /// <summary>
+    /// Reads madmom's chord model beside the key's files, each file once and checked against its pin. It is optional: without it the app shows no
+    /// chords for a song, an expected state reported in <paramref name="reason"/>, not an error. A partial set is as good as none: the three files
+    /// are used together.
+    /// </summary>
+    public static bool TryReadChordModel([NotNullWhen(true)] out ChordModelData? model, out string reason) =>
+        TryReadChordModel(FindDirectory(), out model, out reason);
+
+    /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
+    public static bool TryReadChordModel(string? directory, [NotNullWhen(true)] out ChordModelData? model, out string reason)
+    {
+        model = null;
+        if (directory is null)
+        {
+            reason = "No models directory was found. Run models/fetch-models.ps1.";
+            return false;
+        }
+
+        string[] paths = [.. new[] { ChordFrontEndFileName, ChordNetworkFileName, ChordCrfFileName }.Select(name => Path.Combine(directory, name))];
+        foreach (string path in paths)
+        {
+            if (!File.Exists(path))
+            {
+                reason = $"No {Path.GetFileName(path)} in '{directory}'. Run models/fetch-models.ps1.";
+                return false;
+            }
+        }
+
+        if (!KnownModels.TryRead(paths[0], out byte[]? frontEnd, out reason)
+            || !KnownModels.TryRead(paths[1], out byte[]? network, out reason)
+            || !KnownModels.TryRead(paths[2], out byte[]? crf, out reason))
+        {
+            return false;
+        }
+
+        try
+        {
+            model = new ChordModelData(frontEnd, network, ChordCrf.Parse(KnownModels.Text(crf)));
+            return true;
+        }
+        catch (Exception exception) when (exception is InvalidDataException or ArgumentException)
+        {
+            reason = $"{ChordCrfFileName} in '{directory}' is not readable: {exception.Message}";
+            return false;
+        }
+    }
+
+    private static bool TryReadBeatModelFile(string? directory, out string path, out byte[]? content, out string reason)
+    {
+        path = string.Empty;
+        content = null;
+        if (directory is null)
+        {
+            reason = "No models directory was found. Run models/fetch-models.ps1.";
+            return false;
+        }
+
+        path = Path.Combine(directory, BeatModelFileName);
+        if (!File.Exists(path))
+        {
+            reason = $"No {BeatModelFileName} in '{directory}'. Run models/fetch-models.ps1.";
+            return false;
+        }
+
+        return KnownModels.TryRead(path, out content, out reason);
+    }
+}

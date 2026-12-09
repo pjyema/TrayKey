@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The one assembly of the app that may reach the network, and an optional one: the tray never references it and loads it by path from
+       its own folder when it is there (docs/ARCHITECTURE.md). Only the BCL's HttpClient and System.Text.Json, no package. The portable ZIP
+       leaves it out; the installer offers it as a box (tools/release/build-release.ps1, installer/TrayKey.iss). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrayKey.Core\TrayKey.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TrayKey.Tests" />
+  </ItemGroup>
+
+</Project>

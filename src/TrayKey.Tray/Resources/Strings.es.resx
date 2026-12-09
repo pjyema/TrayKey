@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spanish (neutral: one file for Spain and Latin America), informal "tú", sentence case, Windows' own words for Windows' own settings.
+  Key names are not here: they are Core's table (KeyNames.Name). The English file explains each entry.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Notation_Musical" xml:space="preserve"><value>Nombres musicales (La menor es Am)</value></data>
+  <data name="Notation_Camelot" xml:space="preserve"><value>Rueda de Camelot (La menor es 8A)</value></data>
+  <data name="Notation_OpenKey" xml:space="preserve"><value>Open Key (La menor es 1m)</value></data>
+  <data name="Track_Unknown" xml:space="preserve"><value>Pista desconocida</value></data>
+  <data name="Certainty_Settling" xml:space="preserve"><value>Confirmando…</value></data>
+  <data name="Certainty_Confident" xml:space="preserve"><value>Seguro</value></data>
+  <data name="Certainty_FairlySure" xml:space="preserve"><value>Bastante seguro</value></data>
+  <data name="Certainty_CouldAlsoBe" xml:space="preserve"><value>También podría ser {0}</value></data>
+  <data name="Certainty_Unsure" xml:space="preserve"><value>Dudoso</value></data>
+  <data name="Panel_MixesWithCodes" xml:space="preserve"><value>Combina con {0}</value></data>
+  <data name="Tooltip_Paused" xml:space="preserve"><value>{0} - en pausa</value></data>
+  <data name="Tooltip_Problem" xml:space="preserve"><value>{0} - {1}</value></data>
+  <data name="Tooltip_NothingPlaying" xml:space="preserve"><value>{0} - no se reproduce nada</value></data>
+  <data name="Tooltip_CantHear" xml:space="preserve"><value>{0} - no se oye {1}</value></data>
+  <data name="Tooltip_Listening" xml:space="preserve"><value>{0} - escuchando…</value></data>
+  <data name="Tooltip_KeyModelMissing" xml:space="preserve"><value>{0} (falta el modelo de tonalidad)</value></data>
+  <data name="Tooltip_BasicDetection" xml:space="preserve"><value>{0} (detección básica de tonalidad)</value></data>
+  <data name="Player_Generic" xml:space="preserve"><value>el reproductor</value></data>
+  <data name="Player_GenericCapitalised" xml:space="preserve"><value>El reproductor</value></data>
+  <data name="Problem_DeviceStopped" xml:space="preserve"><value>El dispositivo de audio se detuvo.</value></data>
+  <data name="Problem_NoUsableDevice" xml:space="preserve"><value>No hay ningún dispositivo de salida utilizable.</value></data>
+  <data name="Problem_CouldNotStart" xml:space="preserve"><value>No se pudo empezar a escuchar.</value></data>
+  <data name="Panel_KeepOnTop" xml:space="preserve"><value>Mantener encima</value></data>
+  <data name="Panel_StopKeepingOnTop" xml:space="preserve"><value>Dejar de mantener encima</value></data>
+  <data name="Panel_KeepOnTopDescription" xml:space="preserve"><value>Mantiene el panel sobre las demás ventanas hasta que se desactive</value></data>
+  <data name="Panel_MixesWith" xml:space="preserve"><value>Combina con</value></data>
+  <data name="Panel_Notes" xml:space="preserve"><value>Notas</value></data>
+  <data name="Panel_RecentTracks" xml:space="preserve"><value>Pistas recientes</value></data>
+  <data name="Panel_RecentTracksDescription" xml:space="preserve"><value>Presiona Entrar en una pista para copiar su nombre, tonalidad y tempo.</value></data>
+  <data name="Panel_Settings" xml:space="preserve"><value>Configuración</value></data>
+  <data name="Panel_SettingsDescription" xml:space="preserve"><value>Abre la ventana de configuración</value></data>
+  <data name="Panel_NoKeyYet" xml:space="preserve"><value>Aún no hay tonalidad</value></data>
+  <data name="Panel_Listening" xml:space="preserve"><value>Escuchando…</value></data>
+  <data name="Panel_NothingHeard" xml:space="preserve"><value>No se oye nada</value></data>
+  <data name="Panel_NothingPlaying" xml:space="preserve"><value>No se reproduce nada</value></data>
+  <data name="Panel_KeyCode" xml:space="preserve"><value>Código de tonalidad {0}</value></data>
+  <data name="Panel_LastHeard" xml:space="preserve"><value>Última escuchada</value></data>
+  <data name="Panel_NoTempo" xml:space="preserve"><value>- BPM</value></data>
+  <data name="Panel_NowPlaying" xml:space="preserve"><value>Reproduciendo: {0}</value></data>
+  <data name="Panel_Paused" xml:space="preserve"><value>En pausa</value></data>
+  <data name="Panel_HeldForPlayback" xml:space="preserve"><value>La escucha espera mientras suena una canción en la ventana de análisis</value></data>
+  <data name="Panel_ListeningTo" xml:space="preserve"><value>Escuchando {0}</value></data>
+  <data name="Panel_Starting" xml:space="preserve"><value>Iniciando…</value></data>
+  <data name="Panel_StatusKeyModelMissing" xml:space="preserve"><value>{0}  ·  falta el modelo de tonalidad</value></data>
+  <data name="Panel_StatusBasicDetection" xml:space="preserve"><value>{0}  ·  detección básica de tonalidad (sin modelo)</value></data>
+  <data name="Notes_ViewName" xml:space="preserve"><value>Notas oídas</value></data>
+  <data name="Notes_NoneYet" xml:space="preserve"><value>Todavía no se oye ninguna nota.</value></data>
+  <data name="Notes_OneStrongest" xml:space="preserve"><value>{0} es la nota más fuerte</value></data>
+  <data name="Notes_ManyStrongest" xml:space="preserve"><value>{0} y {1} son las notas más fuertes</value></data>
+  <data name="Notes_Heard" xml:space="preserve"><value>Notas oídas: {0}.</value></data>
+  <data name="Notice_ModelMissingTitle" xml:space="preserve"><value>Detección básica de tonalidad</value></data>
+  <data name="Notice_ModelMissingWhat" xml:space="preserve"><value>Falta el modelo de tonalidad, por lo que la tonalidad se obtiene con un método más simple, que acierta menos, y la aplicación no indica cuánta seguridad tiene.</value></data>
+  <data name="Notice_RestoreModel" xml:space="preserve"><value>Para restaurarlo, vuelve a instalar TrayKey o extrae de nuevo su ZIP, de modo que models\skey.onnx quede junto a la aplicación, y vuelve a iniciarla. En un clon del código, ejecuta models\fetch-models.ps1.</value></data>
+  <data name="Notice_DefaultOutput" xml:space="preserve"><value>la salida predeterminada</value></data>
+  <data name="Notice_CantHearTitle" xml:space="preserve"><value>No se oye {0}</value></data>
+  <data name="Notice_CantHearBody" xml:space="preserve"><value>{0} indica que se está reproduciendo, pero no llega sonido a {1}, la salida que escucha TrayKey.</value></data>
+  <data name="Notice_CantHearAdvice" xml:space="preserve"><value>Puede que el reproductor use otra salida, el modo exclusivo o audio protegido. Configúralo para que reproduzca por la salida predeterminada o desactiva su modo exclusivo.</value></data>
+  <data name="Welcome_PageOfCount" xml:space="preserve"><value>Página {0} de {1}</value></data>
+  <data name="Menu_NothingPlaying" xml:space="preserve"><value>No se reproduce nada</value></data>
+  <data name="Menu_NowPlaying" xml:space="preserve"><value>Reproduciendo: {0}</value></data>
+  <data name="Menu_ShowPanel" xml:space="preserve"><value>Mostrar panel</value></data>
+  <data name="Menu_KeepPanelOnTop" xml:space="preserve"><value>Mantener el panel encima</value></data>
+  <data name="Menu_CopyKeyAndBpm" xml:space="preserve"><value>Copiar tonalidad y BPM</value></data>
+  <data name="Menu_RecentTracks" xml:space="preserve"><value>Pistas recientes</value></data>
+  <data name="Menu_CopyTracksTooltip" xml:space="preserve"><value>Copiar</value></data>
+  <data name="Menu_BpmRange" xml:space="preserve"><value>Rango de BPM</value></data>
+  <data name="Menu_PauseListening" xml:space="preserve"><value>Pausar la escucha</value></data>
+  <data name="Menu_ResumeListening" xml:space="preserve"><value>Reanudar la escucha</value></data>
+  <data name="Menu_StartWithWindows" xml:space="preserve"><value>Iniciar con Windows</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Configuración…</value></data>
+  <data name="Menu_AnalyseSongMissing" xml:space="preserve"><value>Analizar una canción… (no instalado)</value></data>
+  <data name="Analysis_NotInstalled" xml:space="preserve"><value>El analizador de canciones no está instalado en esta copia de TrayKey. Ejecuta de nuevo el instalador y marca «Analizador de canciones» para añadirlo, o extrae el ZIP, que lo incluye.</value></data>
+  <data name="Menu_AnalyseSong" xml:space="preserve"><value>Analizar una canción…</value></data>
+  <data name="Analysis_Title" xml:space="preserve"><value>{0} - TrayKey</value></data>
+  <data name="Analysis_TitleBare" xml:space="preserve"><value>Análisis de una canción - TrayKey</value></data>
+  <data name="Analysis_Length" xml:space="preserve"><value>Duración {0}</value></data>
+  <data name="Analysis_Working" xml:space="preserve"><value>Analizando · {0}</value></data>
+  <data name="Analysis_ChipReading" xml:space="preserve"><value>Lectura</value></data>
+  <data name="Analysis_ChipKeyAndTempo" xml:space="preserve"><value>Tonalidad y BPM</value></data>
+  <data name="Analysis_ChipBeats" xml:space="preserve"><value>Pulso</value></data>
+  <data name="Analysis_ChipChords" xml:space="preserve"><value>Acordes</value></data>
+  <data name="Analysis_ChipNotes" xml:space="preserve"><value>Notas</value></data>
+  <data name="Analysis_ChipSpoken" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Analysis_StageWaiting" xml:space="preserve"><value>en espera</value></data>
+  <data name="Analysis_StageRunning" xml:space="preserve"><value>en curso</value></data>
+  <data name="Analysis_StageDone" xml:space="preserve"><value>hecho</value></data>
+  <data name="Analysis_ProgressName" xml:space="preserve"><value>Progreso del análisis</value></data>
+  <data name="Analysis_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Analysis_OpenAnother" xml:space="preserve"><value>Abrir otro archivo…</value></data>
+  <data name="Analysis_HeaderName" xml:space="preserve"><value>Tonalidad, tempo y notas</value></data>
+  <data name="Analysis_FootName" xml:space="preserve"><value>Reproducción y archivos</value></data>
+  <data name="Analysis_OpenTip" xml:space="preserve"><value>Abrir otra canción (Ctrl+O)</value></data>
+  <data name="Analysis_KeyChange" xml:space="preserve"><value>{0}, luego {1} desde {2}</value></data>
+  <data name="Analysis_NoKeyFound" xml:space="preserve"><value>No se encontró ninguna tonalidad</value></data>
+  <data name="Analysis_ChordsCaption" xml:space="preserve"><value>Acordes</value></data>
+  <data name="Analysis_ModuleSong" xml:space="preserve"><value>Canción</value></data>
+  <data name="Analysis_ModuleTempo" xml:space="preserve"><value>Tempo</value></data>
+  <data name="Analysis_DropCue" xml:space="preserve"><value>Suelta para analizar</value></data>
+  <data name="Analysis_NoTempo" xml:space="preserve"><value>No se encontró un pulso estable</value></data>
+  <data name="Analysis_TempoSteady" xml:space="preserve"><value>{0}, constante en toda la canción</value></data>
+  <data name="Analysis_TempoChanging" xml:space="preserve"><value>Sobre todo {0}, con cambios</value></data>
+  <data name="Analysis_NoBeats" xml:space="preserve"><value>No se encontró el pulso, así que no hay compases</value></data>
+  <data name="Analysis_TempoUnsure" xml:space="preserve"><value>La línea discontinua marca dónde costó seguir el pulso</value></data>
+  <data name="Analysis_TempoStepSpoken" xml:space="preserve"><value>{0} de {1} a {2}</value></data>
+  <data name="Analysis_ChordsTitleExperimental" xml:space="preserve"><value>Acordes (experimental)</value></data>
+  <data name="Analysis_ChordsExperimental" xml:space="preserve"><value>Experimental: los acordes son una función inicial y pueden fallar</value></data>
+  <data name="Analysis_ChordsHint" xml:space="preserve"><value>Las flechas pasan de un acorde a otro; un clic o Intro salta a uno, Mayús+Intro reproduce desde él; Ctrl con + o − amplía o reduce</value></data>
+  <data name="Analysis_ChordsUnsure" xml:space="preserve"><value>Un bloque con borde discontinuo es un acorde del que la app no está segura</value></data>
+  <data name="Analysis_NoChordsFound" xml:space="preserve"><value>No se encontraron acordes</value></data>
+  <data name="Analysis_NoChord" xml:space="preserve"><value>Sin acorde</value></data>
+  <data name="Analysis_ChordRowSpoken" xml:space="preserve"><value>{0}, de {1} a {2}</value></data>
+  <data name="Analysis_ChordRowSpokenUnsure" xml:space="preserve"><value>{0}, de {1} a {2}, no es seguro</value></data>
+  <data name="Analysis_ChordsSummary" xml:space="preserve"><value>Sobre todo {0}</value></data>
+  <data name="Analysis_ChordsList" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Analysis_ChordsNow" xml:space="preserve"><value>Ahora {0}</value></data>
+  <data name="Analysis_ChordsNowNext" xml:space="preserve"><value>Ahora {0}, luego {1}</value></data>
+  <data name="Analysis_ChordTip" xml:space="preserve"><value>{0} · de {1} a {2}</value></data>
+  <data name="Analysis_ChordTipUnsure" xml:space="preserve"><value>{0} · de {1} a {2} · no es seguro</value></data>
+  <data name="Analysis_ChordSpokenSeventh" xml:space="preserve"><value>{0} séptima</value></data>
+  <data name="Analysis_ChordSpokenMajorSeventh" xml:space="preserve"><value>{0} séptima mayor</value></data>
+  <data name="Analysis_ChordSpokenMinorSeventh" xml:space="preserve"><value>{0} menor séptima</value></data>
+  <data name="Analysis_ChordSpokenSus2" xml:space="preserve"><value>{0} con segunda suspendida</value></data>
+  <data name="Analysis_ChordSpokenSus4" xml:space="preserve"><value>{0} con cuarta suspendida</value></data>
+  <data name="Analysis_ChordSpokenDiminished" xml:space="preserve"><value>{0} disminuido</value></data>
+  <data name="Analysis_ChordSpokenAugmented" xml:space="preserve"><value>{0} aumentado</value></data>
+  <data name="Analysis_Play" xml:space="preserve"><value>Reproducir</value></data>
+  <data name="Analysis_Pause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Analysis_Back5" xml:space="preserve"><value>Retroceder 5 segundos</value></data>
+  <data name="Analysis_Forward5" xml:space="preserve"><value>Avanzar 5 segundos</value></data>
+  <data name="Analysis_PlayTip" xml:space="preserve"><value>Reproducir o pausar (Espacio o K)</value></data>
+  <data name="Analysis_Back5Tip" xml:space="preserve"><value>Retroceder 5 segundos (flecha izquierda o J)</value></data>
+  <data name="Analysis_Forward5Tip" xml:space="preserve"><value>Avanzar 5 segundos (flecha derecha o L)</value></data>
+  <data name="Analysis_Transport" xml:space="preserve"><value>Reproducción</value></data>
+  <data name="Analysis_Volume" xml:space="preserve"><value>Volumen</value></data>
+  <data name="Analysis_VolumeTip" xml:space="preserve"><value>Volumen (flechas arriba y abajo; M silencia)</value></data>
+  <data name="Analysis_VolumeValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Analysis_Mute" xml:space="preserve"><value>Silenciar (M)</value></data>
+  <data name="Analysis_Unmute" xml:space="preserve"><value>Activar sonido (M)</value></data>
+  <data name="Analysis_PlaybackPosition" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Analysis_BeatsPerBar" xml:space="preserve"><value>Pulsos por compás</value></data>
+  <data name="Analysis_NoChordModel" xml:space="preserve"><value>Los acordes necesitan el modelo de acordes, que esta copia no tiene. Vuelve a instalar TrayKey o extrae de nuevo su ZIP; en un clon del código, ejecuta models\fetch-models.ps1.</value></data>
+  <data name="Analysis_ErrorUnreadable" xml:space="preserve"><value>No se puede leer este archivo. Puede estar protegido o tener un formato que Windows no sabe decodificar.</value></data>
+  <data name="Analysis_ErrorTooLong" xml:space="preserve"><value>Esta canción dura más de {0} minutos, que es lo máximo que se analiza.</value></data>
+  <data name="Analysis_ErrorSilent" xml:space="preserve"><value>Este archivo está en silencio, así que no hay nada que analizar.</value></data>
+  <data name="Analysis_ErrorStopped" xml:space="preserve"><value>Se detuvo el análisis.</value></data>
+  <data name="Analysis_ErrorFailed" xml:space="preserve"><value>El análisis falló. El registro explica el motivo.</value></data>
+  <data name="Analysis_FileDialogTitle" xml:space="preserve"><value>Elige una canción para analizar</value></data>
+  <data name="Analysis_FileFilter" xml:space="preserve"><value>Archivos de audio</value></data>
+  <data name="Menu_OpenLogFolder" xml:space="preserve"><value>Abrir la carpeta de registros</value></data>
+  <data name="Menu_CopyDiagnostics" xml:space="preserve"><value>Copiar diagnóstico</value></data>
+  <data name="Menu_Quit" xml:space="preserve"><value>Salir</value></data>
+  <data name="Menu_BasicKeyDetection" xml:space="preserve"><value>Detección básica de tonalidad: falta el modelo de tonalidad</value></data>
+  <data name="BpmRange_Auto" xml:space="preserve"><value>Automático ({0})</value></data>
+  <data name="Balloon_AnalysisFailingTitle" xml:space="preserve"><value>El análisis está fallando</value></data>
+  <data name="Balloon_AnalysisFailingText" xml:space="preserve"><value>Haz clic con el botón derecho en el icono y elige Copiar diagnóstico para ver qué ocurrió.</value></data>
+  <data name="Balloon_HotkeyUnavailableTitle" xml:space="preserve"><value>Un atajo de teclado no está disponible</value></data>
+  <data name="Balloon_HotkeyUnavailableText" xml:space="preserve"><value>{0} Elige otro en Configuración.</value></data>
+  <data name="Balloon_StartupFailedTitle" xml:space="preserve"><value>No se pudo cambiar la configuración de inicio</value></data>
+  <data name="Balloon_StartupFailedText" xml:space="preserve"><value>Windows no lo permitió.</value></data>
+  <data name="Balloon_LogFolderFailedTitle" xml:space="preserve"><value>No se pudo abrir la carpeta de registros</value></data>
+  <data name="Settings_DefaultHotkeyTaken" xml:space="preserve"><value>{0} Elige otro atajo.</value></data>
+  <data name="Toast_Copied" xml:space="preserve"><value>Copiado</value></data>
+  <data name="Toast_CopiedText" xml:space="preserve"><value>Copiado {0}</value></data>
+  <data name="Toast_ClipboardInUse" xml:space="preserve"><value>No se pudo copiar: el portapapeles está en uso</value></data>
+  <data name="Toast_NothingToCopy" xml:space="preserve"><value>Aún no hay nada que copiar</value></data>
+  <data name="Hotkey_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Hotkey_Ctrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Hotkey_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Hotkey_Shift" xml:space="preserve"><value>Mayús</value></data>
+  <data name="Hotkey_Key_Space" xml:space="preserve"><value>Espacio</value></data>
+  <data name="Hotkey_Key_Insert" xml:space="preserve"><value>Insert</value></data>
+  <data name="Hotkey_Key_Delete" xml:space="preserve"><value>Supr</value></data>
+  <data name="Hotkey_Key_Home" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Hotkey_Key_End" xml:space="preserve"><value>Fin</value></data>
+  <data name="Hotkey_Key_PageUp" xml:space="preserve"><value>Re Pág</value></data>
+  <data name="Hotkey_Key_PageDown" xml:space="preserve"><value>Av Pág</value></data>
+  <data name="Hotkey_Key_Up" xml:space="preserve"><value>Flecha arriba</value></data>
+  <data name="Hotkey_Key_Down" xml:space="preserve"><value>Flecha abajo</value></data>
+  <data name="Hotkey_Key_Left" xml:space="preserve"><value>Flecha izquierda</value></data>
+  <data name="Hotkey_Key_Right" xml:space="preserve"><value>Flecha derecha</value></data>
+  <data name="Hotkey_NotSet" xml:space="preserve"><value>Sin asignar</value></data>
+  <data name="Hotkey_PressKeysNow" xml:space="preserve"><value>Presiona las teclas…</value></data>
+  <data name="Hotkey_KeyNotPermitted" xml:space="preserve"><value>Usa una letra, un dígito, una tecla de función, o Espacio, una flecha, Inicio, Fin, Re Pág, Av Pág, Insert o Supr.</value></data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve"><value>Agrega Ctrl, Alt o la tecla Windows: un atajo con solo Mayús quitaría esa letra a todos los demás programas.</value></data>
+  <data name="Hotkey_WouldGetInTheWay" xml:space="preserve"><value>{0} estorbaría al escribir: úsalo con Ctrl, Alt o la tecla Windows.</value></data>
+  <data name="Hotkey_AlreadyUsed" xml:space="preserve"><value>{0} ya lo usa otro programa.</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>Windows no pudo registrar {0}.</value></data>
+  <data name="Settings_HotkeyRest" xml:space="preserve"><value>Haz clic en un cuadro y presiona el atajo que quieras usar.</value></data>
+  <data name="Settings_HotkeyRecording" xml:space="preserve"><value>Presiona tu atajo ahora: Ctrl, Alt o la tecla Windows con una letra, un dígito o una tecla de función, como Win+Mayús+K. Retroceso lo quita.</value></data>
+  <data name="Settings_HotkeySaved" xml:space="preserve"><value>Guardado. {0} ahora {1} desde cualquier aplicación.</value></data>
+  <data name="Settings_HotkeyRemoved" xml:space="preserve"><value>Quitado. Ya no hay ningún atajo para {0}.</value></data>
+  <data name="Settings_HotkeyDoesTogglePanel" xml:space="preserve"><value>muestra u oculta el panel</value></data>
+  <data name="Settings_HotkeyDoesCopy" xml:space="preserve"><value>copia la tonalidad y los BPM</value></data>
+  <data name="Settings_HotkeyUndoesTogglePanel" xml:space="preserve"><value>mostrar u ocultar el panel</value></data>
+  <data name="Settings_HotkeyUndoesCopy" xml:space="preserve"><value>copiar la tonalidad y los BPM</value></data>
+  <data name="Settings_WindowTitle" xml:space="preserve"><value>Configuración de {0}</value></data>
+  <data name="Settings_KeyNotation" xml:space="preserve"><value>Notación de tonalidades</value></data>
+  <data name="Settings_Accidentals" xml:space="preserve"><value>Sostenidos y bemoles</value></data>
+  <data name="Settings_AccidentalsAutomatic" xml:space="preserve"><value>Automático (La♭, Do♯m)</value></data>
+  <data name="Settings_AccidentalsSharps" xml:space="preserve"><value>Sostenidos (Sol♯, Do♯m)</value></data>
+  <data name="Settings_AccidentalsFlats" xml:space="preserve"><value>Bemoles (La♭, Re♭m)</value></data>
+  <data name="Settings_AccidentalsNote" xml:space="preserve"><value>Cómo se escriben las teclas negras en el panel, la información emergente y el portapapeles. Lo que se detecta no cambia.</value></data>
+  <data name="Settings_NotationNote" xml:space="preserve"><value>Cómo se escriben las tonalidades en el panel, la información emergente y el portapapeles. Lo que se detecta no cambia.</value></data>
+  <data name="Settings_BpmRange" xml:space="preserve"><value>Rango de BPM</value></data>
+  <data name="Settings_BpmRangeNote" xml:space="preserve"><value>Duplica o reduce a la mitad cada tempo hasta que quede dentro de este rango, como hace el software de DJ. Lo que se detecta no cambia.</value></data>
+  <data name="Settings_Panel" xml:space="preserve"><value>Panel</value></data>
+  <data name="Settings_ShowCertainty" xml:space="preserve"><value>Mostrar lo segura que es la tonalidad</value></data>
+  <data name="Settings_ShowNotes" xml:space="preserve"><value>Mostrar las notas oídas</value></data>
+  <data name="Settings_ShowNotesNote" xml:space="preserve"><value>La vista de notas pide un poco de análisis adicional, solo mientras el panel está abierto.</value></data>
+  <data name="Settings_Animate" xml:space="preserve"><value>Animar la tonalidad y las notas</value></data>
+  <data name="Settings_AnimateNote" xml:space="preserve"><value>Usa un pequeño porcentaje de un núcleo mientras el panel está abierto y suena música. Los Efectos de animación de Windows (Accesibilidad &gt; Efectos visuales) también la desactivan.</value></data>
+  <data name="Settings_LightFollows" xml:space="preserve"><value>La luz sigue la música</value></data>
+  <data name="Settings_LightBeat" xml:space="preserve"><value>El pulso</value></data>
+  <data name="Settings_LightPeaks" xml:space="preserve"><value>Los golpes</value></data>
+  <data name="Settings_LightOff" xml:space="preserve"><value>Desactivada</value></data>
+  <data name="Settings_LightDelay" xml:space="preserve"><value>Retraso de la luz</value></data>
+  <data name="Settings_LightDelayValue" xml:space="preserve"><value>{0} ms</value></data>
+  <data name="Settings_LightDelayAutomatic" xml:space="preserve"><value>Automático</value></data>
+  <data name="Settings_LightDelayNote" xml:space="preserve"><value>Automático espera {0} ms con auriculares y altavoces Bluetooth y nada con los de cable; el micrófono nunca espera. La luz se apaga junto con la animación.</value></data>
+  <data name="Settings_ShowPanelOnStart" xml:space="preserve"><value>Mostrar el panel al iniciar la aplicación</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Iniciar con Windows</value></data>
+  <data name="Settings_HotkeyPanelLabel" xml:space="preserve"><value>Mostrar u ocultar el panel</value></data>
+  <data name="Settings_HotkeyCopyLabel" xml:space="preserve"><value>Copiar tonalidad y BPM</value></data>
+  <data name="Settings_HotkeyPanelBoxName" xml:space="preserve"><value>Atajo de teclado: Mostrar u ocultar el panel</value></data>
+  <data name="Settings_HotkeyCopyBoxName" xml:space="preserve"><value>Atajo de teclado: Copiar tonalidad y BPM</value></data>
+  <data name="Settings_Clear" xml:space="preserve"><value>Borrar</value></data>
+  <data name="Settings_ClearPanelName" xml:space="preserve"><value>Borrar el atajo para mostrar u ocultar el panel</value></data>
+  <data name="Settings_ClearCopyName" xml:space="preserve"><value>Borrar el atajo para copiar tonalidad y bpm</value></data>
+  <data name="Settings_ShowWelcome" xml:space="preserve"><value>Mostrar la bienvenida</value></data>
+  <data name="Settings_ShowWelcomeName" xml:space="preserve"><value>Mostrar la bienvenida: abre de nuevo la ventana de bienvenida</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>{0} {1} · GPL 3 o posterior, sin garantía</value></data>
+  <data name="Settings_Licences" xml:space="preserve"><value>Licencias y créditos</value></data>
+  <data name="Settings_NoticesLinkName" xml:space="preserve"><value>{0}. {1}: abre los avisos de terceros</value></data>
+  <data name="Settings_NoticesOpenFailed" xml:space="preserve"><value>No se pudieron abrir los avisos. Están en {0}.</value></data>
+  <data name="Settings_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Te damos la bienvenida a {0}</value></data>
+  <data name="Welcome_Headline1" xml:space="preserve"><value>TrayKey está escuchando</value></data>
+  <data name="Welcome_Headline2" xml:space="preserve"><value>Encuéntralo en la bandeja</value></data>
+  <data name="Welcome_Headline3" xml:space="preserve"><value>Ábrelo desde cualquier lugar</value></data>
+  <data name="Welcome_Headline4" xml:space="preserve"><value>Elige cómo funciona</value></data>
+  <data name="Welcome_Intro" xml:space="preserve"><value>Muestra la tonalidad y el tempo de lo que reproduzca este equipo: una primera estimación en segundos y una respuesta estable en unos veinte segundos.</value></data>
+  <data name="Welcome_Privacy" xml:space="preserve"><value>Sin cuenta y sin nube: nada sale de este equipo.</value></data>
+  <data name="Welcome_NothingPlaying" xml:space="preserve"><value>Reproduce algo y la tonalidad aparecerá aquí.</value></data>
+  <data name="Welcome_Listening" xml:space="preserve"><value>Escuchando…</value></data>
+  <data name="Welcome_ModelMissing" xml:space="preserve"><value>Falta el modelo de tonalidad, así que las tonalidades se obtienen con un método más sencillo que acierta menos. El panel indica cómo restaurarlo.</value></data>
+  <data name="Welcome_TrayBody" xml:space="preserve"><value>Su icono muestra el código de la tonalidad en el color de la rueda. Windows puede dejar un icono nuevo bajo la flecha ^. Arrastra TrayKey desde ahí a la barra de tareas para tenerlo a la vista.</value></data>
+  <data name="Welcome_TrayHint" xml:space="preserve"><value>Haz clic en el icono para ver el panel y haz clic con el botón derecho para abrir el menú.</value></data>
+  <data name="Welcome_OpenTaskbarSettings" xml:space="preserve"><value>Abrir la configuración de la barra de tareas</value></data>
+  <data name="Welcome_TaskbarSettingsRefused" xml:space="preserve"><value>Windows no pudo abrir la configuración de la barra de tareas. Abre Configuración, luego Personalización y después Barra de tareas.</value></data>
+  <data name="Welcome_TryItPanelHotkey" xml:space="preserve"><value>Presiona {0} para mostrar u ocultar el panel desde cualquier aplicación. Pruébalo ahora.</value></data>
+  <data name="Welcome_TriedItPanelHotkey" xml:space="preserve"><value>Ese es el panel. Presiona {0} otra vez para ocultarlo.</value></data>
+  <data name="Welcome_TryItIcon" xml:space="preserve"><value>Haz clic en el icono de TrayKey para mostrar el panel. Pruébalo ahora.</value></data>
+  <data name="Welcome_TriedItIcon" xml:space="preserve"><value>Ese es el panel. Presiona Esc para ocultarlo.</value></data>
+  <data name="Welcome_ChooseAShortcut" xml:space="preserve"><value>Para mostrarlo con el teclado, elige un atajo en Configuración.</value></data>
+  <data name="Welcome_SettingsLink" xml:space="preserve"><value>Configuración</value></data>
+  <data name="Welcome_RowPanelHotkeyWhat" xml:space="preserve"><value>Mostrar u ocultar el panel</value></data>
+  <data name="Welcome_RowClickIconHow" xml:space="preserve"><value>Haz clic en el icono</value></data>
+  <data name="Welcome_RowClickIconWhat" xml:space="preserve"><value>Mostrar el panel</value></data>
+  <data name="Welcome_RowRightClickHow" xml:space="preserve"><value>Haz clic con el botón derecho en el icono</value></data>
+  <data name="Welcome_RowRightClickWhat" xml:space="preserve"><value>Abrir el menú</value></data>
+  <data name="Welcome_RowRecentHow" xml:space="preserve"><value>Haz clic en una pista reciente</value></data>
+  <data name="Welcome_RowRecentWhat" xml:space="preserve"><value>Copiar su tonalidad y BPM</value></data>
+  <data name="Welcome_RowCopyWhat" xml:space="preserve"><value>Copiar la tonalidad y los BPM</value></data>
+  <data name="Welcome_RowCopyNotSetWhat" xml:space="preserve"><value>Copiar la tonalidad y los BPM. Elige un atajo en Configuración.</value></data>
+  <data name="Welcome_WriteKeysAs" xml:space="preserve"><value>Escribir las tonalidades como</value></data>
+  <data name="Welcome_StartWithWindows" xml:space="preserve"><value>Iniciar con Windows</value></data>
+  <data name="Welcome_ChoicesNote" xml:space="preserve"><value>En Configuración hay estas opciones y más, y también puedes volver a ver esta bienvenida.</value></data>
+  <data name="Welcome_Back" xml:space="preserve"><value>Atrás</value></data>
+  <data name="Welcome_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Welcome_Next" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="Welcome_TaskbarSketchName" xml:space="preserve"><value>Un esbozo de la esquina de la barra de tareas: la flecha ^, otros dos iconos y el icono de TrayKey resaltado</value></data>
+  <data name="Welcome_PageName" xml:space="preserve"><value>Página {0} de {1}: {2}</value></data>
+  <data name="Dialog_AlreadyRunning" xml:space="preserve"><value>TrayKey ya se está ejecutando: búscalo en el área de notificaciones.</value></data>
+  <data name="Dialog_CrashHeadline" xml:space="preserve"><value>TrayKey encontró un error y no puede continuar.</value></data>
+  <data name="Dialog_CrashDetails" xml:space="preserve"><value>Los detalles se escribieron en {0}</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Settings_LanguageWindowsDefault" xml:space="preserve"><value>Predeterminado de Windows ({0})</value></data>
+  <data name="Settings_LanguageNote" xml:space="preserve"><value>Los códigos de tonalidad, la rueda y las letras de las notas no cambian.</value></data>
+  <data name="Scroll_BarName" xml:space="preserve"><value>Barra de desplazamiento</value></data>
+  <data name="Scroll_PageUp" xml:space="preserve"><value>Página arriba</value></data>
+  <data name="Scroll_PageDown" xml:space="preserve"><value>Página abajo</value></data>
+  <data name="Scroll_Thumb" xml:space="preserve"><value>Posición</value></data>
+  <data name="Scroll_Value" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Settings_SectionGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="Settings_SectionShortcuts" xml:space="preserve"><value>Atajos</value></data>
+  <data name="Settings_SectionAbout" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="Settings_AboutWelcome" xml:space="preserve"><value>Bienvenida</value></data>
+  <data name="Panel_Microphone" xml:space="preserve"><value>Escuchar con el micrófono</value></data>
+  <data name="Panel_MicrophoneDescription" xml:space="preserve"><value>En lugar del sonido de este equipo, escucha la música que suena cerca</value></data>
+  <data name="Menu_Microphone" xml:space="preserve"><value>Escuchar con el micrófono</value></data>
+  <data name="Menu_OutputDevice" xml:space="preserve"><value>Dispositivo de salida</value></data>
+  <data name="Menu_InputDevice" xml:space="preserve"><value>Dispositivo de entrada</value></data>
+  <data name="Menu_WindowsDefaultDevice" xml:space="preserve"><value>Predeterminado de Windows</value></data>
+  <data name="Menu_DeviceNotConnected" xml:space="preserve"><value>{0} (no conectado)</value></data>
+  <data name="Tooltip_Microphone" xml:space="preserve"><value>{0} (micrófono)</value></data>
+  <data name="Problem_MicrophoneBlocked" xml:space="preserve"><value>Windows no permite que la aplicación use el micrófono.</value></data>
+  <data name="Problem_NoMicrophone" xml:space="preserve"><value>No se encuentra ningún micrófono.</value></data>
+  <data name="Problem_MicrophoneUnavailable" xml:space="preserve"><value>No se ha podido abrir el micrófono.</value></data>
+  <data name="Problem_MicrophoneSilent" xml:space="preserve"><value>El micrófono no envía sonido.</value></data>
+  <data name="Notice_MicrophoneBlockedTitle" xml:space="preserve"><value>Windows bloquea el micrófono</value></data>
+  <data name="Notice_MicrophoneBlockedBody" xml:space="preserve"><value>El acceso al micrófono está desactivado para las aplicaciones de escritorio. Activa "Permitir que las aplicaciones de escritorio accedan al micrófono", vuelve a abrir este panel y la aplicación lo intentará de nuevo.</value></data>
+  <data name="Notice_OpenMicrophoneSettings" xml:space="preserve"><value>Abrir la configuración del micrófono</value></data>
+  <data name="Notice_NoMicrophoneTitle" xml:space="preserve"><value>No se encuentra ningún micrófono</value></data>
+  <data name="Notice_NoMicrophoneBody" xml:space="preserve"><value>Conecta uno, o activa uno en la configuración de sonido de Windows. La aplicación sigue buscando.</value></data>
+  <data name="Notice_OpenSoundSettings" xml:space="preserve"><value>Abrir la configuración de sonido</value></data>
+  <data name="Notice_MicrophoneSilentTitle" xml:space="preserve"><value>El micrófono no envía sonido</value></data>
+  <data name="Notice_MicrophoneSilentBody" xml:space="preserve"><value>No está enviando nada: puede estar silenciado o tener apagado su interruptor de privacidad. Compruébalo en la configuración de sonido de Windows.</value></data>
+  <data name="Settings_RestoreRow" xml:space="preserve"><value>Valores predeterminados</value></data>
+  <data name="Settings_RestoreNote" xml:space="preserve"><value>Devuelve todos los ajustes de arriba a como venía la aplicación. La posición del panel, el volumen y los dispositivos elegidos se mantienen.</value></data>
+  <data name="Settings_RestoreButton" xml:space="preserve"><value>Restaurar</value></data>
+  <data name="Settings_RestoreButtonName" xml:space="preserve"><value>Restaurar valores predeterminados: devuelve todos los ajustes a como venía la aplicación</value></data>
+  <data name="Settings_RestoreConfirmTitle" xml:space="preserve"><value>¿Restaurar los ajustes predeterminados?</value></data>
+  <data name="Settings_RestoreConfirmText" xml:space="preserve"><value>Todos los ajustes de esta ventana vuelven a como venía la aplicación, incluidos el idioma, los atajos y el inicio con Windows.</value></data>
+  <data name="Settings_RestoreConfirmButton" xml:space="preserve"><value>Restaurar</value></data>
+  <data name="Menu_CheckForUpdates" xml:space="preserve"><value>Buscar actualizaciones…</value></data>
+  <data name="Menu_OpenReleasePage" xml:space="preserve"><value>Abrir la página de la versión {0}</value></data>
+  <data name="Toast_UpToDate" xml:space="preserve"><value>Estás al día: versión {0}</value></data>
+  <data name="Toast_UpdateAvailable" xml:space="preserve"><value>La versión {0} está disponible. Haz clic con el botón derecho en el icono para abrir su página.</value></data>
+  <data name="Toast_UpdateCheckFailed" xml:space="preserve"><value>No se pudo buscar actualizaciones. Inténtalo más tarde.</value></data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Buscar actualizaciones automáticamente</value></data>
+  <data name="Settings_CheckForUpdatesNote" xml:space="preserve"><value>Consulta en GitHub la última versión una vez al día y te avisa si hay una más reciente. Solo envía el nombre y la versión de esta aplicación, y nunca descarga ni instala nada.</value></data>
+  <data name="Settings_UninstallRow" xml:space="preserve"><value>Desinstalar</value></data>
+  <data name="Settings_UninstallNote" xml:space="preserve"><value>Quita la aplicación de este equipo. Se te pregunta si quieres conservar tus ajustes.</value></data>
+  <data name="Settings_UninstallButton" xml:space="preserve"><value>Desinstalar…</value></data>
+  <data name="Settings_UninstallButtonName" xml:space="preserve"><value>Desinstalar: quita la aplicación de este equipo</value></data>
+  <data name="Settings_UninstallConfirmTitle" xml:space="preserve"><value>¿Desinstalar la aplicación?</value></data>
+  <data name="Settings_UninstallConfirmText" xml:space="preserve"><value>{0} se cierra y se abre su desinstalador, donde puedes elegir conservar tus ajustes.</value></data>
+  <data name="Settings_UninstallConfirmButton" xml:space="preserve"><value>Desinstalar</value></data>
+  <data name="Settings_UninstallFailed" xml:space="preserve"><value>No se pudo iniciar el desinstalador, que está en {0}. También puedes desinstalar desde Configuración de Windows, en Aplicaciones.</value></data>
+  <data name="Settings_SectionSound" xml:space="preserve"><value>Sonido</value></data>
+  <data name="Settings_OutputDevice" xml:space="preserve"><value>Dispositivo de salida</value></data>
+  <data name="Settings_OutputDeviceNote" xml:space="preserve"><value>De dónde escucha la aplicación cuando escucha el sonido de este equipo.</value></data>
+  <data name="Settings_InputDevice" xml:space="preserve"><value>Dispositivo de entrada</value></data>
+  <data name="Settings_InputDeviceNote" xml:space="preserve"><value>El micrófono con el que escucha la aplicación cuando el micrófono está activado.</value></data>
+</root>

@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Windows TFM because this project references TrayKey.Audio.
+         Tests must still pass with NO audio device and NO downloaded model. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+
+    <!-- xunit.v3 test projects are executables that host Microsoft.Testing.Platform themselves.
+         `dotnet test` is pointed at the MTP runner by the "test" section of global.json;
+         TestingPlatformDotnetTestSupport is the older VSTest-bridge opt-in and must NOT be set
+         alongside it. -->
+    <OutputType>Exe</OutputType>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Fakes both test projects use: compiled into each, so neither holds a copy of the other's. -->
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <Using Include="TrayKey.TestSupport" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Fixtures made by tools/research/*/mireval_fixtures.py: labels and times only, no audio. -->
+    <None Include="Fixtures\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TrayKey.Core\TrayKey.Core.csproj" />
+    <ProjectReference Include="..\..\src\TrayKey.Evaluation\TrayKey.Evaluation.csproj" />
+    <ProjectReference Include="..\..\src\TrayKey.Audio\TrayKey.Audio.csproj" />
+    <ProjectReference Include="..\..\src\TrayKey.ChordDetection\TrayKey.ChordDetection.csproj" />
+    <ProjectReference Include="..\..\src\TrayKey.KeyDetection\TrayKey.KeyDetection.csproj" />
+    <ProjectReference Include="..\..\src\TrayKey.TempoDetection\TrayKey.TempoDetection.csproj" />
+    <!-- The optional update checker: tested here, referenced by no shipped project. -->
+    <ProjectReference Include="..\..\src\TrayKey.Updates\TrayKey.Updates.csproj" />
+    <!-- The command line's flags are parsed and judged by code of the console harness, which is internal to it. -->
+    <ProjectReference Include="..\..\src\TrayKey.Cli\TrayKey.Cli.csproj" />
+  </ItemGroup>
+
+</Project>

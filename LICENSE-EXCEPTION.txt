@@ -1,0 +1,22 @@
+TrayKey: additional permission under section 7 of the GNU General Public License, version 3
+
+Copyright (C) 2026 TrayKey contributors
+
+TrayKey is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any
+later version (LICENSE.txt). It is distributed WITHOUT ANY WARRANTY. These additional permissions apply:
+
+1. If you modify this Program, or any covered work, by linking or combining it with the Windows SDK projection
+   for .NET (Microsoft.Windows.SDK.NET.dll, from the Microsoft.Windows.SDK.NET.Ref package), or a modified or
+   later version of it, containing parts covered by the Microsoft Software License Terms for the Windows SDK, the
+   licensors of this Program grant you additional permission to convey the resulting work. Corresponding Source
+   for a non-source form of such a combination shall not include the source code for the parts of that library.
+
+2. The model files this Program loads at run time (neural-network weights and the data that describes them, in
+   its models folder) are separate works under their own licences, listed in THIRD-PARTY-NOTICES.txt. To remove
+   any doubt, the licensors of this Program grant you additional permission to convey the Program, or a work based
+   on it, together with those files, without those files being covered by the GNU General Public License. This
+   does not change the files' own licences: madmom's networks stay under CC BY-NC-SA 4.0 and may not be used
+   commercially.
+
+You may remove either permission from your copy of this Program, as section 7 of the licence allows.

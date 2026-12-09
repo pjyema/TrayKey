@@ -1,0 +1,21 @@
+# Words a person reads go through Resources\Strings.resx (src/TrayKey.Tray/CLAUDE.md).
+#
+# CA1303 flags a literal given to a property marked Localizable (Control.Text, AccessibleName, ToolTip text). The analyzers read
+# build_property.InvariantGlobalization and stay silent when it is true, which the app's runtime is (Directory.Build.props), so a
+# global config at a level above the project's own turns the property off for the analyzers alone. It found 38 sites, or 116
+# with the naming heuristic (parameters called text, message or caption), which also finds the developer tools. It cannot see
+# words returned by a method (DisplayText, WelcomeContent), so it is a guard, and the pseudo-locale walk is the proof.
+is_global = true
+global_level = 101
+
+build_property.InvariantGlobalization = false
+
+# An error: src is clean of it. What the rule is told to leave alone is below, each for a reason. A literal that is a symbol (the
+# tempo buttons' ×2 and ÷2) is a static readonly field, not a constant: the compiler copies a constant into every place that shows
+# it, and this rule takes each copy for a word.
+dotnet_diagnostic.CA1303.severity = error
+dotnet_code_quality.CA1303.use_naming_heuristic = true
+
+# Left alone: the developer tools (English, never shipped as words to read), the glyph drawing (letters and symbols, not text), the log
+# (English, so a bug report reads the same whoever files it) and a developer's exception message.
+dotnet_code_quality.CA1303.excluded_symbol_names = T:TrayKey.Tray.Tools.SnapshotRunner|T:TrayKey.Tray.Tools.MotionRunner|T:TrayKey.Tray.Tools.SelfTest|T:TrayKey.Tray.Styling.KeyGlyphs|M:TrayKey.Core.Logging.IDiagnosticLog.Record*|M:TrayKey.Core.Logging.RollingFileLog.Record*|M:TrayKey.Core.Logging.DiagnosticLogExtensions.Detail*|T:System.ArgumentOutOfRangeException|T:System.InvalidOperationException

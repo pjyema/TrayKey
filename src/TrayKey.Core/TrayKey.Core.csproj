@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Depends on nothing: no NAudio, no ONNX Runtime, no WinForms. That constraint is the architecture (see the root CLAUDE.md). -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TrayKey.Tests" />
+  </ItemGroup>
+
+</Project>

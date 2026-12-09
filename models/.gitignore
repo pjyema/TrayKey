@@ -1,0 +1,8 @@
+# Belt and braces: nothing downloaded here is ever committed.
+*.onnx
+*.pt
+*.json
+LICENSE
+ConvNeXt-LICENSE
+nnAudio-LICENSE
+madmom-LICENSE

@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <AssemblyName>TrayKey</AssemblyName>
+    <ApplicationIcon>TrayKey.ico</ApplicationIcon>
+    <RootNamespace>TrayKey.Tray</RootNamespace>
+    <!-- The words are English in the main assembly, so the resource manager looks for no English satellite; the other
+         languages are satellites (Strings.<tag>.resx, one folder each beside the exe). -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- Only for the source-generated P/Invoke stub behind DestroyIcon; no hand-written unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrayKey.Core\TrayKey.Core.csproj" />
+    <ProjectReference Include="..\TrayKey.Audio\TrayKey.Audio.csproj" />
+    <ProjectReference Include="..\TrayKey.ChordDetection\TrayKey.ChordDetection.csproj" />
+    <ProjectReference Include="..\TrayKey.KeyDetection\TrayKey.KeyDetection.csproj" />
+    <ProjectReference Include="..\TrayKey.TempoDetection\TrayKey.TempoDetection.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="TrayKey.Core.Music" />
+    <Using Include="TrayKey.Core.Buffers" />
+    <Using Include="TrayKey.Core.Media" />
+    <Using Include="TrayKey.Core.Logging" />
+    <Using Include="TrayKey.Core.Analysis" />
+    <Using Include="TrayKey.Core.Tracking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TrayKey.Tray.Tests" />
+  </ItemGroup>
+
+  <!-- The window icon is read from here, not from the exe: see AppIcon. -->
+  <ItemGroup>
+    <EmbeddedResource Include="TrayKey.ico" LogicalName="TrayKey.ico" />
+  </ItemGroup>
+
+  <!-- The typed class over the English file (`Strings.Notation_Musical`): the build writes it into obj\, so it is never committed.
+       Its namespace is the folder's, because a resource file is embedded under its folder (TrayKey.Tray.Resources.Strings) and
+       the class asks for exactly that name; the global using below keeps every file in the project from having to say so. -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx" StronglyTypedLanguage="CSharp" StronglyTypedNamespace="TrayKey.Tray.Resources"
+                      StronglyTypedClassName="Strings" StronglyTypedFileName="$(IntermediateOutputPath)Strings.Designer.cs" />
+    <Using Include="TrayKey.Tray.Resources" />
+  </ItemGroup>
+
+  <!-- The pseudo-locale (qps-ploc, tools/l10n/make-pseudo.ps1) is for tests and the snapshot tool. Tests run in Release
+       (CI), so it is in every build but the release's, which says IncludePseudoLocale=false (tools/release/build-release.ps1). -->
+  <ItemGroup Condition="'$(IncludePseudoLocale)' == 'false'">
+    <EmbeddedResource Remove="Resources\Strings.qps-ploc.resx" />
+  </ItemGroup>
+
+  <!-- CA1303 (a literal given to a localizable property) is silent under InvariantGlobalization, so this turns the property
+       off for the analyzers only: the runtime is untouched. Its severity is in the file. -->
+  <ItemGroup>
+    <GlobalAnalyzerConfigFiles Include="l10n.globalconfig" />
+  </ItemGroup>
+
+</Project>

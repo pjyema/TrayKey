@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TrayKey.Audio/TrayKey.Audio.csproj" />
+    <Project Path="src/TrayKey.ChordDetection/TrayKey.ChordDetection.csproj" />
+    <Project Path="src/TrayKey.Cli/TrayKey.Cli.csproj" />
+    <Project Path="src/TrayKey.Core/TrayKey.Core.csproj" />
+    <Project Path="src/TrayKey.Evaluation/TrayKey.Evaluation.csproj" />
+    <Project Path="src/TrayKey.KeyDetection/TrayKey.KeyDetection.csproj" />
+    <Project Path="src/TrayKey.TempoDetection/TrayKey.TempoDetection.csproj" />
+    <Project Path="src/TrayKey.Updates/TrayKey.Updates.csproj" />
+    <Project Path="src/TrayKey.Tray/TrayKey.Tray.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TrayKey.Tests/TrayKey.Tests.csproj" />
+    <Project Path="tests/TrayKey.Tray.Tests/TrayKey.Tray.Tests.csproj" />
+  </Folder>
+</Solution>

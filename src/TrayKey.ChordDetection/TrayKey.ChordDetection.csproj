@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Core and ONNX Runtime, as a module of its own, as tempo is. KeyDetection only for OnnxRuntimeSetup, the one place a session is opened
+         (it switches the runtime's telemetry off first); the chord's code touches nothing else of the key's. -->
+    <ProjectReference Include="..\TrayKey.Core\TrayKey.Core.csproj" />
+    <ProjectReference Include="..\TrayKey.KeyDetection\TrayKey.KeyDetection.csproj" />
+  </ItemGroup>
+
+</Project>

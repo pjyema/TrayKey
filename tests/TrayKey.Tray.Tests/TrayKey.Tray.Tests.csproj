@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The tray's own logic (what it says, what it draws with) that needs no window to test. Kept apart from
+         TrayKey.Tests so that project never references Tray, which would let UI types into the pipeline's
+         tests. Same runner setup as there: an Exe that hosts Microsoft.Testing.Platform itself. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Only for the source-generated P/Invoke stub the hotkey tests use to post WM_HOTKEY; no hand-written unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Fakes both test projects use: compiled into each, so neither holds a copy of the other's. -->
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    <Using Include="TrayKey.TestSupport" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TrayKey.Tray\TrayKey.Tray.csproj" />
+    <!-- Only so that the loader's test has the real DLL beside it: the Tray project itself references nothing of the kind. -->
+    <ProjectReference Include="..\..\src\TrayKey.Updates\TrayKey.Updates.csproj" />
+  </ItemGroup>
+
+</Project>

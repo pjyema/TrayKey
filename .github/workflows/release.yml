@@ -1,0 +1,176 @@
+# SPDX-FileCopyrightText: 2026 TrayKey contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+
+name: Release
+
+# A tag "v<version>" builds the release and creates a DRAFT GitHub release with the portable ZIP, the installer and
+# their SHA-256 sums; a person reads it and presses Publish. A pull request that touches the packaging builds the same
+# files without releasing anything, so a broken release is found before the tag.
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    branches: [master]
+    paths:
+      - ".github/workflows/release.yml"
+      - "tools/release/**"
+      - "installer/**"
+      - "THIRD-PARTY-NOTICES.txt"
+      - "Directory.Build.props"
+
+# Reading only, except the job that creates the draft release, which asks for more itself.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TESTINGPLATFORM_TELEMETRY_OPTOUT: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  # Inno Setup 7.1.1 (2026-10-28), signed by Pyrsys B.V.; the runner image has only 6.x. Pinned by hash.
+  INNO_URL: https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe
+  INNO_SHA256: 8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0
+
+jobs:
+  build:
+    runs-on: windows-latest
+    # A full run (restore, two test passes, publish, ZIP, installer) takes about 10 minutes.
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No caches in this workflow: it builds what people download, so nothing restored from a cache may reach the ZIP or the installer
+      # (zizmor's cache-poisoning audit). CI keeps its caches; a release is rare and pays a few minutes for it.
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore (locked mode)
+        run: dotnet restore TrayKey.slnx --locked-mode
+
+      - name: Build (Release)
+        run: dotnet build TrayKey.slnx -c Release --no-restore
+
+      - name: Test without the model
+        run: dotnet test TrayKey.slnx -c Release --no-build
+
+      # madmom's networks are release assets of this repository; a public repository serves them to anyone, and the
+      # job's read-only token only feeds the script's gh fallback.
+      - name: Fetch the models
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pwsh models/fetch-models.ps1
+
+      # Without madmom's files the madmom tests are skipped and the build looks green, so a missing release must fail here.
+      - name: Check the madmom models are present
+        shell: pwsh
+        run: |
+          $missing = 'madmom-key.onnx', 'madmom-chords.onnx', 'madmom-beats.json' |
+              Where-Object { -not (Test-Path (Join-Path models $_)) }
+          if ($missing) { throw "Missing after the fetch: $($missing -join ', '). Publish the model releases (tools/models/README.md)." }
+
+      - name: Test with the model
+        run: dotnet test TrayKey.slnx -c Release --no-build
+
+      - name: Install Inno Setup 7
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+          curl.exe -sSfL -o $installer $env:INNO_URL
+          $actual = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $env:INNO_SHA256) { throw "Inno Setup's hash is $actual, not the pinned $env:INNO_SHA256." }
+          $signature = Get-AuthenticodeSignature $installer
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'Pyrsys B\.V\.') { throw "Inno Setup's signature is not Pyrsys B.V.'s: $($signature.Status)." }
+          $setup = Start-Process $installer -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', '/CURRENTUSER', '/NOICONS' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Inno Setup did not install (exit $($setup.ExitCode))." }
+
+      - name: Build the ZIP and the installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { '' }
+          ./tools/release/build-release.ps1 -Tag $tag -OutDir artifacts/release
+
+      # The ZIP as a person gets it: unpacked into a fresh folder, away from the build, and run from there.
+      - name: Run the unpacked ZIP
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem artifacts/release -Filter *-win-x64.zip | Select-Object -First 1
+          $target = Join-Path $env:RUNNER_TEMP 'unpacked'
+          Expand-Archive $zip.FullName -DestinationPath $target
+          $exe = Get-ChildItem $target -Recurse -Filter TrayKey.exe | Select-Object -First 1
+          $out = Join-Path $env:RUNNER_TEMP 'self-test.txt'
+          $test = Start-Process $exe.FullName -ArgumentList '--self-test' -Wait -PassThru -NoNewWindow -RedirectStandardOutput $out
+          Get-Content $out
+          if ($test.ExitCode -ne 0) { throw "The unpacked app's self-test failed (exit $($test.ExitCode))." }
+
+      - name: Upload the packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            artifacts/release/*.zip
+            artifacts/release/*.exe
+            artifacts/release/SHA256SUMS.txt
+          if-no-files-found: error
+          # A pull request that touches the packaging uploads about 100 MB a run, and the artifact quota has filled before; the
+          # tag's job downloads within minutes.
+          retention-days: ${{ github.event_name == 'pull_request' && 3 || 14 }}
+
+  draft-release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write        # creates the draft release and attaches the packages to it
+      id-token: write        # lets the attestation step sign with this run's identity
+      attestations: write    # stores the build-provenance attestation for the packages
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+
+      # A signed statement, kept by GitHub, that these files were built by this workflow from this commit
+      # (`gh attestation verify <file> -R pjyema/TrayKey`). GitHub offers it to public repositories
+      # only, so the step skips itself in a private repository.
+      - name: Attest the packages' provenance
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            release/*.zip
+            release/*.exe
+
+      # The notes start as the sums alone: a person writes what changed above them before publishing (docs/RELEASING.md).
+      - name: Create the draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          $notes = "### SHA-256`n`n``````text`n" + (Get-Content -Raw release/SHA256SUMS.txt).Trim() + "`n```````n"
+          Set-Content -Path notes.md -Value $notes
+          $files = Get-ChildItem release -File | ForEach-Object FullName
+          gh release create $env:TAG --draft --title "TrayKey $version" --notes-file notes.md --verify-tag @files

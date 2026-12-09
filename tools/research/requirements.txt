@@ -1,0 +1,3 @@
+# The research harness (screen.py, keyharness.py, fit_fusion.py). The pilots have their own, in pilots/.
+numpy==2.2.6
+scipy==1.17.1

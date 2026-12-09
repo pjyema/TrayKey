@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="TrayKey.Core.Analysis" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- NAudio.Core only, and only for NAudio.Dsp.FastFourierTransform.
+         No WASAPI here: this project must stay runnable without an audio device. -->
+    <PackageReference Include="NAudio.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TrayKey.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrayKey.Core\TrayKey.Core.csproj" />
+  </ItemGroup>
+
+</Project>

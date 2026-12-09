@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- TrayKey logo, 03b-triad-joined: see tools/icon/README.md -->
+<defs><clipPath id="traykey-logo-block"><path d="M15.36,216.82 Q11,228 23,228 L155,228 Q167,228 171.36,216.82 L240.64,39.18 Q245,28 233,28 L101,28 Q89,28 84.64,39.18 Z"/></clipPath></defs>
+<g clip-path="url(#traykey-logo-block)">
+<polygon points="11,228 167,228 245,28 89,28" fill="#8C29AD"/>
+<polygon points="89,28 245,28 167,228" fill="#B85AD8"/>
+</g>
+</svg>

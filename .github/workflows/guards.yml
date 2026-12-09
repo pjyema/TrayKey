@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 TrayKey contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+
+name: Repository guards
+
+# Cheap checks that must never be skipped. This is a separate workflow from ci.yml on purpose:
+# ci.yml ignores changes to docs and Markdown, and a stray audio file in docs/ is exactly what
+# this exists to catch.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# A new push to a pull request makes its previous run pointless; a push to master keeps every run (as ci.yml).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tracked-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: No model weights or audio in git
+        shell: pwsh
+        run: ./tools/check-tracked-files.ps1
+
+      - name: Every shipped package has a notice
+        shell: pwsh
+        run: ./tools/check-notices.ps1
+
+      - name: Style (line length, internal references)
+        shell: pwsh
+        run: ./tools/check-style.ps1
+
+      - name: Every relative link in the Markdown files resolves
+        shell: pwsh
+        run: ./tools/check-links.ps1

@@ -1,0 +1,77 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_size = 4
+
+# The licence header every source file starts with (SPDX); the files below follow upstream code and carry its notice too.
+file_header_template = SPDX-FileCopyrightText: 2026 TrayKey contributors\nSPDX-License-Identifier: GPL-3.0-or-later\nWith the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+dotnet_diagnostic.IDE0073.severity = warning
+
+csharp_style_namespace_declarations = file_scoped:warning
+
+# `var` when the type is obvious from the right-hand side; an explicit type otherwise.
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:warning
+
+# Expression-bodied members where they fit on one line; suggestions only, since readability decides.
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+csharp_style_expression_bodied_properties = when_on_single_line:suggestion
+
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_event = false:warning
+
+csharp_style_prefer_null_check_over_type_check = true:suggestion
+
+# No dead code, checked by the build rather than by review: unused usings, private members nothing uses or reads, values
+# assigned and never read, and parameters nothing reads. IDE0005 needs GenerateDocumentationFile (Directory.Build.props).
+dotnet_diagnostic.IDE0005.severity = warning
+dotnet_diagnostic.IDE0035.severity = warning
+dotnet_diagnostic.IDE0051.severity = warning
+dotnet_diagnostic.IDE0052.severity = warning
+dotnet_diagnostic.IDE0059.severity = warning
+dotnet_diagnostic.IDE0060.severity = warning
+
+# Every P/Invoke says where its DLL may come from, so a framework-dependent build never takes one from the app's own
+# folder, where a portable ZIP's planted DLL would sit. A self-contained build needs more: the tray loads its imports
+# by full System32 path (Program.cs).
+dotnet_diagnostic.CA5392.severity = warning
+
+[{src/TrayKey.TempoDetection/BeatFrontEnd.cs,src/TrayKey.TempoDetection/LstmNetwork.cs,src/TrayKey.TempoDetection/BeatDbn.cs,src/TrayKey.TempoDetection/MadmomBeatFollower.cs}]
+file_header_template = SPDX-FileCopyrightText: 2026 TrayKey contributors\nSPDX-FileCopyrightText: 2012-2014 Department of Computational Perception, Johannes Kepler University, Linz, Austria\nSPDX-FileCopyrightText: 2012-2014 Austrian Research Institute for Artificial Intelligence (OFAI), Vienna, Austria\nSPDX-License-Identifier: GPL-3.0-or-later AND BSD-2-Clause\nWith the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+
+[{src/TrayKey.Evaluation/BeatScore.cs,src/TrayKey.Evaluation/BeatScoring.cs,src/TrayKey.Evaluation/ChordScore.cs,src/TrayKey.Evaluation/ChordScoring.cs,src/TrayKey.Evaluation/HarteChord.cs,src/TrayKey.Core/Music/KeyComparison.cs}]
+file_header_template = SPDX-FileCopyrightText: 2026 TrayKey contributors\nSPDX-FileCopyrightText: 2014 Colin Raffel\nSPDX-License-Identifier: GPL-3.0-or-later AND MIT\nWith the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+
+[src/**.cs]
+# Rules from the "all" set that src is clean of, promoted to gates. A rule joins this list only when src has no finding of it
+# left and no false positive to suppress; the stricter rules that still have either stay off, with their reasons in docs/research/audits.md.
+# A type that owns raw handles declares a finalizer.
+dotnet_diagnostic.CA2216.severity = warning
+# A public method does not dereference a null argument.
+dotnet_diagnostic.CA1062.severity = warning
+# A namespace is the project's name and the folders below it, so a file is found by its namespace.
+dotnet_diagnostic.IDE0130.severity = warning
+
+[tests/**.cs]
+# Test names are sentences with underscores, which xUnit shows as they are written.
+dotnet_diagnostic.CA1707.severity = none
+# xUnit's collection definitions are named ...Collection by its convention.
+dotnet_diagnostic.CA1711.severity = none
+
+[*.{json,props,targets,csproj,slnx}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

@@ -1,0 +1,6 @@
+# One line-ending convention for every machine the repo is used on: LF in the repository and in
+# working copies, whatever core.autocrlf says locally. Without this, a second Windows machine
+# with different git settings shows phantom whole-file diffs.
+* text=auto eol=lf
+
+# Windows-only script hosts that insist on CRLF would go here; none of ours do.

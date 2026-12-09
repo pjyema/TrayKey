@@ -1,0 +1,3 @@
+# The beat scorer's reference: mir_eval, which C#'s BeatScoring must equal to 1e-9 (mireval_fixtures.py).
+mir_eval==0.8.2
+numpy==2.4.6

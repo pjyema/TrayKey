@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 TrayKey contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+
+version: 2
+updates:
+  # Every entry waits until a release is a week old. A compromised package or action is usually
+  # found and pulled within days; the wait keeps it out of a pull request here.
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      nuget-dependencies:
+        patterns:
+          - "*"
+    ignore:
+      # There is a junk `NAudio.Wasapi 22.0.0` on NuGet (description: "Package Description"); the real project is at
+      # 3.x. Without this, Dependabot proposes the junk package as an "upgrade" (see Directory.Packages.props).
+      - dependency-name: "NAudio.*"
+        versions: [">= 22.0.0"]
+      # ONNX Runtime 1.31 sends its own telemetry by default. Moving to it means setting ORT_DISABLE_TELEMETRY=1 before the library loads
+      # and keeping the no-socket step of --self-test green (see src/TrayKey.KeyDetection/CLAUDE.md).
+      - dependency-name: "Microsoft.ML.OnnxRuntime"
+        versions: [">= 1.31.0"]
+    # Dependabot does not propose pre-releases for a dependency that is on a stable version, which is everything pinned in
+    # Directory.Packages.props, so NAudio's 3.1.1-preview.2 needs no entry here.
+
+  # Every action in the workflows is pinned to a full commit SHA with its version in a comment (`uses: actions/checkout@<sha> # v7.0.1`).
+  # Dependabot keeps both current: it proposes the new SHA and rewrites the comment, after the cooldown above.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-dependencies:
+        patterns:
+          - "*"

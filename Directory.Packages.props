@@ -1,0 +1,25 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- Versions are pinned EXACTLY on purpose. There is a junk `NAudio.Wasapi 22.0.0` published on NuGet (description:
+       "Package Description"); the real current line is 3.x. Floating ranges will find it. -->
+  <ItemGroup>
+    <PackageVersion Include="NAudio.Core" Version="3.3.0" />
+    <PackageVersion Include="NAudio.Wasapi" Version="3.3.0" />
+    <PackageVersion Include="NVorbis" Version="0.10.5" />
+    <PackageVersion Include="Concentus" Version="2.2.3" />
+    <PackageVersion Include="Concentus.OggFile" Version="1.0.7" />
+    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.30.0" />
+  </ItemGroup>
+
+  <!-- xunit.v3 hosts Microsoft.Testing.Platform itself, so neither Microsoft.NET.Test.Sdk nor the VSTest adapter is
+       needed, and the .NET 10 SDK has dropped the VSTest path for such projects anyway. -->
+  <ItemGroup Label="Test-only (never shipped)">
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+
+</Project>

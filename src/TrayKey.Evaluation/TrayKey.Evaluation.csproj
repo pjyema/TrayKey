@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- What it takes to judge the program, not to run it: scoring against labels, comparing runs, replaying files. Only the command line
+       and the tests use it. It references Core and nothing else, and nothing in the program references it. -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="TrayKey.Core.Music" />
+    <Using Include="TrayKey.Core.Buffers" />
+    <Using Include="TrayKey.Core.Analysis" />
+    <Using Include="TrayKey.Core.Tracking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrayKey.Core\TrayKey.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,29 @@
+{
+  "env": {
+    "TESTINGPLATFORM_TELEMETRY_OPTOUT": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_NOLOGO": "1"
+  },
+  "permissions": {
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(gh pr merge *)",
+      "PowerShell(gh pr merge *)",
+      "Bash(gh release *)",
+      "PowerShell(gh release *)",
+      "Bash(git tag *)",
+      "PowerShell(git tag *)",
+      "Bash(gh repo *)",
+      "PowerShell(gh repo *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "PowerShell(git push --force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push -f*)",
+      "Bash(git clean *)",
+      "PowerShell(git clean *)"
+    ]
+  }
+}

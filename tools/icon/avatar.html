@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=500">
+<title>TrayKey avatar</title>
+<!-- Photographed at 500 by 500 by tools/icon/make-social.mjs into docs/images/avatar.png. It loads only files in this repository. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+
+  /* The website's light ground (src/styles/tokens.css in the website's repository). */
+  :root { --ground: oklch(97.5% 0.006 250deg); }
+
+  html, body { width: 500px; height: 500px; background: var(--ground); overflow: hidden; }
+
+  /* GitHub crops an avatar to a circle: the logo is 340 px in the middle, so its corners stay inside the circle's 500 px. */
+  img { position: absolute; left: 80px; top: 80px; width: 340px; height: 340px; }
+</style>
+</head>
+<body>
+  <img src="logo.svg" alt="">
+</body>
+</html>

@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 TrayKey contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
+
+name: CI
+
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+  pull_request:
+    branches: [master]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+# Reads the code and nothing else; it never pushes, comments or releases.
+permissions:
+  contents: read
+
+# A new push to a pull request makes its previous run pointless; a push to master keeps every run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TESTINGPLATFORM_TELEMETRY_OPTOUT: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  build-and-test:
+    # Loopback capture needs a real audio endpoint, which no CI runner has: this proves the no-device, no-model path
+    # and, in the second pass, the no-device-with-model path (tests/TrayKey.Tests/CLAUDE.md).
+    runs-on: windows-latest
+
+    # A run takes about 6 minutes. A test that deadlocks would otherwise hold the runner for GitHub's default of six hours.
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
+
+      - name: Restore (locked mode)
+        run: dotnet restore TrayKey.slnx --locked-mode
+
+      - name: Build (Release)
+        run: dotnet build TrayKey.slnx -c Release --no-restore
+
+      - name: Check code style (dotnet format)
+        run: dotnet format TrayKey.slnx --verify-no-changes --no-restore
+
+      # First pass: exactly what a fresh clone looks like before `pwsh models/fetch-models.ps1` has ever run. Each pass
+      # writes a TRX report for both test projects, uploaded below if anything fails.
+      - name: Test without the model
+        shell: pwsh
+        run: dotnet test TrayKey.slnx -c Release --no-build --report-xunit-trx --results-directory "$env:RUNNER_TEMP/test-results/no-model"
+
+      # The cache is keyed on the fetch script's own content, so pinning a new file or hash in it busts the cache.
+      - name: Cache the models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: models-${{ hashFiles('models/fetch-models.ps1') }}
+
+      # S-KEY from Hugging Face; madmom's key, chord and beat networks from this repository's release assets. A public
+      # repository serves them to anyone; the job's read-only token only feeds the script's gh fallback.
+      - name: Fetch the models
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pwsh models/fetch-models.ps1
+
+      # Without madmom's files the madmom tests are skipped and the build looks green, so a missing release must fail here.
+      - name: Check the madmom models are present
+        shell: pwsh
+        run: |
+          $missing = 'madmom-key.onnx', 'madmom-chords.onnx', 'madmom-beats.json' |
+              Where-Object { -not (Test-Path (Join-Path models $_)) }
+          if ($missing) { throw "Missing after the fetch: $($missing -join ', '). Publish the model releases (tools/models/README.md)." }
+
+      # Second pass: the same build, now with the models present, so the S-KEY and madmom tests run too.
+      - name: Test with the model
+        shell: pwsh
+        run: dotnet test TrayKey.slnx -c Release --no-build --report-xunit-trx --results-directory "$env:RUNNER_TEMP/test-results/with-model"
+
+      - name: Upload test results on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: ${{ runner.temp }}/test-results
+          if-no-files-found: ignore

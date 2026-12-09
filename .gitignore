@@ -1,0 +1,49 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+*.user
+*.suo
+.vs/
+
+# Model weights are never committed - fetch them with models/fetch-models.ps1
+# (see docs/LICENSES.md section 3 for why)
+models/*
+!models/.gitignore
+!models/fetch-models.ps1
+!models/README.md
+
+# Copyrighted evaluation audio - never committed
+Song examples/
+
+# Debug dumps from the DSP stages
+*.wav
+*.pcm
+dumps/
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Test platform output
+TestResults/
+
+# Personal Claude Code overrides - .claude/settings.json and CLAUDE.md are the shared baseline
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Python tooling for the S-KEY export (tools/models): virtual environments and bytecode
+.venv/
+venv/
+__pycache__/
+
+# Working notes: the plan of open work at the root, and any old-style plan or prompt file. Never committed.
+/PLAN.md
+/PLAN_*.md
+/PROMPT_*.md
+# The maintainer's own changelog: kept locally, never published (release notes are written on the release page).
+/CHANGELOG.md
+# The maintainer's dated record of how the code was built (finished plans, the roadmap, every run): local only. Its summaries,
+# without dates, are docs/research/.
+/local-notes/

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="TrayKey.Core.Music" />
+    <Using Include="TrayKey.Core.Analysis" />
+    <Using Include="TrayKey.Core.Tracking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+    <!-- NAudio.Core only, and only for NAudio.Dsp.FftProcessor (ChromaTemplateKeyDetector's FFT), as in TrayKey.TempoDetection,
+         rather than a hand-written FFT. No WASAPI here: this project must stay runnable without an audio device. -->
+    <PackageReference Include="NAudio.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrayKey.Core\TrayKey.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TrayKey.Tests" />
+    <!-- The chord detector opens its sessions through OnnxRuntimeSetup, so the runtime's telemetry is switched off for it too. -->
+    <InternalsVisibleTo Include="TrayKey.ChordDetection" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/l10n/make-pseudo.ps1 from Strings.resx. Never edit it by hand: rerun the script. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Notation_Musical" xml:space="preserve"><value>[Ṁûšîçåļ ñåṁéš (Å ṁîñöŕ îš Åṁ) ···········]</value></data>
+  <data name="Notation_Camelot" xml:space="preserve"><value>[Çåṁéļöţ ŵĥééļ (Å ṁîñöŕ îš 8Å) ···········]</value></data>
+  <data name="Notation_OpenKey" xml:space="preserve"><value>[Öþéñ Ķéý (Å ṁîñöŕ îš 1ṁ) ·········]</value></data>
+  <data name="Track_Unknown" xml:space="preserve"><value>[Ûñķñöŵñ ţŕåçķ ·····]</value></data>
+  <data name="Certainty_Settling" xml:space="preserve"><value>[Šéţţļîñĝ… ····]</value></data>
+  <data name="Certainty_Confident" xml:space="preserve"><value>[Çöñƒîðéñţ ····]</value></data>
+  <data name="Certainty_FairlySure" xml:space="preserve"><value>[Ƒåîŕļý šûŕé ····]</value></data>
+  <data name="Certainty_CouldAlsoBe" xml:space="preserve"><value>[Çöûļð åļšö ƀé {0} ······]</value></data>
+  <data name="Certainty_Unsure" xml:space="preserve"><value>[Ûñšûŕé ···]</value></data>
+  <data name="Panel_MixesWithCodes" xml:space="preserve"><value>[Ṁîẋéš ŵîţĥ {0} ·····]</value></data>
+  <data name="Tooltip_Paused" xml:space="preserve"><value>[{0} - þåûšéð ·····]</value></data>
+  <data name="Tooltip_Problem" xml:space="preserve"><value>[{0} - {1} ····]</value></data>
+  <data name="Tooltip_NothingPlaying" xml:space="preserve"><value>[{0} - ñöţĥîñĝ þļåýîñĝ ········]</value></data>
+  <data name="Tooltip_CantHear" xml:space="preserve"><value>[{0} - çåñ&apos;ţ ĥéåŕ {1} ·······]</value></data>
+  <data name="Tooltip_Listening" xml:space="preserve"><value>[{0} - ļîšţéñîñĝ… ······]</value></data>
+  <data name="Tooltip_KeyModelMissing" xml:space="preserve"><value>[{0} (ķéý ṁöðéļ ṁîššîñĝ) ·········]</value></data>
+  <data name="Tooltip_BasicDetection" xml:space="preserve"><value>[{0} (ƀåšîç ķéý ðéţéçţîöñ) ·········]</value></data>
+  <data name="Player_Generic" xml:space="preserve"><value>[ţĥé þļåýéŕ ····]</value></data>
+  <data name="Player_GenericCapitalised" xml:space="preserve"><value>[Ţĥé þļåýéŕ ····]</value></data>
+  <data name="Problem_DeviceStopped" xml:space="preserve"><value>[Ţĥé åûðîö ðéṽîçé šţöþþéð. ·········]</value></data>
+  <data name="Problem_NoUsableDevice" xml:space="preserve"><value>[Ñö ûšåƀļé öûţþûţ ðéṽîçé. ·········]</value></data>
+  <data name="Problem_CouldNotStart" xml:space="preserve"><value>[Çöûļð ñöţ šţåŕţ ļîšţéñîñĝ. ··········]</value></data>
+  <data name="Panel_KeepOnTop" xml:space="preserve"><value>[Ķééþ öñ ţöþ ····]</value></data>
+  <data name="Panel_StopKeepingOnTop" xml:space="preserve"><value>[Šţöþ ķééþîñĝ öñ ţöþ ·······]</value></data>
+  <data name="Panel_KeepOnTopDescription" xml:space="preserve"><value>[Ķééþš ţĥé þåñéļ öṽéŕ öţĥéŕ ŵîñðöŵš ûñţîļ îţ îš ţûŕñéð öƒƒ ····················]</value></data>
+  <data name="Panel_MixesWith" xml:space="preserve"><value>[Ṁîẋéš ŵîţĥ ····]</value></data>
+  <data name="Panel_Notes" xml:space="preserve"><value>[Ñöţéš ··]</value></data>
+  <data name="Panel_RecentTracks" xml:space="preserve"><value>[Ŕéçéñţ ţŕåçķš ·····]</value></data>
+  <data name="Panel_RecentTracksDescription" xml:space="preserve"><value>[Þŕéšš Éñţéŕ öñ å ţŕåçķ ţö çöþý îţš ñåṁé, ķéý åñð ţéṁþö. ····················]</value></data>
+  <data name="Panel_Settings" xml:space="preserve"><value>[Šéţţîñĝš ···]</value></data>
+  <data name="Panel_SettingsDescription" xml:space="preserve"><value>[Öþéñš ţĥé šéţţîñĝš ŵîñðöŵ ·········]</value></data>
+  <data name="Panel_NoKeyYet" xml:space="preserve"><value>[Ñö ķéý ýéţ ····]</value></data>
+  <data name="Panel_Listening" xml:space="preserve"><value>[Ļîšţéñîñĝ… ····]</value></data>
+  <data name="Panel_NothingHeard" xml:space="preserve"><value>[Ñöţĥîñĝ ĥéåŕð ·····]</value></data>
+  <data name="Panel_NothingPlaying" xml:space="preserve"><value>[Ñöţĥîñĝ þļåýîñĝ ······]</value></data>
+  <data name="Panel_KeyCode" xml:space="preserve"><value>[Ķéý çöðé {0} ·····]</value></data>
+  <data name="Panel_LastHeard" xml:space="preserve"><value>[Ļåšţ ĥéåŕð ····]</value></data>
+  <data name="Panel_NoTempo" xml:space="preserve"><value>[- ƁÞṀ ··]</value></data>
+  <data name="Panel_NowPlaying" xml:space="preserve"><value>[Ñöŵ þļåýîñĝ: {0} ······]</value></data>
+  <data name="Panel_Paused" xml:space="preserve"><value>[Þåûšéð ···]</value></data>
+  <data name="Panel_HeldForPlayback" xml:space="preserve"><value>[Ļîšţéñîñĝ ŵåîţš ŵĥîļé å šöñĝ þļåýš îñ ţĥé åñåļýšîš ŵîñðöŵ ····················]</value></data>
+  <data name="Panel_ListeningTo" xml:space="preserve"><value>[Ļîšţéñîñĝ ţö {0} ······]</value></data>
+  <data name="Panel_Starting" xml:space="preserve"><value>[Šţåŕţîñĝ… ····]</value></data>
+  <data name="Panel_StatusKeyModelMissing" xml:space="preserve"><value>[{0}  ·  ķéý ṁöðéļ ṁîššîñĝ ·········]</value></data>
+  <data name="Panel_StatusBasicDetection" xml:space="preserve"><value>[{0}  ·  ƀåšîç ķéý ðéţéçţîöñ (ñö ṁöðéļ) ··············]</value></data>
+  <data name="Notes_ViewName" xml:space="preserve"><value>[Ñöţéš ĥéåŕð ····]</value></data>
+  <data name="Notes_NoneYet" xml:space="preserve"><value>[Ñö ñöţéš ĥéåŕð ýéţ. ·······]</value></data>
+  <data name="Notes_OneStrongest" xml:space="preserve"><value>[{0} îš šţŕöñĝéšţ ······]</value></data>
+  <data name="Notes_ManyStrongest" xml:space="preserve"><value>[{0} åñð {1} åŕé šţŕöñĝéšţ ·········]</value></data>
+  <data name="Notes_Heard" xml:space="preserve"><value>[Ñöţéš ĥéåŕð: {0}. ······]</value></data>
+  <data name="Notice_ModelMissingTitle" xml:space="preserve"><value>[Ɓåšîç ķéý ðéţéçţîöñ ·······]</value></data>
+  <data name="Notice_ModelMissingWhat" xml:space="preserve"><value>[Ţĥé ķéý ṁöðéļ îš ṁîššîñĝ, šö ţĥé ķéý çöṁéš ƒŕöṁ å šîṁþļéŕ ṁéţĥöð ţĥåţ îš ŕîĝĥţ ļéšš öƒţéñ, åñð ţĥé åþþ ðöéš ñöţ šåý ĥöŵ šûŕé îţ îš. ··············································]</value></data>
+  <data name="Notice_RestoreModel" xml:space="preserve"><value>[Ţö ŕéšţöŕé îţ, ŕéîñšţåļļ ŢŕåýĶéý öŕ éẋţŕåçţ îţš ŽÎÞ åĝåîñ, šö ţĥåţ ṁöðéļš\šķéý.öññẋ îš ƀéšîðé ţĥé åþþ, åñð šţåŕţ îţ åĝåîñ. Îñ å çļöñé öƒ ţĥé çöðé, ŕûñ ṁöðéļš\ƒéţçĥ-ṁöðéļš.þš1. ······························································]</value></data>
+  <data name="Notice_DefaultOutput" xml:space="preserve"><value>[ţĥé ðéƒåûļţ öûţþûţ ·······]</value></data>
+  <data name="Notice_CantHearTitle" xml:space="preserve"><value>[Çåñ&apos;ţ ĥéåŕ {0} ·····]</value></data>
+  <data name="Notice_CantHearBody" xml:space="preserve"><value>[{0} šåýš îţ îš þļåýîñĝ, ƀûţ ñö šöûñð îš ŕéåçĥîñĝ {1}, ţĥé öûţþûţ ŢŕåýĶéý ļîšţéñš ţö. ······························]</value></data>
+  <data name="Notice_CantHearAdvice" xml:space="preserve"><value>[Ţĥé þļåýéŕ ṁåý ƀé ûšîñĝ åñöţĥéŕ öûţþûţ, éẋçļûšîṽé ṁöðé, öŕ þŕöţéçţéð åûðîö. Šéţ îţ ţö þļåý ţĥŕöûĝĥ ţĥé ðéƒåûļţ öûţþûţ, öŕ ţûŕñ îţš éẋçļûšîṽé ṁöðé öƒƒ. ·····················································]</value></data>
+  <data name="Welcome_PageOfCount" xml:space="preserve"><value>[Þåĝé {0} öƒ {1} ······]</value></data>
+  <data name="Menu_NothingPlaying" xml:space="preserve"><value>[Ñöţĥîñĝ þļåýîñĝ ······]</value></data>
+  <data name="Menu_NowPlaying" xml:space="preserve"><value>[Ñöŵ þļåýîñĝ: {0} ······]</value></data>
+  <data name="Menu_ShowPanel" xml:space="preserve"><value>[Šĥöŵ þåñéļ ····]</value></data>
+  <data name="Menu_KeepPanelOnTop" xml:space="preserve"><value>[Ķééþ þåñéļ öñ ţöþ ······]</value></data>
+  <data name="Menu_CopyKeyAndBpm" xml:space="preserve"><value>[Çöþý ķéý åñð ƁÞṀ ······]</value></data>
+  <data name="Menu_RecentTracks" xml:space="preserve"><value>[Ŕéçéñţ ţŕåçķš ·····]</value></data>
+  <data name="Menu_CopyTracksTooltip" xml:space="preserve"><value>[Çöþý ··]</value></data>
+  <data name="Menu_BpmRange" xml:space="preserve"><value>[ƁÞṀ ŕåñĝé ····]</value></data>
+  <data name="Menu_PauseListening" xml:space="preserve"><value>[Þåûšé ļîšţéñîñĝ ······]</value></data>
+  <data name="Menu_ResumeListening" xml:space="preserve"><value>[Ŕéšûṁé ļîšţéñîñĝ ······]</value></data>
+  <data name="Menu_StartWithWindows" xml:space="preserve"><value>[Šţåŕţ ŵîţĥ Ŵîñðöŵš ·······]</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>[Šéţţîñĝš… ····]</value></data>
+  <data name="Menu_AnalyseSongMissing" xml:space="preserve"><value>[Åñåļýšé å šöñĝ… (ñöţ îñšţåļļéð) ···········]</value></data>
+  <data name="Analysis_NotInstalled" xml:space="preserve"><value>[Ţĥé šöñĝ åñåļýšéŕ îš ñöţ îñšţåļļéð îñ ţĥîš çöþý öƒ ŢŕåýĶéý. Ŕûñ ţĥé šéţûþ åĝåîñ åñð ţîçķ &quot;Šöñĝ åñåļýšéŕ&quot; ţö åðð îţ, öŕ éẋţŕåçţ ţĥé ŽÎÞ, ŵĥîçĥ ĥåš îţ. ·····················································]</value></data>
+  <data name="Menu_AnalyseSong" xml:space="preserve"><value>[Åñåļýšé å šöñĝ… ······]</value></data>
+  <data name="Analysis_Title" xml:space="preserve"><value>[{0} - ŢŕåýĶéý ·····]</value></data>
+  <data name="Analysis_TitleBare" xml:space="preserve"><value>[Šöñĝ åñåļýšîš - ŢŕåýĶéý ·········]</value></data>
+  <data name="Analysis_Length" xml:space="preserve"><value>[Ļéñĝţĥ {0} ····]</value></data>
+  <data name="Analysis_Working" xml:space="preserve"><value>[Åñåļýšîñĝ · {0} ······]</value></data>
+  <data name="Analysis_ChipReading" xml:space="preserve"><value>[Ŕéåðîñĝ ···]</value></data>
+  <data name="Analysis_ChipKeyAndTempo" xml:space="preserve"><value>[Ķéý åñð ƁÞṀ ····]</value></data>
+  <data name="Analysis_ChipBeats" xml:space="preserve"><value>[Ɓéåţš ··]</value></data>
+  <data name="Analysis_ChipChords" xml:space="preserve"><value>[Çĥöŕðš ···]</value></data>
+  <data name="Analysis_ChipNotes" xml:space="preserve"><value>[Ñöţéš ··]</value></data>
+  <data name="Analysis_ChipSpoken" xml:space="preserve"><value>[{0}: {1} ···]</value></data>
+  <data name="Analysis_StageWaiting" xml:space="preserve"><value>[ŵåîţîñĝ ···]</value></data>
+  <data name="Analysis_StageRunning" xml:space="preserve"><value>[ŵöŕķîñĝ ···]</value></data>
+  <data name="Analysis_StageDone" xml:space="preserve"><value>[ðöñé ··]</value></data>
+  <data name="Analysis_ProgressName" xml:space="preserve"><value>[Åñåļýšîš þŕöĝŕéšš ······]</value></data>
+  <data name="Analysis_Cancel" xml:space="preserve"><value>[Çåñçéļ ···]</value></data>
+  <data name="Analysis_OpenAnother" xml:space="preserve"><value>[Öþéñ åñöţĥéŕ ƒîļé… ·······]</value></data>
+  <data name="Analysis_HeaderName" xml:space="preserve"><value>[Ķéý, ţéṁþö åñð ñöţéš ·······]</value></data>
+  <data name="Analysis_FootName" xml:space="preserve"><value>[Þļåýƀåçķ åñð ƒîļéš ·······]</value></data>
+  <data name="Analysis_OpenTip" xml:space="preserve"><value>[Öþéñ åñöţĥéŕ šöñĝ (Çţŕļ+Ö) ··········]</value></data>
+  <data name="Analysis_KeyChange" xml:space="preserve"><value>[{0}, ţĥéñ {1} ƒŕöṁ {2} ········]</value></data>
+  <data name="Analysis_NoKeyFound" xml:space="preserve"><value>[Ñö ķéý ŵåš ƒöûñð ······]</value></data>
+  <data name="Analysis_ChordsCaption" xml:space="preserve"><value>[Çĥöŕðš ···]</value></data>
+  <data name="Analysis_ModuleSong" xml:space="preserve"><value>[Šöñĝ ··]</value></data>
+  <data name="Analysis_ModuleTempo" xml:space="preserve"><value>[Ţéṁþö ··]</value></data>
+  <data name="Analysis_DropCue" xml:space="preserve"><value>[Ðŕöþ ţö åñåļýšé ······]</value></data>
+  <data name="Analysis_NoTempo" xml:space="preserve"><value>[Ñö šţéåðý ƀéåţ ŵåš ƒöûñð ·········]</value></data>
+  <data name="Analysis_TempoSteady" xml:space="preserve"><value>[{0}, šţéåðý ţĥŕöûĝĥ ţĥé šöñĝ ··········]</value></data>
+  <data name="Analysis_TempoChanging" xml:space="preserve"><value>[Ṁöšţļý {0}, ŵîţĥ çĥåñĝéš ·········]</value></data>
+  <data name="Analysis_NoBeats" xml:space="preserve"><value>[Ñö ƀéåţ ŵåš ƒöûñð, šö ţĥéŕé åŕé ñö ƀåŕš ··············]</value></data>
+  <data name="Analysis_TempoUnsure" xml:space="preserve"><value>[Å ðåšĥéð ļîñé ṁåŕķš ŵĥéŕé ţĥé ƀéåţ ŵåš ĥåŕð ţö ƒöļļöŵ ···················]</value></data>
+  <data name="Analysis_TempoStepSpoken" xml:space="preserve"><value>[{0} ƒŕöṁ {1} ţö {2} ·······]</value></data>
+  <data name="Analysis_ChordsTitleExperimental" xml:space="preserve"><value>[Çĥöŕðš (éẋþéŕîṁéñţåļ) ········]</value></data>
+  <data name="Analysis_ChordsExperimental" xml:space="preserve"><value>[Éẋþéŕîṁéñţåļ: çĥöŕðš åŕé åñ éåŕļý ƒéåţûŕé åñð ṁåý ƀé ŵŕöñĝ ·····················]</value></data>
+  <data name="Analysis_ChordsHint" xml:space="preserve"><value>[Åŕŕöŵ ķéýš ṁöṽé ƀéţŵééñ çĥöŕðš; å çļîçķ öŕ Éñţéŕ ĵûṁþš ţö öñé, Šĥîƒţ+Éñţéŕ þļåýš ƒŕöṁ îţ; Çţŕļ ŵîţĥ + öŕ − žööṁš ········································]</value></data>
+  <data name="Analysis_ChordsUnsure" xml:space="preserve"><value>[Å ðåšĥéð ƀļöçķ îš å çĥöŕð ţĥé åþþ îš ûñšûŕé öƒ ·················]</value></data>
+  <data name="Analysis_NoChordsFound" xml:space="preserve"><value>[Ñö çĥöŕðš ŵéŕé ƒöûñð ·······]</value></data>
+  <data name="Analysis_NoChord" xml:space="preserve"><value>[Ñö çĥöŕð ···]</value></data>
+  <data name="Analysis_ChordRowSpoken" xml:space="preserve"><value>[{0}, ƒŕöṁ {1} ţö {2} ·······]</value></data>
+  <data name="Analysis_ChordRowSpokenUnsure" xml:space="preserve"><value>[{0}, ƒŕöṁ {1} ţö {2}, ûñšûŕé ··········]</value></data>
+  <data name="Analysis_ChordsSummary" xml:space="preserve"><value>[Ṁöšţļý {0} ····]</value></data>
+  <data name="Analysis_ChordsList" xml:space="preserve"><value>[{0}, {1} ···]</value></data>
+  <data name="Analysis_ChordsNow" xml:space="preserve"><value>[Ñöŵ {0} ···]</value></data>
+  <data name="Analysis_ChordsNowNext" xml:space="preserve"><value>[Ñöŵ {0}, ţĥéñ {1} ······]</value></data>
+  <data name="Analysis_ChordTip" xml:space="preserve"><value>[{0} · {1} ţö {2} ······]</value></data>
+  <data name="Analysis_ChordTipUnsure" xml:space="preserve"><value>[{0} · {1} ţö {2} · ûñšûŕé ·········]</value></data>
+  <data name="Analysis_ChordSpokenSeventh" xml:space="preserve"><value>[{0} šéṽéñţĥ ····]</value></data>
+  <data name="Analysis_ChordSpokenMajorSeventh" xml:space="preserve"><value>[{0} ṁåĵöŕ šéṽéñţĥ ······]</value></data>
+  <data name="Analysis_ChordSpokenMinorSeventh" xml:space="preserve"><value>[{0} ṁîñöŕ šéṽéñţĥ ······]</value></data>
+  <data name="Analysis_ChordSpokenSus2" xml:space="preserve"><value>[{0} šûšþéñðéð šéçöñð ·······]</value></data>
+  <data name="Analysis_ChordSpokenSus4" xml:space="preserve"><value>[{0} šûšþéñðéð ƒöûŕţĥ ·······]</value></data>
+  <data name="Analysis_ChordSpokenDiminished" xml:space="preserve"><value>[{0} ðîṁîñîšĥéð ·····]</value></data>
+  <data name="Analysis_ChordSpokenAugmented" xml:space="preserve"><value>[{0} åûĝṁéñţéð ·····]</value></data>
+  <data name="Analysis_Play" xml:space="preserve"><value>[Þļåý ··]</value></data>
+  <data name="Analysis_Pause" xml:space="preserve"><value>[Þåûšé ··]</value></data>
+  <data name="Analysis_Back5" xml:space="preserve"><value>[Ɓåçķ 5 šéçöñðš ·····]</value></data>
+  <data name="Analysis_Forward5" xml:space="preserve"><value>[Ƒöŕŵåŕð 5 šéçöñðš ······]</value></data>
+  <data name="Analysis_PlayTip" xml:space="preserve"><value>[Þļåý öŕ þåûšé (Šþåçé öŕ Ķ) ··········]</value></data>
+  <data name="Analysis_Back5Tip" xml:space="preserve"><value>[Ɓåçķ 5 šéçöñðš (Ļéƒţ åŕŕöŵ öŕ Ĵ) ············]</value></data>
+  <data name="Analysis_Forward5Tip" xml:space="preserve"><value>[Ƒöŕŵåŕð 5 šéçöñðš (Ŕîĝĥţ åŕŕöŵ öŕ Ļ) ·············]</value></data>
+  <data name="Analysis_Transport" xml:space="preserve"><value>[Þļåýƀåçķ ···]</value></data>
+  <data name="Analysis_Volume" xml:space="preserve"><value>[Ṽöļûṁé ···]</value></data>
+  <data name="Analysis_VolumeTip" xml:space="preserve"><value>[Ṽöļûṁé (Ûþ åñð Ðöŵñ åŕŕöŵš; Ṁ ṁûţéš) ·············]</value></data>
+  <data name="Analysis_VolumeValue" xml:space="preserve"><value>[{0} % ··]</value></data>
+  <data name="Analysis_Mute" xml:space="preserve"><value>[Ṁûţé (Ṁ) ···]</value></data>
+  <data name="Analysis_Unmute" xml:space="preserve"><value>[Ûñṁûţé (Ṁ) ····]</value></data>
+  <data name="Analysis_PlaybackPosition" xml:space="preserve"><value>[{0} / {1} ····]</value></data>
+  <data name="Analysis_BeatsPerBar" xml:space="preserve"><value>[Ɓéåţš þéŕ ƀåŕ ·····]</value></data>
+  <data name="Analysis_NoChordModel" xml:space="preserve"><value>[Çĥöŕðš ñééð ţĥé çĥöŕð ṁöðéļ, ŵĥîçĥ ţĥîš çöþý ðöéš ñöţ ĥåṽé. Ŕéîñšţåļļ ŢŕåýĶéý öŕ éẋţŕåçţ îţš ŽÎÞ åĝåîñ; îñ å çļöñé öƒ ţĥé çöðé, ŕûñ ṁöðéļš\ƒéţçĥ-ṁöðéļš.þš1. ·······················································]</value></data>
+  <data name="Analysis_ErrorUnreadable" xml:space="preserve"><value>[Ţĥîš ƒîļé çåññöţ ƀé ŕéåð. Îţ ṁåý ƀé þŕöţéçţéð, öŕ îñ å ƒöŕṁåţ Ŵîñðöŵš çåññöţ ðéçöðé. ······························]</value></data>
+  <data name="Analysis_ErrorTooLong" xml:space="preserve"><value>[Ţĥîš šöñĝ îš ļöñĝéŕ ţĥåñ {0} ṁîñûţéš, ŵĥîçĥ îš ţĥé ļöñĝéšţ ţĥåţ îš åñåļýšéð. ···························]</value></data>
+  <data name="Analysis_ErrorSilent" xml:space="preserve"><value>[Ţĥîš ƒîļé îš šîļéñţ, šö ţĥéŕé îš ñöţĥîñĝ ţö åñåļýšé. ···················]</value></data>
+  <data name="Analysis_ErrorStopped" xml:space="preserve"><value>[Ţĥé åñåļýšîš ŵåš šţöþþéð. ·········]</value></data>
+  <data name="Analysis_ErrorFailed" xml:space="preserve"><value>[Ţĥé åñåļýšîš ƒåîļéð. Ţĥé ļöĝ ĥåš ţĥé ŕéåšöñ. ················]</value></data>
+  <data name="Analysis_FileDialogTitle" xml:space="preserve"><value>[Çĥööšé å šöñĝ ţö åñåļýšé ·········]</value></data>
+  <data name="Analysis_FileFilter" xml:space="preserve"><value>[Åûðîö ƒîļéš ····]</value></data>
+  <data name="Menu_OpenLogFolder" xml:space="preserve"><value>[Öþéñ ļöĝ ƒöļðéŕ ······]</value></data>
+  <data name="Menu_CopyDiagnostics" xml:space="preserve"><value>[Çöþý ðîåĝñöšţîçš ······]</value></data>
+  <data name="Menu_Quit" xml:space="preserve"><value>[Ǫûîţ ··]</value></data>
+  <data name="Menu_BasicKeyDetection" xml:space="preserve"><value>[Ɓåšîç ķéý ðéţéçţîöñ: ţĥé ķéý ṁöðéļ îš ṁîššîñĝ ················]</value></data>
+  <data name="BpmRange_Auto" xml:space="preserve"><value>[Åûţö ({0}) ····]</value></data>
+  <data name="Balloon_AnalysisFailingTitle" xml:space="preserve"><value>[Åñåļýšîš îš ƒåîļîñĝ ·······]</value></data>
+  <data name="Balloon_AnalysisFailingText" xml:space="preserve"><value>[Ŕîĝĥţ-çļîçķ ţĥé îçöñ åñð çĥööšé Çöþý ðîåĝñöšţîçš ţö šéé ŵĥåţ ĥåþþéñéð. ·························]</value></data>
+  <data name="Balloon_HotkeyUnavailableTitle" xml:space="preserve"><value>[Å ĥöţķéý îš ñöţ åṽåîļåƀļé ·········]</value></data>
+  <data name="Balloon_HotkeyUnavailableText" xml:space="preserve"><value>[{0} Çĥööšé åñöţĥéŕ îñ Šéţţîñĝš. ···········]</value></data>
+  <data name="Balloon_StartupFailedTitle" xml:space="preserve"><value>[Çöûļð ñöţ çĥåñĝé ţĥé šţåŕţûþ šéţţîñĝ ·············]</value></data>
+  <data name="Balloon_StartupFailedText" xml:space="preserve"><value>[Ŵîñðöŵš ðîð ñöţ åļļöŵ îţ. ·········]</value></data>
+  <data name="Balloon_LogFolderFailedTitle" xml:space="preserve"><value>[Çöûļð ñöţ öþéñ ţĥé ļöĝ ƒöļðéŕ ···········]</value></data>
+  <data name="Settings_DefaultHotkeyTaken" xml:space="preserve"><value>[{0} Çĥööšé åñöţĥéŕ šĥöŕţçûţ. ··········]</value></data>
+  <data name="Toast_Copied" xml:space="preserve"><value>[Çöþîéð ···]</value></data>
+  <data name="Toast_CopiedText" xml:space="preserve"><value>[Çöþîéð {0} ····]</value></data>
+  <data name="Toast_ClipboardInUse" xml:space="preserve"><value>[Çöûļð ñöţ çöþý: ţĥé çļîþƀöåŕð îš îñ ûšé ··············]</value></data>
+  <data name="Toast_NothingToCopy" xml:space="preserve"><value>[Ñöţĥîñĝ ţö çöþý ýéţ ·······]</value></data>
+  <data name="Hotkey_Win" xml:space="preserve"><value>[Ŵîñ ··]</value></data>
+  <data name="Hotkey_Ctrl" xml:space="preserve"><value>[Çţŕļ ··]</value></data>
+  <data name="Hotkey_Alt" xml:space="preserve"><value>[Åļţ ··]</value></data>
+  <data name="Hotkey_Shift" xml:space="preserve"><value>[Šĥîƒţ ··]</value></data>
+  <data name="Hotkey_Key_Space" xml:space="preserve"><value>[Šþåçé ··]</value></data>
+  <data name="Hotkey_Key_Insert" xml:space="preserve"><value>[Îñšéŕţ ···]</value></data>
+  <data name="Hotkey_Key_Delete" xml:space="preserve"><value>[Ðéļéţé ···]</value></data>
+  <data name="Hotkey_Key_Home" xml:space="preserve"><value>[Ĥöṁé ··]</value></data>
+  <data name="Hotkey_Key_End" xml:space="preserve"><value>[Éñð ··]</value></data>
+  <data name="Hotkey_Key_PageUp" xml:space="preserve"><value>[ÞåĝéÛþ ···]</value></data>
+  <data name="Hotkey_Key_PageDown" xml:space="preserve"><value>[ÞåĝéÐöŵñ ···]</value></data>
+  <data name="Hotkey_Key_Up" xml:space="preserve"><value>[Ûþ ·]</value></data>
+  <data name="Hotkey_Key_Down" xml:space="preserve"><value>[Ðöŵñ ··]</value></data>
+  <data name="Hotkey_Key_Left" xml:space="preserve"><value>[Ļéƒţ ··]</value></data>
+  <data name="Hotkey_Key_Right" xml:space="preserve"><value>[Ŕîĝĥţ ··]</value></data>
+  <data name="Hotkey_NotSet" xml:space="preserve"><value>[Ñöţ šéţ ···]</value></data>
+  <data name="Hotkey_PressKeysNow" xml:space="preserve"><value>[Þŕéšš ţĥé ķéýš ñöŵ… ·······]</value></data>
+  <data name="Hotkey_KeyNotPermitted" xml:space="preserve"><value>[Ûšé å ļéţţéŕ, å ðîĝîţ, å ƒûñçţîöñ ķéý, öŕ Šþåçé, åñ åŕŕöŵ, Ĥöṁé, Éñð, ÞåĝéÛþ, ÞåĝéÐöŵñ, Îñšéŕţ öŕ Ðéļéţé. ·····································]</value></data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve"><value>[Åðð Çţŕļ, Åļţ öŕ ţĥé Ŵîñðöŵš ķéý: å šĥöŕţçûţ ŵîţĥ öñļý Šĥîƒţ ŵöûļð ţåķé ţĥåţ ļéţţéŕ åŵåý ƒŕöṁ éṽéŕý öţĥéŕ þŕöĝŕåṁ. ········································]</value></data>
+  <data name="Hotkey_WouldGetInTheWay" xml:space="preserve"><value>[{0} ŵöûļð ĝéţ îñ ţĥé ŵåý öƒ ţýþîñĝ: ûšé Çţŕļ, Åļţ öŕ ţĥé Ŵîñðöŵš ķéý ŵîţĥ îţ. ···························]</value></data>
+  <data name="Hotkey_AlreadyUsed" xml:space="preserve"><value>[{0} îš åļŕéåðý ûšéð ƀý åñöţĥéŕ þŕöĝŕåṁ. ··············]</value></data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve"><value>[Ŵîñðöŵš ŵöûļð ñöţ ŕéĝîšţéŕ {0}. ···········]</value></data>
+  <data name="Settings_HotkeyRest" xml:space="preserve"><value>[Çļîçķ å ƀöẋ, ţĥéñ þŕéšš ţĥé šĥöŕţçûţ ýöû ŵåñţ ţö ûšé. ···················]</value></data>
+  <data name="Settings_HotkeyRecording" xml:space="preserve"><value>[Þŕéšš ýöûŕ šĥöŕţçûţ ñöŵ: Çţŕļ, Åļţ öŕ ţĥé Ŵîñðöŵš ķéý ŵîţĥ å ļéţţéŕ, å ðîĝîţ öŕ å ƒûñçţîöñ ķéý, šûçĥ åš Ŵîñ+Šĥîƒţ+Ķ. Ɓåçķšþåçé ŕéṁöṽéš îţ. ·················································]</value></data>
+  <data name="Settings_HotkeySaved" xml:space="preserve"><value>[Šåṽéð. {0} ñöŵ {1} ƒŕöṁ åñý åþþ. ············]</value></data>
+  <data name="Settings_HotkeyRemoved" xml:space="preserve"><value>[Ŕéṁöṽéð. Ţĥéŕé îš ñö šĥöŕţçûţ ţö {0} ñöŵ. ···············]</value></data>
+  <data name="Settings_HotkeyDoesTogglePanel" xml:space="preserve"><value>[šĥöŵš öŕ ĥîðéš ţĥé þåñéļ ·········]</value></data>
+  <data name="Settings_HotkeyDoesCopy" xml:space="preserve"><value>[çöþîéš ţĥé ķéý åñð ƁÞṀ ········]</value></data>
+  <data name="Settings_HotkeyUndoesTogglePanel" xml:space="preserve"><value>[šĥöŵ öŕ ĥîðé ţĥé þåñéļ ········]</value></data>
+  <data name="Settings_HotkeyUndoesCopy" xml:space="preserve"><value>[çöþý ţĥé ķéý åñð ƁÞṀ ·······]</value></data>
+  <data name="Settings_WindowTitle" xml:space="preserve"><value>[{0} šéţţîñĝš ·····]</value></data>
+  <data name="Settings_KeyNotation" xml:space="preserve"><value>[Ķéý ñöţåţîöñ ·····]</value></data>
+  <data name="Settings_Accidentals" xml:space="preserve"><value>[Šĥåŕþš åñð ƒļåţš ······]</value></data>
+  <data name="Settings_AccidentalsAutomatic" xml:space="preserve"><value>[Åûţöṁåţîç (Å♭, Ç♯ṁ) ·······]</value></data>
+  <data name="Settings_AccidentalsSharps" xml:space="preserve"><value>[Šĥåŕþš (Ĝ♯, Ç♯ṁ) ······]</value></data>
+  <data name="Settings_AccidentalsFlats" xml:space="preserve"><value>[Ƒļåţš (Å♭, Ð♭ṁ) ······]</value></data>
+  <data name="Settings_AccidentalsNote" xml:space="preserve"><value>[Ĥöŵ ţĥé ƀļåçķ ķéýš åŕé ŵŕîţţéñ öñ ţĥé þåñéļ, ţĥé ţööļţîþ åñð ţĥé çļîþƀöåŕð. Ŵĥåţ îš ðéţéçţéð ðöéš ñöţ çĥåñĝé. ·······································]</value></data>
+  <data name="Settings_NotationNote" xml:space="preserve"><value>[Ĥöŵ ķéýš åŕé ŵŕîţţéñ öñ ţĥé þåñéļ, ţĥé ţööļţîþ åñð ţĥé çļîþƀöåŕð. Ŵĥåţ îš ðéţéçţéð ðöéš ñöţ çĥåñĝé. ···································]</value></data>
+  <data name="Settings_BpmRange" xml:space="preserve"><value>[ƁÞṀ ŕåñĝé ····]</value></data>
+  <data name="Settings_BpmRangeNote" xml:space="preserve"><value>[Ðöûƀļéš öŕ ĥåļṽéš éṽéŕý ţéṁþö ûñţîļ îţ ļåñðš îñ ţĥîš ŕåñĝé, ţĥé ŵåý ÐĴ šöƒţŵåŕé ðöéš. Ŵĥåţ îš ðéţéçţéð ðöéš ñöţ çĥåñĝé. ··········································]</value></data>
+  <data name="Settings_Panel" xml:space="preserve"><value>[Þåñéļ ··]</value></data>
+  <data name="Settings_ShowCertainty" xml:space="preserve"><value>[Šĥöŵ ĥöŵ šûŕé ţĥé ķéý îš ·········]</value></data>
+  <data name="Settings_ShowNotes" xml:space="preserve"><value>[Šĥöŵ ţĥé ñöţéš ĥéåŕð ·······]</value></data>
+  <data name="Settings_ShowNotesNote" xml:space="preserve"><value>[Ţĥé ñöţéš ṽîéŵ åšķš ƒöŕ å ļîţţļé éẋţŕå åñåļýšîš, öñļý ŵĥîļé ţĥé þåñéļ îš öþéñ. ····························]</value></data>
+  <data name="Settings_Animate" xml:space="preserve"><value>[Åñîṁåţé ţĥé ķéý åñð ţĥé ñöţéš ···········]</value></data>
+  <data name="Settings_AnimateNote" xml:space="preserve"><value>[Ûšéš å ƒéŵ þéŕçéñţ öƒ öñé çöŕé ŵĥîļé ţĥé þåñéļ îš öþéñ åñð ṁûšîç þļåýš. Ŵîñðöŵš&apos; Åñîṁåţîöñ éƒƒéçţš (Åççéššîƀîļîţý &gt; Ṽîšûåļ éƒƒéçţš) ţûŕñš îţ öƒƒ ţöö. ·····················································]</value></data>
+  <data name="Settings_LightFollows" xml:space="preserve"><value>[Ļîĝĥţ ƒöļļöŵš ţĥé ṁûšîç ·········]</value></data>
+  <data name="Settings_LightBeat" xml:space="preserve"><value>[Ţĥé ƀéåţ ···]</value></data>
+  <data name="Settings_LightPeaks" xml:space="preserve"><value>[Ţĥé þéåķš ····]</value></data>
+  <data name="Settings_LightOff" xml:space="preserve"><value>[Öƒƒ ··]</value></data>
+  <data name="Settings_LightDelay" xml:space="preserve"><value>[Ļîĝĥţ ðéļåý ····]</value></data>
+  <data name="Settings_LightDelayValue" xml:space="preserve"><value>[{0} ṁš ···]</value></data>
+  <data name="Settings_LightDelayAutomatic" xml:space="preserve"><value>[Åûţöṁåţîç ····]</value></data>
+  <data name="Settings_LightDelayNote" xml:space="preserve"><value>[Åûţöṁåţîç ŵåîţš {0} ṁš ƒöŕ Ɓļûéţööţĥ ĥéåðþĥöñéš åñð šþéåķéŕš åñð ñöţ åţ åļļ ƒöŕ ŵîŕéð öñéš; ţĥé ṁîçŕöþĥöñé ñéṽéŕ ŵåîţš. Ţĥé ļîĝĥţ ţûŕñš öƒƒ ŵîţĥ ţĥé åñîṁåţîöñ. ························································]</value></data>
+  <data name="Settings_ShowPanelOnStart" xml:space="preserve"><value>[Šĥöŵ ţĥé þåñéļ ŵĥéñ ţĥé åþþ šţåŕţš ············]</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>[Šţåŕţ ŵîţĥ Ŵîñðöŵš ·······]</value></data>
+  <data name="Settings_HotkeyPanelLabel" xml:space="preserve"><value>[Šĥöŵ öŕ ĥîðé ţĥé þåñéļ ········]</value></data>
+  <data name="Settings_HotkeyCopyLabel" xml:space="preserve"><value>[Çöþý ķéý åñð ƁÞṀ ······]</value></data>
+  <data name="Settings_HotkeyPanelBoxName" xml:space="preserve"><value>[Ĥöţķéý: Šĥöŵ öŕ ĥîðé ţĥé þåñéļ ···········]</value></data>
+  <data name="Settings_HotkeyCopyBoxName" xml:space="preserve"><value>[Ĥöţķéý: Çöþý ķéý åñð ƁÞṀ ·········]</value></data>
+  <data name="Settings_Clear" xml:space="preserve"><value>[Çļéåŕ ··]</value></data>
+  <data name="Settings_ClearPanelName" xml:space="preserve"><value>[Çļéåŕ ţĥé ĥöţķéý ƒöŕ šĥöŵ öŕ ĥîðé ţĥé þåñéļ ················]</value></data>
+  <data name="Settings_ClearCopyName" xml:space="preserve"><value>[Çļéåŕ ţĥé ĥöţķéý ƒöŕ çöþý ķéý åñð ƀþṁ ·············]</value></data>
+  <data name="Settings_ShowWelcome" xml:space="preserve"><value>[Šĥöŵ ţĥé ŵéļçöṁé ······]</value></data>
+  <data name="Settings_ShowWelcomeName" xml:space="preserve"><value>[Šĥöŵ ţĥé ŵéļçöṁé: öþéñš ţĥé ŵéļçöṁé ŵîñðöŵ åĝåîñ ·················]</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>[{0} {1} · ĜÞĻ 3 öŕ ļåţéŕ, ñö ŵåŕŕåñţý ·············]</value></data>
+  <data name="Settings_Licences" xml:space="preserve"><value>[Ļîçéñçéš åñð çŕéðîţš ·······]</value></data>
+  <data name="Settings_NoticesLinkName" xml:space="preserve"><value>[{0}. {1}: öþéñš ţĥé ţĥîŕð-þåŕţý ñöţîçéš ··············]</value></data>
+  <data name="Settings_NoticesOpenFailed" xml:space="preserve"><value>[Çöûļð ñöţ öþéñ ţĥé ñöţîçéš. Ţĥéý åŕé îñ {0}. ················]</value></data>
+  <data name="Settings_Close" xml:space="preserve"><value>[Çļöšé ··]</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>[Ŵéļçöṁé ţö {0} ·····]</value></data>
+  <data name="Welcome_Headline1" xml:space="preserve"><value>[ŢŕåýĶéý îš ļîšţéñîñĝ ·······]</value></data>
+  <data name="Welcome_Headline2" xml:space="preserve"><value>[Ƒîñð îţ îñ ţĥé ţŕåý ·······]</value></data>
+  <data name="Welcome_Headline3" xml:space="preserve"><value>[Öþéñ îţ ƒŕöṁ åñýŵĥéŕé ········]</value></data>
+  <data name="Welcome_Headline4" xml:space="preserve"><value>[Çĥööšé ĥöŵ îţ ŵöŕķš ·······]</value></data>
+  <data name="Welcome_Intro" xml:space="preserve"><value>[Îţ šĥöŵš ţĥé ķéý åñð ţéṁþö öƒ ŵĥåţéṽéŕ ţĥîš ÞÇ þļåýš: å ƒîŕšţ ĝûéšš ŵîţĥîñ šéçöñðš åñð å šéţţļéð åñšŵéŕ ŵîţĥîñ åƀöûţ ţŵéñţý šéçöñðš. ···············································]</value></data>
+  <data name="Welcome_Privacy" xml:space="preserve"><value>[Ñö åççöûñţ, ñö çļöûð: ñöţĥîñĝ ļéåṽéš ţĥîš ÞÇ. ················]</value></data>
+  <data name="Welcome_NothingPlaying" xml:space="preserve"><value>[Þļåý šöṁéţĥîñĝ åñð ţĥé ķéý åþþéåŕš ĥéŕé. ··············]</value></data>
+  <data name="Welcome_Listening" xml:space="preserve"><value>[Ļîšţéñîñĝ… ····]</value></data>
+  <data name="Welcome_ModelMissing" xml:space="preserve"><value>[Ţĥé ķéý ṁöðéļ îš ṁîššîñĝ, šö ķéýš çöṁé ƒŕöṁ å šîṁþļéŕ ṁéţĥöð ţĥåţ îš ŕîĝĥţ ļéšš öƒţéñ. Ţĥé þåñéļ šåýš ĥöŵ ţö ŕéšţöŕé îţ. ··········································]</value></data>
+  <data name="Welcome_TrayBody" xml:space="preserve"><value>[Îţš îçöñ šĥöŵš ţĥé ķéý&apos;š çöðé îñ ţĥé ŵĥééļ&apos;š çöļöûŕ. Ŵîñðöŵš ṁåý ķééþ å ñéŵ îçöñ ûñðéŕ ţĥé ^ åŕŕöŵ. Ðŕåĝ ŢŕåýĶéý ƒŕöṁ ţĥéŕé öñţö ţĥé ţåšķƀåŕ ţö ķééþ îţ îñ šîĝĥţ. ·························································]</value></data>
+  <data name="Welcome_TrayHint" xml:space="preserve"><value>[Çļîçķ ţĥé îçöñ ƒöŕ ţĥé þåñéļ, ŕîĝĥţ-çļîçķ ƒöŕ ţĥé ṁéñû. ····················]</value></data>
+  <data name="Welcome_OpenTaskbarSettings" xml:space="preserve"><value>[Öþéñ ţåšķƀåŕ šéţţîñĝš ········]</value></data>
+  <data name="Welcome_TaskbarSettingsRefused" xml:space="preserve"><value>[Ŵîñðöŵš ŵöûļð ñöţ öþéñ îţš ţåšķƀåŕ šéţţîñĝš. Öþéñ Šéţţîñĝš, ţĥéñ Þéŕšöñåļîžåţîöñ, ţĥéñ Ţåšķƀåŕ. ··································]</value></data>
+  <data name="Welcome_TryItPanelHotkey" xml:space="preserve"><value>[Þŕéšš {0} ţö šĥöŵ öŕ ĥîðé ţĥé þåñéļ ƒŕöṁ åñý åþþ. Ţŕý îţ ñöŵ. ······················]</value></data>
+  <data name="Welcome_TriedItPanelHotkey" xml:space="preserve"><value>[Ţĥåţ&apos;š ţĥé þåñéļ. Þŕéšš {0} åĝåîñ ţö ĥîðé îţ. ················]</value></data>
+  <data name="Welcome_TryItIcon" xml:space="preserve"><value>[Çļîçķ ţĥé ŢŕåýĶéý îçöñ ţö šĥöŵ ţĥé þåñéļ. Ţŕý îţ ñöŵ. ···················]</value></data>
+  <data name="Welcome_TriedItIcon" xml:space="preserve"><value>[Ţĥåţ&apos;š ţĥé þåñéļ. Þŕéšš Éšç ţö ĥîðé îţ. ··············]</value></data>
+  <data name="Welcome_ChooseAShortcut" xml:space="preserve"><value>[Ţö šĥöŵ îţ ƒŕöṁ ţĥé ķéýƀöåŕð, çĥööšé å šĥöŕţçûţ îñ Šéţţîñĝš. ·····················]</value></data>
+  <data name="Welcome_SettingsLink" xml:space="preserve"><value>[Šéţţîñĝš ···]</value></data>
+  <data name="Welcome_RowPanelHotkeyWhat" xml:space="preserve"><value>[Šĥöŵ öŕ ĥîðé ţĥé þåñéļ ········]</value></data>
+  <data name="Welcome_RowClickIconHow" xml:space="preserve"><value>[Çļîçķ ţĥé îçöñ ·····]</value></data>
+  <data name="Welcome_RowClickIconWhat" xml:space="preserve"><value>[Šĥöŵ ţĥé þåñéļ ·····]</value></data>
+  <data name="Welcome_RowRightClickHow" xml:space="preserve"><value>[Ŕîĝĥţ-çļîçķ ţĥé îçöñ ·······]</value></data>
+  <data name="Welcome_RowRightClickWhat" xml:space="preserve"><value>[Öþéñ ţĥé ṁéñû ·····]</value></data>
+  <data name="Welcome_RowRecentHow" xml:space="preserve"><value>[Çļîçķ å ŕéçéñţ ţŕåçķ ·······]</value></data>
+  <data name="Welcome_RowRecentWhat" xml:space="preserve"><value>[Çöþý îţš ķéý åñð ƁÞṀ ·······]</value></data>
+  <data name="Welcome_RowCopyWhat" xml:space="preserve"><value>[Çöþý ţĥé ķéý åñð ƁÞṀ ·······]</value></data>
+  <data name="Welcome_RowCopyNotSetWhat" xml:space="preserve"><value>[Çöþý ţĥé ķéý åñð ƁÞṀ. Çĥööšé öñé îñ Šéţţîñĝš. ················]</value></data>
+  <data name="Welcome_WriteKeysAs" xml:space="preserve"><value>[Ŵŕîţé ķéýš åš ·····]</value></data>
+  <data name="Welcome_StartWithWindows" xml:space="preserve"><value>[Šţåŕţ ŵîţĥ Ŵîñðöŵš ·······]</value></data>
+  <data name="Welcome_ChoicesNote" xml:space="preserve"><value>[Šéţţîñĝš ĥåš ţĥéšé åñð ṁöŕé, åñð çåñ šĥöŵ ţĥîš ŵéļçöṁé åĝåîñ. ······················]</value></data>
+  <data name="Welcome_Back" xml:space="preserve"><value>[Ɓåçķ ··]</value></data>
+  <data name="Welcome_Close" xml:space="preserve"><value>[Çļöšé ··]</value></data>
+  <data name="Welcome_Next" xml:space="preserve"><value>[Ñéẋţ ··]</value></data>
+  <data name="Welcome_TaskbarSketchName" xml:space="preserve"><value>[Å šķéţçĥ öƒ ţĥé ţåšķƀåŕ&apos;š çöŕñéŕ: ţĥé ^ åŕŕöŵ, ţŵö öţĥéŕ îçöñš, åñð ţĥé ŢŕåýĶéý îçöñ öûţļîñéð ·································]</value></data>
+  <data name="Welcome_PageName" xml:space="preserve"><value>[Þåĝé {0} öƒ {1}: {2} ·······]</value></data>
+  <data name="Dialog_AlreadyRunning" xml:space="preserve"><value>[ŢŕåýĶéý îš åļŕéåðý ŕûññîñĝ - ļööķ ƒöŕ îţ îñ ţĥé ñöţîƒîçåţîöñ åŕéå. ························]</value></data>
+  <data name="Dialog_CrashHeadline" xml:space="preserve"><value>[ŢŕåýĶéý ĥîţ åñ éŕŕöŕ åñð çåññöţ çåŕŕý öñ. ···············]</value></data>
+  <data name="Dialog_CrashDetails" xml:space="preserve"><value>[Ðéţåîļš ŵéŕé ŵŕîţţéñ ţö {0} ··········]</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>[Ļåñĝûåĝé ···]</value></data>
+  <data name="Settings_LanguageWindowsDefault" xml:space="preserve"><value>[Ŵîñðöŵš ðéƒåûļţ ({0}) ········]</value></data>
+  <data name="Settings_LanguageNote" xml:space="preserve"><value>[Ķéý çöðéš, ţĥé ŵĥééļ åñð ţĥé ñöţé ļéţţéŕš šţåý åš ţĥéý åŕé. ·····················]</value></data>
+  <data name="Scroll_BarName" xml:space="preserve"><value>[Šçŕöļļ ƀåŕ ····]</value></data>
+  <data name="Scroll_PageUp" xml:space="preserve"><value>[Þåĝé ûþ ···]</value></data>
+  <data name="Scroll_PageDown" xml:space="preserve"><value>[Þåĝé ðöŵñ ····]</value></data>
+  <data name="Scroll_Thumb" xml:space="preserve"><value>[Þöšîţîöñ ···]</value></data>
+  <data name="Scroll_Value" xml:space="preserve"><value>[{0} % ··]</value></data>
+  <data name="Settings_SectionGeneral" xml:space="preserve"><value>[Ĝéñéŕåļ ···]</value></data>
+  <data name="Settings_SectionShortcuts" xml:space="preserve"><value>[Šĥöŕţçûţš ····]</value></data>
+  <data name="Settings_SectionAbout" xml:space="preserve"><value>[Åƀöûţ ··]</value></data>
+  <data name="Settings_AboutWelcome" xml:space="preserve"><value>[Ŵéļçöṁé ···]</value></data>
+  <data name="Panel_Microphone" xml:space="preserve"><value>[Ļîšţéñ ţĥŕöûĝĥ ţĥé ṁîçŕöþĥöñé ···········]</value></data>
+  <data name="Panel_MicrophoneDescription" xml:space="preserve"><value>[Îñšţéåð öƒ ţĥîš ÞÇ&apos;š šöûñð, ļîšţéñ ţö ṁûšîç þļåýîñĝ ñéåŕƀý ·····················]</value></data>
+  <data name="Menu_Microphone" xml:space="preserve"><value>[Ļîšţéñ ţĥŕöûĝĥ ţĥé ṁîçŕöþĥöñé ···········]</value></data>
+  <data name="Menu_OutputDevice" xml:space="preserve"><value>[Öûţþûţ ðéṽîçé ·····]</value></data>
+  <data name="Menu_InputDevice" xml:space="preserve"><value>[Îñþûţ ðéṽîçé ·····]</value></data>
+  <data name="Menu_WindowsDefaultDevice" xml:space="preserve"><value>[Ŵîñðöŵš ðéƒåûļţ ······]</value></data>
+  <data name="Menu_DeviceNotConnected" xml:space="preserve"><value>[{0} (ñöţ çöññéçţéð) ·······]</value></data>
+  <data name="Tooltip_Microphone" xml:space="preserve"><value>[{0} (ṁîçŕöþĥöñé) ······]</value></data>
+  <data name="Problem_MicrophoneBlocked" xml:space="preserve"><value>[Ŵîñðöŵš îš ñöţ ļéţţîñĝ ţĥé åþþ ûšé ţĥé ṁîçŕöþĥöñé. ··················]</value></data>
+  <data name="Problem_NoMicrophone" xml:space="preserve"><value>[Ñö ṁîçŕöþĥöñé ƒöûñð. ·······]</value></data>
+  <data name="Problem_MicrophoneUnavailable" xml:space="preserve"><value>[Ţĥé ṁîçŕöþĥöñé çöûļð ñöţ ƀé öþéñéð. ·············]</value></data>
+  <data name="Problem_MicrophoneSilent" xml:space="preserve"><value>[Ţĥé ṁîçŕöþĥöñé îš šîļéñţ. ·········]</value></data>
+  <data name="Notice_MicrophoneBlockedTitle" xml:space="preserve"><value>[Ŵîñðöŵš îš ƀļöçķîñĝ ţĥé ṁîçŕöþĥöñé ············]</value></data>
+  <data name="Notice_MicrophoneBlockedBody" xml:space="preserve"><value>[Ṁîçŕöþĥöñé åççéšš îš öƒƒ ƒöŕ ðéšķţöþ åþþš. Ţûŕñ öñ &quot;Ļéţ ðéšķţöþ åþþš åççéšš ýöûŕ ṁîçŕöþĥöñé&quot;, ţĥéñ öþéñ ţĥîš þåñéļ åĝåîñ åñð ţĥé åþþ ŵîļļ ţŕý öñçé ṁöŕé. ······················································]</value></data>
+  <data name="Notice_OpenMicrophoneSettings" xml:space="preserve"><value>[Öþéñ ṁîçŕöþĥöñé šéţţîñĝš ·········]</value></data>
+  <data name="Notice_NoMicrophoneTitle" xml:space="preserve"><value>[Ñö ṁîçŕöþĥöñé ƒöûñð ·······]</value></data>
+  <data name="Notice_NoMicrophoneBody" xml:space="preserve"><value>[Þļûĝ öñé îñ, öŕ ţûŕñ öñé öñ îñ Ŵîñðöŵš&apos; šöûñð šéţţîñĝš. Ţĥé åþþ ķééþš ļööķîñĝ. ····························]</value></data>
+  <data name="Notice_OpenSoundSettings" xml:space="preserve"><value>[Öþéñ šöûñð šéţţîñĝš ·······]</value></data>
+  <data name="Notice_MicrophoneSilentTitle" xml:space="preserve"><value>[Ţĥé ṁîçŕöþĥöñé îš šîļéñţ ·········]</value></data>
+  <data name="Notice_MicrophoneSilentBody" xml:space="preserve"><value>[Îţ îš ðéļîṽéŕîñĝ ñöţĥîñĝ åţ åļļ: îţ ṁåý ƀé ṁûţéð, öŕ îţš þŕîṽåçý šŵîţçĥ ṁåý ƀé öƒƒ. Çĥéçķ îţ îñ Ŵîñðöŵš&apos; šöûñð šéţţîñĝš. ··········································]</value></data>
+  <data name="Settings_RestoreRow" xml:space="preserve"><value>[Ðéƒåûļţš ···]</value></data>
+  <data name="Settings_RestoreNote" xml:space="preserve"><value>[Þûţš éṽéŕý šéţţîñĝ åƀöṽé ƀåçķ ţö ĥöŵ ţĥé åþþ çåṁé. Ţĥé þåñéļ&apos;š þļåçé, ţĥé ṽöļûṁé åñð ţĥé ðéṽîçéš ýöû çĥöšé šţåý. ········································]</value></data>
+  <data name="Settings_RestoreButton" xml:space="preserve"><value>[Ŕéšţöŕé ðéƒåûļţš ······]</value></data>
+  <data name="Settings_RestoreButtonName" xml:space="preserve"><value>[Ŕéšţöŕé ðéƒåûļţš: þûţš éṽéŕý šéţţîñĝ ƀåçķ ţö ĥöŵ ţĥé åþþ çåṁé ······················]</value></data>
+  <data name="Settings_RestoreConfirmTitle" xml:space="preserve"><value>[Ŕéšţöŕé ţĥé ðéƒåûļţ šéţţîñĝš? ···········]</value></data>
+  <data name="Settings_RestoreConfirmText" xml:space="preserve"><value>[Éṽéŕý šéţţîñĝ îñ ţĥîš ŵîñðöŵ ĝöéš ƀåçķ ţö ĥöŵ ţĥé åþþ çåṁé, îñçļûðîñĝ ţĥé ļåñĝûåĝé, ţĥé šĥöŕţçûţš åñð šţåŕţîñĝ ŵîţĥ Ŵîñðöŵš. ············································]</value></data>
+  <data name="Settings_RestoreConfirmButton" xml:space="preserve"><value>[Ŕéšţöŕé ðéƒåûļţš ······]</value></data>
+  <data name="Menu_CheckForUpdates" xml:space="preserve"><value>[Çĥéçķ ƒöŕ ûþðåţéš… ·······]</value></data>
+  <data name="Menu_OpenReleasePage" xml:space="preserve"><value>[Öþéñ ŕéļéåšé þåĝé ƒöŕ {0} ·········]</value></data>
+  <data name="Toast_UpToDate" xml:space="preserve"><value>[Ýöû&apos;ŕé ûþ ţö ðåţé: ṽéŕšîöñ {0} ···········]</value></data>
+  <data name="Toast_UpdateAvailable" xml:space="preserve"><value>[Ṽéŕšîöñ {0} îš åṽåîļåƀļé. Ŕîĝĥţ-çļîçķ ţĥé ţŕåý îçöñ ţö öþéñ îţš ŕéļéåšé þåĝé. ···························]</value></data>
+  <data name="Toast_UpdateCheckFailed" xml:space="preserve"><value>[Çöûļð ñöţ çĥéçķ ƒöŕ ûþðåţéš. Ţŕý åĝåîñ ļåţéŕ. ················]</value></data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve"><value>[Çĥéçķ ƒöŕ ûþðåţéš åûţöṁåţîçåļļý ···········]</value></data>
+  <data name="Settings_CheckForUpdatesNote" xml:space="preserve"><value>[Åšķš ĜîţĤûƀ ƒöŕ ţĥé ļåţéšţ ŕéļéåšé åƀöûţ öñçé å ðåý åñð ţéļļš ýöû îƒ ţĥéŕé îš å ñéŵéŕ öñé. Îţ šéñðš öñļý ţĥîš åþþ&apos;š ñåṁé åñð ṽéŕšîöñ, åñð ñéṽéŕ ðöŵñļöåðš öŕ îñšţåļļš åñýţĥîñĝ. ······························································]</value></data>
+  <data name="Settings_UninstallRow" xml:space="preserve"><value>[Ûñîñšţåļļ ····]</value></data>
+  <data name="Settings_UninstallNote" xml:space="preserve"><value>[Ŕéṁöṽéš ţĥé åþþ ƒŕöṁ ţĥîš ÞÇ. Ýöû åŕé åšķéð ŵĥéţĥéŕ ţö ķééþ ýöûŕ šéţţîñĝš. ··························]</value></data>
+  <data name="Settings_UninstallButton" xml:space="preserve"><value>[Ûñîñšţåļļ… ····]</value></data>
+  <data name="Settings_UninstallButtonName" xml:space="preserve"><value>[Ûñîñšţåļļ: ŕéṁöṽéš ţĥé åþþ ƒŕöṁ ţĥîš ÞÇ ··············]</value></data>
+  <data name="Settings_UninstallConfirmTitle" xml:space="preserve"><value>[Ûñîñšţåļļ ţĥé åþþ? ·······]</value></data>
+  <data name="Settings_UninstallConfirmText" xml:space="preserve"><value>[{0} çļöšéš åñð îţš ûñîñšţåļļéŕ öþéñš, ŵĥéŕé ýöû çåñ çĥööšé ţö ķééþ ýöûŕ šéţţîñĝš. ·····························]</value></data>
+  <data name="Settings_UninstallConfirmButton" xml:space="preserve"><value>[Ûñîñšţåļļ ····]</value></data>
+  <data name="Settings_UninstallFailed" xml:space="preserve"><value>[Çöûļð ñöţ šţåŕţ ţĥé ûñîñšţåļļéŕ, ŵĥîçĥ îš {0}. Ýöû çåñ åļšö ûñîñšţåļļ ƒŕöṁ Ŵîñðöŵš Šéţţîñĝš, ûñðéŕ Åþþš. ·····································]</value></data>
+  <data name="Settings_SectionSound" xml:space="preserve"><value>[Šöûñð ··]</value></data>
+  <data name="Settings_OutputDevice" xml:space="preserve"><value>[Öûţþûţ ðéṽîçé ·····]</value></data>
+  <data name="Settings_OutputDeviceNote" xml:space="preserve"><value>[Ŵĥéŕé ţĥé åþþ ļîšţéñš ŵĥéñ îţ ļîšţéñš ţö ţĥîš ÞÇ&apos;š šöûñð. ····················]</value></data>
+  <data name="Settings_InputDevice" xml:space="preserve"><value>[Îñþûţ ðéṽîçé ·····]</value></data>
+  <data name="Settings_InputDeviceNote" xml:space="preserve"><value>[Ţĥé ṁîçŕöþĥöñé ţĥé åþþ ļîšţéñš ţĥŕöûĝĥ ŵĥéñ ţĥé ṁîçŕöþĥöñé îš öñ. ·······················]</value></data>
+</root>

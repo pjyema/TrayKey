@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The versioned TFM is what makes WASAPI process-loopback callable without CA1416 suppressions. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="TrayKey.Core.Buffers" />
+    <Using Include="TrayKey.Core.Media" />
+    <Using Include="TrayKey.Core.Logging" />
+    <Using Include="TrayKey.Core.Tracking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Core" />
+    <PackageReference Include="NAudio.Wasapi" />
+    <PackageReference Include="NVorbis" />
+    <PackageReference Include="Concentus" />
+    <PackageReference Include="Concentus.OggFile" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TrayKey.Core\TrayKey.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TrayKey.Tests" />
+  </ItemGroup>
+
+</Project>

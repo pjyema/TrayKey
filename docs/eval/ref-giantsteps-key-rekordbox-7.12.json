@@ -1,0 +1,4249 @@
+{
+  "GeneratedAt": "2026-09-23T19:14:22.4855786+00:00",
+  "Tracks": [
+    {
+      "Name": "1004923.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "F minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "1007941.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "10089.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "D major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1009960.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "101069.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1017921.LOFI",
+      "TrueKey": "B major",
+      "SettledKey": "B major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1026478.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "G minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1033148.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1034795.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1037507.LOFI",
+      "TrueKey": "G major",
+      "SettledKey": "G major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1041574.LOFI",
+      "TrueKey": "G# major",
+      "SettledKey": "F minor",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "1043194.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1052744.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "C major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1056896.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1074548.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1075123.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1092676.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "C minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1103512.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1105632.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1140027.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1149778.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1161234.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "C minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "1161249.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1164898.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "C major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1178656.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1193612.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1194720.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1198688.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1206025.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "G major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1209745.LOFI",
+      "TrueKey": "Bb major",
+      "SettledKey": "Bb major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1224698.LOFI",
+      "TrueKey": "G major",
+      "SettledKey": "G major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1234668.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1234669.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1234670.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "1234748.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "F major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1234749.LOFI",
+      "TrueKey": "Bb major",
+      "SettledKey": "F major",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1234750.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "A minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1234751.LOFI",
+      "TrueKey": "Bb major",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1234752.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "F# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1257593.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "F# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1298595.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1316308.LOFI",
+      "TrueKey": "G major",
+      "SettledKey": "C minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1353830.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "A minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1356281.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "D# minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "1389887.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1406309.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1415239.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1442809.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1468437.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "E minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "1474122.LOFI",
+      "TrueKey": "G# major",
+      "SettledKey": "G# major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1486770.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1494159.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1549964.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1568217.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "F major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1574723.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1575015.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1611446.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1614715.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1626779.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "B minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1650933.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1650934.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1652412.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1669939.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "F# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1673811.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "C minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1678455.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1681074.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "A major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1681077.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1681085.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1682815.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "F# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1690921.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "1695408.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1706844.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "D# minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "1725800.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "B minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1757071.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "B minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1763782.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1771576.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1771577.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1776378.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1781139.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1785226.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1787061.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1792026.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "B minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1792100.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1792506.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1795653.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1796518.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1803909.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1808022.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1809174.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "A major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1814469.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1822087.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "F# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1822502.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "G major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1837440.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1850984.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "D minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "1856889.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "Bb minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1864037.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1880732.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1904501.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "190477.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "191347.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "Bb minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1922470.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "F# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "1927655.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1939732.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1944125.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1948785.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "C major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1949099.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "B major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1950170.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1960032.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1964905.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "G minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1970992.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1978917.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "C minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1981501.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "E minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "1982269.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "D minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "1983975.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1984204.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1986370.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "1990297.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "1991458.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2006103.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "G# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "2007977.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "G# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "2014445.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2018991.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2024026.LOFI",
+      "TrueKey": "G major",
+      "SettledKey": "C major",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "2025670.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2026524.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "F# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "2029598.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "A minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "2031094.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2031096.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "203493.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "D minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "2046342.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "Bb minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2047796.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "A minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "2048054.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2048940.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2049680.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "C minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "2051166.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2052966.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2053495.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "F# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "2054968.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "C minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "205597.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2059625.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2069519.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2070773.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2075331.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "208158.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "D major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2081732.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "Bb minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "209206.LOFI",
+      "TrueKey": "G major",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2434664.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "C major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2435861.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "D minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2436276.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "2436729.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2438899.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2440193.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2447748.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2448121.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2666332.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2666528.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2667501.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2673157.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2673251.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2673252.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2673254.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "F# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2676506.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "F minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "2680040.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "2725284.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2725286.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2725289.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2725290.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "272788.LOFI",
+      "TrueKey": "Bb major",
+      "SettledKey": "Bb minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "2741219.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "2760321.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "G# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "2996293.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3003894.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3005030.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3014118.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "B minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3015217.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3024384.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "E minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3033991.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "305771.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3069201.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "C major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3070298.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3076768.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "A minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3093661.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3095708.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3114501.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "D minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3116329.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3129757.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3133794.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3137686.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3150078.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "F# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3151513.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3165770.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "B minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3172588.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3178147.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3178155.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3186615.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3211603.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3211733.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "G# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3228297.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3228649.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3228698.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3229038.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "C minor",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3232851.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3233653.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "G minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3246151.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3249708.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3250632.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3257231.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "G major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3260121.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3262951.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "D# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3270413.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "E minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3271514.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3272873.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3274260.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "F major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3275147.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3284384.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "B major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3288636.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3298344.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3302298.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3302451.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "D major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3313070.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "D major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3313145.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "C# minor",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3317232.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3317417.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3319290.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "F minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3319589.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3324024.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3334441.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "Bb major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3334471.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3338963.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "D minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3339291.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3344291.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "A minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3345479.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "F major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3349486.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3349967.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3354212.LOFI",
+      "TrueKey": "F# major",
+      "SettledKey": "Bb minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3356535.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3361547.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3361909.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "D# minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3363196.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3363602.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "D minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3364661.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "A major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3367551.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "E major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3367553.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "E major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3367555.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "Bb major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3368117.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3372108.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "C# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3377323.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3379400.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "D# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3383171.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3387619.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3389317.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "E minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3390952.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3395666.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3397932.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3400782.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "G minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3402886.LOFI",
+      "TrueKey": "F# major",
+      "SettledKey": "F# major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3402887.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3402888.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3409548.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3415063.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3415421.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "341832.LOFI",
+      "TrueKey": "G major",
+      "SettledKey": "D major",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3424038.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "D minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3426022.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3426285.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3428673.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3432247.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3434746.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "F major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3443052.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "F minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3450181.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3467773.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "C# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3478184.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3479363.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "Bb minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3480108.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3482733.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3516363.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3517044.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "G# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3518768.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "C minor",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3518921.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3519499.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3523229.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "F# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3524408.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3526370.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "Bb major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3533310.LOFI",
+      "TrueKey": "B major",
+      "SettledKey": "B major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3533740.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3533956.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3535112.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3542099.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3545728.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3561744.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3568438.LOFI",
+      "TrueKey": "G# major",
+      "SettledKey": "G# minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3568459.LOFI",
+      "TrueKey": "G major",
+      "SettledKey": "B minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3568465.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "D# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3571314.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3572701.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3572702.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3574815.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "E minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3589347.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3590070.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "A major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3596904.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3602280.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3602282.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3625299.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3625787.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3625788.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3628628.LOFI",
+      "TrueKey": "B major",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3629467.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3629920.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3633852.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3638836.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "F major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3641166.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3642384.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3642409.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3648814.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3661550.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3667215.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3667683.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "D# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3668409.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "B minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3681890.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "G major",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3686302.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3687442.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3695262.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3696226.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "C# minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "3701975.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "F major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3703893.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "E major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3706570.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3713557.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "D# minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "3725440.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "C minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3740062.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "G# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3753635.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "F major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3757006.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "C minor",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3759800.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "376240.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3767408.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3772753.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3773561.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "C major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3776015.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "Bb minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3789116.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "F# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3789117.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3792959.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3794008.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3813682.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3822226.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3826491.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3829561.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "D# minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "3833050.LOFI",
+      "TrueKey": "C# major",
+      "SettledKey": "C# minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3836490.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3841927.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3858289.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3858324.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3858331.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3873733.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3892740.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "D major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3914630.LOFI",
+      "TrueKey": "F# major",
+      "SettledKey": "F# minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3930672.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3935095.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3938837.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3939148.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3949799.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "F major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3954078.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "E minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3954191.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3958396.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "C major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3958397.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3958398.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "Bb major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3958755.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3958861.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "G major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3963180.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3967462.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "Bb major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3969868.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "Bb minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "3971416.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3979989.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "3980001.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "398124.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "A major",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "3986537.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "A major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "3992511.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "C minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "3995054.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "C minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "3997722.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "C minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4002242.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "400259.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4014747.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4014749.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4018247.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4021075.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4045225.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4048367.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "D major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4049579.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4060751.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4062807.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4066359.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "C minor",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4066435.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4086909.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4088665.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "C major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4091478.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4093657.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "D# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4093908.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4098993.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "Bb major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4104235.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4107957.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4125044.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "G# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4153238.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4162405.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4166222.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4167325.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4173942.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4186982.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4188100.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "F minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4191993.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4200490.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4202763.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4206954.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "4207145.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "F# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "423054.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "A minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4231980.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4234612.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4254573.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4262569.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "F# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4275052.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "D major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4277742.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4284574.LOFI",
+      "TrueKey": "G major",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4293025.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4297635.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "E minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "4302974.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4315749.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4320199.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "G# minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "4325645.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "Bb major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4325646.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4327665.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4328155.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4328388.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "C minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "435443.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4359736.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4360488.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "C# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4361260.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4364668.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "D# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4366506.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "4371042.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "F major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4399289.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "D minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4424988.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "C# minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "4433083.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4440292.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4450726.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "E minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "4452003.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "G minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4452122.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4453556.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4476610.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "Bb minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4483817.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4485436.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4498388.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4505122.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "Bb minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4508323.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4540971.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4566667.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4573655.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4596347.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4609349.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4615188.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4657878.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "C# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4661735.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4666231.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "B major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4666417.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "E major",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4688833.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4693198.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "G# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4702235.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "D major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4723905.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "472626.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4735775.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4755348.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4758620.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4779657.LOFI",
+      "TrueKey": "Bb major",
+      "SettledKey": "Bb major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4786362.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "F minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "4802314.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "G major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4815758.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4817706.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4823611.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "F minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4824580.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4827420.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4834156.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4840289.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4842349.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4846004.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4846007.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "F# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4857650.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4863806.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4868146.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4873286.LOFI",
+      "TrueKey": "F# major",
+      "SettledKey": "F# minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "4877006.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4898445.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "D# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "4898455.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "Bb minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "4900482.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4917941.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4920936.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "F# minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "4926785.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4927548.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4927724.LOFI",
+      "TrueKey": "G# major",
+      "SettledKey": "G# major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4927725.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "G# minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "4928111.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4934196.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4934251.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4935536.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4939812.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4941208.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "G# major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4945105.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4950604.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4950614.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4953926.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4955428.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4955940.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4956417.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "B major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "4957129.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "495905.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4960012.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4965571.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4969568.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "D major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "4970082.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4981539.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4981541.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4983645.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4983728.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4992190.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4995394.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4995597.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "C major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4996031.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4996389.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4997194.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "4997222.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5005412.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5009084.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5013063.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5013910.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5015793.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "5026646.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5030517.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5035524.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5036476.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5039015.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "C# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5039016.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5048249.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5048263.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5049808.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# major",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "5070608.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5073839.LOFI",
+      "TrueKey": "B major",
+      "SettledKey": "F# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "5078640.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "D# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "5079918.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5081990.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "F# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5085261.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "E minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "5103693.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "F minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "511348.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5120298.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5159593.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5171396.LOFI",
+      "TrueKey": "G# major",
+      "SettledKey": "G# major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5263098.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5264038.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "D major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "5276059.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5302340.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5304804.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5308082.LOFI",
+      "TrueKey": "C# minor",
+      "SettledKey": "G# minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "5362946.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5417860.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5431709.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "5450838.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "B minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "571009.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "5740146.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "582991.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "611797.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "A major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "61415.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "631240.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "631883.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "C minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "634032.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "C minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "667508.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "671546.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "677299.LOFI",
+      "TrueKey": "F# major",
+      "SettledKey": "F# major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "678406.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "682724.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "G minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "74982.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "G# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "774871.LOFI",
+      "TrueKey": "B major",
+      "SettledKey": "D# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "774874.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "F# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "774875.LOFI",
+      "TrueKey": "F# minor",
+      "SettledKey": "C major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "781373.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "E major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "781995.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "C major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "796860.LOFI",
+      "TrueKey": "G# minor",
+      "SettledKey": "G minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "814290.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "E major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "814505.LOFI",
+      "TrueKey": "A major",
+      "SettledKey": "A major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "822664.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "835903.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "A minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "839886.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "G minor",
+      "Relation": "fifth below",
+      "Mirex": 0
+    },
+    {
+      "Name": "846900.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "E minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "847422.LOFI",
+      "TrueKey": "A minor",
+      "SettledKey": "A minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "853834.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "E minor",
+      "Relation": "parallel",
+      "Mirex": 0.2
+    },
+    {
+      "Name": "873455.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "G major",
+      "Relation": "relative",
+      "Mirex": 0.3
+    },
+    {
+      "Name": "877345.LOFI",
+      "TrueKey": "D# major",
+      "SettledKey": "D# major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "883724.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "F minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "890568.LOFI",
+      "TrueKey": "E minor",
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "891993.LOFI",
+      "TrueKey": "D major",
+      "SettledKey": "D major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "896478.LOFI",
+      "TrueKey": "B minor",
+      "SettledKey": "B minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "903963.LOFI",
+      "TrueKey": "F major",
+      "SettledKey": "F major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "907837.LOFI",
+      "TrueKey": "G minor",
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "923397.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "Bb minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "945256.LOFI",
+      "TrueKey": "D# minor",
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "973819.LOFI",
+      "TrueKey": "F minor",
+      "SettledKey": "C minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5
+    },
+    {
+      "Name": "975137.LOFI",
+      "TrueKey": "C minor",
+      "SettledKey": "F# major",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "975138.LOFI",
+      "TrueKey": "D minor",
+      "SettledKey": "D# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "981591.LOFI",
+      "TrueKey": "Bb minor",
+      "SettledKey": "G# minor",
+      "Relation": "other",
+      "Mirex": 0
+    },
+    {
+      "Name": "992081.LOFI",
+      "TrueKey": "E major",
+      "SettledKey": "E major",
+      "Relation": "same",
+      "Mirex": 1
+    },
+    {
+      "Name": "997308.LOFI",
+      "TrueKey": "C major",
+      "SettledKey": "G minor",
+      "Relation": "other",
+      "Mirex": 0
+    }
+  ],
+  "Summary": {
+    "TrackCount": 604,
+    "Key": {
+      "TrackCount": 604,
+      "ExactCount": 343,
+      "ExactShare": 0.5678807947019867,
+      "MeanMirex": 0.6408940397350995,
+      "ErrorBreakdown": {
+        "fifth below": 19,
+        "other": 119,
+        "relative": 36,
+        "fifth above": 53,
+        "parallel": 34
+      }
+    }
+  }
+}

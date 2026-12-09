@@ -1,0 +1,1357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The words TrayKey shows, in English: the neutral language (Strings.<tag>.resx hold the others, Strings.qps-ploc.resx
+  is made from this file by tools/l10n/make-pseudo.ps1 and never edited). A name says where the text shows, not what it
+  says; each entry's comment says where and what {0} is. A sentence with a value in it is one entry with a placeholder,
+  never pieces joined in code, because the order of words changes between languages. See src/TrayKey.Tray/CLAUDE.md.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Notation_Musical" xml:space="preserve">
+    <value>Musical names (A minor is Am)</value>
+    <comment>Settings and the welcome: the choice that writes keys as musical names. The example shows A minor's short form; "Am" stays as it is.</comment>
+  </data>
+  <data name="Notation_Camelot" xml:space="preserve">
+    <value>Camelot wheel (A minor is 8A)</value>
+    <comment>Settings and the welcome: the choice that writes keys as Camelot wheel codes. "Camelot" is a name and "8A" a code; both stay as they are.</comment>
+  </data>
+  <data name="Notation_OpenKey" xml:space="preserve">
+    <value>Open Key (A minor is 1m)</value>
+    <comment>Settings and the welcome: the choice that writes keys as Open Key codes. "Open Key" is a name and "1m" a code; both stay as they are.</comment>
+  </data>
+  <data name="Track_Unknown" xml:space="preserve">
+    <value>Unknown track</value>
+    <comment>A track's name in a list, the menu and the clipboard when its player gave neither a title nor an artist.</comment>
+  </data>
+  <data name="Certainty_Settling" xml:space="preserve">
+    <value>Settling…</value>
+    <comment>Under the key on the panel, for the first seconds of a key that may still change. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Certainty_Confident" xml:space="preserve">
+    <value>Confident</value>
+    <comment>Under the key on the panel: the key is right about four times in five (a measured hit rate, not certainty).</comment>
+  </data>
+  <data name="Certainty_FairlySure" xml:space="preserve">
+    <value>Fairly sure</value>
+    <comment>Under the key on the panel: the key is right about two times in three.</comment>
+  </data>
+  <data name="Certainty_CouldAlsoBe" xml:space="preserve">
+    <value>Could also be {0}</value>
+    <comment>Under the key on the panel, when the detector may have the relative key: {0} is that key's name, with its code in brackets in the Camelot and Open Key notations.</comment>
+  </data>
+  <data name="Certainty_Unsure" xml:space="preserve">
+    <value>Unsure</value>
+    <comment>Under the key on the panel: the detector is not sure of the key.</comment>
+  </data>
+  <data name="Panel_MixesWithCodes" xml:space="preserve">
+    <value>Mixes with {0}</value>
+    <comment>The spoken form of the "Mixes with" row on the panel: {0} is the codes of the keys that mix with this one, separated by two spaces. The codes stay as they are.</comment>
+  </data>
+  <data name="Tooltip_Paused" xml:space="preserve">
+    <value>{0} - paused</value>
+    <comment>The tray icon's tooltip while listening is paused. {0} is the app's name, TrayKey.</comment>
+  </data>
+  <data name="Tooltip_Problem" xml:space="preserve">
+    <value>{0} - {1}</value>
+    <comment>The tray icon's tooltip when capture has a problem. {0} is the app's name; {1} is the problem sentence (Problem_*).</comment>
+  </data>
+  <data name="Tooltip_NothingPlaying" xml:space="preserve">
+    <value>{0} - nothing playing</value>
+    <comment>The tray icon's tooltip when nothing is playing. {0} is the app's name.</comment>
+  </data>
+  <data name="Tooltip_CantHear" xml:space="preserve">
+    <value>{0} - can't hear {1}</value>
+    <comment>The tray icon's tooltip when a player says it is playing but nothing is heard. {0} is the app's name; {1} is the player's name, or Player_Generic.</comment>
+  </data>
+  <data name="Tooltip_Listening" xml:space="preserve">
+    <value>{0} - listening…</value>
+    <comment>The tray icon's tooltip while the first reading is being made. {0} is the app's name.</comment>
+  </data>
+  <data name="Tooltip_KeyModelMissing" xml:space="preserve">
+    <value>{0} (key model missing)</value>
+    <comment>Ends the tray icon's tooltip when the key model file is missing. {0} is the rest of the tooltip.</comment>
+  </data>
+  <data name="Tooltip_BasicDetection" xml:space="preserve">
+    <value>{0} (basic key detection)</value>
+    <comment>Ends the tray icon's tooltip when the key comes from the simpler fallback method. {0} is the rest of the tooltip.</comment>
+  </data>
+  <data name="Player_Generic" xml:space="preserve">
+    <value>the player</value>
+    <comment>Stands for a media player whose name is not known, in the middle of a sentence ("can't hear the player").</comment>
+  </data>
+  <data name="Player_GenericCapitalised" xml:space="preserve">
+    <value>The player</value>
+    <comment>Stands for a media player whose name is not known, at the start of a sentence ("The player says it is playing").</comment>
+  </data>
+  <data name="Problem_DeviceStopped" xml:space="preserve">
+    <value>The audio device stopped.</value>
+    <comment>The panel's status line and the tooltip: the audio device that was being listened to stopped (unplugged, or its driver reset). The app keeps trying.</comment>
+  </data>
+  <data name="Problem_NoUsableDevice" xml:space="preserve">
+    <value>No usable output device.</value>
+    <comment>The panel's status line and the tooltip: no sound output could be listened to. The app keeps trying.</comment>
+  </data>
+  <data name="Problem_CouldNotStart" xml:space="preserve">
+    <value>Could not start listening.</value>
+    <comment>The panel's status line and the tooltip: listening could not be started at all.</comment>
+  </data>
+  <data name="Panel_KeepOnTop" xml:space="preserve">
+    <value>Keep on top</value>
+    <comment>The panel's pin button: its name for a screen reader, and its tooltip while the panel is not pinned.</comment>
+  </data>
+  <data name="Panel_StopKeepingOnTop" xml:space="preserve">
+    <value>Stop keeping on top</value>
+    <comment>The panel's pin button tooltip while the panel is pinned.</comment>
+  </data>
+  <data name="Panel_KeepOnTopDescription" xml:space="preserve">
+    <value>Keeps the panel over other windows until it is turned off</value>
+    <comment>The panel's pin button: its description for a screen reader.</comment>
+  </data>
+  <data name="Panel_MixesWith" xml:space="preserve">
+    <value>Mixes with</value>
+    <comment>The panel: the row of key tiles after this heading are the keys that mix well with the current one.</comment>
+  </data>
+  <data name="Panel_Notes" xml:space="preserve">
+    <value>Notes</value>
+    <comment>The panel: the heading above the bars that show which notes are sounding.</comment>
+  </data>
+  <data name="Panel_RecentTracks" xml:space="preserve">
+    <value>Recent tracks</value>
+    <comment>The panel: the heading above the list of recent tracks, and that list's name for a screen reader.</comment>
+  </data>
+  <data name="Panel_RecentTracksDescription" xml:space="preserve">
+    <value>Press Enter on a track to copy its name, key and tempo.</value>
+    <comment>The panel's list of recent tracks: its description for a screen reader.</comment>
+  </data>
+  <data name="Panel_Settings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>The panel's gear button: its name for a screen reader and its tooltip.</comment>
+  </data>
+  <data name="Panel_SettingsDescription" xml:space="preserve">
+    <value>Opens the settings window</value>
+    <comment>The panel's gear button: its description for a screen reader.</comment>
+  </data>
+  <data name="Panel_NoKeyYet" xml:space="preserve">
+    <value>No key yet</value>
+    <comment>The panel's and the welcome's key tile: its name for a screen reader while no key has been found.</comment>
+  </data>
+  <data name="Panel_Listening" xml:space="preserve">
+    <value>Listening…</value>
+    <comment>The panel's title while the app listens and has no key yet. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Panel_NothingHeard" xml:space="preserve">
+    <value>Nothing heard</value>
+    <comment>The panel's title when a media player says it is playing but no sound reaches the app.</comment>
+  </data>
+  <data name="Panel_NothingPlaying" xml:space="preserve">
+    <value>Nothing playing</value>
+    <comment>The panel's title when nothing is playing.</comment>
+  </data>
+  <data name="Panel_KeyCode" xml:space="preserve">
+    <value>Key code {0}</value>
+    <comment>The panel's and the welcome's key tile: its name for a screen reader. {0} is the code on the tile ("8A", "Am"), which stays as it is.</comment>
+  </data>
+  <data name="Panel_LastHeard" xml:space="preserve">
+    <value>Last heard</value>
+    <comment>The panel: under the dimmed key, once the music stopped, saying it is the last key that was heard.</comment>
+  </data>
+  <data name="Panel_NoTempo" xml:space="preserve">
+    <value>- BPM</value>
+    <comment>The panel: the tempo's place while none has been found. BPM (beats per minute) stays as it is.</comment>
+  </data>
+  <data name="Panel_NowPlaying" xml:space="preserve">
+    <value>Now playing: {0}</value>
+    <comment>The panel: {0} is the name of the track the media player says is playing.</comment>
+  </data>
+  <data name="Panel_Paused" xml:space="preserve">
+    <value>Paused</value>
+    <comment>The panel's status line while listening is paused.</comment>
+  </data>
+  <data name="Panel_HeldForPlayback" xml:space="preserve">
+    <value>Listening waits while a song plays in the analysis window</value>
+    <comment>The panel's status line while a song plays in the analysis window: the PC's sound is the song being looked at, so listening is held and comes back by itself.</comment>
+  </data>
+  <data name="Panel_ListeningTo" xml:space="preserve">
+    <value>Listening to {0}</value>
+    <comment>The panel's status line. {0} is the name of the sound output being listened to, as Windows names it.</comment>
+  </data>
+  <data name="Panel_Starting" xml:space="preserve">
+    <value>Starting…</value>
+    <comment>The panel's status line while capture is starting. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Panel_StatusKeyModelMissing" xml:space="preserve">
+    <value>{0}  ·  key model missing</value>
+    <comment>Ends the panel's status line when the key model file is missing. {0} is the rest of the line; the dot is a separator with two spaces each side.</comment>
+  </data>
+  <data name="Panel_StatusBasicDetection" xml:space="preserve">
+    <value>{0}  ·  basic key detection (no model)</value>
+    <comment>Ends the panel's status line when the key comes from the simpler fallback. {0} is the rest of the line.</comment>
+  </data>
+  <data name="Notes_ViewName" xml:space="preserve">
+    <value>Notes heard</value>
+    <comment>The bars that show which notes are sounding: their name for a screen reader.</comment>
+  </data>
+  <data name="Notes_NoneYet" xml:space="preserve">
+    <value>No notes heard yet.</value>
+    <comment>What a screen reader says of the notes bars before any note has been heard.</comment>
+  </data>
+  <data name="Notes_OneStrongest" xml:space="preserve">
+    <value>{0} is strongest</value>
+    <comment>A screen reader, about the notes bars: {0} is one note ("A").</comment>
+  </data>
+  <data name="Notes_ManyStrongest" xml:space="preserve">
+    <value>{0} and {1} are strongest</value>
+    <comment>A screen reader, about the notes bars: {0} is the first notes of the list, joined by commas ("A, E"), and {1} the last ("C").</comment>
+  </data>
+  <data name="Notes_Heard" xml:space="preserve">
+    <value>Notes heard: {0}.</value>
+    <comment>A screen reader, about the notes bars: {0} is what is strongest (Notes_OneStrongest or Notes_ManyStrongest).</comment>
+  </data>
+  <data name="Notice_ModelMissingTitle" xml:space="preserve">
+    <value>Basic key detection</value>
+    <comment>The title of the panel's notice when the key model file is missing.</comment>
+  </data>
+  <data name="Notice_ModelMissingWhat" xml:space="preserve">
+    <value>The key model is missing, so the key comes from a simpler method that is right less often, and the app does not say how sure it is.</value>
+    <comment>The panel's notice when the key model file is missing: what it means.</comment>
+  </data>
+  <data name="Notice_RestoreModel" xml:space="preserve">
+    <value>To restore it, reinstall TrayKey or extract its ZIP again, so that models\skey.onnx is beside the app, and start it again. In a clone of the code, run models\fetch-models.ps1.</value>
+    <comment>The panel's notice when the key model file is missing: how to put it back. File names and paths stay as they are.</comment>
+  </data>
+  <data name="Notice_DefaultOutput" xml:space="preserve">
+    <value>the default output</value>
+    <comment>In the middle of a sentence: Windows' default sound output, when the app cannot name the one it listens to.</comment>
+  </data>
+  <data name="Notice_CantHearTitle" xml:space="preserve">
+    <value>Can't hear {0}</value>
+    <comment>The title of the panel's notice when a player says it is playing but nothing is heard. {0} is the player's name, or Player_Generic.</comment>
+  </data>
+  <data name="Notice_CantHearBody" xml:space="preserve">
+    <value>{0} says it is playing, but no sound is reaching {1}, the output TrayKey listens to.</value>
+    <comment>The panel's notice about a silent player. {0} is the player's name or Player_GenericCapitalised; {1} is the output's name or Notice_DefaultOutput.</comment>
+  </data>
+  <data name="Notice_CantHearAdvice" xml:space="preserve">
+    <value>The player may be using another output, exclusive mode, or protected audio. Set it to play through the default output, or turn its exclusive mode off.</value>
+    <comment>The panel's notice about a silent player: the usual reasons and what to do.</comment>
+  </data>
+  <data name="Welcome_PageOfCount" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+    <comment>The welcome window: the page dots' name for a screen reader. {0} is this page's number and {1} the number of pages.</comment>
+  </data>
+  <data name="Menu_NothingPlaying" xml:space="preserve">
+    <value>Nothing playing</value>
+    <comment>The tray menu's first line (greyed) before anything has been heard. Once there is a reading it shows the same text as the tray icon's tooltip.</comment>
+  </data>
+  <data name="Menu_NowPlaying" xml:space="preserve">
+    <value>Now playing: {0}</value>
+    <comment>The tray menu (greyed): {0} is the name of the track the media player says is playing.</comment>
+  </data>
+  <data name="Menu_ShowPanel" xml:space="preserve">
+    <value>Show panel</value>
+    <comment>The tray menu: opens the panel with the key and tempo.</comment>
+  </data>
+  <data name="Menu_KeepPanelOnTop" xml:space="preserve">
+    <value>Keep panel on top</value>
+    <comment>The tray menu (checked while on): the panel stays over other windows.</comment>
+  </data>
+  <data name="Menu_CopyKeyAndBpm" xml:space="preserve">
+    <value>Copy key and BPM</value>
+    <comment>The tray menu: copies the key and tempo to the clipboard. BPM (beats per minute) stays as it is.</comment>
+  </data>
+  <data name="Menu_RecentTracks" xml:space="preserve">
+    <value>Recent tracks</value>
+    <comment>The tray menu: a submenu of the last tracks heard, each a click from the clipboard.</comment>
+  </data>
+  <data name="Menu_CopyTracksTooltip" xml:space="preserve">
+    <value>Copy</value>
+    <comment>The tooltip of a track in the tray menu's recent tracks: clicking it copies its name, key and tempo.</comment>
+  </data>
+  <data name="Menu_BpmRange" xml:space="preserve">
+    <value>BPM range</value>
+    <comment>The tray menu: a submenu of ranges the shown tempo is folded into. BPM stays as it is.</comment>
+  </data>
+  <data name="Menu_PauseListening" xml:space="preserve">
+    <value>Pause listening</value>
+    <comment>The tray menu: stops listening until it is chosen again.</comment>
+  </data>
+  <data name="Menu_ResumeListening" xml:space="preserve">
+    <value>Resume listening</value>
+    <comment>The tray menu, while listening is paused: starts listening again.</comment>
+  </data>
+  <data name="Menu_StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+    <comment>The tray menu (checked while on): starts the app when the person signs in to Windows.</comment>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Settings…</value>
+    <comment>The tray menu: opens the settings window. The ellipsis is a single character, as in Windows' own menus.</comment>
+  </data>
+  <data name="Menu_AnalyseSongMissing" xml:space="preserve">
+    <value>Analyse a song… (not installed)</value>
+    <comment>The tray menu's item, greyed, when setup left the song analyser out of this copy. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Analysis_NotInstalled" xml:space="preserve">
+    <value>The song analyser is not installed in this copy of TrayKey. Run the setup again and tick "Song analyser" to add it, or extract the ZIP, which has it.</value>
+    <comment>A box shown when a song is dropped or opened with the app and setup left the song analyser out. "Song analyser" is the name of setup's choice (installer\TrayKey.iss, its Spanish line must match this language's).</comment>
+  </data>
+  <data name="Menu_AnalyseSong" xml:space="preserve">
+    <value>Analyse a song…</value>
+    <comment>The tray menu: asks for an audio file and opens the window that analyses it whole. The ellipsis is a single character, as in Windows' own menus.</comment>
+  </data>
+  <data name="Analysis_Title" xml:space="preserve">
+    <value>{0} - TrayKey</value>
+    <comment>The analysis window's title bar. {0} is the file's name, with its extension.</comment>
+  </data>
+  <data name="Analysis_TitleBare" xml:space="preserve">
+    <value>Song analysis - TrayKey</value>
+    <comment>The analysis window's title bar before it has a file (never seen in use, but the window has a name from the start).</comment>
+  </data>
+  <data name="Analysis_Length" xml:space="preserve">
+    <value>Length {0}</value>
+    <comment>The analysis window, under the file's name: how long the song is. {0} is a time such as 4:34.</comment>
+  </data>
+  <data name="Analysis_Working" xml:space="preserve">
+    <value>Analysing · {0}</value>
+    <comment>The analysis window while a song is analysed, under its name: says that the work goes on. {0} is the time so far, such as 0:07. No share is given, because nothing knows how much is done.</comment>
+  </data>
+  <data name="Analysis_ChipReading" xml:space="preserve">
+    <value>Reading</value>
+    <comment>The analysis window: the chip of the first stage, reading the audio file. One word, in a small rounded chip.</comment>
+  </data>
+  <data name="Analysis_ChipKeyAndTempo" xml:space="preserve">
+    <value>Key and BPM</value>
+    <comment>The analysis window: the chip of the stage that finds the song's key and tempo.</comment>
+  </data>
+  <data name="Analysis_ChipBeats" xml:space="preserve">
+    <value>Beats</value>
+    <comment>The analysis window: the chip of the stage that finds where the beats fall.</comment>
+  </data>
+  <data name="Analysis_ChipChords" xml:space="preserve">
+    <value>Chords</value>
+    <comment>The analysis window: the chip of the stage that finds the chord in every part of the song.</comment>
+  </data>
+  <data name="Analysis_ChipNotes" xml:space="preserve">
+    <value>Notes</value>
+    <comment>The analysis window: the chip of the stage that measures the notes and the outline of the song, the longest one.</comment>
+  </data>
+  <data name="Analysis_ChipSpoken" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>The analysis window: what a screen reader says for a stage's chip. {0} is the chip's name (Chords), {1} its state (waiting, working or done).</comment>
+  </data>
+  <data name="Analysis_StageWaiting" xml:space="preserve">
+    <value>waiting</value>
+    <comment>The analysis window: the state of a stage that has not started, said by a screen reader after its name.</comment>
+  </data>
+  <data name="Analysis_StageRunning" xml:space="preserve">
+    <value>working</value>
+    <comment>The analysis window: the state of a stage that is at work, said by a screen reader after its name.</comment>
+  </data>
+  <data name="Analysis_StageDone" xml:space="preserve">
+    <value>done</value>
+    <comment>The analysis window: the state of a stage that has ended, said by a screen reader after its name.</comment>
+  </data>
+  <data name="Analysis_ProgressName" xml:space="preserve">
+    <value>Analysis progress</value>
+    <comment>The analysis window: what a screen reader calls the group under the song's name that shows the stages while a song is analysed, or the message when it could not be.</comment>
+  </data>
+  <data name="Analysis_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>The analysis window: a button that stops the analysis of the song.</comment>
+  </data>
+  <data name="Analysis_OpenAnother" xml:space="preserve">
+    <value>Open another file…</value>
+    <comment>The analysis window: a button that asks for another audio file to analyse. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Analysis_HeaderName" xml:space="preserve">
+    <value>Key, tempo and notes</value>
+    <comment>The analysis window: what a screen reader calls the group at the top that holds the key tile, the key's name, the BPM, how sure, the keys that mix with it and the notes.</comment>
+  </data>
+  <data name="Analysis_FootName" xml:space="preserve">
+    <value>Playback and files</value>
+    <comment>The analysis window: what a screen reader calls the group along the bottom that holds the player's buttons and the button that opens another song.</comment>
+  </data>
+  <data name="Analysis_OpenTip" xml:space="preserve">
+    <value>Open another song (Ctrl+O)</value>
+    <comment>The analysis window: the tooltip of the button that asks for another audio file to analyse. Ctrl+O is the keyboard shortcut, written as Windows writes it.</comment>
+  </data>
+  <data name="Analysis_KeyChange" xml:space="preserve">
+    <value>{0}, then {1} from {2}</value>
+    <comment>The analysis window: where the key of a song changes. {0} is what came before (a key's name, or this same sentence for an earlier change), {1} the new key's name, {2} the time it starts, such as 2:41.</comment>
+  </data>
+  <data name="Analysis_NoKeyFound" xml:space="preserve">
+    <value>No key was found</value>
+    <comment>The analysis window, where the key's name goes: the analysis found no key in the song (the key detector is missing, or the music has none).</comment>
+  </data>
+  <data name="Analysis_ChordsCaption" xml:space="preserve">
+    <value>Chords</value>
+    <comment>The analysis window: the title of the chords module, and the timeline's name for a screen reader.</comment>
+  </data>
+  <data name="Analysis_ModuleSong" xml:space="preserve">
+    <value>Song</value>
+    <comment>The analysis window: the title of the module that shows the song's outline with the key it is in along the bottom.</comment>
+  </data>
+  <data name="Analysis_ModuleTempo" xml:space="preserve">
+    <value>Tempo</value>
+    <comment>The analysis window: the title of the module that shows how the tempo moved through the song, and its name for a screen reader.</comment>
+  </data>
+  <data name="Analysis_DropCue" xml:space="preserve">
+    <value>Drop to analyse</value>
+    <comment>The words in a pill in the middle of the tray panel and of the analysis window while a song is dragged over them: let go to analyse it.</comment>
+  </data>
+  <data name="Analysis_NoTempo" xml:space="preserve">
+    <value>No steady beat was found</value>
+    <comment>The analysis window, in the tempo module: the analysis found no tempo to show through the song (no beat model, or no steady beat).</comment>
+  </data>
+  <data name="Analysis_TempoSteady" xml:space="preserve">
+    <value>{0}, steady through the song</value>
+    <comment>The analysis window, beside the tempo module's title: the tempo does not change. {0} is the tempo, such as 128 BPM.</comment>
+  </data>
+  <data name="Analysis_TempoChanging" xml:space="preserve">
+    <value>Mostly {0}, with changes</value>
+    <comment>The analysis window, beside the tempo module's title: the tempo changes through the song. {0} is the tempo it is at most of the time, such as 128 BPM.</comment>
+  </data>
+  <data name="Analysis_NoBeats" xml:space="preserve">
+    <value>No beat was found, so there are no bars</value>
+    <comment>The analysis window, the tooltip of the Beats per bar box when the song has no beat found, so the ruler has no bars and the box does nothing.</comment>
+  </data>
+  <data name="Analysis_TempoUnsure" xml:space="preserve">
+    <value>A dashed line marks where the beat was hard to follow</value>
+    <comment>The analysis window, under the tempo lane: what a dashed stretch means. Shown only when the song has one.</comment>
+  </data>
+  <data name="Analysis_TempoStepSpoken" xml:space="preserve">
+    <value>{0} from {1} to {2}</value>
+    <comment>A stretch of the tempo lane as a screen reader says it. {0} is the tempo such as 128 BPM, {1} and {2} are the start and end times such as 0:12.</comment>
+  </data>
+  <data name="Analysis_ChordsTitleExperimental" xml:space="preserve">
+    <value>Chords (experimental)</value>
+    <comment>The analysis window: the title of the chords module, which says the feature is experimental; the card's name for a screen reader too.</comment>
+  </data>
+  <data name="Analysis_ChordsExperimental" xml:space="preserve">
+    <value>Experimental: chords are an early feature and may be wrong</value>
+    <comment>The analysis window: a line under the chord timeline that says chords are an early feature and can be wrong.</comment>
+  </data>
+  <data name="Analysis_ChordsHint" xml:space="preserve">
+    <value>Arrow keys move between chords; a click or Enter jumps to one, Shift+Enter plays from it; Ctrl with + or − zooms</value>
+    <comment>The analysis window: a line under the chord timeline that says how to move along it, jump to a chord, play from it and zoom (Ctrl with the plus or minus key).</comment>
+  </data>
+  <data name="Analysis_ChordsUnsure" xml:space="preserve">
+    <value>A dashed block is a chord the app is unsure of</value>
+    <comment>The analysis window: a line under the chord timeline, shown only when the song has a chord the app is unsure of, saying what a block with a dashed frame means.</comment>
+  </data>
+  <data name="Analysis_NoChordsFound" xml:space="preserve">
+    <value>No chords were found</value>
+    <comment>The analysis window, in the chords module: the chord model ran and found no chord in the song.</comment>
+  </data>
+  <data name="Analysis_NoChord" xml:space="preserve">
+    <value>No chord</value>
+    <comment>The analysis window's chord list and its screen-reader text: a stretch where no chord plays (silence, or noise).</comment>
+  </data>
+  <data name="Analysis_ChordRowSpoken" xml:space="preserve">
+    <value>{0}, from {1} to {2}</value>
+    <comment>A row of the chord list as a screen reader says it. {0} is the chord or "No chord", {1} and {2} are the start and end times such as 0:12.</comment>
+  </data>
+  <data name="Analysis_ChordRowSpokenUnsure" xml:space="preserve">
+    <value>{0}, from {1} to {2}, unsure</value>
+    <comment>A row of the chord list as a screen reader says it when the app is unsure of that chord. {0} is the chord, such as A minor, {1} and {2} are the start and end times such as 0:12.</comment>
+  </data>
+  <data name="Analysis_ChordsSummary" xml:space="preserve">
+    <value>Mostly {0}</value>
+    <comment>The analysis window: the sentence beside the Chords title while no chord is sounding. {0} is up to four chord names, such as Am, F, C, G, the ones with the most time in the song.</comment>
+  </data>
+  <data name="Analysis_ChordsList" xml:space="preserve">
+    <value>{0}, {1}</value>
+    <comment>The analysis window: joins two chord names in a list of them. {0} is the names so far, {1} the next chord's name.</comment>
+  </data>
+  <data name="Analysis_ChordsNow" xml:space="preserve">
+    <value>Now {0}</value>
+    <comment>The analysis window: beside the Chords title while the song plays and no chord follows. {0} is the chord sounding, such as Am.</comment>
+  </data>
+  <data name="Analysis_ChordsNowNext" xml:space="preserve">
+    <value>Now {0}, then {1}</value>
+    <comment>The analysis window: beside the Chords title while the song plays. {0} is the chord sounding, {1} the one after it, such as Am and F.</comment>
+  </data>
+  <data name="Analysis_ChordTip" xml:space="preserve">
+    <value>{0} · {1} to {2}</value>
+    <comment>The analysis window: the tooltip of a chord block. {0} is the chord, such as Am, {1} and {2} are where it starts and ends, to a tenth of a second, such as 0:12.3.</comment>
+  </data>
+  <data name="Analysis_ChordTipUnsure" xml:space="preserve">
+    <value>{0} · {1} to {2} · unsure</value>
+    <comment>The analysis window: the tooltip of a chord block the app is unsure of. {0} is the chord, such as Am, {1} and {2} are where it starts and ends, to a tenth of a second, such as 0:12.3.</comment>
+  </data>
+  <data name="Analysis_ChordSpokenSeventh" xml:space="preserve">
+    <value>{0} seventh</value>
+    <comment>A chord as a screen reader says it: a dominant seventh chord. {0} is the root as spoken, such as F sharp.</comment>
+  </data>
+  <data name="Analysis_ChordSpokenMajorSeventh" xml:space="preserve">
+    <value>{0} major seventh</value>
+    <comment>A chord as a screen reader says it: a major seventh chord. {0} is the root as spoken, such as F sharp.</comment>
+  </data>
+  <data name="Analysis_ChordSpokenMinorSeventh" xml:space="preserve">
+    <value>{0} minor seventh</value>
+    <comment>A chord as a screen reader says it: a minor seventh chord. {0} is the root as spoken, such as F sharp.</comment>
+  </data>
+  <data name="Analysis_ChordSpokenSus2" xml:space="preserve">
+    <value>{0} suspended second</value>
+    <comment>A chord as a screen reader says it: a suspended second chord, written sus2. {0} is the root as spoken, such as F sharp.</comment>
+  </data>
+  <data name="Analysis_ChordSpokenSus4" xml:space="preserve">
+    <value>{0} suspended fourth</value>
+    <comment>A chord as a screen reader says it: a suspended fourth chord, written sus4. {0} is the root as spoken, such as F sharp.</comment>
+  </data>
+  <data name="Analysis_ChordSpokenDiminished" xml:space="preserve">
+    <value>{0} diminished</value>
+    <comment>A chord as a screen reader says it: a diminished chord, written dim. {0} is the root as spoken, such as F sharp.</comment>
+  </data>
+  <data name="Analysis_ChordSpokenAugmented" xml:space="preserve">
+    <value>{0} augmented</value>
+    <comment>A chord as a screen reader says it: an augmented chord, written aug. {0} is the root as spoken, such as F sharp.</comment>
+  </data>
+  <data name="Analysis_Play" xml:space="preserve">
+    <value>Play</value>
+    <comment>The analysis window's play button, as a screen reader names it (the button shows a symbol).</comment>
+  </data>
+  <data name="Analysis_Pause" xml:space="preserve">
+    <value>Pause</value>
+    <comment>The analysis window: the play button while the song plays, as a screen reader names it.</comment>
+  </data>
+  <data name="Analysis_Back5" xml:space="preserve">
+    <value>Back 5 seconds</value>
+    <comment>The analysis window: the button that moves the song back five seconds, as a screen reader names it.</comment>
+  </data>
+  <data name="Analysis_Forward5" xml:space="preserve">
+    <value>Forward 5 seconds</value>
+    <comment>The analysis window: the button that moves the song forward five seconds, as a screen reader names it.</comment>
+  </data>
+  <data name="Analysis_PlayTip" xml:space="preserve">
+    <value>Play or pause (Space or K)</value>
+    <comment>The analysis window: the tooltip of the play button, which plays the song or pauses it. Space and K are the keyboard shortcuts, written as the keys are labelled.</comment>
+  </data>
+  <data name="Analysis_Back5Tip" xml:space="preserve">
+    <value>Back 5 seconds (Left arrow or J)</value>
+    <comment>The analysis window: the tooltip of the button that moves the song back five seconds. The left arrow key and J are the keyboard shortcuts.</comment>
+  </data>
+  <data name="Analysis_Forward5Tip" xml:space="preserve">
+    <value>Forward 5 seconds (Right arrow or L)</value>
+    <comment>The analysis window: the tooltip of the button that moves the song forward five seconds. The right arrow key and L are the keyboard shortcuts.</comment>
+  </data>
+  <data name="Analysis_Transport" xml:space="preserve">
+    <value>Playback</value>
+    <comment>The analysis window: the name of the group of buttons that play the song.</comment>
+  </data>
+  <data name="Analysis_Volume" xml:space="preserve">
+    <value>Volume</value>
+    <comment>The analysis window: the name of the volume slider in the foot, as a screen reader says it.</comment>
+  </data>
+  <data name="Analysis_VolumeTip" xml:space="preserve">
+    <value>Volume (Up and Down arrows; M mutes)</value>
+    <comment>The analysis window: the tooltip of the volume slider. Up and Down are the arrow keys and M is the key that mutes.</comment>
+  </data>
+  <data name="Analysis_VolumeValue" xml:space="preserve">
+    <value>{0} %</value>
+    <comment>The analysis window: the volume slider value as a screen reader says it. {0} is the percentage, such as 70.</comment>
+  </data>
+  <data name="Analysis_Mute" xml:space="preserve">
+    <value>Mute (M)</value>
+    <comment>The analysis window: the name and tooltip of the button that silences the song. M is the keyboard shortcut.</comment>
+  </data>
+  <data name="Analysis_Unmute" xml:space="preserve">
+    <value>Unmute (M)</value>
+    <comment>The analysis window: the name and tooltip of the button that brings the sound back after it was silenced. M is the keyboard shortcut.</comment>
+  </data>
+  <data name="Analysis_PlaybackPosition" xml:space="preserve">
+    <value>{0} / {1}</value>
+    <comment>The analysis window: where the song is and how long it is. {0} is the position such as 1:05 and {1} the length such as 4:34.</comment>
+  </data>
+  <data name="Analysis_BeatsPerBar" xml:space="preserve">
+    <value>Beats per bar</value>
+    <comment>The analysis window: the caption of the choice of how many beats make a bar on the chord timeline.</comment>
+  </data>
+  <data name="Analysis_NoChordModel" xml:space="preserve">
+    <value>Chords need the chord model, which this copy does not have. Reinstall TrayKey or extract its ZIP again; in a clone of the code, run models\fetch-models.ps1.</value>
+    <comment>The analysis window, in place of the chords: this copy of the app has no chord model, and how to get it back. models\fetch-models.ps1 is a script's path and stays as written.</comment>
+  </data>
+  <data name="Analysis_ErrorUnreadable" xml:space="preserve">
+    <value>This file cannot be read. It may be protected, or in a format Windows cannot decode.</value>
+    <comment>The analysis window, in place of the results: the file could not be opened or decoded.</comment>
+  </data>
+  <data name="Analysis_ErrorTooLong" xml:space="preserve">
+    <value>This song is longer than {0} minutes, which is the longest that is analysed.</value>
+    <comment>The analysis window, in place of the results: the song is too long. {0} is a number of minutes.</comment>
+  </data>
+  <data name="Analysis_ErrorSilent" xml:space="preserve">
+    <value>This file is silent, so there is nothing to analyse.</value>
+    <comment>The analysis window, in place of the results: the audio has no sound in it.</comment>
+  </data>
+  <data name="Analysis_ErrorStopped" xml:space="preserve">
+    <value>The analysis was stopped.</value>
+    <comment>The analysis window, in place of the results: the person pressed Cancel.</comment>
+  </data>
+  <data name="Analysis_ErrorFailed" xml:space="preserve">
+    <value>The analysis failed. The log has the reason.</value>
+    <comment>The analysis window, in place of the results: something went wrong that is not the file's fault; the details are in the app's log.</comment>
+  </data>
+  <data name="Analysis_FileDialogTitle" xml:space="preserve">
+    <value>Choose a song to analyse</value>
+    <comment>The title of the file dialog the tray menu's Analyse a song opens.</comment>
+  </data>
+  <data name="Analysis_FileFilter" xml:space="preserve">
+    <value>Audio files</value>
+    <comment>The file dialog's filter name, before the list of extensions.</comment>
+  </data>
+  <data name="Menu_OpenLogFolder" xml:space="preserve">
+    <value>Open log folder</value>
+    <comment>The tray menu: opens the folder with the app's small local log, for a bug report.</comment>
+  </data>
+  <data name="Menu_CopyDiagnostics" xml:space="preserve">
+    <value>Copy diagnostics</value>
+    <comment>The tray menu: copies a report of what the app is running on and what it was doing, for a bug report. The report itself is always in English.</comment>
+  </data>
+  <data name="Menu_Quit" xml:space="preserve">
+    <value>Quit</value>
+    <comment>The tray menu: closes the app.</comment>
+  </data>
+  <data name="Menu_BasicKeyDetection" xml:space="preserve">
+    <value>Basic key detection: the key model is missing</value>
+    <comment>The tray menu (greyed), shown only while the key model file is missing.</comment>
+  </data>
+  <data name="BpmRange_Auto" xml:space="preserve">
+    <value>Auto ({0})</value>
+    <comment>A BPM range choice, in the tray menu and in Settings: nothing is folded, the detected tempo is shown. {0} is the numbers the app looks between, "40-240". BPM stays as it is.</comment>
+  </data>
+  <data name="Balloon_AnalysisFailingTitle" xml:space="preserve">
+    <value>Analysis is failing</value>
+    <comment>A notification from the tray icon: the app could not analyse the sound, repeatedly.</comment>
+  </data>
+  <data name="Balloon_AnalysisFailingText" xml:space="preserve">
+    <value>Right-click the icon and choose Copy diagnostics to see what happened.</value>
+    <comment>The same notification: "Copy diagnostics" is the tray menu item of that name (Menu_CopyDiagnostics) and must read the same.</comment>
+  </data>
+  <data name="Balloon_HotkeyUnavailableTitle" xml:space="preserve">
+    <value>A hotkey is not available</value>
+    <comment>A notification from the tray icon: a keyboard shortcut the person chose could not be registered.</comment>
+  </data>
+  <data name="Balloon_HotkeyUnavailableText" xml:space="preserve">
+    <value>{0} Choose another in Settings.</value>
+    <comment>The same notification: {0} is why (a sentence from Hotkey_*), then what to do. "Settings" is the settings window's name.</comment>
+  </data>
+  <data name="Balloon_StartupFailedTitle" xml:space="preserve">
+    <value>Could not change the startup setting</value>
+    <comment>A notification from the tray icon: starting with Windows could not be turned on or off.</comment>
+  </data>
+  <data name="Balloon_StartupFailedText" xml:space="preserve">
+    <value>Windows did not allow it.</value>
+    <comment>The same notification: why.</comment>
+  </data>
+  <data name="Balloon_LogFolderFailedTitle" xml:space="preserve">
+    <value>Could not open the log folder</value>
+    <comment>A notification from the tray icon; its text is the folder's path.</comment>
+  </data>
+  <data name="Settings_DefaultHotkeyTaken" xml:space="preserve">
+    <value>{0} Choose another shortcut.</value>
+    <comment>Settings, in the line under the panel shortcut: Windows did not give the default shortcut. {0} is why (a sentence from Hotkey_*).</comment>
+  </data>
+  <data name="Toast_Copied" xml:space="preserve">
+    <value>Copied</value>
+    <comment>A brief message by the tray (or in the panel's status line) after the person copied a recent track.</comment>
+  </data>
+  <data name="Toast_CopiedText" xml:space="preserve">
+    <value>Copied {0}</value>
+    <comment>A brief message after the key and BPM were copied. {0} is what was copied ("A minor, 128.0 BPM").</comment>
+  </data>
+  <data name="Toast_ClipboardInUse" xml:space="preserve">
+    <value>Could not copy: the clipboard is in use</value>
+    <comment>A brief message: another program holds the clipboard for a moment.</comment>
+  </data>
+  <data name="Toast_NothingToCopy" xml:space="preserve">
+    <value>Nothing to copy yet</value>
+    <comment>A brief message after "Copy key and BPM" when nothing has been heard.</comment>
+  </data>
+  <data name="Hotkey_Win" xml:space="preserve">
+    <value>Win</value>
+    <comment>A shortcut as shown: the Windows key. "Win+Shift+K". The settings file keeps its own English names whatever this says.</comment>
+  </data>
+  <data name="Hotkey_Ctrl" xml:space="preserve">
+    <value>Ctrl</value>
+    <comment>A shortcut as shown: the Control key, as it is printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Alt" xml:space="preserve">
+    <value>Alt</value>
+    <comment>A shortcut as shown: the Alt key, as it is printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Shift" xml:space="preserve">
+    <value>Shift</value>
+    <comment>A shortcut as shown: the Shift key, as it is printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Key_Space" xml:space="preserve">
+    <value>Space</value>
+    <comment>A shortcut as shown: the space bar. Letters, digits and F1-F24 are shown as they are.</comment>
+  </data>
+  <data name="Hotkey_Key_Insert" xml:space="preserve">
+    <value>Insert</value>
+    <comment>A shortcut as shown: the Insert key, as printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Key_Delete" xml:space="preserve">
+    <value>Delete</value>
+    <comment>A shortcut as shown: the Delete key, as printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Key_Home" xml:space="preserve">
+    <value>Home</value>
+    <comment>A shortcut as shown: the Home key, as printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Key_End" xml:space="preserve">
+    <value>End</value>
+    <comment>A shortcut as shown: the End key, as printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Key_PageUp" xml:space="preserve">
+    <value>PageUp</value>
+    <comment>A shortcut as shown: the Page Up key, as printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Key_PageDown" xml:space="preserve">
+    <value>PageDown</value>
+    <comment>A shortcut as shown: the Page Down key, as printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Hotkey_Key_Up" xml:space="preserve">
+    <value>Up</value>
+    <comment>A shortcut as shown: the up arrow key.</comment>
+  </data>
+  <data name="Hotkey_Key_Down" xml:space="preserve">
+    <value>Down</value>
+    <comment>A shortcut as shown: the down arrow key.</comment>
+  </data>
+  <data name="Hotkey_Key_Left" xml:space="preserve">
+    <value>Left</value>
+    <comment>A shortcut as shown: the left arrow key.</comment>
+  </data>
+  <data name="Hotkey_Key_Right" xml:space="preserve">
+    <value>Right</value>
+    <comment>A shortcut as shown: the right arrow key.</comment>
+  </data>
+  <data name="Hotkey_NotSet" xml:space="preserve">
+    <value>Not set</value>
+    <comment>A shortcut box in Settings and a shortcut row in the welcome when there is no shortcut.</comment>
+  </data>
+  <data name="Hotkey_PressKeysNow" xml:space="preserve">
+    <value>Press the keys now…</value>
+    <comment>A shortcut box in Settings while it waits for the person to press their shortcut. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Hotkey_KeyNotPermitted" xml:space="preserve">
+    <value>Use a letter, a digit, a function key, or Space, an arrow, Home, End, PageUp, PageDown, Insert or Delete.</value>
+    <comment>Settings, under a shortcut box: the key pressed cannot be used. The key names are the ones Hotkey_Key_* shows.</comment>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Add Ctrl, Alt or the Windows key: a shortcut with only Shift would take that letter away from every other program.</value>
+    <comment>Settings, under a shortcut box: the shortcut has no Ctrl, Alt or Windows key.</comment>
+  </data>
+  <data name="Hotkey_WouldGetInTheWay" xml:space="preserve">
+    <value>{0} would get in the way of typing: use Ctrl, Alt or the Windows key with it.</value>
+    <comment>Why a shortcut cannot be used. {0} is the shortcut as shown ("Shift+K").</comment>
+  </data>
+  <data name="Hotkey_AlreadyUsed" xml:space="preserve">
+    <value>{0} is already used by another program.</value>
+    <comment>Why a shortcut cannot be used. {0} is the shortcut as shown ("Ctrl+Alt+K").</comment>
+  </data>
+  <data name="Hotkey_WindowsRefused" xml:space="preserve">
+    <value>Windows would not register {0}.</value>
+    <comment>Why a shortcut cannot be used. {0} is the shortcut as shown.</comment>
+  </data>
+  <data name="Settings_HotkeyRest" xml:space="preserve">
+    <value>Click a box, then press the shortcut you want to use.</value>
+    <comment>Settings, under the two shortcut boxes: how to start.</comment>
+  </data>
+  <data name="Settings_HotkeyRecording" xml:space="preserve">
+    <value>Press your shortcut now: Ctrl, Alt or the Windows key with a letter, a digit or a function key, such as Win+Shift+K. Backspace removes it.</value>
+    <comment>Settings, under the shortcut boxes while one waits for keys. The example and the key names are shown as Hotkey_* shows them.</comment>
+  </data>
+  <data name="Settings_HotkeySaved" xml:space="preserve">
+    <value>Saved. {0} now {1} from any app.</value>
+    <comment>Settings, after a shortcut is accepted. {0} is the shortcut as shown; {1} is what it does (Settings_HotkeyDoes*).</comment>
+  </data>
+  <data name="Settings_HotkeyRemoved" xml:space="preserve">
+    <value>Removed. There is no shortcut to {0} now.</value>
+    <comment>Settings, after a shortcut is cleared. {0} is what it did (Settings_HotkeyUndoes*).</comment>
+  </data>
+  <data name="Settings_HotkeyDoesTogglePanel" xml:space="preserve">
+    <value>shows or hides the panel</value>
+    <comment>In the middle of Settings_HotkeySaved: what the panel shortcut does, in the third person.</comment>
+  </data>
+  <data name="Settings_HotkeyDoesCopy" xml:space="preserve">
+    <value>copies the key and BPM</value>
+    <comment>In the middle of Settings_HotkeySaved: what the copy shortcut does, in the third person. BPM stays as it is.</comment>
+  </data>
+  <data name="Settings_HotkeyUndoesTogglePanel" xml:space="preserve">
+    <value>show or hide the panel</value>
+    <comment>In the middle of Settings_HotkeyRemoved: what the panel shortcut did, as an infinitive.</comment>
+  </data>
+  <data name="Settings_HotkeyUndoesCopy" xml:space="preserve">
+    <value>copy the key and BPM</value>
+    <comment>In the middle of Settings_HotkeyRemoved: what the copy shortcut did, as an infinitive. BPM stays as it is.</comment>
+  </data>
+  <data name="Settings_WindowTitle" xml:space="preserve">
+    <value>{0} settings</value>
+    <comment>The settings window's title bar. {0} is the app's name, TrayKey.</comment>
+  </data>
+  <data name="Settings_KeyNotation" xml:space="preserve">
+    <value>Key notation</value>
+    <comment>Settings: the notation box's name for a screen reader.</comment>
+  </data>
+  <data name="Settings_Accidentals" xml:space="preserve">
+    <value>Sharps and flats</value>
+    <comment>Settings: the label of the box that chooses whether the black keys are written with sharps or flats.</comment>
+  </data>
+  <data name="Settings_AccidentalsAutomatic" xml:space="preserve">
+    <value>Automatic (A♭, C♯m)</value>
+    <comment>Settings: the choice that writes each key the usual way. The examples are key names and stay as they are.</comment>
+  </data>
+  <data name="Settings_AccidentalsSharps" xml:space="preserve">
+    <value>Sharps (G♯, C♯m)</value>
+    <comment>Settings: the choice that writes every black key with a sharp. The examples are key names and stay as they are.</comment>
+  </data>
+  <data name="Settings_AccidentalsFlats" xml:space="preserve">
+    <value>Flats (A♭, D♭m)</value>
+    <comment>Settings: the choice that writes every black key with a flat. The examples are key names and stay as they are.</comment>
+  </data>
+  <data name="Settings_AccidentalsNote" xml:space="preserve">
+    <value>How the black keys are written on the panel, the tooltip and the clipboard. What is detected does not change.</value>
+    <comment>Settings: the note under the sharps and flats box.</comment>
+  </data>
+  <data name="Settings_NotationNote" xml:space="preserve">
+    <value>How keys are written on the panel, the tooltip and the clipboard. What is detected does not change.</value>
+    <comment>Settings: the note under the notation box.</comment>
+  </data>
+  <data name="Settings_BpmRange" xml:space="preserve">
+    <value>BPM range</value>
+    <comment>Settings: the label of the box that chooses the range the shown tempo is folded into, and its name for a screen reader. BPM stays as it is.</comment>
+  </data>
+  <data name="Settings_BpmRangeNote" xml:space="preserve">
+    <value>Doubles or halves every tempo until it lands in this range, the way DJ software does. What is detected does not change.</value>
+    <comment>Settings: the note under the BPM range box.</comment>
+  </data>
+  <data name="Settings_Panel" xml:space="preserve">
+    <value>Panel</value>
+    <comment>Settings: the heading of the section about the panel.</comment>
+  </data>
+  <data name="Settings_ShowCertainty" xml:space="preserve">
+    <value>Show how sure the key is</value>
+    <comment>Settings: a check box; when on, the panel says how sure the key is ("Confident", "Fairly sure").</comment>
+  </data>
+  <data name="Settings_ShowNotes" xml:space="preserve">
+    <value>Show the notes heard</value>
+    <comment>Settings: a check box; when on, the panel shows the bars of the notes that are sounding.</comment>
+  </data>
+  <data name="Settings_ShowNotesNote" xml:space="preserve">
+    <value>The notes view asks for a little extra analysis, only while the panel is open.</value>
+    <comment>Settings: the note under the notes check box.</comment>
+  </data>
+  <data name="Settings_Animate" xml:space="preserve">
+    <value>Animate the key and the notes</value>
+    <comment>Settings: a check box; when on, the key and the notes move while the panel is open.</comment>
+  </data>
+  <data name="Settings_AnimateNote" xml:space="preserve">
+    <value>Uses a few percent of one core while the panel is open and music plays. Windows' Animation effects (Accessibility &gt; Visual effects) turns it off too.</value>
+    <comment>Settings: the note under the animation check box. "Animation effects" and "Accessibility &gt; Visual effects" are Windows' own words for its setting: use the ones Windows shows in this language.</comment>
+  </data>
+  <data name="Settings_LightFollows" xml:space="preserve">
+    <value>Light follows the music</value>
+    <comment>Settings: the label of the box that chooses what the key tile's light follows, and its name for a screen reader.</comment>
+  </data>
+  <data name="Settings_LightBeat" xml:space="preserve">
+    <value>The beat</value>
+    <comment>Settings: an entry of the "Light follows the music" box: the light pulses on the beat.</comment>
+  </data>
+  <data name="Settings_LightPeaks" xml:space="preserve">
+    <value>The peaks</value>
+    <comment>Settings: an entry of the "Light follows the music" box: the light jumps at the loud hits.</comment>
+  </data>
+  <data name="Settings_LightOff" xml:space="preserve">
+    <value>Off</value>
+    <comment>Settings: an entry of the "Light follows the music" box: the light only turns.</comment>
+  </data>
+  <data name="Settings_LightDelay" xml:space="preserve">
+    <value>Light delay</value>
+    <comment>Settings: the label of the box that holds the light back by some milliseconds, and its name for a screen reader.</comment>
+  </data>
+  <data name="Settings_LightDelayValue" xml:space="preserve">
+    <value>{0} ms</value>
+    <comment>Settings: an entry of the Light delay box. {0} is a number; ms is milliseconds.</comment>
+  </data>
+  <data name="Settings_LightDelayAutomatic" xml:space="preserve">
+    <value>Automatic</value>
+    <comment>Settings: the first entry of the Light delay box: the app chooses the delay from how the sound is played (Bluetooth or not).</comment>
+  </data>
+  <data name="Settings_LightDelayNote" xml:space="preserve">
+    <value>Automatic waits {0} ms for Bluetooth headphones and speakers and not at all for wired ones; the microphone never waits. The light turns off with the animation.</value>
+    <comment>Settings: the note under the Light delay box. {0} is a number of milliseconds (ms); Bluetooth is the wireless standard.</comment>
+  </data>
+  <data name="Settings_ShowPanelOnStart" xml:space="preserve">
+    <value>Show the panel when the app starts</value>
+    <comment>Settings: a check box.</comment>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+    <comment>Settings: a check box; when on, the app starts when the person signs in to Windows.</comment>
+  </data>
+  <data name="Settings_HotkeyPanelLabel" xml:space="preserve">
+    <value>Show or hide the panel</value>
+    <comment>Settings: the label of the shortcut that shows or hides the panel.</comment>
+  </data>
+  <data name="Settings_HotkeyCopyLabel" xml:space="preserve">
+    <value>Copy key and BPM</value>
+    <comment>Settings: the label of the shortcut that copies the key and tempo. BPM stays as it is.</comment>
+  </data>
+  <data name="Settings_HotkeyPanelBoxName" xml:space="preserve">
+    <value>Hotkey: Show or hide the panel</value>
+    <comment>Settings: the panel shortcut box's name for a screen reader.</comment>
+  </data>
+  <data name="Settings_HotkeyCopyBoxName" xml:space="preserve">
+    <value>Hotkey: Copy key and BPM</value>
+    <comment>Settings: the copy shortcut box's name for a screen reader.</comment>
+  </data>
+  <data name="Settings_Clear" xml:space="preserve">
+    <value>Clear</value>
+    <comment>Settings: the button beside a shortcut box that removes the shortcut.</comment>
+  </data>
+  <data name="Settings_ClearPanelName" xml:space="preserve">
+    <value>Clear the hotkey for show or hide the panel</value>
+    <comment>Settings: the name for a screen reader of the Clear button beside the panel shortcut.</comment>
+  </data>
+  <data name="Settings_ClearCopyName" xml:space="preserve">
+    <value>Clear the hotkey for copy key and bpm</value>
+    <comment>Settings: the name for a screen reader of the Clear button beside the copy shortcut.</comment>
+  </data>
+  <data name="Settings_ShowWelcome" xml:space="preserve">
+    <value>Show the welcome</value>
+    <comment>Settings: a button that opens the first-run welcome window again.</comment>
+  </data>
+  <data name="Settings_ShowWelcomeName" xml:space="preserve">
+    <value>Show the welcome: opens the welcome window again</value>
+    <comment>Settings: the name for a screen reader of that button.</comment>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>{0} {1} · GPL 3 or later, no warranty</value>
+    <comment>Settings, at the foot: the app's name and version, and the licence its code is under. {0} is TrayKey, {1} the version ("1.0.0"). GPL is a licence's name.</comment>
+  </data>
+  <data name="Settings_Licences" xml:space="preserve">
+    <value>Licences and credits</value>
+    <comment>Settings, at the foot: a link, shown after the version, that opens the licences of the parts the app is made of.</comment>
+  </data>
+  <data name="Settings_NoticesLinkName" xml:space="preserve">
+    <value>{0}. {1}: opens the third-party notices</value>
+    <comment>Settings: the foot link's name for a screen reader. {0} is Settings_About's text, {1} is Settings_Licences.</comment>
+  </data>
+  <data name="Settings_NoticesOpenFailed" xml:space="preserve">
+    <value>Could not open the notices. They are in {0}.</value>
+    <comment>Settings, under the shortcuts: the licences file could not be opened. {0} is its path.</comment>
+  </data>
+  <data name="Settings_Close" xml:space="preserve">
+    <value>Close</value>
+    <comment>Settings: the button that closes the window.</comment>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Welcome to {0}</value>
+    <comment>The first-run welcome window's title bar, and its name for a screen reader. {0} is the app's name, TrayKey.</comment>
+  </data>
+  <data name="Welcome_Headline1" xml:space="preserve">
+    <value>TrayKey is listening</value>
+    <comment>The welcome, page 1: the headline. It says the point alone, in a sentence without an exclamation mark.</comment>
+  </data>
+  <data name="Welcome_Headline2" xml:space="preserve">
+    <value>Find it in the tray</value>
+    <comment>The welcome, page 2: the headline. "The tray" is Windows' notification area, by the clock.</comment>
+  </data>
+  <data name="Welcome_Headline3" xml:space="preserve">
+    <value>Open it from anywhere</value>
+    <comment>The welcome, page 3: the headline.</comment>
+  </data>
+  <data name="Welcome_Headline4" xml:space="preserve">
+    <value>Choose how it works</value>
+    <comment>The welcome, page 4: the headline.</comment>
+  </data>
+  <data name="Welcome_Intro" xml:space="preserve">
+    <value>It shows the key and tempo of whatever this PC plays: a first guess within seconds and a settled answer within about twenty seconds.</value>
+    <comment>The welcome, page 1.</comment>
+  </data>
+  <data name="Welcome_Privacy" xml:space="preserve">
+    <value>No account, no cloud: nothing leaves this PC.</value>
+    <comment>The welcome, page 1: a promise about privacy.</comment>
+  </data>
+  <data name="Welcome_NothingPlaying" xml:space="preserve">
+    <value>Play something and the key appears here.</value>
+    <comment>The welcome, page 1, beside the key tile: shown while nothing plays.</comment>
+  </data>
+  <data name="Welcome_Listening" xml:space="preserve">
+    <value>Listening…</value>
+    <comment>The welcome, page 1, beside the key tile: shown while the first reading is being made. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Welcome_ModelMissing" xml:space="preserve">
+    <value>The key model is missing, so keys come from a simpler method that is right less often. The panel says how to restore it.</value>
+    <comment>The welcome, page 1: shown only while the key model file is missing.</comment>
+  </data>
+  <data name="Welcome_TrayBody" xml:space="preserve">
+    <value>Its icon shows the key's code in the wheel's colour. Windows may keep a new icon under the ^ arrow. Drag TrayKey from there onto the taskbar to keep it in sight.</value>
+    <comment>The welcome, page 2. "The ^ arrow" is the "Show hidden icons" arrow in the taskbar's notification area; its symbol stays.</comment>
+  </data>
+  <data name="Welcome_TrayHint" xml:space="preserve">
+    <value>Click the icon for the panel, right-click for the menu.</value>
+    <comment>The welcome, page 2, last line.</comment>
+  </data>
+  <data name="Welcome_OpenTaskbarSettings" xml:space="preserve">
+    <value>Open taskbar settings</value>
+    <comment>The welcome, page 2: a button that opens Windows' own taskbar settings.</comment>
+  </data>
+  <data name="Welcome_TaskbarSettingsRefused" xml:space="preserve">
+    <value>Windows would not open its taskbar settings. Open Settings, then Personalization, then Taskbar.</value>
+    <comment>The welcome, page 2, under the button, when Windows would not open its taskbar settings. "Settings", "Personalization" and "Taskbar" are Windows' own words: use the ones Windows shows in this language.</comment>
+  </data>
+  <data name="Welcome_TryItPanelHotkey" xml:space="preserve">
+    <value>Press {0} to show or hide the panel from any app. Try it now.</value>
+    <comment>The welcome, page 3. {0} is the panel shortcut as shown ("Win+Shift+K").</comment>
+  </data>
+  <data name="Welcome_TriedItPanelHotkey" xml:space="preserve">
+    <value>That's the panel. Press {0} again to hide it.</value>
+    <comment>The welcome, page 3, after the panel was shown. {0} is the panel shortcut as shown.</comment>
+  </data>
+  <data name="Welcome_TryItIcon" xml:space="preserve">
+    <value>Click the TrayKey icon to show the panel. Try it now.</value>
+    <comment>The welcome, page 3, when there is no panel shortcut.</comment>
+  </data>
+  <data name="Welcome_TriedItIcon" xml:space="preserve">
+    <value>That's the panel. Press Esc to hide it.</value>
+    <comment>The welcome, page 3, after the panel was shown and there is no panel shortcut. Esc is the Escape key, as printed on a keyboard of this language.</comment>
+  </data>
+  <data name="Welcome_ChooseAShortcut" xml:space="preserve">
+    <value>To show it from the keyboard, choose a shortcut in Settings.</value>
+    <comment>The welcome, page 3, when there is no panel shortcut. The word that is Welcome_SettingsLink is a link and must appear in this sentence exactly as written there.</comment>
+  </data>
+  <data name="Welcome_SettingsLink" xml:space="preserve">
+    <value>Settings</value>
+    <comment>The welcome: the word, inside the sentences that mention it, that is a link to the settings window. Each sentence that contains it must contain it exactly.</comment>
+  </data>
+  <data name="Welcome_RowPanelHotkeyWhat" xml:space="preserve">
+    <value>Show or hide the panel</value>
+    <comment>The welcome, page 3, table: what the panel shortcut does (the shortcut is in the column before).</comment>
+  </data>
+  <data name="Welcome_RowClickIconHow" xml:space="preserve">
+    <value>Click the icon</value>
+    <comment>The welcome, page 3, table: a way to do it with the mouse.</comment>
+  </data>
+  <data name="Welcome_RowClickIconWhat" xml:space="preserve">
+    <value>Show the panel</value>
+    <comment>The welcome, page 3, table: what clicking the icon does.</comment>
+  </data>
+  <data name="Welcome_RowRightClickHow" xml:space="preserve">
+    <value>Right-click the icon</value>
+    <comment>The welcome, page 3, table: a way to do it with the mouse.</comment>
+  </data>
+  <data name="Welcome_RowRightClickWhat" xml:space="preserve">
+    <value>Open the menu</value>
+    <comment>The welcome, page 3, table: what right-clicking the icon does.</comment>
+  </data>
+  <data name="Welcome_RowRecentHow" xml:space="preserve">
+    <value>Click a recent track</value>
+    <comment>The welcome, page 3, table: a way to do it with the mouse.</comment>
+  </data>
+  <data name="Welcome_RowRecentWhat" xml:space="preserve">
+    <value>Copy its key and BPM</value>
+    <comment>The welcome, page 3, table: what clicking a recent track in the menu does. BPM stays as it is.</comment>
+  </data>
+  <data name="Welcome_RowCopyWhat" xml:space="preserve">
+    <value>Copy the key and BPM</value>
+    <comment>The welcome, page 3, table: what the copy shortcut does (the shortcut is in the column before). BPM stays as it is.</comment>
+  </data>
+  <data name="Welcome_RowCopyNotSetWhat" xml:space="preserve">
+    <value>Copy the key and BPM. Choose one in Settings.</value>
+    <comment>The welcome, page 3, table, when there is no copy shortcut ("Not set" is in the column before). It must contain Welcome_SettingsLink exactly.</comment>
+  </data>
+  <data name="Welcome_WriteKeysAs" xml:space="preserve">
+    <value>Write keys as</value>
+    <comment>The welcome, page 4: introduces the choices of notation below it.</comment>
+  </data>
+  <data name="Welcome_StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+    <comment>The welcome, page 4: a check box; when on, the app starts when the person signs in to Windows.</comment>
+  </data>
+  <data name="Welcome_ChoicesNote" xml:space="preserve">
+    <value>Settings has these and more, and can show this welcome again.</value>
+    <comment>The welcome, page 4, last line.</comment>
+  </data>
+  <data name="Welcome_Back" xml:space="preserve">
+    <value>Back</value>
+    <comment>The welcome: the back arrow's name for a screen reader.</comment>
+  </data>
+  <data name="Welcome_Close" xml:space="preserve">
+    <value>Close</value>
+    <comment>The welcome: the button that closes it.</comment>
+  </data>
+  <data name="Welcome_Next" xml:space="preserve">
+    <value>Next</value>
+    <comment>The welcome: the button that goes to the next page.</comment>
+  </data>
+  <data name="Welcome_TaskbarSketchName" xml:space="preserve">
+    <value>A sketch of the taskbar's corner: the ^ arrow, two other icons, and the TrayKey icon outlined</value>
+    <comment>The welcome, page 2: the picture's description for a screen reader.</comment>
+  </data>
+  <data name="Welcome_PageName" xml:space="preserve">
+    <value>Page {0} of {1}: {2}</value>
+    <comment>The welcome: a page's name for a screen reader. {0} is its number, {1} the number of pages, {2} its headline.</comment>
+  </data>
+  <data name="Dialog_AlreadyRunning" xml:space="preserve">
+    <value>TrayKey is already running - look for it in the notification area.</value>
+    <comment>A message box, shown when the person starts a second copy of the app. "The notification area" is Windows' own name for the part of the taskbar by the clock (the tray).</comment>
+  </data>
+  <data name="Dialog_CrashHeadline" xml:space="preserve">
+    <value>TrayKey hit an error and cannot carry on.</value>
+    <comment>A message box, shown when the app has failed. The next paragraph is Dialog_CrashDetails.</comment>
+  </data>
+  <data name="Dialog_CrashDetails" xml:space="preserve">
+    <value>Details were written to {0}</value>
+    <comment>A message box, second paragraph, after the app has failed. {0} is the path of the app's log file.</comment>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+    <comment>Settings: the heading of the first section, and the name, for a screen reader, of the language box here and of the one in the welcome's header. The box lists each language in its own name ("English", "Español"): those are not translated.</comment>
+  </data>
+  <data name="Settings_LanguageWindowsDefault" xml:space="preserve">
+    <value>Windows default ({0})</value>
+    <comment>Settings: the first entry of the language box; choosing it makes the app follow the display language Windows is set to. {0} is the language that gives, in its own name ("English").</comment>
+  </data>
+  <data name="Settings_LanguageNote" xml:space="preserve">
+    <value>Key codes, the wheel and the note letters stay as they are.</value>
+    <comment>Settings: the note under the language box. The key codes on the tiles ("Am", "8A"), the Camelot wheel and the letters under the note bars do not change with the language; the key names do ("A minor", "La menor").</comment>
+  </data>
+  <data name="Scroll_BarName" xml:space="preserve">
+    <value>Scroll bar</value>
+    <comment>The name a screen reader gives the thin scroll bar at the right of a long window or list.</comment>
+  </data>
+  <data name="Scroll_PageUp" xml:space="preserve">
+    <value>Page up</value>
+    <comment>Scroll bar: the name for a screen reader of the part of the track above the thumb; activating it scrolls up by a page.</comment>
+  </data>
+  <data name="Scroll_PageDown" xml:space="preserve">
+    <value>Page down</value>
+    <comment>Scroll bar: the name for a screen reader of the part of the track below the thumb; activating it scrolls down by a page.</comment>
+  </data>
+  <data name="Scroll_Thumb" xml:space="preserve">
+    <value>Position</value>
+    <comment>Scroll bar: the name for a screen reader of the thumb, the part that is dragged.</comment>
+  </data>
+  <data name="Scroll_Value" xml:space="preserve">
+    <value>{0} %</value>
+    <comment>Scroll bar: how far down the content is shown, as a screen reader says it. {0} is a whole number from 0 to 100.</comment>
+  </data>
+  <data name="Settings_SectionGeneral" xml:space="preserve">
+    <value>General</value>
+    <comment>Settings: the heading of the first card, with the language, the key notation, the BPM range and starting with Windows.</comment>
+  </data>
+  <data name="Settings_SectionShortcuts" xml:space="preserve">
+    <value>Shortcuts</value>
+    <comment>Settings: the heading of the card with the two keyboard shortcuts that work from any program.</comment>
+  </data>
+  <data name="Settings_SectionAbout" xml:space="preserve">
+    <value>About</value>
+    <comment>Settings: the heading of the last card, which has the way back to the welcome.</comment>
+  </data>
+  <data name="Settings_AboutWelcome" xml:space="preserve">
+    <value>Welcome</value>
+    <comment>Settings: the name of the row, in the About card, whose button opens the welcome window again.</comment>
+  </data>
+  <data name="Panel_Microphone" xml:space="preserve">
+    <value>Listen through the microphone</value>
+    <comment>The panel's microphone button (in the footer, beside the gear): its name for a screen reader.</comment>
+  </data>
+  <data name="Panel_MicrophoneDescription" xml:space="preserve">
+    <value>Instead of this PC's sound, listen to music playing nearby</value>
+    <comment>The panel's microphone button: its description for a screen reader and its tooltip.</comment>
+  </data>
+  <data name="Menu_Microphone" xml:space="preserve">
+    <value>Listen through the microphone</value>
+    <comment>The tray menu (checked while on): listen to the microphone instead of the sound this PC plays.</comment>
+  </data>
+  <data name="Menu_OutputDevice" xml:space="preserve">
+    <value>Output device</value>
+    <comment>The tray menu: a submenu to choose which sound output (speakers, headphones) the app listens to, when it listens to this PC's sound.</comment>
+  </data>
+  <data name="Menu_InputDevice" xml:space="preserve">
+    <value>Input device</value>
+    <comment>The tray menu: a submenu to choose which microphone the app listens through, when it listens through the microphone.</comment>
+  </data>
+  <data name="Menu_WindowsDefaultDevice" xml:space="preserve">
+    <value>Windows default</value>
+    <comment>The first line of the tray menu's output and input device submenus (checked when chosen): the app uses whichever device Windows has as its default, and follows it when it changes.</comment>
+  </data>
+  <data name="Menu_DeviceNotConnected" xml:space="preserve">
+    <value>{0} (not connected)</value>
+    <comment>A line of the tray menu's device submenus, checked: the device the person chose is not plugged in now, so Windows' default stands in for it until it is back. {0} is the device's name, as Windows shows it.</comment>
+  </data>
+  <data name="Tooltip_Microphone" xml:space="preserve">
+    <value>{0} (microphone)</value>
+    <comment>Ends the tray icon's tooltip while the app listens through the microphone. {0} is the rest of the tooltip.</comment>
+  </data>
+  <data name="Problem_MicrophoneBlocked" xml:space="preserve">
+    <value>Windows is not letting the app use the microphone.</value>
+    <comment>The panel's status line and the tooltip: the microphone's privacy setting (or a policy) refuses the app.</comment>
+  </data>
+  <data name="Problem_NoMicrophone" xml:space="preserve">
+    <value>No microphone found.</value>
+    <comment>The panel's status line and the tooltip: no microphone is plugged in or enabled. The app keeps looking.</comment>
+  </data>
+  <data name="Problem_MicrophoneUnavailable" xml:space="preserve">
+    <value>The microphone could not be opened.</value>
+    <comment>The panel's status line and the tooltip: another program has the microphone to itself, or its driver failed. The app keeps trying.</comment>
+  </data>
+  <data name="Problem_MicrophoneSilent" xml:space="preserve">
+    <value>The microphone is silent.</value>
+    <comment>The panel's status line and the tooltip: the microphone is open but sends nothing at all.</comment>
+  </data>
+  <data name="Notice_MicrophoneBlockedTitle" xml:space="preserve">
+    <value>Windows is blocking the microphone</value>
+    <comment>The panel's notice when the microphone's privacy setting refuses the app: its title.</comment>
+  </data>
+  <data name="Notice_MicrophoneBlockedBody" xml:space="preserve">
+    <value>Microphone access is off for desktop apps. Turn on "Let desktop apps access your microphone", then open this panel again and the app will try once more.</value>
+    <comment>That notice's text. "Let desktop apps access your microphone" is the setting's name in Windows 11 (Privacy &amp; security, Microphone): use the name Windows gives it in this language.</comment>
+  </data>
+  <data name="Notice_OpenMicrophoneSettings" xml:space="preserve">
+    <value>Open microphone settings</value>
+    <comment>A link in that notice: opens Windows' microphone privacy settings.</comment>
+  </data>
+  <data name="Notice_NoMicrophoneTitle" xml:space="preserve">
+    <value>No microphone found</value>
+    <comment>The panel's notice when there is no microphone: its title.</comment>
+  </data>
+  <data name="Notice_NoMicrophoneBody" xml:space="preserve">
+    <value>Plug one in, or turn one on in Windows' sound settings. The app keeps looking.</value>
+    <comment>That notice's text.</comment>
+  </data>
+  <data name="Notice_OpenSoundSettings" xml:space="preserve">
+    <value>Open sound settings</value>
+    <comment>A link in the notices about the microphone: opens Windows' sound settings.</comment>
+  </data>
+  <data name="Notice_MicrophoneSilentTitle" xml:space="preserve">
+    <value>The microphone is silent</value>
+    <comment>The panel's notice when the microphone sends nothing at all: its title.</comment>
+  </data>
+  <data name="Notice_MicrophoneSilentBody" xml:space="preserve">
+    <value>It is delivering nothing at all: it may be muted, or its privacy switch may be off. Check it in Windows' sound settings.</value>
+    <comment>That notice's text.</comment>
+  </data>
+  <data name="Settings_RestoreRow" xml:space="preserve">
+    <value>Defaults</value>
+    <comment>Settings: the name of the row, in the About card, whose button puts every setting back to how the app came.</comment>
+  </data>
+  <data name="Settings_RestoreNote" xml:space="preserve">
+    <value>Puts every setting above back to how the app came. The panel's place, the volume and the devices you chose stay.</value>
+    <comment>Settings: the caption under that row.</comment>
+  </data>
+  <data name="Settings_RestoreButton" xml:space="preserve">
+    <value>Restore defaults</value>
+    <comment>Settings: the button that restores the defaults; it asks first.</comment>
+  </data>
+  <data name="Settings_RestoreButtonName" xml:space="preserve">
+    <value>Restore defaults: puts every setting back to how the app came</value>
+    <comment>Settings: the name for a screen reader of that button.</comment>
+  </data>
+  <data name="Settings_RestoreConfirmTitle" xml:space="preserve">
+    <value>Restore the default settings?</value>
+    <comment>Settings: the title and heading of the question asked before the defaults come back.</comment>
+  </data>
+  <data name="Settings_RestoreConfirmText" xml:space="preserve">
+    <value>Every setting in this window goes back to how the app came, including the language, the shortcuts and starting with Windows.</value>
+    <comment>Settings: the body of that question.</comment>
+  </data>
+  <data name="Settings_RestoreConfirmButton" xml:space="preserve">
+    <value>Restore defaults</value>
+    <comment>Settings: the button of that question that restores them (the other is Cancel).</comment>
+  </data>
+  <data name="Menu_CheckForUpdates" xml:space="preserve">
+    <value>Check for updates…</value>
+    <comment>The tray menu, present only when the optional update component is installed: looks on GitHub for a newer version and says what it found. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Menu_OpenReleasePage" xml:space="preserve">
+    <value>Open release page for {0}</value>
+    <comment>The tray menu, shown only while a newer version is known: opens that version's page on GitHub in the browser. {0} is the version number, such as 1.5.0.</comment>
+  </data>
+  <data name="Toast_UpToDate" xml:space="preserve">
+    <value>You're up to date: version {0}</value>
+    <comment>A brief message after the person checked for updates and this is the newest version. {0} is the version number, such as 1.0.0.</comment>
+  </data>
+  <data name="Toast_UpdateAvailable" xml:space="preserve">
+    <value>Version {0} is available. Right-click the tray icon to open its release page.</value>
+    <comment>A brief message when a newer version has been found, after a check the person asked for or by the daily automatic one. {0} is the version number, such as 1.5.0. It points to the tray menu's item that opens the release page.</comment>
+  </data>
+  <data name="Toast_UpdateCheckFailed" xml:space="preserve">
+    <value>Could not check for updates. Try again later.</value>
+    <comment>A brief message after the person checked for updates and there was no answer (no connection, or GitHub did not reply).</comment>
+  </data>
+  <data name="Settings_CheckForUpdates" xml:space="preserve">
+    <value>Check for updates automatically</value>
+    <comment>Settings: a check box, shown only when the optional update component is installed; when on, the app looks for a newer version about a minute after it starts and then at most once a day.</comment>
+  </data>
+  <data name="Settings_CheckForUpdatesNote" xml:space="preserve">
+    <value>Asks GitHub for the latest release about once a day and tells you if there is a newer one. It sends only this app's name and version, and never downloads or installs anything.</value>
+    <comment>Settings: the line under the automatic update check box. It says what leaves the PC (only the app's name and version, to GitHub) and that nothing is downloaded.</comment>
+  </data>
+  <data name="Settings_UninstallRow" xml:space="preserve">
+    <value>Uninstall</value>
+    <comment>Settings: the name of the row, in the About card, whose button uninstalls the app. Only an installed copy has it.</comment>
+  </data>
+  <data name="Settings_UninstallNote" xml:space="preserve">
+    <value>Removes the app from this PC. You are asked whether to keep your settings.</value>
+    <comment>Settings: the caption under that row.</comment>
+  </data>
+  <data name="Settings_UninstallButton" xml:space="preserve">
+    <value>Uninstall…</value>
+    <comment>Settings: the button that uninstalls the app; it asks first.</comment>
+  </data>
+  <data name="Settings_UninstallButtonName" xml:space="preserve">
+    <value>Uninstall: removes the app from this PC</value>
+    <comment>Settings: the name for a screen reader of that button.</comment>
+  </data>
+  <data name="Settings_UninstallConfirmTitle" xml:space="preserve">
+    <value>Uninstall the app?</value>
+    <comment>Settings: the title and heading of the question asked before uninstalling.</comment>
+  </data>
+  <data name="Settings_UninstallConfirmText" xml:space="preserve">
+    <value>{0} closes and its uninstaller opens, where you can choose to keep your settings.</value>
+    <comment>Settings: the body of that question. {0} is the app's name.</comment>
+  </data>
+  <data name="Settings_UninstallConfirmButton" xml:space="preserve">
+    <value>Uninstall</value>
+    <comment>Settings: the button of that question that starts the uninstaller (the other is Cancel).</comment>
+  </data>
+  <data name="Settings_UninstallFailed" xml:space="preserve">
+    <value>Could not start the uninstaller, which is {0}. You can also uninstall from Windows Settings, under Apps.</value>
+    <comment>Settings, under the shortcuts: the uninstall program could not be started. {0} is its path.</comment>
+  </data>
+  <data name="Settings_SectionSound" xml:space="preserve">
+    <value>Sound</value>
+    <comment>Settings: the heading of the card with the output and input device boxes.</comment>
+  </data>
+  <data name="Settings_OutputDevice" xml:space="preserve">
+    <value>Output device</value>
+    <comment>Settings: the name of the box that chooses which sound output (speakers, headphones) the app listens to when it listens to this PC's sound, and of the box for a screen reader.</comment>
+  </data>
+  <data name="Settings_OutputDeviceNote" xml:space="preserve">
+    <value>Where the app listens when it listens to this PC's sound.</value>
+    <comment>Settings: the caption under the output device box.</comment>
+  </data>
+  <data name="Settings_InputDevice" xml:space="preserve">
+    <value>Input device</value>
+    <comment>Settings: the name of the box that chooses which microphone the app listens through, and of the box for a screen reader.</comment>
+  </data>
+  <data name="Settings_InputDeviceNote" xml:space="preserve">
+    <value>The microphone the app listens through when the microphone is on.</value>
+    <comment>Settings: the caption under the input device box.</comment>
+  </data>
+</root>

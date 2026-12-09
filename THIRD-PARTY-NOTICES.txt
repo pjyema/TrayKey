@@ -1,0 +1,380 @@
+TrayKey - third-party notices
+=================================
+
+TrayKey, Copyright (C) 2026 TrayKey contributors, is free software under the GNU General
+Public License, version 3 or (at your option) any later version, with the additional
+permissions in LICENSE-EXCEPTION.txt (LICENSE.txt is the licence; both are beside this
+file). It comes with NO WARRANTY, to the extent the law allows.
+It is built on the work below. Each component keeps its own licence; the texts follow.
+
+  Component                                    Licence                       Where it is
+  -------------------------------------------  ----------------------------  ------------------------------
+  NAudio (NAudio.Core, NAudio.Wasapi) 3.3.0    MIT                           NAudio.*.dll
+  ONNX Runtime 1.30.0                          MIT, and its own notices      onnxruntime*.dll,
+    (Microsoft.ML.OnnxRuntime, .Managed)         (appended at the end)         Microsoft.ML.OnnxRuntime.dll
+  NVorbis 0.10.5 (Ogg Vorbis decoder)          MIT                           NVorbis.dll
+  Concentus 2.2.3, Concentus.OggFile 1.0.7     BSD 3-clause (Opus), MIT      Concentus*.dll
+    (Opus decoder, Ogg reader)
+  System.Numerics.Tensors 9.0.0                MIT                           System.Numerics.Tensors.dll
+  .NET 10 runtime and Windows Desktop runtime  MIT, and its own notices      the other .dll files
+                                                 (appended at the end)
+  C#/WinRT runtime (WinRT.Runtime)             MIT                           WinRT.Runtime.dll
+  Windows SDK projection for .NET              Microsoft Software License    Microsoft.Windows.SDK.NET.dll
+    (Microsoft.Windows.SDK.NET.Ref)              Terms for the Windows SDK
+  S-KEY key model (Deezer Research)            MIT                           models\skey.onnx
+    with ConvNeXt and nnAudio parts            MIT                           models\*LICENSE
+  madmom's key network (CP JKU), converted     CC BY-NC-SA 4.0               models\madmom-key.onnx
+    to ONNX (when this copy carries it)          (non-commercial)              models\madmom-LICENSE
+  madmom's chord network (CP JKU), converted   CC BY-NC-SA 4.0               models\madmom-chords.onnx
+    to ONNX (when this copy carries it)          (non-commercial)              models\madmom-chords-frontend.onnx,
+                                                                               models\madmom-chords-crf.json
+  madmom's beat networks (CP JKU), converted   CC BY-NC-SA 4.0               models\madmom-beats.json
+    to JSON (when this copy carries it)          (non-commercial)              models\madmom-LICENSE
+  Beat tracking code written after madmom's    BSD, 2 clauses               TrayKey.TempoDetection.dll
+  mir_eval's scoring, in the source only       MIT                           (TrayKey.Evaluation: not in the app)
+
+The models' own licence files are in the models folder, beside the models, with a note on
+where they come from (models\PROVENANCE.txt). madmom's weights are licensed for non-commercial
+use only, so those files may not be used commercially. The app runs without them; nothing else
+in this copy has that limit.
+
+Research this app relies on:
+
+  Kong, Q., Meseguer-Brocal, G., Lostanlen, V., Lagrange, M., Peeters, G. "S-KEY: Self-supervised
+  Learning of Major and Minor Keys from Audio." ICASSP 2025. arXiv:2501.12907.
+  https://github.com/deezer/skey
+
+  Korzeniowski, F., Widmer, G. "Genre-Agnostic Key Classification with Convolutional Neural
+  Networks." ISMIR 2018. https://github.com/CPJKU/madmom
+
+  Korzeniowski, F., Widmer, G. "A Fully Convolutional Deep Auditory Model for Musical Chord
+  Recognition." MLSP 2016. https://github.com/CPJKU/madmom
+
+  Ellis, D. P. W. "Beat Tracking by Dynamic Programming." Journal of New Music Research 36(1),
+  51-60, 2007. (The tempo detector is our own implementation of the approach.)
+
+  Böck, S., Krebs, F., Widmer, G. "A Multi-Model Approach to Beat Tracking Considering
+  Heterogeneous Music Styles." ISMIR 2014. Krebs, F., Böck, S., Widmer, G. "An Efficient
+  State-Space Model for Joint Tempo and Meter Tracking." ISMIR 2015. Böck, S., Korzeniowski, F.,
+  Schlüter, J., Krebs, F., Widmer, G. "madmom: a new Python Audio and Music Signal Processing
+  Library." ACM Multimedia 2016. https://github.com/CPJKU/madmom (the beat light's networks
+  and tracker).
+
+  Raffel, C., McFee, B., Humphrey, E. J., Salamon, J., Nieto, O., Liang, D., Ellis, D. P. W.
+  "mir_eval: A Transparent Implementation of Common MIR Metrics." ISMIR 2014.
+  https://github.com/mir-evaluation/mir_eval (how the evaluation scores keys and beats).
+
+
+-------------------------------------------------------------------------------
+NAudio
+https://github.com/naudio/NAudio
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright 2020 Mark Heath
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+NAudio includes a port of Cockos' WDL resampler, which it distributes under
+the MIT licence above.
+
+
+-------------------------------------------------------------------------------
+NVorbis
+https://github.com/NVorbis/NVorbis
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2020 Andrew Ward
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+-------------------------------------------------------------------------------
+Concentus (a C# port of the Opus codec) and Concentus.OggFile
+https://github.com/lostromb/concentus
+https://github.com/lostromb/concentus.oggfile
+Concentus.OggFile is MIT licensed (Logan Stromberg); the codec is under the licence below.
+-------------------------------------------------------------------------------
+
+Copyright (c) by various holding parties, including (but not limited to): 
+Skype Limited, Xiph.Org Foundation, CSIRO, Microsoft Corporation,
+Jean-Marc Valin, Gregory Maxwell, Mark Borgerding, Timothy B. Terriberry,
+Logan Stromberg. All rights are reserved by their respective holders.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of Internet Society, IETF or IETF Trust, nor the
+   names of specific contributors, may be used to endorse or promote
+   products derived from this software without specific prior written
+   permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+This repository and its redistributable packages contain independently compiled
+versions of the Opus C reference library, which is maintained by Xiph.org and the
+Opus open-source contributors. The source code for these libraries is freely available
+at https://gitlab.xiph.org/xiph/opus/-/tags/v1.5.2, and all binaries are being
+redistributed to you under the same terms of the general Opus license dictated above.
+
+
+-------------------------------------------------------------------------------
+ONNX Runtime (Microsoft.ML.OnnxRuntime, Microsoft.ML.OnnxRuntime.Managed)
+C#/WinRT runtime (WinRT.Runtime)
+https://github.com/microsoft/onnxruntime
+https://github.com/microsoft/CsWinRT
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+-------------------------------------------------------------------------------
+.NET 10 runtime, Windows Desktop runtime, System.Numerics.Tensors
+https://github.com/dotnet/runtime
+https://github.com/dotnet/windowsdesktop
+-------------------------------------------------------------------------------
+
+The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+-------------------------------------------------------------------------------
+Windows SDK projection for .NET (Microsoft.Windows.SDK.NET.dll)
+-------------------------------------------------------------------------------
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+The C# projection of the Windows SDK, which the .NET SDK adds to every app that
+targets a Windows version and which this app uses to read the media controls
+(what is playing). It is distributed under the Microsoft Software License Terms
+for the Windows SDK: https://aka.ms/WinSDKLicenseURL
+Its source is not part of TrayKey's Corresponding Source: permission 1 of LICENSE-EXCEPTION.txt
+covers combining with it. It comes from the NuGet package Microsoft.Windows.SDK.NET.Ref
+(https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref).
+
+
+-------------------------------------------------------------------------------
+S-KEY key model (models\skey.onnx)
+-------------------------------------------------------------------------------
+
+https://github.com/deezer/skey
+
+MIT License, Copyright (c) 2019-present, Deezer SA. The architecture derives
+from ConvNeXt (MIT, Copyright (c) Meta Platforms, Inc. and affiliates) and the
+front end baked into the graph from nnAudio (MIT). The full licence texts are
+in the models folder: LICENSE, ConvNeXt-LICENSE and nnAudio-LICENSE.
+
+
+-------------------------------------------------------------------------------
+madmom's key network (models\madmom-key.onnx), when this copy carries it
+-------------------------------------------------------------------------------
+
+The 2018 key model of madmom_models (https://github.com/CPJKU/madmom_models,
+commit 7e3dc1b0cad499792767074d03c38b194b9b0a79, key/2018/key_cnn.pkl), by the
+Institute of Computational Perception, Johannes Kepler University Linz
+(Korzeniowski and Widmer, ISMIR 2018). Licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 (models\madmom-LICENSE,
+http://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+
+Changes: TrayKey converted the network to ONNX, with madmom's own front end
+inside the graph at 22,050 Hz; the conversion is under the same licence. For
+commercial use, madmom's authors ask that Gerhard Widmer (CP JKU) be contacted.
+
+
+-------------------------------------------------------------------------------
+madmom's chord network (models\madmom-chords.onnx), when this copy carries it
+-------------------------------------------------------------------------------
+
+The 2016 chord model of madmom_models (https://github.com/CPJKU/madmom_models,
+commit 7e3dc1b0cad499792767074d03c38b194b9b0a79, chords/2016/chords_cnnfeat.pkl
+and chords_cnncrf.pkl), by the Institute of Computational Perception, Johannes
+Kepler University Linz (Korzeniowski and Widmer, MLSP 2016). Licensed under
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (models\madmom-LICENSE,
+http://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+
+Changes: TrayKey converted the network to ONNX (madmom's front end at 22,050
+Hz in one graph, the network with the CRF's observation weights in another) and
+wrote the CRF's transitions to a JSON file (models\madmom-chords-crf.json); the
+conversion is under the same licence. For commercial use, madmom's authors ask that
+Gerhard Widmer (CP JKU) be contacted.
+
+
+-------------------------------------------------------------------------------
+madmom's beat networks (models\madmom-beats.json), when this copy carries it
+-------------------------------------------------------------------------------
+
+The eight online beat networks of madmom_models (https://github.com/CPJKU/madmom_models,
+commit 7e3dc1b0cad499792767074d03c38b194b9b0a79, beats/2016/beats_lstm_1.pkl to
+beats_lstm_8.pkl), by the Institute of Computational Perception, Johannes Kepler
+University Linz (Böck, Krebs and Widmer). Licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 (models\madmom-LICENSE,
+http://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+
+Changes: TrayKey converted the networks to JSON, the eight in one file, with the
+filterbank of madmom's front end cut at 22,050 Hz; the conversion is under the same
+licence. For commercial use, madmom's authors ask that Gerhard Widmer (CP JKU) be
+contacted.
+
+
+-------------------------------------------------------------------------------
+Code written after madmom's (TrayKey.TempoDetection)
+https://github.com/CPJKU/madmom
+-------------------------------------------------------------------------------
+
+BeatFrontEnd, LstmNetwork, BeatDbn and MadmomBeatFollower run madmom's online beat
+features, its LSTM layers and its online DBN beat tracker in C#, and are held to
+madmom's own output on test signals. They follow madmom's algorithms closely enough
+to be treated as derived from its source code, which madmom publishes under the
+licence below. Its copyright notice and conditions are kept here. (madmom's models
+and data files have the licence given above, not this one.)
+
+Copyright (c) 2012-2014 Department of Computational Perception,
+Johannes Kepler University, Linz, Austria and Austrian Research Institute for
+Artificial Intelligence (OFAI), Vienna, Austria.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+-------------------------------------------------------------------------------
+mir_eval (the scoring in TrayKey.Evaluation and KeyComparison)
+https://github.com/mir-evaluation/mir_eval
+-------------------------------------------------------------------------------
+
+The beat scores (F-measure, the continuity scores CMLc, CMLt, AMLc and AMLt, the trim of
+the first five seconds) and the weighted key score are mir_eval's definitions written
+again in C# and held to mir_eval's own output on fixtures. TrayKey.Evaluation is
+used by the command line and the tests, not by the app. mir_eval's licence:
+
+The MIT License (MIT)
+
+Copyright (c) 2014 Colin Raffel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
