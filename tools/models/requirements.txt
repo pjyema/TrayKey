@@ -22,7 +22,7 @@ scipy==1.18.1
 setuptools==84.1.0
 soundfile==0.13.1
 sympy==1.14.0
-torch==2.7.1
-torchaudio==2.7.1
+torch==2.13.0
+torchaudio==2.11.1
 tqdm==4.70.1
 typing-extensions==4.16.0

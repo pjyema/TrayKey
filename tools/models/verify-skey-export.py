@@ -19,13 +19,28 @@ from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
+import soundfile
 import torch
+import torchaudio
 
 LENGTHS_SECONDS = (3, 8, 15, 30, 61, None)  # None: the whole track
 
 
 def session(path: Path) -> ort.InferenceSession:
     return ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+
+
+def load_audio(path: str, sample_rate: int) -> torch.Tensor:
+    """Deezer's load_audio step for step (soundfile, torchaudio's resampler, the channels' mean, the peak to 1), without
+    torchaudio.load, which since torchaudio 2.9 needs torchcodec and FFmpeg's shared libraries."""
+    data, rate = soundfile.read(path, dtype="float32", always_2d=True)
+    wave = torch.from_numpy(data.T.copy())
+    if rate != sample_rate:
+        wave = torchaudio.transforms.Resample(orig_freq=rate, new_freq=sample_rate)(wave)
+    if wave.shape[0] > 1:
+        wave = torch.mean(wave, dim=0, keepdim=True)
+    peak = torch.max(torch.abs(wave))
+    return wave / peak if peak > 0 else wave
 
 
 def main() -> int:
@@ -38,7 +53,7 @@ def main() -> int:
     args = parser.parse_args()
 
     sys.path.insert(0, str(args.source))
-    from skey.key_detection import load_checkpoint, load_model_components, load_audio  # noqa: E402
+    from skey.key_detection import load_checkpoint, load_model_components  # noqa: E402
 
     ckpt = load_checkpoint(None)
     sample_rate = ckpt["audio"]["sr"]
@@ -51,7 +66,7 @@ def main() -> int:
     disagreements = 0
     print(f"{'track':28s} {'seconds':>8s} {'vs torch':>10s} {'vs community':>13s} {'offset 5 vs torch':>18s}  same key")
     for track in args.tracks:
-        full = load_audio(str(track), sample_rate)  # [1, samples]: Deezer's own loader, resampler and normaliser
+        full = load_audio(str(track), sample_rate)  # [1, samples]: Deezer's loading, resampling and normalising
         for seconds in LENGTHS_SECONDS:
             wave = full if seconds is None else full[:, : seconds * sample_rate]
             if wave.shape[1] < 3 * sample_rate:

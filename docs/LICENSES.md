@@ -318,7 +318,7 @@ Licences read from each package's installed metadata (2026-09-24):
 
 | Package | Version | Licence |
 |---|---|---|
-| PyTorch (`torch`), `torchaudio` | 2.7.1 | BSD-3-Clause |
+| PyTorch (`torch`), `torchaudio` | 2.13.0, 2.11.1 | BSD-3-Clause |
 | NumPy, SciPy | 2.2.6, 1.18.1 | BSD |
 | `soundfile` | 0.13.1 | BSD-3-Clause (its wheel bundles libsndfile, LGPL-2.1, used dynamically) |
 | `einops`, `nnAudio` | 0.8.1, 0.3.3 | MIT (nnAudio's VQT is the front end inside S-KEY; its licence file is in `models/`) |
