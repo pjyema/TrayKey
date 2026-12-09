@@ -177,26 +177,33 @@ public class WelcomeWindowTests
     public void TheWindow_IsAtMost560LogicalPixelsTallTitleBarIncluded_AndFitsTheWorkingArea_WhateverTheWordsAre()
     {
         // At the DPI this machine runs at: 96 on the CI runner, 192 on a 200 % display. The same arithmetic holds at both, in logical units.
-        foreach (WelcomeFacts facts in new[]
-        {
+        // Every case is measured before anything is asserted, so a failure says how tall each one is, not only the first.
+        WelcomeFacts[] cases =
+        [
             Everything,
             new WelcomeFacts(KeyModelPresent: false, PanelHotkey: null, CopyHotkey: null),
             new WelcomeFacts(KeyModelPresent: false, PanelHotkey: PanelKey, CopyHotkey: new Hotkey(HotkeyModifiers.Control | HotkeyModifiers.Alt,
                 Keys.C)),
-        })
+        ];
+        var tooTall = new List<string>();
+        foreach ((WelcomeFacts facts, int index) in cases.Select((facts, index) => (facts, index)))
         {
             using WelcomeWindow window = Make(facts);
             Rectangle workingArea = Screen.FromControl(window).WorkingArea;
             foreach (int page in Enumerable.Range(0, WelcomeContent.PageCount))
             {
                 window.GoTo(page);
-                Assert.True(window.Height <= window.LogicalToDeviceUnits(560),
-                    $"{window.Height} px tall at {window.DeviceDpi} DPI: over 560 logical");
-                Assert.True(window.Height <= workingArea.Height, $"{window.Height} px tall on a working area {workingArea.Height} px high");
+                if (window.Height > window.LogicalToDeviceUnits(560) || window.Height > workingArea.Height)
+                {
+                    tooTall.Add($"case {index}, page {page + 1}: {window.Height} px tall at {window.DeviceDpi} DPI (client "
+                        + $"{window.ClientSize.Height}, working area {workingArea.Height})");
+                }
             }
 
             Assert.Equal(window.LogicalToDeviceUnits(560), window.ClientSize.Width);
         }
+
+        Assert.True(tooTall.Count == 0, "over 560 logical pixels or the working area: " + string.Join("; ", tooTall));
     }
 
     [Theory]
