@@ -12,8 +12,10 @@ Pictures of the app that the README and the other documents show.
 | `menu-dark.png` | `README.md`, `docs/USAGE.md` |
 | `panel-microphone-dark.png` | `README.md` |
 | `panel-dark.png` | `README.md` |
+| `panel-dark-es.png` | The website only: `panel-dark.png` in Spanish (`--snapshots <folder> --theme dark --language es`, the settled-full state) |
 | `panel-high-contrast.png` | `README.md`, `docs/USAGE.md` |
 | `panel-light.png` | `README.md` |
+| `panel-light-es.png` | The website only: `panel-light.png` in Spanish (`--theme light --language es`, the settled-full state) |
 | `social-preview.png` | GitHub repository settings, uploaded by hand; made by `tools/icon/make-social.mjs` (1280 by 640) |
 | `settings-dark.png` | `README.md`, `docs/USAGE.md` |
 | `welcome-light.png` | `docs/USAGE.md` |
@@ -31,4 +33,4 @@ with `prefers-color-scheme`. The key in all of them is A minor (8A, `#D8795A`), 
 | `timing-*.svg` | The first guess at about 3 s (the tile faded, as the tray draws a provisional key) and the settled key at about 20 s |
 | `rule-*.svg` | The divider between the half for people who use the app and the half for people who build it: twelve small note bars and a line |
 
-The website (its own repository) keeps copies of `panel-light.png`, `panel-dark.png` and `panel-high-contrast.png`; when these change, run `npm run sync-app` there.
+The website (its own repository) keeps copies of `panel-light.png`, `panel-dark.png`, `panel-high-contrast.png`, `panel-light-es.png` and `panel-dark-es.png` (its Spanish pages show the last two); when these change, run `npm run sync-app` there.
