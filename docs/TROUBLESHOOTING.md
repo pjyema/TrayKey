@@ -24,7 +24,7 @@ The [README](../README.md) has the short version; everything the app does is in 
 - Windows only, and it listens to the whole system output, not to one app (or, with the switch on, to the microphone,
   whose answers are rougher: see [USAGE.md](USAGE.md#listening-through-the-microphone)).
 - Exclusive-mode and protected audio cannot be heard through loopback; that is how Windows works, and
-  Mixed In Key Live has the same limit. The app says when it happens.
+  any app that listens through loopback has the same limit. The app says when it happens.
 - A player that does not tell Windows what it is playing (no media session) gives the app only the sound. There a
   silence of a second or more still starts a new analysis, so a piece with long rests shows "listening" again
   after each one, and a slow piece may take longer to settle. Spotify, browsers and most players do announce

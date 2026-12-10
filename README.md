@@ -14,11 +14,12 @@ Spotify, YouTube, a DJ app, anything. Free and open source. No account, no cloud
   <img src="docs/images/panel-light.png" width="310" alt="The same panel in light mode">
 </p>
 
-A free replacement for Mixed In Key Live. It listens to what Windows is playing, through the same loopback any recorder uses:
+It listens to what Windows is playing, through the same loopback any recorder uses, so it needs no library of files:
 
 - A first guess within about three seconds, a settled answer within about twenty, held steady instead of flickering between related keys.
 - "Confident" means right about four times in five, measured on 2,000 tracks. When it is wrong it is usually a neighbour on the Camelot wheel, which still mixes.
-- It knows when your player moves to the next song, even with no gap between them, and keeps the last 20 tracks with the key each was in longest.
+- With a player that uses Windows' media controls (Spotify, browsers, most players) it knows when the next song starts, even with no gap
+  between them, and keeps the last 20 tracks with the key each was in longest.
 - Keys as `Am`, `8A` or `1m`, in English or Spanish. One switch listens to the microphone instead, for music playing in the room.
 - *Analyse a song…* reads a whole file: its key and where it changes, the tempo through the song, and the chords (experimental).
 
