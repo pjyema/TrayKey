@@ -28,7 +28,7 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 if (-not $Folder) { $Folder = Join-Path $root 'artifacts\release' }
 $Folder = (Resolve-Path $Folder).Path
-if (-not (Get-ChildItem $Folder -Filter 'TrayKey-*' -File)) { throw "No TrayKey release files in $Folder: run tools/release/build-release.ps1 first." }
+if (-not (Get-ChildItem $Folder -Filter 'TrayKey-*' -File)) { throw "No TrayKey release files in ${Folder}: run tools/release/build-release.ps1 first." }
 
 $sandbox = Join-Path $env:SystemRoot 'System32\WindowsSandbox.exe'
 if (-not (Test-Path $sandbox)) { throw 'Windows Sandbox is not switched on (see this script''s help).' }
