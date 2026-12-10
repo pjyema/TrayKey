@@ -145,11 +145,11 @@
       "TrayKey": {
         "type": "Project",
         "dependencies": {
-          "TrayKey.Audio": "[1.0.0, )",
-          "TrayKey.ChordDetection": "[1.0.0, )",
-          "TrayKey.Core": "[1.0.0, )",
-          "TrayKey.KeyDetection": "[1.0.0, )",
-          "TrayKey.TempoDetection": "[1.0.0, )"
+          "TrayKey.Audio": "[1.0.1, )",
+          "TrayKey.ChordDetection": "[1.0.1, )",
+          "TrayKey.Core": "[1.0.1, )",
+          "TrayKey.KeyDetection": "[1.0.1, )",
+          "TrayKey.TempoDetection": "[1.0.1, )"
         }
       },
       "traykey.audio": {
@@ -160,15 +160,15 @@
           "NAudio.Core": "[3.3.0, )",
           "NAudio.Wasapi": "[3.3.0, )",
           "NVorbis": "[0.10.5, )",
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "traykey.chorddetection": {
         "type": "Project",
         "dependencies": {
           "Microsoft.ML.OnnxRuntime": "[1.30.0, )",
-          "TrayKey.Core": "[1.0.0, )",
-          "TrayKey.KeyDetection": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )",
+          "TrayKey.KeyDetection": "[1.0.1, )"
         }
       },
       "traykey.core": {
@@ -179,20 +179,20 @@
         "dependencies": {
           "Microsoft.ML.OnnxRuntime": "[1.30.0, )",
           "NAudio.Core": "[3.3.0, )",
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "traykey.tempodetection": {
         "type": "Project",
         "dependencies": {
           "NAudio.Core": "[3.3.0, )",
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "traykey.updates": {
         "type": "Project",
         "dependencies": {
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "Concentus": {

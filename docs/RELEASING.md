@@ -17,6 +17,9 @@ a person reads the draft and publishes it. Nothing is signed (a free project, gi
    there is one.
 6. **The installer, as built.** `pwsh tools/installer/run-installer.ps1 -Setup artifacts/release/TrayKey-<version>-setup.exe -Language english,spanish -Scenario All`
    walks the release build's first install, update and uninstall, looks at every page and proves the registry keys, shortcuts and settings folder are put back; the pictures it writes are looked at.
+   Then, on a Windows that has never had Visual Studio or any app's runtime (Windows Sandbox: `pwsh tools/release/test-in-sandbox.ps1`), the
+   installer and the ZIP are run once each and the key must appear: the building machine and the runner have the Visual C++ runtime installed, so a
+   file the app needs but does not carry fails only there (1.0.0 did not start in the Sandbox).
 7. **The hand checks** in [`TESTING.md`](TESTING.md) that a change touched, on a real machine, and the rows added since the last release
    (for 1.0.0, the first release: all of them).
 

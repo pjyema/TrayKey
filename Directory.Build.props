@@ -55,7 +55,7 @@
     <Product>TrayKey</Product>
     <Company>TrayKey contributors</Company>
     <Copyright>Copyright (c) 2026 TrayKey contributors</Copyright>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
 </Project>

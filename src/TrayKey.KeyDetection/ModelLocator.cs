@@ -100,7 +100,8 @@ public static class ModelLocator
         }
 
         // The bytes that were hashed are the ones loaded: reading the file again for the session would trust a file that may have changed.
-        if (!KnownModels.TryRead(modelPath, out byte[]? model, out reason) || !KnownModels.TryRead(labelsPath, out byte[]? labels, out reason))
+        if (!KnownModels.TryRead(modelPath, out byte[]? model, out reason) || !KnownModels.TryRead(labelsPath, out byte[]? labels, out reason)
+            || !OnnxRuntimeSetup.TryLoadRuntime(out reason))
         {
             return null;
         }
@@ -130,7 +131,8 @@ public static class ModelLocator
             return null;
         }
 
-        if (!KnownModels.TryRead(modelPath, out byte[]? model, out reason) || !KnownModels.TryRead(labelsPath, out byte[]? labels, out reason))
+        if (!KnownModels.TryRead(modelPath, out byte[]? model, out reason) || !KnownModels.TryRead(labelsPath, out byte[]? labels, out reason)
+            || !OnnxRuntimeSetup.TryLoadRuntime(out reason))
         {
             return null;
         }
@@ -174,7 +176,7 @@ public static class ModelLocator
     /// <summary>
     /// Reads madmom's chord model beside the key's files, each file once and checked against its pin. It is optional: without it the app shows no
     /// chords for a song, an expected state reported in <paramref name="reason"/>, not an error. A partial set is as good as none: the three files
-    /// are used together.
+    /// are used together. It is also false, with the reason, when ONNX Runtime itself cannot load, since the model could not run.
     /// </summary>
     public static bool TryReadChordModel([NotNullWhen(true)] out ChordModelData? model, out string reason) =>
         TryReadChordModel(FindDirectory(), out model, out reason);
@@ -201,7 +203,8 @@ public static class ModelLocator
 
         if (!KnownModels.TryRead(paths[0], out byte[]? frontEnd, out reason)
             || !KnownModels.TryRead(paths[1], out byte[]? network, out reason)
-            || !KnownModels.TryRead(paths[2], out byte[]? crf, out reason))
+            || !KnownModels.TryRead(paths[2], out byte[]? crf, out reason)
+            || !OnnxRuntimeSetup.TryLoadRuntime(out reason))
         {
             return false;
         }

@@ -84,6 +84,10 @@ This is an engineer's reading of the licence texts, not legal advice. The points
    AI-written parts of the code.
 5. Whether CC BY-NC-SA files in a free download beside GPL code count as non-commercial distribution of those
    files under Creative Commons' definition (it is given away).
+6. The Visual C++ runtime's four DLLs (§2): that Visual Studio's Distributable Code terms (read only through Microsoft's
+   redistribution list, not the licence's own clauses) allow them beside GPL code built on GitHub's runner, and that their
+   "Excluded License" condition is met because the GPL does not cover them, or whether a third permission belongs in
+   `LICENSE-EXCEPTION.txt`.
 
 ---
 
@@ -99,6 +103,7 @@ This is an engineer's reading of the licence texts, not legal advice. The points
 | `System.Numerics.Tensors` (transitive, via ONNX Runtime.Managed) | 9.0.0 | MIT | `MIT` | `<license type="expression">MIT</license>` in the package `.nuspec` |
 | C#/WinRT runtime (`WinRT.Runtime.dll`, added by the SDK for the Windows TFM) | with SDK 10.0.404 | MIT | `MIT` | `microsoft/CsWinRT` licence (2026-09-25) |
 | Windows SDK projection (`Microsoft.Windows.SDK.NET.dll`, from `Microsoft.Windows.SDK.NET.Ref` 10.0.19041.57) | 10.0.19041.57 | Microsoft Software License Terms for the Windows SDK | none | The package's `licenseUrl` (`https://aka.ms/WinSDKLicenseURL`); Microsoft's maintainers say it uses the Windows SDK NuGet packages' terms (`microsoft/WindowsAppSDK` discussion 4368, 2026-09-25). The .NET SDK adds it to every app that targets a Windows version, which is the use it is distributed for. Confidence: **Medium** |
+| Microsoft Visual C++ runtime (`vcruntime140.dll`, `vcruntime140_1.dll`, `msvcp140.dll`, `msvcp140_1.dll`; added 2026-12-10) | 14.x, from the building machine's Visual Studio (`tools/release/build-release.ps1` logs it) | Visual Studio's Distributable Code | none | ONNX Runtime's `onnxruntime.dll` imports them (read from its PE import table), and a fresh Windows (Windows Sandbox) has none: 1.0.0 did not start there. Microsoft's redistribution list (`learn.microsoft.com/visualstudio/releases/vs18/redistribution`, "Visual C++ Runtime Files") lets the files under `VC\redist` be copied with a program, unmodified, under Visual Studio's licence terms; the runtime's own end-user licence (*Visual C++ V14 Redistributable and Runtime*, 2025-10-01) gives no right to redistribute, so the right is the Visual Studio licence's (Community is free for an individual). Microsoft documents app-local deployment and prefers the central package because it then cannot service the copy. Our code does not link to them; ONNX Runtime (MIT) does. Under GPLv3 §1 a compiler's runtime library is a System Library (FSF FAQ `WindowsRuntimeAndGPL`), so its source is not part of the Corresponding Source. Confidence: **Medium**; see the open questions in §1 |
 | WDL resampler (vendored *inside* NAudio.Core as `NAudio.Dsp.WdlResampler`) | n/a | covered by NAudio's MIT | `MIT` | Ships as part of the NAudio MIT package; **see the note below** |
 | `skey.onnx` model weights | `aaatmy/skey-onnx`, card updated 2026-09-17 | MIT (upstream Deezer) — **with a caveat** | `MIT` (asserted, not declared) | See §3: the ambiguity is accepted by the maintainer, and the model ships in releases |
 | `madmom-key.onnx` (madmom's 2018 key network, converted to ONNX) | `madmom_models` `7e3dc1b`, pinned by hash in `fetch-models.ps1` | CC BY-NC-SA 4.0 (**non-commercial**) | `CC-BY-NC-SA-4.0` | madmom_models' own licence file, shipped as `models\madmom-LICENSE`; see §3a. Those files may not be used commercially |

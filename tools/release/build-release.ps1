@@ -11,7 +11,8 @@
 
       1. checks the version (and, given -Tag, that the tag is "v<version>");
       2. makes sure the key model is present and matches its pinned hashes (models/fetch-models.ps1);
-      3. publishes the tray app self-contained for win-x64: no .NET needed on the target machine;
+      3. publishes the tray app self-contained for win-x64: no .NET needed on the target machine, and adds the Visual C++ runtime's
+         four DLLs that ONNX Runtime needs, from the building machine's Visual Studio (no Visual C++ install needed either);
       4. stages it with the model and its licences, the notices (ours, plus ONNX Runtime's and the .NET runtime's
          own, verbatim from the restored packages), LICENSE.txt and README.txt;
       5. runs the staged copy's --self-test, which must pass;
@@ -28,7 +29,9 @@ param(
     [string]$Tag,
     [string]$OutDir,
     [switch]$SkipInstaller,
-    [string]$Iscc
+    [string]$Iscc,
+    # The folder that holds the Visual C++ runtime's DLLs (Microsoft.VC14*.CRT); found through vswhere when not given.
+    [string]$VcRedistDir
 )
 
 $ErrorActionPreference = 'Stop'
@@ -62,6 +65,31 @@ if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
 
 # Import libraries are for linking against ONNX Runtime, not for running it.
 Get-ChildItem $app -Filter *.lib | Remove-Item
+
+# ONNX Runtime's native library is built against the Visual C++ runtime, which a clean Windows does not have (Windows Sandbox has none):
+# without it the library does not load and the app has no key model. Its four files ship beside the app, taken from the Visual C++
+# redistributable folder of the Visual Studio on the building machine, which Microsoft allows to be copied with an app. The self-test
+# looks for them (it cannot tell otherwise: the building machine has the runtime installed).
+$vcFiles = 'vcruntime140.dll', 'vcruntime140_1.dll', 'msvcp140.dll', 'msvcp140_1.dll'
+if (-not $VcRedistDir) {
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+    if (-not (Test-Path $vswhere)) { throw 'No vswhere.exe: install Visual Studio (or its Build Tools) with C++, or pass -VcRedistDir.' }
+    $redistRoots = & $vswhere -products * -property installationPath |
+        ForEach-Object { Join-Path $_ 'VC\Redist\MSVC' } | Where-Object { Test-Path $_ }
+    $VcRedistDir = $redistRoots |
+        ForEach-Object { Get-ChildItem $_ -Directory | Where-Object Name -Match '^\d+(\.\d+)+$' } |
+        Sort-Object { [version]$_.Name } -Descending |
+        ForEach-Object { Get-ChildItem (Join-Path $_.FullName 'x64') -Directory -Filter 'Microsoft.VC14*.CRT' -ErrorAction SilentlyContinue } |
+        Select-Object -First 1 -ExpandProperty FullName
+    if (-not $VcRedistDir) { throw 'No Visual C++ redistributable folder (VC\Redist\MSVC\<version>\x64\Microsoft.VC14*.CRT) was found.' }
+}
+foreach ($file in $vcFiles) {
+    $source = Join-Path $VcRedistDir $file
+    if (-not (Test-Path $source)) { throw "The Visual C++ runtime file $file is not in $VcRedistDir." }
+    Copy-Item $source $app
+}
+$vcVersion = (Get-Item (Join-Path $app 'vcruntime140.dll')).VersionInfo.ProductVersion
+Write-Host "  Visual C++ runtime $vcVersion from $VcRedistDir"
 
 # The optional update checker: the one assembly that can reach the network. The tray does not reference it, so the publish above has not copied it;
 # it is built apart and staged outside the app folder, so the portable ZIP can never hold it. Only the installer offers it (a tick box, unticked).
