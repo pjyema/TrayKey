@@ -33,6 +33,8 @@ A free replacement for Mixed In Key Live. It listens to what Windows is playing,
 > **Windows will warn you first.** The app is not signed with a paid certificate, so SmartScreen says
 > *"Windows protected your PC"*: choose **More info**, then **Run anyway**. On a PC with *Smart App
 > Control* turned on, Windows does not run unsigned apps at all.
+> In place of a signature, each file has a checksum and a build attestation from GitHub (below), and the
+> source is all here to read or [build yourself](#building-from-source).
 
 <details>
 <summary>Which file to take, and how to check a download</summary>
@@ -111,6 +113,9 @@ share exactly right:
 | **TrayKey, live** | **0.81** (77 %) | **0.72** (66 %) | **0.76** (71 %) |
 | Mixed In Key 10.3, whole files | 0.83 (79 %) | - | - |
 | rekordbox 7.12, whole files | 0.72 (65 %) | - | - |
+
+Mixed In Key and rekordbox read each whole file; TrayKey's figure is what the tray showed, live. Mixed In Key is still a little
+ahead, by a gap of 0.02 that these 544 tracks cannot tell apart from none. Mixed In Key Live, which also listens live, was not measured.
 
 Tempo is within 4 % of the true BPM on 69 to 73 % of tracks, and on 86 to 92 % once the octave error a BPM range folds away is allowed.
 With a player that uses Windows' media controls, a new song's key shows about 3 to 4 seconds after it starts. Every corpus, the beat light and the caveats are in
@@ -223,6 +228,12 @@ in [`docs/LICENSES.md`](docs/LICENSES.md).
 </details>
 
 ## Licence
+
+| Part | Licence |
+|---|---|
+| The code | GPL-3.0-or-later |
+| S-KEY's key network | MIT, as Deezer released it (the ONNX copy's licence is asserted, not declared: [docs/LICENSES.md](docs/LICENSES.md)) |
+| madmom's key, chord and beat networks | CC BY-NC-SA 4.0: non-commercial; separate files the app can run without |
 
 The code is [GPL-3.0-or-later](LICENSE), with the additional permissions in [`LICENSE-EXCEPTION.txt`](LICENSE-EXCEPTION.txt); it comes with
 no warranty. Each release has its source beside it (`TrayKey-<version>-source.zip`). The licence covers the
