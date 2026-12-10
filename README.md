@@ -7,6 +7,7 @@
 Spotify, YouTube, a DJ app, anything. Free and open source. No account, no cloud, nothing leaves your PC (bar the optional update check, below).
 
 **[Download the latest release](../../releases/latest)** &nbsp;·&nbsp; 64-bit Windows 11 &nbsp;·&nbsp; nothing else to install
+&nbsp;·&nbsp; [traykey.pabloyema.com](https://traykey.pabloyema.com)
 
 <p align="center">
   <img src="docs/images/panel-dark.png" width="310" alt="The panel in dark mode: A minor, Am, Confident, 128 BPM, the keys that mix with it, twelve bars of the notes heard, now playing and the recent tracks, and the microphone switch and the gear at the foot">
