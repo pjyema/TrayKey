@@ -21,6 +21,9 @@ It is built on the work below. Each component keeps its own licence; the texts f
   C#/WinRT runtime (WinRT.Runtime)             MIT                           WinRT.Runtime.dll
   Windows SDK projection for .NET              Microsoft Software License    Microsoft.Windows.SDK.NET.dll
     (Microsoft.Windows.SDK.NET.Ref)              Terms for the Windows SDK
+  Microsoft Visual C++ runtime (for ONNX       Visual Studio's Distributable vcruntime140.dll,
+    Runtime's native library)                    Code, unmodified              vcruntime140_1.dll, msvcp140.dll,
+                                                                               msvcp140_1.dll
   S-KEY key model (Deezer Research)            MIT                           models\skey.onnx
     with ConvNeXt and nnAudio parts            MIT                           models\*LICENSE
   madmom's key network (CP JKU), converted     CC BY-NC-SA 4.0               models\madmom-key.onnx
@@ -244,6 +247,23 @@ for the Windows SDK: https://aka.ms/WinSDKLicenseURL
 Its source is not part of TrayKey's Corresponding Source: permission 1 of LICENSE-EXCEPTION.txt
 covers combining with it. It comes from the NuGet package Microsoft.Windows.SDK.NET.Ref
 (https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref).
+
+
+-------------------------------------------------------------------------------
+Microsoft Visual C++ runtime (vcruntime140.dll, vcruntime140_1.dll, msvcp140.dll,
+msvcp140_1.dll)
+-------------------------------------------------------------------------------
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+ONNX Runtime's native library (onnxruntime.dll) is built with Visual C++ and needs these
+four files of its runtime, which a fresh Windows does not have. They are copied unmodified
+from the Visual C++ redistributable folder of Visual Studio (VC\Redist\MSVC\<version>\x64\
+Microsoft.VC14x.CRT), which Microsoft lists as Distributable Code that may be distributed
+with a program under Visual Studio's licence terms:
+https://learn.microsoft.com/visualstudio/releases/vs18/redistribution
+They are not covered by TrayKey's licence, and TrayKey's code does not link to them: ONNX
+Runtime does.
 
 
 -------------------------------------------------------------------------------

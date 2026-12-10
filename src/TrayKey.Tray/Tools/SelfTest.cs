@@ -38,6 +38,7 @@ internal static class SelfTest
         }
 
         output.WriteLine($"{DisplayText.AppName} {AppVersion.Full} self-test, {AppContext.BaseDirectory}");
+        ReportVisualCppRuntime(output, Report, AppContext.BaseDirectory);
         float[] music = Music();
 
         using (SKeyOnnxKeyDetector? skey = ModelLocator.TryCreateSKeyDetector(out string problem))
@@ -119,6 +120,26 @@ internal static class SelfTest
         var problems = new List<string>();
         bool loaded = UpdateComponent.TryLoad(folder, problems.Add) is not null;
         report(loaded, loaded ? "update component: loaded (no check made)" : $"update component: {string.Join("; ", problems)}");
+    }
+
+    /// <summary>The Visual C++ runtime files ONNX Runtime's native library is built against.</summary>
+    internal static readonly string[] VisualCppRuntimeFiles = ["vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll", "msvcp140_1.dll"];
+
+    /// <summary>A released copy carries the Visual C++ runtime beside the app, since a clean Windows has none and ONNX Runtime will not load
+    /// without it. The machine that runs this test usually has the runtime installed, so the key model passing here proves nothing about it:
+    /// the files themselves are looked for. Only a self-contained copy (one that carries .NET's own host) is a released one; a build in the
+    /// source tree uses the machine's .NET and the machine's runtime, so there it is a note.</summary>
+    internal static void ReportVisualCppRuntime(TextWriter output, Action<bool, string> report, string folder)
+    {
+        if (!File.Exists(Path.Combine(folder, "hostfxr.dll")))
+        {
+            output.WriteLine("note  Visual C++ runtime: not looked for in a build that uses the machine's .NET");
+            return;
+        }
+
+        string[] missing = [.. VisualCppRuntimeFiles.Where(file => !File.Exists(Path.Combine(folder, file)))];
+        report(missing.Length == 0,
+            missing.Length == 0 ? "Visual C++ runtime: beside the app" : $"Visual C++ runtime: {string.Join(", ", missing)} missing beside the app");
     }
 
     /// <summary>The app makes no network call, and ONNX Runtime's own telemetry is switched off: after the models loaded and ran, the process
