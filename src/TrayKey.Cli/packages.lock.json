@@ -23,15 +23,15 @@
           "NAudio.Core": "[3.3.0, )",
           "NAudio.Wasapi": "[3.3.0, )",
           "NVorbis": "[0.10.5, )",
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "traykey.chorddetection": {
         "type": "Project",
         "dependencies": {
           "Microsoft.ML.OnnxRuntime": "[1.30.0, )",
-          "TrayKey.Core": "[1.0.0, )",
-          "TrayKey.KeyDetection": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )",
+          "TrayKey.KeyDetection": "[1.0.1, )"
         }
       },
       "traykey.core": {
@@ -40,7 +40,7 @@
       "traykey.evaluation": {
         "type": "Project",
         "dependencies": {
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "traykey.keydetection": {
@@ -48,14 +48,14 @@
         "dependencies": {
           "Microsoft.ML.OnnxRuntime": "[1.30.0, )",
           "NAudio.Core": "[3.3.0, )",
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "traykey.tempodetection": {
         "type": "Project",
         "dependencies": {
           "NAudio.Core": "[3.3.0, )",
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "Concentus": {

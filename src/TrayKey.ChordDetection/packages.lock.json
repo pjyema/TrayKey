@@ -32,7 +32,7 @@
         "dependencies": {
           "Microsoft.ML.OnnxRuntime": "[1.30.0, )",
           "NAudio.Core": "[3.3.0, )",
-          "TrayKey.Core": "[1.0.0, )"
+          "TrayKey.Core": "[1.0.1, )"
         }
       },
       "NAudio.Core": {
