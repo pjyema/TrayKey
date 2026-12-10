@@ -19,6 +19,9 @@ Module notes for `TrayKey.KeyDetection`. The [root CLAUDE.md](../../CLAUDE.md) h
 - **An ONNX session is opened through `OnnxRuntimeSetup` and nowhere else.** It switches the runtime's own telemetry off before the first session and gives every session
   one thread each way; a test fails on any other `new InferenceSession(`. Moving to ONNX Runtime 1.31 or later needs `ORT_DISABLE_TELEMETRY=1` set before the library
   loads and a `--self-test` that still finds no socket (Dependabot is told to leave it at 1.30).
+- **ONNX Runtime's native library may not load** (it needs the Visual C++ runtime, which a release carries beside the app and a clean Windows lacks).
+  It then fails inside a type initializer, for good, so `ModelLocator` asks `OnnxRuntimeSetup.TryLoadRuntime` before making any ONNX detector or chord
+  model, and the app falls back to the basic detector with the reason instead of crashing. Touch no ONNX Runtime type before that question.
 - **Model files are checked before they are used.** `ModelLocator` finds the `models/` directory (an environment override, beside the executable, or the `models/` of the
   source checkout the build came from, the nearest parent that holds `TrayKey.slnx`; no other parent is searched), and `KnownModels` hashes each file against the
   pin in `models/fetch-models.ps1` (a test reads the script, so the two cannot drift). A swapped file is an "unexpected file" and the app goes on as if it were missing,

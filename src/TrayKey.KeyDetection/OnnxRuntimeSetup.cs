@@ -21,6 +21,40 @@ internal sealed class OnnxRuntimeSetup(Action turnTelemetryOff, Func<byte[], Ses
         static () => OrtEnv.Instance().DisableTelemetryEvents(),
         static (model, options) => new InferenceSession(model, options));
 
+    private static readonly Lazy<string?> RuntimeProblem = new(static () => LoadProblem(static () => OrtEnv.Instance()));
+
+    /// <summary>Whether ONNX Runtime's native library loads in this process; when it does not, <paramref name="reason"/> says why. A copy
+    /// that lacks a file the library needs (the Visual C++ runtime it is built against, on a Windows that has none) fails in a type
+    /// initializer, which no later call can recover from, so the detectors ask this before they touch the runtime and the app falls back to
+    /// its basic detector instead of stopping. Asked once for the process.</summary>
+    public static bool TryLoadRuntime(out string reason)
+    {
+        reason = RuntimeProblem.Value ?? string.Empty;
+        return RuntimeProblem.Value is null;
+    }
+
+    /// <summary>What went wrong when <paramref name="load"/> touched the native library, or <c>null</c> when it loaded.</summary>
+    internal static string? LoadProblem(Action load)
+    {
+        try
+        {
+            load();
+            return null;
+        }
+        catch (Exception exception) when (exception is TypeInitializationException or DllNotFoundException or BadImageFormatException
+                                              or EntryPointNotFoundException)
+        {
+            Exception cause = exception;
+            while (cause is TypeInitializationException { InnerException: { } inner })
+            {
+                cause = inner;
+            }
+
+            return $"ONNX Runtime could not be loaded ({cause.GetType().Name}: {cause.Message}). The app folder may be missing a file it needs, " +
+                   "such as the Visual C++ runtime (vcruntime140.dll).";
+        }
+    }
+
     /// <summary>Switches the telemetry off, once for the process however many sessions follow.</summary>
     public void EnsureConfigured()
     {
