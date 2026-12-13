@@ -18,6 +18,11 @@ public static partial class ReleaseLinks
 
     private const int LongestName = 64;
 
+    /// <summary>The hosts GitHub serves a release's files from after a redirect: <c>release-assets.githubusercontent.com</c> (seen in use) and
+    /// <c>objects.githubusercontent.com</c> (the one it used before). If GitHub moves the files again, a download fails safe instead of
+    /// following a host nobody checked.</summary>
+    public static IReadOnlyList<string> AssetHosts { get; } = ["release-assets.githubusercontent.com", "objects.githubusercontent.com"];
+
     /// <summary>The page of the release tagged <paramref name="tag"/>, or <c>null</c> when the tag is not a plain one (letters, digits and
     /// <c>. _ + -</c>).</summary>
     public static Uri? PageFor(string? tag) =>
@@ -36,6 +41,18 @@ public static partial class ReleaseLinks
     /// <summary>Whether <paramref name="address"/> is a file of one of this repository's releases, in the same plain form.</summary>
     public static bool IsReleaseDownload(Uri? address) =>
         address is not null && IsPlainAddress(address) && DownloadPath().IsMatch(address.AbsolutePath);
+
+    /// <summary>Whether <paramref name="address"/> is where GitHub may send a release download on to: https, one of <see cref="AssetHosts"/> on
+    /// its usual port, no user info and no fragment. Unlike every other address here it may carry a query, because the signed address GitHub
+    /// redirects to is one; a query on github.com itself is still refused by <see cref="IsReleaseDownload"/>.</summary>
+    public static bool IsAssetRedirect(Uri? address) =>
+        address is not null
+        && address.IsAbsoluteUri
+        && address.Scheme == Uri.UriSchemeHttps
+        && AssetHosts.Contains(address.Host, StringComparer.OrdinalIgnoreCase)
+        && address.IsDefaultPort
+        && address.UserInfo.Length == 0
+        && address.Fragment.Length == 0;
 
     private static bool IsPlainAddress(Uri address) =>
         address.IsAbsoluteUri
