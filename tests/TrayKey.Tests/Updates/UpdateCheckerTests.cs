@@ -169,6 +169,42 @@ public class UpdateCheckerTests
     }
 
     [Fact]
+    public async Task AnAssetsDigest_IsReadAsItsSha256()
+    {
+        string hash = new string('a', 32) + new string('0', 32);
+        var handler = FakeGitHubHandler.Replying(HttpStatusCode.OK, $$"""
+            {"tag_name":"v1.5.0","assets":[
+              {"name":"TrayKey-1.5.0-setup.exe","size":10,"digest":"sha256:{{hash}}"},
+              {"name":"SHA256SUMS.txt","size":198,"digest":"sha256:{{hash.ToUpperInvariant()}}"}]}
+            """);
+
+        UpdateCheckResult result = await Check(handler);
+
+        Assert.Equal(hash, result.Release!.Installer!.Sha256);
+        Assert.Equal(hash, result.Release.Checksums!.Sha256);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("\"digest\":null,")]
+    [InlineData("\"digest\":7,")]
+    [InlineData("\"digest\":\"sha1:0123456789abcdef0123456789abcdef01234567\",")]
+    [InlineData("\"digest\":\"sha256:abc\",")]
+    [InlineData("\"digest\":\"sha256:gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg\",")]
+    [InlineData("\"digest\":\"0000000000000000000000000000000000000000000000000000000000000000\",")]
+    public async Task AMissingOrMalformedDigest_IsNoDigest_NotAFailure(string field)
+    {
+        var handler = FakeGitHubHandler.Replying(HttpStatusCode.OK,
+            "{\"tag_name\":\"v1.5.0\",\"assets\":[{" + field + "\"name\":\"TrayKey-1.5.0-setup.exe\",\"size\":10}]}");
+
+        UpdateCheckResult result = await Check(handler);
+
+        Assert.Equal(UpdateOutcome.NewerAvailable, result.Outcome);
+        Assert.Equal(10, result.Release!.Installer!.Size);
+        Assert.Null(result.Release.Installer.Sha256);
+    }
+
+    [Fact]
     public async Task TheNotes_AreCapped()
     {
         string body = "{\"tag_name\":\"v1.5.0\",\"body\":\"" + new string('x', 20000) + "\"}";
