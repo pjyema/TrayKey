@@ -58,6 +58,14 @@ The **update checker** is the other box (the task `updates`, not ticked by defau
 installs the file only with the box, and a silent update that names no tasks keeps what the earlier install chose. To check a change to it: `/TASKS=""` (no DLL), then `/TASKS=updates` (the DLL is there) and `/TASKS=analyser`
 (it is not), an upgrade over an install that had it, then uninstall and look for leftovers; as above, with `tools/installer/run-installer.ps1` (`-Tasks updates`, `-BaseArgs`, `-SilentUpgrade`) on a machine with the app installed.
 
+**`/UPDATEDBYAPP`** is the switch the app passes when the person asks it to install an update: it starts the downloaded setup with `/SILENT` and that
+switch, then quits. Only the app passes it, because it changes what Setup does in ways only that moment needs: `InitializeSetup` waits up to 30 s for
+the app's mutex (in a silent run `AppMutex` would answer its own box with Cancel at once, and the app is still closing), a `[Run]` entry starts the new
+version once it is in, and `DeinitializeSetup` starts the old copy again if the update did not finish (Setup still runs it after `InitializeSetup` said
+no). The wizard, a person's own silent run and a winget upgrade never pass it, so for them nothing changes. Never run a built setup with it on a
+developer machine: the relaunch starts the tray, which rewrites the Start-with-Windows entry. It is tried end to end only in Windows Sandbox, and
+`run-installer.ps1` runs without it.
+
 `pwsh tools/release/build-release.ps1 [-OutDir <folder>] [-SkipInstaller]` makes the same files on a developer machine (Inno Setup 7 is needed for the
 installer; see [`SETUP.md`](SETUP.md)). To test a build before a release, use a throwaway `git worktree` with a temporary version, and do not start the
 built tray: it rewrites the Start-with-Windows entry to the build's path. `--self-test` is the check.
