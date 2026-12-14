@@ -192,7 +192,9 @@ public sealed class PseudoLayoutTests
         int englishWidth;
         using (LanguageScope.Use(UiLanguage.English))
         {
-            using var english = new UpdateWindow("1.0.1");
+            // Measured once shown: the form's own default width stands until the window has laid itself out.
+            using var english = OffScreen.Shown(new UpdateWindow("1.0.1"));
+            english.ShowOffer(release, installable: true);
             englishWidth = english.Width;
         }
 

@@ -140,7 +140,7 @@ public sealed class UpdateWindowTests
         window.ShowDownloading(new DownloadProgress(21_115_552, 52_788_881));
 
         Assert.Equal(UpdateStage.Downloading, window.Stage);
-        Assert.Equal(40, window.Bar.Percent);
+        Assert.Equal(39, window.Bar.Percent);      // 21,115,552 of 52,788,881 is a hair under 40 %, and the bar never reads ahead
         Assert.True(window.Bar.Visible);
         Assert.Equal("Downloading… 21.1 of 52.8 MB", window.StatusLabel.Text);
         Assert.Equal(["cancel"], Visible(window));
@@ -164,7 +164,7 @@ public sealed class UpdateWindowTests
         Size size = window.Size;
         Rectangle bar = window.Bar.Bounds;
 
-        window.ShowDownloading(new DownloadProgress(26_394_440, 52_788_881));
+        window.ShowDownloading(new DownloadProgress(26_394_441, 52_788_881));
 
         Assert.Equal(50, window.Bar.Percent);
         Assert.Equal(size, window.Size);
