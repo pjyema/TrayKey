@@ -106,10 +106,13 @@ internal sealed class LocalUpdateDownloader : IUpdateDownloader
             throw new LocalDownloadFailure(DownloadOutcome.ChecksumMissing);
         }
 
-        return ChecksumList.TryFind(text, setupName, out string expected) ? expected : throw new LocalDownloadFailure(DownloadOutcome.ChecksumMissing);
+        return ChecksumList.TryFind(text, setupName, out string expected)
+            ? expected
+            : throw new LocalDownloadFailure(DownloadOutcome.ChecksumMissing);
     }
 
-    /// <summary>Copies the setup chunk by chunk, hashing what is written, and returns the hash once the copy is as long as the release says.</summary>
+    /// <summary>Copies the setup chunk by chunk, hashing what is written, and returns the hash once the copy is as long as the release
+    /// says.</summary>
     private async Task<string> CopyAsync(
         string sourcePath, string partialPath, long expectedBytes, IProgress<DownloadProgress> progress, CancellationToken cancellationToken)
     {

@@ -200,7 +200,8 @@ public sealed class LocalUpdateDownloaderTests : IDisposable
         await File.WriteAllTextAsync(blocked, "a file where a folder is wanted", TestContext.Current.CancellationToken);
         ReleaseInfo release = (await Offered()).Release!;
 
-        UpdateDownload download = await Downloader().DownloadAsync(release, Path.Combine(blocked, "inside"), new Progress([]), TestContext.Current.CancellationToken);
+        UpdateDownload download = await Downloader().DownloadAsync(
+            release, Path.Combine(blocked, "inside"), new Progress([]), TestContext.Current.CancellationToken);
 
         Assert.Equal(DownloadOutcome.DiskFailed, download.Outcome);
     }
@@ -210,8 +211,10 @@ public sealed class LocalUpdateDownloaderTests : IDisposable
     {
         ReleaseInfo release = new("1.1.0", new Uri("https://github.com/pjyema/TrayKey/releases/tag/v1.1.0"), string.Empty, null, null);
 
-        await Assert.ThrowsAsync<ArgumentNullException>(() => Downloader().DownloadAsync(null!, Destination, new Progress([]), TestContext.Current.CancellationToken));
-        await Assert.ThrowsAsync<ArgumentNullException>(() => Downloader().DownloadAsync(release, Destination, null!, TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentNullException>(
+            () => Downloader().DownloadAsync(null!, Destination, new Progress([]), TestContext.Current.CancellationToken));
+        await Assert.ThrowsAsync<ArgumentNullException>(
+            () => Downloader().DownloadAsync(release, Destination, null!, TestContext.Current.CancellationToken));
     }
 
     /// <summary>Records each report as it is made, on the caller's thread, so a test can read them as soon as the download returns.</summary>
