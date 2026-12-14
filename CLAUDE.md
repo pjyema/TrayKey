@@ -11,7 +11,7 @@ the live musical key and BPM. The key is S-KEY fused with madmom's key network (
 madmom's file the app runs S-KEY alone, and without S-KEY a chroma-template fallback (shown as "basic"). BPM comes from
 spectral-flux pulse analysis; madmom's online beat networks, ported to C#, drive the key tile's beat light. It also
 follows media sessions (now playing, recent tracks), and a switch makes it listen to the microphone instead of the PC's sound.
-Everything runs on the machine: no network, no telemetry, no account, bar one optional installer part that checks GitHub for a newer version.
+Everything runs on the machine: no network, no telemetry, no account, bar one optional installer part that checks GitHub for a newer version and, only when asked, downloads it.
 
 Projects (`src/`): `Core` (interfaces, value types, buffers, smoothing, the listening loop), `Audio` (WASAPI capture),
 `KeyDetection`, `TempoDetection`, `ChordDetection` (madmom's chord network, for whole files), `Evaluation` (replaying and scoring runs, used only by the CLI and the tests), `Tray` (the
@@ -78,7 +78,8 @@ players). The tray keeps a small local log in `%LOCALAPPDATA%\TrayKey\logs\`, ne
 
 - **No network calls in application code**, and a build needs none beyond `models/fetch-models.ps1` (user-invoked, each file
   pinned by hash; `tools/datasets/` is a by-hand developer tool: `SECURITY.md`). **No telemetry, no accounts, no cloud.**
-  The one exception is `src/TrayKey.Updates`, the optional update checker (one HTTPS GET to GitHub's latest release, BCL only). The tray never
+  The one exception is `src/TrayKey.Updates`, the optional update checker and downloader (BCL only): it reads the latest release's JSON, and
+  only when the person clicks *Install update* that release's `SHA256SUMS.txt` and setup, from github.com and its pinned asset hosts. The tray never
   references it, it is loaded by path only if the installer's unticked box put the DLL there, and the ZIP never has it. No other project may name a
   networking API (`NetworkIsolationTests`); a request carries the app's name and version and nothing else.
 - **Never commit anything under `models/` (except the script and README), audio, `TestResults/` or `artifacts/`.**
