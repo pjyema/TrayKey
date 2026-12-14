@@ -72,6 +72,7 @@ internal sealed class ProgressLine : Control
     {
         Graphics graphics = e.Graphics;
         graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        graphics.PixelOffsetMode = PixelOffsetMode.Half;        // so the one-pixel outline in high contrast is one crisp line, not two grey ones
         graphics.Clear(Ground());
 
         float stroke = Math.Max(1f, DeviceDpi / 96f);
