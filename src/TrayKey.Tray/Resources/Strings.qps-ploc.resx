@@ -326,6 +326,27 @@
   <data name="Toast_UpdateCheckFailed" xml:space="preserve"><value>[Çöûļð ñöţ çĥéçķ ƒöŕ ûþðåţéš. Ţŕý åĝåîñ ļåţéŕ. ················]</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>[Çĥéçķ ƒöŕ ûþðåţéš åûţöṁåţîçåļļý ···········]</value></data>
   <data name="Settings_CheckForUpdatesNote" xml:space="preserve"><value>[Åšķš ĜîţĤûƀ ƒöŕ ţĥé ļåţéšţ ŕéļéåšé åƀöûţ öñçé å ðåý åñð ţéļļš ýöû îƒ ţĥéŕé îš å ñéŵéŕ öñé. Îţ šéñðš öñļý ţĥîš åþþ&apos;š ñåṁé åñð ṽéŕšîöñ, åñð ðöŵñļöåðš åñ ûþðåţé öñļý ŵĥéñ ýöû çĥööšé Îñšţåļļ ûþðåţé. ····································································]</value></data>
+  <data name="Update_WindowTitle" xml:space="preserve"><value>[Ûþðåţé {0} ····]</value></data>
+  <data name="Update_Heading" xml:space="preserve"><value>[Ṽéŕšîöñ {0} îš åṽåîļåƀļé ·········]</value></data>
+  <data name="Update_Body" xml:space="preserve"><value>[Ýöû ĥåṽé ṽéŕšîöñ {0}. Îñšţåļļîñĝ ðöŵñļöåðš åƀöûţ {1} ṀƁ ƒŕöṁ ĜîţĤûƀ, çļöšéš {2}, ûþðåţéš îţ åñð šţåŕţš îţ åĝåîñ. Ýöûŕ šéţţîñĝš šţåý åš ţĥéý åŕé. ···················································]</value></data>
+  <data name="Update_NotesTitle" xml:space="preserve"><value>[Ŵĥåţ&apos;š ñéŵ ····]</value></data>
+  <data name="Update_NoNotes" xml:space="preserve"><value>[Ţĥîš ŕéļéåšé ĥåš ñö ñöţéš. ··········]</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>[Îñšţåļļ ûþðåţé ·····]</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>[Šķîþ ţĥîš ṽéŕšîöñ ······]</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>[Ļåţéŕ ··]</value></data>
+  <data name="Update_ReleasePage" xml:space="preserve"><value>[Öþéñ ŕéļéåšé þåĝé ······]</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>[Ðöŵñļöåðîñĝ… {0} öƒ {1} ṀƁ ··········]</value></data>
+  <data name="Update_Cancel" xml:space="preserve"><value>[Çåñçéļ ···]</value></data>
+  <data name="Update_Verifying" xml:space="preserve"><value>[Çĥéçķîñĝ ţĥé ðöŵñļöåð… ········]</value></data>
+  <data name="Update_Installing" xml:space="preserve"><value>[Çļöšîñĝ {0} ţö îñšţåļļ ţĥé ûþðåţé… ············]</value></data>
+  <data name="Update_TryAgain" xml:space="preserve"><value>[Ţŕý åĝåîñ ····]</value></data>
+  <data name="Update_Close" xml:space="preserve"><value>[Çļöšé ··]</value></data>
+  <data name="Update_FailedNetwork" xml:space="preserve"><value>[Ţĥé ðöŵñļöåð šţöþþéð. Çĥéçķ ţĥé çöññéçţîöñ åñð ţŕý åĝåîñ, öŕ ĝéţ ţĥé ûþðåţé ƒŕöṁ ţĥé ŕéļéåšé þåĝé. ···································]</value></data>
+  <data name="Update_FailedChecksum" xml:space="preserve"><value>[Ţĥé ðöŵñļöåð ðîð ñöţ ṁåţçĥ ţĥé ŕéļéåšé&apos;š çĥéçķšûṁ, šö îţ ŵåš ðéļéţéð åñð ñöţĥîñĝ ŵåš îñšţåļļéð. Ĝéţ ţĥé ûþðåţé ƒŕöṁ ţĥé ŕéļéåšé þåĝé. ···············································]</value></data>
+  <data name="Update_FailedStart" xml:space="preserve"><value>[Šéţûþ çöûļð ñöţ ƀé šţåŕţéð. Ĝéţ ţĥé ûþðåţé ƒŕöṁ ţĥé ŕéļéåšé þåĝé. ·······················]</value></data>
+  <data name="Update_NotInstalledCopy" xml:space="preserve"><value>[Ţĥîš çöþý ŵåš ñöţ îñšţåļļéð ŵîţĥ Šéţûþ, šö îţ çåññöţ ûþðåţé îţšéļƒ. Ĝéţ ţĥé ûþðåţé ƒŕöṁ ţĥé ŕéļéåšé þåĝé. ·····································]</value></data>
+  <data name="Toast_Updated" xml:space="preserve"><value>[Ûþðåţéð ţö ṽéŕšîöñ {0} ········]</value></data>
+  <data name="Toast_UpdateDidNotInstall" xml:space="preserve"><value>[Ţĥé ûþðåţé ţö ṽéŕšîöñ {0} ðîð ñöţ îñšţåļļ. ···············]</value></data>
   <data name="Settings_UninstallRow" xml:space="preserve"><value>[Ûñîñšţåļļ ····]</value></data>
   <data name="Settings_UninstallNote" xml:space="preserve"><value>[Ŕéṁöṽéš ţĥé åþþ ƒŕöṁ ţĥîš ÞÇ. Ýöû åŕé åšķéð ŵĥéţĥéŕ ţö ķééþ ýöûŕ šéţţîñĝš. ··························]</value></data>
   <data name="Settings_UninstallButton" xml:space="preserve"><value>[Ûñîñšţåļļ… ····]</value></data>
