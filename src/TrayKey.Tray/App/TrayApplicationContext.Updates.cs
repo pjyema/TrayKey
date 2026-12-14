@@ -39,7 +39,7 @@ internal sealed partial class TrayApplicationContext
     /// neither.</summary>
     private TrayMenuActions WithUpdateItems(TrayMenuActions actions) => updateChecker is null
         ? actions
-        : actions with { CheckForUpdates = () => _ = CheckForUpdatesAsync(), OpenReleasePage = OpenAvailableUpdate };
+        : actions with { CheckForUpdates = () => _ = CheckForUpdatesAsync(), InstallUpdate = OpenAvailableUpdate };
 
     /// <summary>The automatic look follows the setting: armed when it is turned on, cancelled when it is turned off.</summary>
     private void RescheduleUpdates(TraySettings before)

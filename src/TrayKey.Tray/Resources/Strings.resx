@@ -1278,17 +1278,17 @@
     <value>Check for updates…</value>
     <comment>The tray menu, present only when the optional update component is installed: looks on GitHub for a newer version and says what it found. The ellipsis is a single character.</comment>
   </data>
-  <data name="Menu_OpenReleasePage" xml:space="preserve">
-    <value>Open release page for {0}</value>
-    <comment>The tray menu, shown only while a newer version is known: opens that version's page on GitHub in the browser. {0} is the version number, such as 1.5.0.</comment>
+  <data name="Menu_InstallUpdate" xml:space="preserve">
+    <value>Install version {0}…</value>
+    <comment>The tray menu, shown only while a newer version is known: opens the window that offers to install that version. {0} is the version number, such as 1.5.0. The ellipsis is a single character.</comment>
   </data>
   <data name="Toast_UpToDate" xml:space="preserve">
     <value>You're up to date: version {0}</value>
     <comment>A brief message after the person checked for updates and this is the newest version. {0} is the version number, such as 1.0.0.</comment>
   </data>
   <data name="Toast_UpdateAvailable" xml:space="preserve">
-    <value>Version {0} is available. Right-click the tray icon to open its release page.</value>
-    <comment>A brief message when a newer version has been found, after a check the person asked for or by the daily automatic one. {0} is the version number, such as 1.5.0. It points to the tray menu's item that opens the release page.</comment>
+    <value>Version {0} is available. Right-click the tray icon to install it.</value>
+    <comment>A brief message when a newer version has been found, after a check the person asked for or by the daily automatic one. {0} is the version number, such as 1.5.0. It points to the tray menu's item that offers to install it.</comment>
   </data>
   <data name="Toast_UpdateCheckFailed" xml:space="preserve">
     <value>Could not check for updates. Try again later.</value>
@@ -1299,8 +1299,8 @@
     <comment>Settings: a check box, shown only when the optional update component is installed; when on, the app looks for a newer version about a minute after it starts and then at most once a day.</comment>
   </data>
   <data name="Settings_CheckForUpdatesNote" xml:space="preserve">
-    <value>Asks GitHub for the latest release about once a day and tells you if there is a newer one. It sends only this app's name and version, and never downloads or installs anything.</value>
-    <comment>Settings: the line under the automatic update check box. It says what leaves the PC (only the app's name and version, to GitHub) and that nothing is downloaded.</comment>
+    <value>Asks GitHub for the latest release about once a day and tells you if there is a newer one. It sends only this app's name and version, and downloads an update only when you choose Install update.</value>
+    <comment>Settings: the line under the automatic update check box. It says what leaves the PC (only the app's name and version, to GitHub) and that an update is downloaded only when the person chooses to install it.</comment>
   </data>
   <data name="Settings_UninstallRow" xml:space="preserve">
     <value>Uninstall</value>

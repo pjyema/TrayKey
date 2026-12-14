@@ -320,12 +320,12 @@
   <data name="Settings_RestoreConfirmText" xml:space="preserve"><value>[Éṽéŕý šéţţîñĝ îñ ţĥîš ŵîñðöŵ ĝöéš ƀåçķ ţö ĥöŵ ţĥé åþþ çåṁé, îñçļûðîñĝ ţĥé ļåñĝûåĝé, ţĥé šĥöŕţçûţš åñð šţåŕţîñĝ ŵîţĥ Ŵîñðöŵš. ············································]</value></data>
   <data name="Settings_RestoreConfirmButton" xml:space="preserve"><value>[Ŕéšţöŕé ðéƒåûļţš ······]</value></data>
   <data name="Menu_CheckForUpdates" xml:space="preserve"><value>[Çĥéçķ ƒöŕ ûþðåţéš… ·······]</value></data>
-  <data name="Menu_OpenReleasePage" xml:space="preserve"><value>[Öþéñ ŕéļéåšé þåĝé ƒöŕ {0} ·········]</value></data>
+  <data name="Menu_InstallUpdate" xml:space="preserve"><value>[Îñšţåļļ ṽéŕšîöñ {0}… ·······]</value></data>
   <data name="Toast_UpToDate" xml:space="preserve"><value>[Ýöû&apos;ŕé ûþ ţö ðåţé: ṽéŕšîöñ {0} ···········]</value></data>
-  <data name="Toast_UpdateAvailable" xml:space="preserve"><value>[Ṽéŕšîöñ {0} îš åṽåîļåƀļé. Ŕîĝĥţ-çļîçķ ţĥé ţŕåý îçöñ ţö öþéñ îţš ŕéļéåšé þåĝé. ···························]</value></data>
+  <data name="Toast_UpdateAvailable" xml:space="preserve"><value>[Ṽéŕšîöñ {0} îš åṽåîļåƀļé. Ŕîĝĥţ-çļîçķ ţĥé ţŕåý îçöñ ţö îñšţåļļ îţ. ························]</value></data>
   <data name="Toast_UpdateCheckFailed" xml:space="preserve"><value>[Çöûļð ñöţ çĥéçķ ƒöŕ ûþðåţéš. Ţŕý åĝåîñ ļåţéŕ. ················]</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>[Çĥéçķ ƒöŕ ûþðåţéš åûţöṁåţîçåļļý ···········]</value></data>
-  <data name="Settings_CheckForUpdatesNote" xml:space="preserve"><value>[Åšķš ĜîţĤûƀ ƒöŕ ţĥé ļåţéšţ ŕéļéåšé åƀöûţ öñçé å ðåý åñð ţéļļš ýöû îƒ ţĥéŕé îš å ñéŵéŕ öñé. Îţ šéñðš öñļý ţĥîš åþþ&apos;š ñåṁé åñð ṽéŕšîöñ, åñð ñéṽéŕ ðöŵñļöåðš öŕ îñšţåļļš åñýţĥîñĝ. ······························································]</value></data>
+  <data name="Settings_CheckForUpdatesNote" xml:space="preserve"><value>[Åšķš ĜîţĤûƀ ƒöŕ ţĥé ļåţéšţ ŕéļéåšé åƀöûţ öñçé å ðåý åñð ţéļļš ýöû îƒ ţĥéŕé îš å ñéŵéŕ öñé. Îţ šéñðš öñļý ţĥîš åþþ&apos;š ñåṁé åñð ṽéŕšîöñ, åñð ðöŵñļöåðš åñ ûþðåţé öñļý ŵĥéñ ýöû çĥööšé Îñšţåļļ ûþðåţé. ····································································]</value></data>
   <data name="Settings_UninstallRow" xml:space="preserve"><value>[Ûñîñšţåļļ ····]</value></data>
   <data name="Settings_UninstallNote" xml:space="preserve"><value>[Ŕéṁöṽéš ţĥé åþþ ƒŕöṁ ţĥîš ÞÇ. Ýöû åŕé åšķéð ŵĥéţĥéŕ ţö ķééþ ýöûŕ šéţţîñĝš. ··························]</value></data>
   <data name="Settings_UninstallButton" xml:space="preserve"><value>[Ûñîñšţåļļ… ····]</value></data>
