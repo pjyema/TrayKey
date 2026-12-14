@@ -75,7 +75,26 @@ internal static class LatestRelease
 
         long size = asset.TryGetProperty("size", out JsonElement number) && number.ValueKind == JsonValueKind.Number
             && number.TryGetInt64(out long bytes) && bytes >= 0 ? bytes : -1;
-        return size >= 0 && ReleaseLinks.DownloadFor(tag, wanted) is { } address ? new ReleaseAsset(wanted, address, size) : null;
+        return size >= 0 && ReleaseLinks.DownloadFor(tag, wanted) is { } address
+            ? new ReleaseAsset(wanted, address, size, Digest(asset))
+            : null;
+    }
+
+    /// <summary>The SHA-256 GitHub lists for an asset (<c>sha256:</c> and 64 hex digits) in lowercase, or <c>null</c> when it has none or it is
+    /// not in that form: the file is then checked against <c>SHA256SUMS.txt</c> alone.</summary>
+    private static string? Digest(JsonElement asset)
+    {
+        const string Prefix = "sha256:";
+        const int HashLength = 64;
+        if (Text(asset, "digest") is not { } text
+            || text.Length != Prefix.Length + HashLength
+            || !text.StartsWith(Prefix, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        string hash = text[Prefix.Length..].ToLowerInvariant();
+        return hash.All(c => c is (>= '0' and <= '9') or (>= 'a' and <= 'f')) ? hash : null;
     }
 
     private static string? Text(JsonElement element, string name) =>

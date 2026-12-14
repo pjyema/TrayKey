@@ -62,6 +62,43 @@ public class ReleaseLinksTests
         Assert.False(ReleaseLinks.IsReleasePage(new Uri("/pjyema/TrayKey/releases", UriKind.Relative)));
     }
 
+    [Theory]
+    [InlineData("https://release-assets.githubusercontent.com/github-production-release-asset/1/abc?sp=r&sig=x%2Fy&se=2026-12-12T10%3A00%3A00Z")]
+    [InlineData("https://release-assets.githubusercontent.com/github-production-release-asset/1/abc")]
+    [InlineData("https://objects.githubusercontent.com/github-production-release-asset-2e65be/1/abc?X-Amz-Signature=x")]
+    [InlineData("https://Objects.GitHubUserContent.com/x")]
+    [InlineData("https://OBJECTS.githubusercontent.com/x")]
+    public void WhereGitHubSendsADownloadOn_IsRecognised(string address) => Assert.True(ReleaseLinks.IsAssetRedirect(new Uri(address)));
+
+    [Theory]
+    [InlineData("http://release-assets.githubusercontent.com/a?sig=x")]
+    [InlineData("https://evil.example/a?sig=x")]
+    [InlineData("https://githubusercontent.com/a")]
+    [InlineData("https://raw.githubusercontent.com/pjyema/TrayKey/master/a")]
+    [InlineData("https://release-assets.githubusercontent.com.evil.example/a")]
+    [InlineData("https://evilrelease-assets.githubusercontent.com/a")]
+    [InlineData("https://user:secret@release-assets.githubusercontent.com/a")]
+    [InlineData("https://release-assets.githubusercontent.com:8443/a")]
+    [InlineData("https://release-assets.githubusercontent.com/a#frag")]
+    [InlineData("https://github.com/pjyema/TrayKey/releases/download/v1.5.0/a.exe")]
+    [InlineData("ftp://release-assets.githubusercontent.com/a")]
+    [InlineData("file:///C:/Windows/System32/calc.exe")]
+    public void AnyOtherPlaceToBeSentOn_IsNotAnAssetRedirect(string address) => Assert.False(ReleaseLinks.IsAssetRedirect(new Uri(address)));
+
+    [Fact]
+    public void NoAddressAndARelativeOneAreNotAssetRedirects()
+    {
+        Assert.False(ReleaseLinks.IsAssetRedirect(null));
+        Assert.False(ReleaseLinks.IsAssetRedirect(new Uri("/a?sig=x", UriKind.Relative)));
+    }
+
+    [Fact]
+    public void AQueryIsAllowedOnTheAssetHostsOnly()
+    {
+        Assert.False(ReleaseLinks.IsReleaseDownload(new Uri("https://github.com/pjyema/TrayKey/releases/download/v1.5.0/a.exe?sig=x")));
+        Assert.True(ReleaseLinks.IsAssetRedirect(new Uri("https://release-assets.githubusercontent.com/a?sig=x")));
+    }
+
     [Fact]
     public void ADownload_IsBuiltFromTheTagAndRecognisedOnlyInThatForm()
     {
