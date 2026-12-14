@@ -57,5 +57,6 @@ Worth knowing when you assess a report:
   Windows shows its own microphone icon while it is open. If Windows' privacy settings refuse it, the app says so and does not retry on its own.
 - **Developer flags.** `TrayKey.exe --self-test` writes nothing and opens no device. `--snapshots`, `--motion` and `--opening` show windows on
   screen and write PNGs (and `--opening` takes pictures of the screen around the app's own windows) into the folder they are given; none of
-  them opens a microphone or the network. The console tool `traykey --mic` and the microphone tests (`MicrophoneCaptureTests`, off unless
+  them opens a microphone or the network. `--update-from <folder>` is read only by a beta build (a release ignores it) and makes the app read an update
+  from that folder, with the same window, checksum check and hand-off, instead of asking GitHub; it opens no network either. The console tool `traykey --mic` and the microphone tests (`MicrophoneCaptureTests`, off unless
   `TRAYKEY_MICROPHONE_TESTS=1`) are the only developer paths that open the microphone, and they do so only when run.

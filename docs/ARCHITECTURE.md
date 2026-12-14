@@ -192,6 +192,7 @@ They need the real executable's manifest and DPI mode, so they are modes of `Tra
 | `--self-test` | proves a copy works as unpacked: models load, the detectors run on synthesised music, the panel builds off screen, and the process holds no socket |
 | `--snapshots <dir> --theme ...` | the UI as PNGs on a plain backdrop; flashes windows |
 | `--motion <dir> --theme ...` | frames a second, CPU and where a frame's time goes, with the beat light on and off |
+| `--update-from <folder>` | beta builds only: reads updates from a folder of release files instead of GitHub, to try a whole update in Windows Sandbox |
 | `--opening <dir> --theme ...` | films how the panel, Settings and the welcome open, and reports any picture that shows something that is not the window |
 
 `TrayKey.Cli` (`traykey`) is the console harness: live key and BPM, `--file` to replay a file, `--eval` to score a labelled folder or a manifest
