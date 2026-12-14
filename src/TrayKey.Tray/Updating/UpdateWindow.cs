@@ -21,6 +21,7 @@ internal sealed class UpdateWindow : Form
 {
     private const int LogicalWidth = 480;
     private const int LogicalNotesMaximum = 200;
+    private const int LogicalNotesMinimum = 56;
     private const int LogicalProgressGap = Spacing.M;
 
     private readonly string currentVersion;
@@ -319,12 +320,21 @@ internal sealed class UpdateWindow : Form
     /// room, as far as the buttons can wait for them).</summary>
     internal void FitToContent()
     {
-        int height = LayOut(apply: false);
         Rectangle area = WorkingArea;
         int frame = SizeFromClientSize(Size.Empty).Height;
-        int clientMaximum = Math.Max(0, area.Height - LogicalToDeviceUnits(Spacing.Xxl) - frame);
-        ClientSize = new Size(LogicalToDeviceUnits(LogicalWidth), Math.Min(height, Math.Max(clientMaximum, 1)));
-        _ = LayOut(apply: true);
+        int clientMaximum = Math.Max(1, area.Height - LogicalToDeviceUnits(Spacing.Xxl) - frame);
+
+        // The notes give way first, down to a few lines: they scroll, and the buttons must stay on the screen.
+        int notes = LogicalToDeviceUnits(LogicalNotesMaximum);
+        int height = LayOut(apply: false, notes);
+        if (height > clientMaximum)
+        {
+            notes = Math.Max(LogicalToDeviceUnits(LogicalNotesMinimum), notes - (height - clientMaximum));
+            height = LayOut(apply: false, notes);
+        }
+
+        ClientSize = new Size(LogicalToDeviceUnits(LogicalWidth), Math.Min(height, clientMaximum));
+        _ = LayOut(apply: true, notes);
         if (IsHandleCreated && Visible && area.IntersectsWith(Bounds))
         {
             Location = PanelPlacement.Keep(Bounds, Size, area);
@@ -332,8 +342,8 @@ internal sealed class UpdateWindow : Form
     }
 
     /// <summary>Places what the stage shows, one piece under another, and says how tall the client area has to be. With <paramref name="apply"/>
-    /// false it only measures.</summary>
-    private int LayOut(bool apply)
+    /// false it only measures. The notes are at most <paramref name="notesMaximum"/> tall, whatever they need.</summary>
+    private int LayOut(bool apply, int notesMaximum)
     {
         int pad = LogicalToDeviceUnits(Spacing.Xl);
         int width = LogicalToDeviceUnits(LogicalWidth);
@@ -346,7 +356,7 @@ internal sealed class UpdateWindow : Form
         {
             y += Place(notesTitle, pad, y, inner, apply) + LogicalToDeviceUnits(Spacing.S);
             int cardWidth = ScrollViewport.ContentWidthAt(inner, DeviceDpi);
-            int notesHeight = Math.Min(notesCard.GetPreferredSize(new Size(cardWidth, 0)).Height, LogicalToDeviceUnits(LogicalNotesMaximum));
+            int notesHeight = Math.Min(notesCard.GetPreferredSize(new Size(cardWidth, 0)).Height, notesMaximum);
             if (apply)
             {
                 notesViewport.SetBounds(pad, y, inner, notesHeight);
