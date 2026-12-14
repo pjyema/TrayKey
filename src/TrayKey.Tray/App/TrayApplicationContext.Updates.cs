@@ -13,7 +13,7 @@ namespace TrayKey.Tray.App;
 /// <summary>The optional update check: everything here exists only when <c>TrayKey.Updates.dll</c> was found beside the app. Without it
 /// <see cref="updateChecker"/> is <c>null</c>, no controller is made and no timer is ever armed. Installing an update needs the component's
 /// downloader and the window to ask the person in (<see cref="UpdateHost"/>); without the downloader the app announces a newer version and opens
-/// its page.</summary>
+/// its page. A beta build started with <c>--update-from</c> reads both from a folder instead, to try a whole update without a release.</summary>
 internal sealed partial class TrayApplicationContext
 {
     /// <summary>A sentence is read in longer than the word a toast usually holds.</summary>
@@ -24,8 +24,17 @@ internal sealed partial class TrayApplicationContext
     private UpdateController? updates;
     private UpdateHost? updateWindow;
 
-    private IUpdateChecker? LoadUpdateChecker()
+    /// <summary>The checker, and the downloader beside it: the component's pair, or the folder's when a beta build was started with the switch
+    /// that reads updates from one.</summary>
+    private IUpdateChecker? LoadUpdateChecker(string? folder)
     {
+        if (folder is not null)
+        {
+            log.Record("updates", $"updates are read from the folder {folder}, not from GitHub");
+            updateDownloader = new LocalUpdateDownloader(folder);
+            return new LocalUpdateChecker(folder);
+        }
+
         IUpdateChecker? checker = UpdateComponent.TryLoad(AppContext.BaseDirectory, message => log.Record("updates", message));
         if (checker is not null)
         {

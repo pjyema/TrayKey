@@ -57,7 +57,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
     private readonly AnalysisHost analysis;
     private readonly FileOpenWindow fileReceiver;
 
-    public TrayApplicationContext(RollingFileLog log, string? fileToOpen = null)
+    public TrayApplicationContext(RollingFileLog log, string? fileToOpen = null, string? updateFolder = null)
     {
         this.log = log;
         ShellLauncher.Diagnostics = log;
@@ -112,7 +112,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         panel.SongDropped += (_, path) => analysis.Open(path);
         fileReceiver = new FileOpenWindow(FileOpenWindow.Caption, analysis.Open, log.Record);
 
-        updateChecker = LoadUpdateChecker();
+        updateChecker = LoadUpdateChecker(updateFolder);
         menu = new TrayContextMenu(
             WithUpdateItems(new TrayMenuActions(
                 ShowPanel: () => panel.ShowNearTray(),
