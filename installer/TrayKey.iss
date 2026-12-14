@@ -24,6 +24,12 @@
 ; item, no setting and no network code without it. The portable ZIP never has it; it is staged apart from the app folder (UpdatesDll) and
 ; listed in TrayKey.files, so an upgrade removes an earlier install's copy before the ticked boxes put it back. An update keeps the choice.
 ;
+; When the person asks the app to install an update, the app starts this setup with /SILENT and /UPDATEDBYAPP and quits. Only the app passes that
+; switch; the wizard and a winget upgrade never do, so for them nothing below changes. With it, InitializeSetup waits up to 30 s for the app's
+; mutex to be let go (the app holds it until it has quit, and AppMutex would otherwise answer a silent run with Cancel), a [Run] entry starts the
+; new version once it is in, and DeinitializeSetup starts the old copy again if the update did not get that far, so a failed update never leaves
+; the person without the app.
+;
 ; Inno Setup never undoes a task: a box left unticked on an update does not remove what an earlier run made. So CurStepChanged takes the
 ; start-with-Windows entry and the desktop shortcut away itself when their boxes are off, and only when they point at this copy (a portable copy
 ; elsewhere keeps its own), and the tasks page opens with the boxes showing what is set now, since the app's own switch writes the same entry.
@@ -71,6 +77,8 @@
 #define AppUrl "https://github.com/pjyema/TrayKey"
 #define AppGuid "0403C814-C8B1-46AE-9B8E-3B4D5387E83F"
 #define ManifestName "TrayKey.files"
+; The app's single-instance mutex (Program.cs): AppMutex and the wait for an update the app started name the same one.
+#define AppMutexName "Local\TrayKey.SingleInstance"
 
 ; The file-version resource takes numbers only, so a prerelease such as 1.0.0-beta.13 gives its numeric part there.
 #define DashAt Pos("-", AppVersion)
@@ -118,7 +126,7 @@ OutputBaseFilename={#AppName}-{#AppVersion}-setup
 Compression=lzma2/ultra64
 SolidCompression=yes
 ; The app holds this mutex while it runs (Program.cs): setup and uninstall ask for it to be closed first.
-AppMutex=Local\TrayKey.SingleInstance
+AppMutex={#AppMutexName}
 CloseApplications=yes
 RestartApplications=no
 ; The language follows Windows' display language, and the box that asks is shown only when it has none of the two.
@@ -270,6 +278,8 @@ Root: HKCU; Subkey: "Software\Classes\.opus\OpenWithProgids"; ValueType: string;
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+; An update the app started is silent and the app has quit for it, so the new version is started here; no other run starts it unasked.
+Filename: "{app}\{#AppExe}"; Flags: nowait; Check: UpdatedByApp
 
 [Code]
 const
@@ -278,10 +288,14 @@ const
   UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{{#AppGuid}}_is1';
   IconKey = 'Control Panel\NotifyIconSettings';
   IconRequest = '{localappdata}\{#AppName}\show-tray-icon.request';
+  // The app's own wait for its mutex after a crash (Program.RestartWait): a process that has quit has let go well within it.
+  UpdateWaitMs = 30000;
+  UpdateWaitStepMs = 250;
 
 var
   TasksPageShown: Boolean;
   InstallIsUpgrade: Boolean;
+  ReachedPostInstall: Boolean;
 
 // The start-with-Windows entry starts this copy (the app's own switch and Setup write the same value): a portable copy elsewhere keeps its own.
 function RunEntryIsOurs: Boolean;
@@ -405,6 +419,18 @@ begin
     if (Pos('/TASKS=', Argument) = 1) or (Pos('/MERGETASKS=', Argument) = 1) then
       Result := True;
   end;
+end;
+
+// True only when the app started this setup to install an update (it passes /UPDATEDBYAPP and then quits). Inno Setup accepts a switch it
+// does not know, so the wizard, a person's silent run and winget, which never pass it, keep every behaviour they had.
+function UpdatedByApp: Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), '/UPDATEDBYAPP') = 0 then
+      Result := True;
 end;
 
 // Where an earlier install of this AppId recorded its folder: the uninstall entry Inno Setup writes.
@@ -621,6 +647,8 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
+  if CurStep = ssPostInstall then
+    ReachedPostInstall := True;
   if CurStep = ssInstall then
   begin
     // Read here: once the files are in, the uninstall entry names this folder and every install looks like an update.
@@ -709,6 +737,46 @@ begin
   end;
   if (CurPageID = wpFinished) and IsWindows11 and WizardIsTaskSelected('trayicon') then
     WizardForm.FinishedLabel.Caption := CustomMessage('FinishedTrayIcon');
+end;
+
+// Runs before the AppMutex check, which in a silent run answers its own "is running" box with Cancel at once. The app that started this update
+// is still closing, so it is given time to let go of its mutex; if it has not, Setup ends here (exit code 1) with nothing changed and the old
+// copy still running.
+function InitializeSetup: Boolean;
+var
+  Waited: Integer;
+begin
+  Result := True;
+  if not UpdatedByApp then
+    Exit;
+  Waited := 0;
+  while CheckForMutexes('{#AppMutexName}') and (Waited < UpdateWaitMs) do
+  begin
+    Sleep(UpdateWaitStepMs);
+    Waited := Waited + UpdateWaitStepMs;
+  end;
+  Result := not CheckForMutexes('{#AppMutexName}');
+  if not Result then
+    Log('The app still holds its mutex after waiting: the update is not installed.');
+end;
+
+// Called however Setup ends, also after InitializeSetup said no. An update the app started that did not finish would
+// leave the person with no app running, so the copy that was there is started again; it reads the version it is and says the update did not
+// install. A copy that still holds the mutex is running already, and an exe the failed update removed cannot be started.
+procedure DeinitializeSetup;
+var
+  Previous, OldExe: String;
+  ResultCode: Integer;
+begin
+  if not UpdatedByApp or ReachedPostInstall then
+    Exit;
+  if CheckForMutexes('{#AppMutexName}') or not PreviousAppPath(Previous) then
+    Exit;
+  OldExe := AddBackslash(Previous) + '{#AppExe}';
+  if not FileExists(OldExe) then
+    Exit;
+  Log('The update did not install: starting the copy that was there.');
+  ExecAsOriginalUser(OldExe, '', Previous, SW_SHOWNORMAL, ewNoWait, ResultCode);
 end;
 
 // The start-with-Windows entry goes with this copy, whoever set it (this installer or the app), but only if it
