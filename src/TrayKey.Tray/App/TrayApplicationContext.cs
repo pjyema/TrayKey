@@ -568,6 +568,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         settingsWindow?.ApplyText();
         welcome.ApplyText();
         analysis.ApplyText();
+        updateWindow?.ApplyText();
         Refresh();
     }
 
@@ -779,6 +780,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         {
             power.Dispose();
             updates?.Dispose();
+            updateWindow?.Dispose();
             motionSubscription.Dispose();
             hotkeys.Dispose();
             toast.Dispose();
