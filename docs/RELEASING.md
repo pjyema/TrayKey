@@ -20,7 +20,10 @@ a person reads the draft and publishes it. Nothing is signed (a free project, gi
    Then, on a Windows that has never had Visual Studio or any app's runtime (Windows Sandbox: `pwsh tools/release/test-in-sandbox.ps1`), the
    installer and the ZIP are run once each and the key must appear: the building machine and the runner have the Visual C++ runtime installed, so a
    file the app needs but does not carry fails only there (1.0.0 did not start in the Sandbox).
-7. **The hand checks** in [`TESTING.md`](TESTING.md) that a change touched, on a real machine, and the rows added since the last release
+7. **The update, from the app**, when the change touches any of it (the update window, `UpdateController`, `src/TrayKey.Updates`, `installer/TrayKey.iss`):
+   the whole chain, from the window to Setup to the relaunch, is tried only in Windows Sandbox, with two betas of the commit to be tagged
+   ([The update, from the app](#the-update-from-the-app) below).
+8. **The hand checks** in [`TESTING.md`](TESTING.md) that a change touched, on a real machine, and the rows added since the last release
    (for 1.0.0, the first release: all of them).
 
 ## The tag
@@ -39,10 +42,40 @@ release is found before the tag.
 
 1. Download the draft's assets into a **new, empty folder**, check `SHA256SUMS.txt` against all three files (the ZIP, the installer and `TrayKey-<version>-source.zip`), unpack the ZIP into another new folder and
    run `TrayKey.exe --self-test`: every step must pass, including "network: no sockets". The ZIP's `LICENSE.txt` starts "GNU GENERAL PUBLIC LICENSE" and
-   `LICENSE-EXCEPTION.txt` is beside it; the source ZIP opens and holds the tag's tracked files.
+   `LICENSE-EXCEPTION.txt` is beside it; the source ZIP opens and holds the tag's tracked files. `SHA256SUMS.txt` lists the installer as
+   `TrayKey-<version>-setup.exe`, exactly: that line is what an update checks the download against, and the app refuses a release without it.
 2. Write the draft's notes by hand above its checksums: what someone using the app would notice, and a short note on upgrading if
    settings or behaviour change.
 3. Publish: `gh release edit v<version> --draft=false --latest`.
+
+## The update, from the app
+
+*Install update* downloads the setup, checks it against `SHA256SUMS.txt`, starts it with `/UPDATEDBYAPP` and quits; Setup waits for the app, installs and
+starts the new version. The fakes in the gate cover each step, and only Windows Sandbox (a disposable Windows with no network) covers the chain,
+without touching the installed copy on a developer machine and without publishing a release. A release build cannot be pointed at a folder, so the
+test uses two **betas** of the commit to be tagged: `TrayKey.exe --update-from <folder>` is read only by a build whose version has a pre-release
+part (`AppVersion.IsBeta`), and makes it read the newest `TrayKey-<version>-setup.exe` and `SHA256SUMS.txt` in the folder, through the same window,
+download check, hand-off and relaunch.
+
+1. **Two builds, from a throwaway worktree, never committed.** For each of `1.1.0-beta.1` and `1.1.0-beta.2`: `git worktree add --detach <folder> <commit>`;
+   in that folder only, set `<Version>` in `Directory.Build.props`, copy this folder's `models\` in (so the build asks the network for nothing), run
+   `dotnet restore --force-evaluate`, then `pwsh tools/release/build-release.ps1 -OutDir <out>\beta1` (or `beta2`). Remove the worktrees afterwards
+   (`git worktree remove --force <folder>`). The installer needs Inno Setup 7 and the build needs Visual Studio's C++ redistributable, as for a release.
+2. **The folder the Sandbox sees:** `artifacts/update-test/` holds beta.1's `TrayKey-1.1.0-beta.1-setup.exe` (and its ZIP, for the portable copy), and
+   `artifacts/update-test/next/` holds beta.2's `TrayKey-1.1.0-beta.2-setup.exe` and beta.2's `SHA256SUMS.txt`.
+3. `pwsh tools/release/test-in-sandbox.ps1 -Folder artifacts/update-test`, then rows 176-183 of [`TESTING.md`](TESTING.md) (a tampered list of sums, a
+   cancel, a stopped download, *Later* and *Skip*, an install folder with a space, a copy Setup did not install, what Windows shows). Record the run in the
+   log there.
+
+Never run a built setup with `/UPDATEDBYAPP`, or start a built tray, on a developer machine (see below): the Sandbox is where it is allowed.
+
+## Immutable releases
+
+Turn on *Enable release immutability* in the repository's Settings (General) **before the release that first ships the updater**; it applies to releases
+published after that. From then on a published release's tag and files can no longer be changed, replaced or deleted, which is what lets an update trust
+a release's `SHA256SUMS.txt` and setup: only the project could publish them, and nobody can swap them afterwards. It also means a mistake in a published
+release is fixed by the next version, not by replacing a file, so the draft is read in full before it is published (*After the tag*, step 1): that is the
+last chance. The release's notes can still be edited.
 
 ## Building by hand
 
