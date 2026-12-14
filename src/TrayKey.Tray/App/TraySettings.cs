@@ -95,6 +95,14 @@ internal sealed record TraySettings
     /// <summary>The newest version the person has been told about, so that each version is announced once, whatever the number of starts.</summary>
     public string? AnnouncedUpdateVersion { get; init; }
 
+    /// <summary>The version the person chose to skip: an automatic look says nothing of it and the tray menu does not offer it, but a look they ask
+    /// for still does. A later version is a different one and is offered as usual.</summary>
+    public string? SkippedUpdateVersion { get; init; }
+
+    /// <summary>The version whose setup program was started by this app just before it quit, until the next start finds out whether it came up as
+    /// that version. The app cannot read Setup's exit code (it has ended), so what runs next is the answer.</summary>
+    public string? PendingUpdateVersion { get; init; }
+
     /// <summary>Whether the first-run welcome has been shown. A settings file from before this field existed means the app has run here
     /// already, so it counts as shown: an upgrade does not greet anyone as a stranger.</summary>
     public bool FirstRunDone { get; init; }
