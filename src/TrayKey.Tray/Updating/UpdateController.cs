@@ -11,8 +11,10 @@ namespace TrayKey.Tray.Updating;
 /// then at most once a day, with a one-shot timer, so between two looks nothing in the app is running (<see cref="UpdateSchedule"/>). It knows no
 /// window: it says what it found through <see cref="Told"/> and <see cref="AvailableChanged"/>, and keeps the time of the last look and the version
 /// it last told of in the settings (through <c>change</c>, a function of the latest settings like every other change). Only one look runs at a
-/// time, and a check that fails is a <see cref="UpdateOutcome.CouldNotCheck"/> and never an exception.</summary>
-internal sealed class UpdateController : IDisposable
+/// time, and a check that fails is a <see cref="UpdateOutcome.CouldNotCheck"/> and never an exception. With an <see cref="UpdateInstallation"/> it
+/// also offers what it found and, when the person says so, downloads and starts the update (<c>UpdateController.Install.cs</c>); without one
+/// it only announces, as it always did.</summary>
+internal sealed partial class UpdateController : IDisposable
 {
     private readonly IUpdateChecker checker;
     private readonly string currentVersion;
@@ -21,6 +23,7 @@ internal sealed class UpdateController : IDisposable
     private readonly Func<DateTimeOffset> now;
     private readonly IOneShotTimer timer;
     private readonly Action<string> log;
+    private readonly UpdateInstallation? installation;
     private readonly CancellationTokenSource stopping = new();
     private Task<UpdateCheckResult>? running;
     private bool disposed;
@@ -32,7 +35,8 @@ internal sealed class UpdateController : IDisposable
         Action<Func<TraySettings, TraySettings>> change,
         Func<DateTimeOffset> now,
         IOneShotTimer timer,
-        Action<string> log)
+        Action<string> log,
+        UpdateInstallation? installation = null)
     {
         this.checker = checker;
         this.currentVersion = currentVersion;
@@ -41,6 +45,11 @@ internal sealed class UpdateController : IDisposable
         this.now = now;
         this.timer = timer;
         this.log = log;
+        this.installation = installation;
+        if (installation is not null)
+        {
+            installation.Prompt.Chosen += OnChosen;
+        }
     }
 
     /// <summary>Raised when the person should hear of a result: after every look they asked for, whatever it found, and after an automatic look only
@@ -72,16 +81,22 @@ internal sealed class UpdateController : IDisposable
         timer.Arm(UpdateSchedule.DelayUntilNext(now(), current.LastUpdateCheck), () => _ = CheckAutomaticallyAsync());
     }
 
-    /// <summary>A look the person asked for. Tells them what it found, newer or not or not at all.</summary>
+    /// <summary>A look the person asked for. Tells them what it found, newer or not or not at all; a newer version is put to them in the prompt
+    /// when there is one (even a version they skipped), and announced otherwise.</summary>
     public async Task<UpdateCheckResult> CheckNowAsync()
     {
         UpdateCheckResult result = await RunAsync();
         if (result.Release is { } release)
         {
             change(current => current with { AnnouncedUpdateVersion = release.Version });
+            MakeAvailable(release);
         }
 
-        Told?.Invoke(this, result);
+        if (result.Release is null || !Offer(result.Release))
+        {
+            Told?.Invoke(this, result);
+        }
+
         Reschedule();
         return result;
     }
@@ -94,6 +109,11 @@ internal sealed class UpdateController : IDisposable
         }
 
         disposed = true;
+        if (installation is not null)
+        {
+            installation.Prompt.Chosen -= OnChosen;
+        }
+
         stopping.Cancel();
         timer.Dispose();
         stopping.Dispose();
@@ -107,7 +127,7 @@ internal sealed class UpdateController : IDisposable
         }
 
         UpdateCheckResult result = await RunAsync();
-        if (result.Release is { } release && release.Version != settings().AnnouncedUpdateVersion)
+        if (result.Release is { } release && release.Version != settings().AnnouncedUpdateVersion && !IsSkipped(release))
         {
             change(current => current with { AnnouncedUpdateVersion = release.Version });
             Told?.Invoke(this, result);
@@ -166,17 +186,27 @@ internal sealed class UpdateController : IDisposable
 
     private void SetAvailable(UpdateCheckResult result)
     {
+        // A skipped version is not on offer from an automatic look; the person's own look puts it back (MakeAvailable).
         ReleaseInfo? known = result.Outcome switch
         {
-            UpdateOutcome.NewerAvailable => result.Release,
+            UpdateOutcome.NewerAvailable => IsSkipped(result.Release!) ? null : result.Release,
             UpdateOutcome.UpToDate => null,
             _ => Available,
         };
 
+        Know(known);
+    }
+
+    private void MakeAvailable(ReleaseInfo release) => Know(release);
+
+    private void Know(ReleaseInfo? known)
+    {
         if (known?.Version != Available?.Version)
         {
             Available = known;
             AvailableChanged?.Invoke(this, known);
         }
     }
+
+    private bool IsSkipped(ReleaseInfo release) => string.Equals(settings().SkippedUpdateVersion, release.Version, StringComparison.Ordinal);
 }
