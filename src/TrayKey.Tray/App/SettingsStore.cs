@@ -80,6 +80,8 @@ internal sealed class SettingsStore(string filePath)
                 CheckForUpdates = Read(file, nameof(TraySettings.CheckForUpdates), defaults.CheckForUpdates),
                 LastUpdateCheck = ReadTime(file, nameof(TraySettings.LastUpdateCheck)),
                 AnnouncedUpdateVersion = ReadText(file, nameof(TraySettings.AnnouncedUpdateVersion)),
+                SkippedUpdateVersion = ReadText(file, nameof(TraySettings.SkippedUpdateVersion)),
+                PendingUpdateVersion = ReadText(file, nameof(TraySettings.PendingUpdateVersion)),
 
                 // A file that predates the flag means the app has run here before: no welcome for an upgrade.
                 FirstRunDone = Read(file, nameof(TraySettings.FirstRunDone), fallback: true),
@@ -121,6 +123,8 @@ internal sealed class SettingsStore(string filePath)
                 [nameof(TraySettings.CheckForUpdates)] = settings.CheckForUpdates,
                 [nameof(TraySettings.LastUpdateCheck)] = settings.LastUpdateCheck?.ToString("O", CultureInfo.InvariantCulture),
                 [nameof(TraySettings.AnnouncedUpdateVersion)] = settings.AnnouncedUpdateVersion,
+                [nameof(TraySettings.SkippedUpdateVersion)] = settings.SkippedUpdateVersion,
+                [nameof(TraySettings.PendingUpdateVersion)] = settings.PendingUpdateVersion,
                 [nameof(TraySettings.FirstRunDone)] = settings.FirstRunDone,
                 [nameof(TraySettings.PanelHotkey)] = settings.PanelHotkey?.ToString(),
                 [nameof(TraySettings.CopyHotkey)] = settings.CopyHotkey?.ToString(),

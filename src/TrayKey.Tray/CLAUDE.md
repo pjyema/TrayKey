@@ -80,16 +80,26 @@ Gotchas of the tray app. Rules, commands and conventions are in the [root CLAUDE
 
 ## The optional update check
 
-- **The tray never references `TrayKey.Updates`** (a `ProjectReference` would copy its DLL, and the network code in it, into every copy, the portable ZIP included): `UpdateComponent.TryLoad` loads `TrayKey.Updates.dll` by
-  full path from the app's own folder, only if the file exists, and talks to it through Core's `IUpdateChecker`. A file that is not that assembly, or will not load, is ignored with a line in the log. Without it
-  `TrayApplicationContext.updateChecker` is `null`: no `UpdateController`, no timer, no menu items (`TrayMenuActions.CheckForUpdates` and `OpenReleasePage` are `null`) and no Settings row (`SettingsWindow` is given `offersUpdates`).
-  `--snapshots` builds those windows with the row and the items by hand and never loads the DLL; `--self-test` loads it but makes no check, before it counts sockets. `Tray.Tests` references the Updates project only so that its DLL sits
-  beside the tests; `ArchitectureTests` and `UpdateComponentTests` fail if the tray or any other project references it, and `NetworkIsolationTests` if a networking API appears outside it.
+- **The tray never references `TrayKey.Updates`** (a `ProjectReference` would copy its DLL, and the network code in it, into every copy, the portable ZIP included): `UpdateComponent.TryLoad` and `TryLoadDownloader` load
+  `TrayKey.Updates.dll` by full path from the app's own folder, only if the file exists, and talk to it through Core's `IUpdateChecker` and `IUpdateDownloader`. A file that is not that assembly, or will not load, is ignored with a line in
+  the log; a DLL with a checker and no downloader leaves installing off. Without the file `TrayApplicationContext.updateChecker` is `null`: no `UpdateController`, no timer, no menu items (`TrayMenuActions.CheckForUpdates` and
+  `OpenReleasePage` are `null`) and no Settings row (`SettingsWindow` is given `offersUpdates`). `--snapshots` builds those windows with the row and the items by hand and never loads the DLL; `--self-test` loads it but makes no check,
+  before it counts sockets. `Tray.Tests` references the Updates project only so that its DLL sits beside the tests; `ArchitectureTests` and `UpdateComponentTests` fail if the tray or any other project references it, and
+  `NetworkIsolationTests` if a networking API appears outside it.
 - `UpdateController` is the only logic: an automatic look is armed on a **one-shot** timer (`IOneShotTimer`, a WinForms timer that stops itself when it fires), once about a minute after start and then at most every 24 hours from the last
   look (`UpdateSchedule`; the last look's time is saved even when it failed, so a restart does not ask again within a day), re-armed only when a look ends or the setting changes, so between two looks nothing ticks. A look runs on the pool, one at a
-  time, and a failure of any kind is `CouldNotCheck`. A manual look always tells the person (the existing toast, or the panel's status line when it is open; `Announce`'s `lingerMilliseconds` keeps a sentence up for 6 s); an automatic one
-  tells only of a version not yet in `TraySettings.AnnouncedUpdateVersion`, and says nothing when there is none or it fails. The tray menu's *Open release page* item shows while a newer version is known, and opens only an address
-  `ReleaseLinks.IsReleasePage` accepts: the checker builds it from the release's tag and never uses a URL from the response.
+  time, and a failure of any kind is `CouldNotCheck`. An automatic look tells only of a version not yet in `TraySettings.AnnouncedUpdateVersion` and not in `SkippedUpdateVersion` (the toast; it never opens a window, which would steal focus),
+  and says nothing when there is none or it fails; a skipped version is not on the menu either. A look the person asked for always tells them (the toast, or the panel's status line when it is open; `Announce`'s `lingerMilliseconds` keeps a
+  sentence up for 6 s) and, when there is a prompt, puts a newer version to them in it, a skipped one included. The tray menu's update item shows while a newer version is known: with a prompt it offers it again
+  (`UpdateController.OfferAvailable`), without one it opens only an address `ReleaseLinks.IsReleasePage` accepts (the checker builds it from the release's tag and never uses a URL from the response).
+- **Installing is `UpdateController.Install.cs` and runs only on a click.** `UpdateInstallation` exists only when the DLL has a downloader *and* the tray has an `IUpdatePrompt` to ask in (a test gives a fake; with none the controller
+  announces as before). The prompt says what the controller tells it (`Offer`, `Downloading`, `Verifying`, `Closing`, `Failed`, `Updated`, `DidNotInstall`) and answers through `Chosen` (`UpdateChoice`); a window closed while a
+  download runs answers `Cancel`. The download goes to `%LOCALAPPDATA%\TrayKey\updates\<version>` (`UpdateFolder`), progress reaches the prompt once per whole percent (`PercentProgress`, posted to the UI thread), and every way it ends
+  but a started Setup deletes the folder. `UpdateHandOff` then hashes the file again from a handle that stays open (shared for reading only) until Setup has started, refuses a file outside the updates folder, and starts it with
+  `UseShellExecute = false` and `SetupArguments.For` (`/SILENT ... /UPDATEDBYAPP`, no `/TASKS`); the controller sets `PendingUpdateVersion` first and raises `QuitRequested`, which the tray answers with `QuitAsync` (the uninstall's
+  pattern, so no crash restart). Setup's working folder is the temp folder, not the updates folder, which a process would keep from being deleted. *A copy with no `unins000.exe` beside it (the portable ZIP) offers no install.*
+- **After the restart** (`ReportPendingUpdate`, once at start): the version that runs is compared with `PendingUpdateVersion` (`UpdateAftermath`), the field is cleared, the toast is `Updated` or `DidNotInstall`, and the updates folder is
+  emptied, except `setup.log` after a failure, which the next start removes. A file Setup still holds stays until then; nothing here may stop the app.
 
 ## Painting
 

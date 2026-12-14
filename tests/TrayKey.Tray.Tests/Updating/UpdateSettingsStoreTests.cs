@@ -4,7 +4,7 @@
 
 namespace TrayKey.Tray.Tests;
 
-/// <summary>The three settings the update check adds: defaults for a file that lacks them, so an existing user sees no change, and a round
+/// <summary>The settings the update check adds: defaults for a file that lacks them, so an existing user sees no change, and a round
 /// trip.</summary>
 public sealed class UpdateSettingsStoreTests : IDisposable
 {
@@ -22,6 +22,8 @@ public sealed class UpdateSettingsStoreTests : IDisposable
         Assert.True(defaults.CheckForUpdates);
         Assert.Null(defaults.LastUpdateCheck);
         Assert.Null(defaults.AnnouncedUpdateVersion);
+        Assert.Null(defaults.SkippedUpdateVersion);
+        Assert.Null(defaults.PendingUpdateVersion);
     }
 
     [Fact]
@@ -34,6 +36,8 @@ public sealed class UpdateSettingsStoreTests : IDisposable
         Assert.True(loaded.CheckForUpdates);
         Assert.Null(loaded.LastUpdateCheck);
         Assert.Null(loaded.AnnouncedUpdateVersion);
+        Assert.Null(loaded.SkippedUpdateVersion);
+        Assert.Null(loaded.PendingUpdateVersion);
         Assert.False(loaded.ShowNotes);
         Assert.Equal(KeyNotationStyle.Camelot, loaded.Notation);
     }
@@ -47,6 +51,8 @@ public sealed class UpdateSettingsStoreTests : IDisposable
             CheckForUpdates = false,
             LastUpdateCheck = new DateTimeOffset(2026, 11, 21, 12, 30, 45, TimeSpan.Zero),
             AnnouncedUpdateVersion = "1.5.0-beta.2",
+            SkippedUpdateVersion = "1.5.0-beta.2",
+            PendingUpdateVersion = "1.5.0",
         };
 
         store.Save(saved);
@@ -55,8 +61,10 @@ public sealed class UpdateSettingsStoreTests : IDisposable
     }
 
     [Theory]
-    [InlineData("\"CheckForUpdates\": \"yes\", \"LastUpdateCheck\": 5, \"AnnouncedUpdateVersion\": 7")]
-    [InlineData("\"CheckForUpdates\": null, \"LastUpdateCheck\": \"yesterday\", \"AnnouncedUpdateVersion\": \"\"")]
+    [InlineData("\"CheckForUpdates\": \"yes\", \"LastUpdateCheck\": 5, \"AnnouncedUpdateVersion\": 7, "
+        + "\"SkippedUpdateVersion\": 3, \"PendingUpdateVersion\": true")]
+    [InlineData("\"CheckForUpdates\": null, \"LastUpdateCheck\": \"yesterday\", \"AnnouncedUpdateVersion\": \"\", "
+        + "\"SkippedUpdateVersion\": \"\", \"PendingUpdateVersion\": null")]
     public void ValuesThatCannotBeRead_AreTheDefaults(string fields)
     {
         File.WriteAllText(PathOf(), "{ " + fields + " }");
@@ -66,5 +74,7 @@ public sealed class UpdateSettingsStoreTests : IDisposable
         Assert.True(loaded.CheckForUpdates);
         Assert.Null(loaded.LastUpdateCheck);
         Assert.Null(loaded.AnnouncedUpdateVersion);
+        Assert.Null(loaded.SkippedUpdateVersion);
+        Assert.Null(loaded.PendingUpdateVersion);
     }
 }
