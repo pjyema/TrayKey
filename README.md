@@ -10,9 +10,9 @@ Spotify, YouTube, a DJ app, anything. Free and open source. No account, no cloud
 &nbsp;·&nbsp; [traykey.pabloyema.com](https://traykey.pabloyema.com)
 
 <p align="center">
-  <img src="docs/images/panel-dark.png" width="310" alt="The panel in dark mode: A minor, Am, Confident, 128 BPM, the keys that mix with it, twelve bars of the notes heard, now playing and the recent tracks, and the microphone switch and the gear at the foot">
-  <img src="docs/images/panel-light.png" width="310" alt="The same panel in light mode">
+  <img src="docs/images/panel-demo.gif" width="366" alt="A screen recording of the panel while Spotify plays. In My Life by the Beatles: the panel says A major, settling, then 103 BPM and Confident. The next track, Every Breath You Take by the Police: Listening, a first guess of G sharp minor, then A flat major at 117 BPM. The waiting parts run at four times speed and are marked so">
 </p>
+<p align="center"><sub>A real recording: two songs in Spotify, the waiting parts at 4× speed.</sub></p>
 
 It listens to what Windows is playing, through the same loopback any recorder uses, so it needs no library of files:
 

@@ -11,10 +11,11 @@ Pictures of the app that the README and the other documents show.
 | `icon.png` | A copy of `tools/icon/png/logo-256.png` (the README draws the logo in `readme/hero-*.svg` instead) |
 | `menu-dark.png` | `README.md`, `docs/USAGE.md` |
 | `panel-microphone-dark.png` | `README.md` |
-| `panel-dark.png` | `README.md` |
+| `panel-demo.gif` | `README.md`: a screen recording of the panel on two songs, cropped to the panel, the waiting parts at 4× speed and marked (366 by 496, 15 frames a second) |
+| `panel-dark.png` | The website |
 | `panel-dark-es.png` | The website only: `panel-dark.png` in Spanish (`--snapshots <folder> --theme dark --language es`, the settled-full state) |
 | `panel-high-contrast.png` | `README.md`, `docs/USAGE.md` |
-| `panel-light.png` | `README.md` |
+| `panel-light.png` | The website |
 | `panel-light-es.png` | The website only: `panel-light.png` in Spanish (`--theme light --language es`, the settled-full state) |
 | `social-preview.png` | GitHub repository settings, uploaded by hand; made by `tools/icon/make-social.mjs` (1280 by 640) |
 | `settings-dark.png` | `README.md`, `docs/USAGE.md` |
