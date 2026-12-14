@@ -28,7 +28,8 @@ internal sealed partial class TrayApplicationContext
         if (checker is not null)
         {
             log.Record("updates", "the update component is installed");
-            updateDownloader = UpdateComponent.TryLoadDownloader(AppContext.BaseDirectory, AppVersion.Display, message => log.Record("updates", message));
+            updateDownloader = UpdateComponent.TryLoadDownloader(
+                AppContext.BaseDirectory, AppVersion.Display, message => log.Record("updates", message));
         }
 
         return checker;

@@ -9,7 +9,8 @@ internal sealed class FakeUpdatePrompt : IUpdatePrompt
 {
     public event EventHandler<UpdateChoice>? Chosen;
 
-    /// <summary>Everything the controller said, in order, as short words: <c>offer 1.5.0 install</c>, <c>downloading 50</c>, <c>failed ChecksumFailed</c>.</summary>
+    /// <summary>Everything the controller said, in order, as short words: <c>offer 1.5.0 install</c>, <c>downloading 50</c>,
+    /// <c>failed ChecksumFailed</c>.</summary>
     public List<string> Calls { get; } = [];
 
     public int Subscribers => Chosen?.GetInvocationList().Length ?? 0;

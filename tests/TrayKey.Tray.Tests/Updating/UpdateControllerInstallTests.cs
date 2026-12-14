@@ -19,8 +19,8 @@ public sealed class UpdateControllerInstallTests : IDisposable
     private static ReleaseInfo Release(string version)
     {
         string name = $"TrayKey-{version}-setup.exe";
-        return new ReleaseInfo(
-            version, ReleaseLinks.PageFor("v" + version)!, "notes", new ReleaseAsset(name, ReleaseLinks.DownloadFor("v" + version, name)!, 1000), null);
+        var installer = new ReleaseAsset(name, ReleaseLinks.DownloadFor("v" + version, name)!, 1000);
+        return new ReleaseInfo(version, ReleaseLinks.PageFor("v" + version)!, "notes", installer, null);
     }
 
     private sealed class ManualTimer : IOneShotTimer
@@ -569,7 +569,8 @@ public sealed class UpdateControllerInstallTests : IDisposable
         Assert.Null(rig.Settings.PendingUpdateVersion);
         Assert.True(File.Exists(Path.Combine(rig.Updates, "setup.log")));
         Assert.False(Directory.Exists(Path.Combine(rig.Updates, "1.5.0")));
-        Assert.Contains(rig.Log, line => line.Contains("1.5.0", StringComparison.Ordinal) && line.Contains("did not install", StringComparison.Ordinal));
+        Assert.Contains(
+            rig.Log, line => line.Contains("1.5.0", StringComparison.Ordinal) && line.Contains("did not install", StringComparison.Ordinal));
     }
 
     [Fact]

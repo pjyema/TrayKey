@@ -10,11 +10,11 @@ public sealed class SetupArgumentsTests
     [Fact]
     public void ForAFolderWithASpace_EveryPathIsQuoted_AndTheSwitchesAreInnosOwn()
     {
-        string arguments = SetupArguments.For(@"C:\Users\Ana Pérez\AppData\Local\Programs\TrayKey\", @"C:\Users\Ana Pérez\AppData\Local\TrayKey\updates\setup.log");
+        string arguments = SetupArguments.For(@"D:\Ana Pérez\Programs\TrayKey\", @"D:\Ana Pérez\Data\TrayKey\updates\setup.log");
 
         Assert.Equal(
-            "/SILENT /SUPPRESSMSGBOXES /NOCANCEL /NORESTART /SP- /DIR=\"C:\\Users\\Ana Pérez\\AppData\\Local\\Programs\\TrayKey\" "
-            + "/LOG=\"C:\\Users\\Ana Pérez\\AppData\\Local\\TrayKey\\updates\\setup.log\" /UPDATEDBYAPP",
+            "/SILENT /SUPPRESSMSGBOXES /NOCANCEL /NORESTART /SP- /DIR=\"D:\\Ana Pérez\\Programs\\TrayKey\" "
+            + "/LOG=\"D:\\Ana Pérez\\Data\\TrayKey\\updates\\setup.log\" /UPDATEDBYAPP",
             arguments);
     }
 

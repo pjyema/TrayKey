@@ -11,7 +11,8 @@ namespace TrayKey.Tray.Updating;
 /// still holds open stays until the next start, and nothing here may stop the app.</summary>
 internal static class UpdateFolder
 {
-    /// <summary>Setup's log, kept after a failed update so that the person has something to read; it sits in the root, not in a version's folder.</summary>
+    /// <summary>Setup's log, kept after a failed update so that the person has something to read; it sits in the root, not in a version's
+    /// folder.</summary>
     public const string SetupLogName = "setup.log";
 
     public static string Root(string localAppData) => Path.Combine(localAppData, DisplayText.AppName, "updates");
