@@ -32,7 +32,7 @@ internal sealed class UpdateWindow : Form
     private readonly Label notesText = new();
     private readonly Card notesCard = new();
     private readonly ScrollViewport notesViewport;
-    private readonly LinkLabel releaseLink = new() { AutoSize = true, UseMnemonic = false, LinkBehavior = LinkBehavior.HoverUnderline };
+    private readonly LinkLabel releaseLink = new() { AutoSize = true, UseMnemonic = false, LinkBehavior = LinkBehavior.AlwaysUnderline };
     private readonly Label status = new() { AutoSize = true, UseMnemonic = false };
     private readonly Label problem = new() { AutoSize = true, UseMnemonic = false, AccessibleRole = AccessibleRole.Alert };
     private readonly ProgressLine bar = new();
