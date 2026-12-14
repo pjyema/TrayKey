@@ -109,4 +109,14 @@ public partial class InstallerTaskTests
         Assert.Contains("CloseApplications=yes", script, StringComparison.Ordinal);
         Assert.Contains("RestartApplications=no", script, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void TheUpdateCheckersBoxSaysItCanAlsoInstallAnUpdateWhenAsked()
+    {
+        string[] lines = Script().Split('\n');
+        string english = Assert.Single(lines, line => line.StartsWith("english.TaskUpdates=", StringComparison.Ordinal));
+        string spanish = Assert.Single(lines, line => line.StartsWith("spanish.TaskUpdates=", StringComparison.Ordinal));
+        Assert.EndsWith(", and installs one when you ask", english, StringComparison.Ordinal);
+        Assert.EndsWith(" e instala una cuando se lo pides", spanish, StringComparison.Ordinal);
+    }
 }
