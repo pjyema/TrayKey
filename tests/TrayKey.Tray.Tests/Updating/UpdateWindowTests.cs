@@ -73,7 +73,8 @@ public sealed class UpdateWindowTests
         Assert.False(window.ReleaseLink.Visible);
         Assert.Equal(FluentButtonKind.Accent, window.ReleasePageButton.Kind);
         Assert.Same(window.ReleasePageButton, window.AcceptButton);
-        Assert.Contains(window.Controls.OfType<Label>(), label => label.Text.StartsWith("This copy was not installed with Setup", StringComparison.Ordinal));
+        Assert.Contains(
+            window.Controls.OfType<Label>(), label => label.Text.StartsWith("This copy was not installed with Setup", StringComparison.Ordinal));
     }
 
     [Fact]

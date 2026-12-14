@@ -72,12 +72,14 @@ internal static partial class SnapshotRunner
             window.ShowOffer(release, installable: true);
             window.ShowVerifying();
         });
-        SaveUpdateWindow(Path.Combine(folder, $"update-failed-{theme}.png"), dark, window => window.ShowFailed(UpdateFailure.DownloadStopped, release));
+        SaveUpdateWindow(Path.Combine(folder, $"update-failed-{theme}.png"), dark,
+            window => window.ShowFailed(UpdateFailure.DownloadStopped, release));
         SaveUpdateWindow(Path.Combine(folder, $"update-failed-checksum-{theme}.png"), dark,
             window => window.ShowFailed(UpdateFailure.ChecksumFailed, release));
     }
 
-    /// <summary>A release of the kind the update window shows: a version, a setup program of a believable size and notes long enough to scroll.</summary>
+    /// <summary>A release of the kind the update window shows: a version, a setup program of a believable size and notes long enough to
+    /// scroll.</summary>
     private static ReleaseInfo SampleRelease()
     {
         string notes = string.Join('\n', Enumerable.Range(1, 3).Select(group =>

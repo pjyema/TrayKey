@@ -779,8 +779,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         if (disposing)
         {
             power.Dispose();
-            updates?.Dispose();
-            updateWindow?.Dispose();
+            DisposeUpdates();
             motionSubscription.Dispose();
             hotkeys.Dispose();
             toast.Dispose();

@@ -97,6 +97,12 @@ internal sealed partial class TrayApplicationContext
         return updateWindow;
     }
 
+    private void DisposeUpdates()
+    {
+        updates?.Dispose();
+        updateWindow?.Dispose();
+    }
+
     private async Task CheckForUpdatesAsync()
     {
         if (updates is null)
