@@ -25,7 +25,9 @@ a redirect to its own file host, so the downloader follows redirects itself, thr
 to 4 KB, the setup up to the size the release states and never past 256 MB, each with a 15-second wait for GitHub to answer and a 30-second limit
 without a byte arriving. The setup is written under `%LOCALAPPDATA%\TrayKey\updates` and is kept only if its SHA-256 is the one `SHA256SUMS.txt` lists for
 it and, when GitHub's reply listed one, the same as that; otherwise it is deleted and nothing is run. A release without that list is not installed.
-**The limit of this check:** both values come from GitHub, so it catches a damaged, cut short or swapped download, not a release published from a
+Once it checks out the app takes its hash again from the open file just before it starts it, and starts it only from that folder, with Inno
+Setup's silent switches and `/UPDATEDBYAPP`, which only the app passes; the app then closes so that Setup can replace it in place, and Setup starts the new
+version. **The limit of this check:** both values come from GitHub, so it catches a damaged, cut short or swapped download, not a release published from a
 compromised account; the update is not signed. The app's own releases are not code-signed either, so the same advice as below applies: the
 attestation of each release is the stronger proof.
 
