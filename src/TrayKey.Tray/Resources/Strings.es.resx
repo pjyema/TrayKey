@@ -323,12 +323,33 @@
   <data name="Settings_RestoreConfirmText" xml:space="preserve"><value>Todos los ajustes de esta ventana vuelven a como venía la aplicación, incluidos el idioma, los atajos y el inicio con Windows.</value></data>
   <data name="Settings_RestoreConfirmButton" xml:space="preserve"><value>Restaurar</value></data>
   <data name="Menu_CheckForUpdates" xml:space="preserve"><value>Buscar actualizaciones…</value></data>
-  <data name="Menu_OpenReleasePage" xml:space="preserve"><value>Abrir la página de la versión {0}</value></data>
+  <data name="Menu_InstallUpdate" xml:space="preserve"><value>Instalar la versión {0}…</value></data>
   <data name="Toast_UpToDate" xml:space="preserve"><value>Estás al día: versión {0}</value></data>
-  <data name="Toast_UpdateAvailable" xml:space="preserve"><value>La versión {0} está disponible. Haz clic con el botón derecho en el icono para abrir su página.</value></data>
+  <data name="Toast_UpdateAvailable" xml:space="preserve"><value>La versión {0} está disponible. Haz clic con el botón derecho en el icono para instalarla.</value></data>
   <data name="Toast_UpdateCheckFailed" xml:space="preserve"><value>No se pudo buscar actualizaciones. Inténtalo más tarde.</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Buscar actualizaciones automáticamente</value></data>
-  <data name="Settings_CheckForUpdatesNote" xml:space="preserve"><value>Consulta en GitHub la última versión una vez al día y te avisa si hay una más reciente. Solo envía el nombre y la versión de esta aplicación, y nunca descarga ni instala nada.</value></data>
+  <data name="Settings_CheckForUpdatesNote" xml:space="preserve"><value>Consulta en GitHub la última versión una vez al día y te avisa si hay una más reciente. Solo envía el nombre y la versión de esta aplicación, y descarga una actualización únicamente cuando eliges Instalar actualización.</value></data>
+  <data name="Update_WindowTitle" xml:space="preserve"><value>Actualizar {0}</value></data>
+  <data name="Update_Heading" xml:space="preserve"><value>La versión {0} está disponible</value></data>
+  <data name="Update_Body" xml:space="preserve"><value>Tienes la versión {0}. Al instalar se descargan unos {1} MB de GitHub, {2} se cierra, se actualiza y vuelve a abrirse. Tu configuración se mantiene.</value></data>
+  <data name="Update_NotesTitle" xml:space="preserve"><value>Novedades</value></data>
+  <data name="Update_NoNotes" xml:space="preserve"><value>Esta versión no tiene notas.</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Instalar actualización</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Omitir esta versión</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Más tarde</value></data>
+  <data name="Update_ReleasePage" xml:space="preserve"><value>Abrir la página de la versión</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Descargando… {0} de {1} MB</value></data>
+  <data name="Update_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Update_Verifying" xml:space="preserve"><value>Comprobando la descarga…</value></data>
+  <data name="Update_Installing" xml:space="preserve"><value>Cerrando {0} para instalar la actualización…</value></data>
+  <data name="Update_TryAgain" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Update_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Update_FailedNetwork" xml:space="preserve"><value>La descarga se interrumpió. Comprueba la conexión y vuelve a intentarlo, o descarga la actualización desde la página de la versión.</value></data>
+  <data name="Update_FailedChecksum" xml:space="preserve"><value>La descarga no coincidía con la suma de comprobación de la versión, así que se borró y no se instaló nada. Descarga la actualización desde la página de la versión.</value></data>
+  <data name="Update_FailedStart" xml:space="preserve"><value>No se pudo iniciar el instalador. Descarga la actualización desde la página de la versión.</value></data>
+  <data name="Update_NotInstalledCopy" xml:space="preserve"><value>Esta copia no se instaló con el instalador, así que no puede actualizarse sola. Descarga la actualización desde la página de la versión.</value></data>
+  <data name="Toast_Updated" xml:space="preserve"><value>Actualizado a la versión {0}</value></data>
+  <data name="Toast_UpdateDidNotInstall" xml:space="preserve"><value>La actualización a la versión {0} no se instaló.</value></data>
   <data name="Settings_UninstallRow" xml:space="preserve"><value>Desinstalar</value></data>
   <data name="Settings_UninstallNote" xml:space="preserve"><value>Quita la aplicación de este equipo. Se te pregunta si quieres conservar tus ajustes.</value></data>
   <data name="Settings_UninstallButton" xml:space="preserve"><value>Desinstalar…</value></data>

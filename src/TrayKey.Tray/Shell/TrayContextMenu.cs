@@ -18,7 +18,7 @@ internal sealed class TrayContextMenu : IDisposable
     private readonly ToolStripMenuItem analyseItem;
     private readonly ToolStripMenuItem settingsItem;
     private readonly ToolStripMenuItem? checkForUpdatesItem;
-    private readonly ToolStripMenuItem? releasePageItem;
+    private readonly ToolStripMenuItem? installUpdateItem;
     private readonly ToolStripMenuItem openLogItem;
     private readonly ToolStripMenuItem diagnosticsItem;
     private readonly ToolStripMenuItem quitItem;
@@ -82,10 +82,10 @@ internal sealed class TrayContextMenu : IDisposable
         if (actions.CheckForUpdates is { } checkForUpdates)
         {
             checkForUpdatesItem = new ToolStripMenuItem(null, null, (_, _) => checkForUpdates());
-            releasePageItem = new ToolStripMenuItem(null, null, (_, _) => actions.OpenReleasePage?.Invoke()) { Visible = false };
+            installUpdateItem = new ToolStripMenuItem(null, null, (_, _) => actions.InstallUpdate?.Invoke()) { Visible = false };
             int after = Menu.Items.IndexOf(settingsItem) + 1;
             Menu.Items.Insert(after, checkForUpdatesItem);
-            Menu.Items.Insert(after + 1, releasePageItem);
+            Menu.Items.Insert(after + 1, installUpdateItem);
         }
 
         if (keyModelMissing)
@@ -139,27 +139,27 @@ internal sealed class TrayContextMenu : IDisposable
     /// <summary>Looks for a newer version; <c>null</c> in a copy without the update component.</summary>
     public ToolStripMenuItem? CheckForUpdates => checkForUpdatesItem;
 
-    /// <summary>Opens the page of the newer version, visible only while one is known; <c>null</c> in a copy without the update component.</summary>
-    public ToolStripMenuItem? OpenReleasePage => releasePageItem;
+    /// <summary>Offers to install the newer version, visible only while one is known; <c>null</c> in a copy without the update component.</summary>
+    public ToolStripMenuItem? InstallUpdate => installUpdateItem;
 
-    /// <summary>Shows the item that opens the release page of <paramref name="version"/>, or hides it when there is none (<c>null</c>).</summary>
+    /// <summary>Shows the item that offers to install <paramref name="version"/>, or hides it when there is none (<c>null</c>).</summary>
     public void ShowAvailableUpdate(string? version)
     {
         availableVersion = version;
-        ShowReleasePageItem();
+        ShowInstallUpdateItem();
     }
 
     private string? availableVersion;
 
-    private void ShowReleasePageItem()
+    private void ShowInstallUpdateItem()
     {
-        if (releasePageItem is null)
+        if (installUpdateItem is null)
         {
             return;
         }
 
-        releasePageItem.Visible = availableVersion is not null;
-        releasePageItem.Text = availableVersion is null ? string.Empty : Words.Format(Strings.Menu_OpenReleasePage, availableVersion);
+        installUpdateItem.Visible = availableVersion is not null;
+        installUpdateItem.Text = availableVersion is null ? string.Empty : Words.Format(Strings.Menu_InstallUpdate, availableVersion);
     }
 
     /// <summary>Asks for a song and opens the window that analyses it whole.</summary>
@@ -206,7 +206,7 @@ internal sealed class TrayContextMenu : IDisposable
         ShowAnalyseItem();
         settingsItem.Text = Strings.Menu_Settings;
         checkForUpdatesItem?.Text = Strings.Menu_CheckForUpdates;
-        ShowReleasePageItem();
+        ShowInstallUpdateItem();
         openLogItem.Text = Strings.Menu_OpenLogFolder;
         diagnosticsItem.Text = Strings.Menu_CopyDiagnostics;
         quitItem.Text = Strings.Menu_Quit;

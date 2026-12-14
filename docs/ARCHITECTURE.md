@@ -17,7 +17,7 @@ graph TD
     Tempo[TrayKey.TempoDetection<br/>pulse, beat networks]
     Chord[TrayKey.ChordDetection<br/>madmom chord network]
     Eval[TrayKey.Evaluation<br/>replay and scoring]
-    Updates[TrayKey.Updates<br/>optional: asks GitHub for the latest release]
+    Updates[TrayKey.Updates<br/>optional: asks GitHub for the latest release<br/>and, when asked, downloads it]
     Core[TrayKey.Core<br/>depends on nothing]
     Tray --> Audio
     Tray --> Key
@@ -53,9 +53,10 @@ tests (`ArchitectureTests`), so they cannot rot:
 - **Detectors are swappable by construction.** S-KEY, madmom's network, the fusion of the two and the chroma-template detector all sit behind
   `IKeyDetector`; tests use a fake. Everything downstream of capture takes `float[]`, so only audio capture needs hardware.
 
-- **The only code that may reach the network is `TrayKey.Updates`, and it is optional.** It is one class that makes one HTTPS GET to GitHub's "latest release" endpoint, and
-  nothing else in the solution may name a networking API (`NetworkIsolationTests`). Its contract (`IUpdateChecker`, the SemVer comparison, the release links and how they are
-  checked) is in Core so the tray never references it: the tray loads `TrayKey.Updates.dll` by full path from its own folder, if the installer's unticked box put it there, and
+- **The only code that may reach the network is `TrayKey.Updates`, and it is optional.** Its checker makes one HTTPS GET to GitHub's "latest release" endpoint; its
+  downloader, only when the person clicks *Install update* in the update window, fetches that release's `SHA256SUMS.txt` and setup program and keeps the setup only if the
+  hashes agree. Nothing else in the solution may name a networking API (`NetworkIsolationTests`). Its contract (`IUpdateChecker`, `IUpdateDownloader`, the SemVer comparison,
+  the release links and how they are checked) is in Core so the tray never references it: the tray loads `TrayKey.Updates.dll` by full path from its own folder, if the installer's unticked box put it there, and
   otherwise has no update menu item, setting or network code. The release workflow stages the DLL outside the app folder, so the portable ZIP never has it.
 
 ## The listening loop
@@ -144,7 +145,7 @@ The live loop is not changed by any of this: `LiveAnalyzer` gives the same readi
 | `Analysis` | the song analysis window and `AnalysisHost`, which keeps the one window and the one analysis running behind it |
 | `Onboarding` | the welcome window and its first page's live hero |
 | `Shell` | the tray menu, the toast, notifications, shell launches |
-| `Updating` | the optional update check: loads `TrayKey.Updates.dll` by path when it is there, schedules the look on a one-shot timer, tells the menu and the toast |
+| `Updating` | the optional update check and install: loads `TrayKey.Updates.dll` by path when it is there, schedules the look on a one-shot timer, tells the menu and the toast, asks in its own window (`UpdateWindow`, kept by `UpdateHost`) and starts Setup once the download is checked |
 | `Hotkeys` | global hotkeys |
 | `Localization` | display text, the app's languages, notices, notation and language choices |
 | `Platform` | every native call, one class per DLL |

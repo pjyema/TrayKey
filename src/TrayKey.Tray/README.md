@@ -54,7 +54,7 @@ The namespace of a file is `TrayKey.Tray` and its folder (the build enforces it,
 | `Analysis` | the window a song is analysed in, the host that keeps it, and its loading view (the tile, the stage chips) |
 | `Preferences` | the settings window |
 | `Onboarding` | the welcome window and its pages |
-| `Updating` | the optional update check: loading the checker by path, the schedule, the one-shot timer and the controller (nothing here touches the network) |
+| `Updating` | the optional update check and install: loading the checker and downloader by path, the schedule, the one-shot timer, the controller, the update window and its host, and the hand-off to Setup (nothing here touches the network) |
 | `Hotkeys` | the global hotkeys: parsing, registering, the box that records one |
 | `Localization` | the words (`DisplayText`, `Words`), the language, key notation choices |
 | `Styling` | colours and themes, type, shapes, glyphs, the Camelot badge, the DWM frame |

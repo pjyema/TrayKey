@@ -22,7 +22,7 @@ public sealed class TrayUpdateMenuTests
         using TrayContextMenu menu = Menu();
 
         Assert.Null(menu.CheckForUpdates);
-        Assert.Null(menu.OpenReleasePage);
+        Assert.Null(menu.InstallUpdate);
         Assert.DoesNotContain(
             menu.Menu.Items.Cast<ToolStripItem>(), item => item.Text?.Contains("update", StringComparison.OrdinalIgnoreCase) == true);
         menu.ShowAvailableUpdate("1.5.0");      // nothing to show it in, and no failure
@@ -36,7 +36,7 @@ public sealed class TrayUpdateMenuTests
         int settings = menu.Menu.Items.Cast<ToolStripItem>().ToList().FindIndex(item => item.Text == "Settings…");
 
         Assert.Same(menu.CheckForUpdates, menu.Menu.Items[settings + 1]);
-        Assert.Same(menu.OpenReleasePage, menu.Menu.Items[settings + 2]);
+        Assert.Same(menu.InstallUpdate, menu.Menu.Items[settings + 2]);
         Assert.Equal("Check for updates…", menu.CheckForUpdates!.Text);
 
         menu.CheckForUpdates.PerformClick();
@@ -46,22 +46,22 @@ public sealed class TrayUpdateMenuTests
 
     // Available is the item's own visibility: Visible is false for any item of a menu that is not on screen.
     [Fact]
-    public void TheReleasePageItem_IsHiddenUntilANewerVersionIsKnown_ThenNamesItAndOpensIt()
+    public void TheInstallItem_IsHiddenUntilANewerVersionIsKnown_ThenNamesItAndOpensIt()
     {
         int opened = 0;
         using TrayContextMenu menu = Menu(check: () => { }, open: () => opened++);
-        Assert.False(menu.OpenReleasePage!.Available);
+        Assert.False(menu.InstallUpdate!.Available);
 
         menu.ShowAvailableUpdate("1.5.0");
 
-        Assert.True(menu.OpenReleasePage.Available);
-        Assert.Equal("Open release page for 1.5.0", menu.OpenReleasePage.Text);
-        menu.OpenReleasePage.PerformClick();
+        Assert.True(menu.InstallUpdate.Available);
+        Assert.Equal("Install version 1.5.0…", menu.InstallUpdate.Text);
+        menu.InstallUpdate.PerformClick();
         Assert.Equal(1, opened);
 
         menu.ShowAvailableUpdate(null);
 
-        Assert.False(menu.OpenReleasePage.Available);
+        Assert.False(menu.InstallUpdate.Available);
     }
 
     [Fact]
@@ -75,14 +75,14 @@ public sealed class TrayUpdateMenuTests
             menu.ApplyText(paused: false);
 
             Assert.Equal("Buscar actualizaciones…", menu.CheckForUpdates!.Text);
-            Assert.Equal("Abrir la página de la versión 1.5.0", menu.OpenReleasePage!.Text);
+            Assert.Equal("Instalar la versión 1.5.0…", menu.InstallUpdate!.Text);
         }
 
         using (LanguageScope.Use(UiLanguage.English))
         {
             menu.ApplyText(paused: false);
 
-            Assert.Equal("Open release page for 1.5.0", menu.OpenReleasePage!.Text);
+            Assert.Equal("Install version 1.5.0…", menu.InstallUpdate!.Text);
         }
     }
 }

@@ -12,7 +12,8 @@ namespace TrayKey.Tray.App;
 
 /// <summary>The optional update check: everything here exists only when <c>TrayKey.Updates.dll</c> was found beside the app. Without it
 /// <see cref="updateChecker"/> is <c>null</c>, no controller is made and no timer is ever armed. Installing an update needs the component's
-/// downloader and a prompt to ask the person in; without either the app announces a newer version and opens its page.</summary>
+/// downloader and the window to ask the person in (<see cref="UpdateHost"/>); without the downloader the app announces a newer version and opens
+/// its page.</summary>
 internal sealed partial class TrayApplicationContext
 {
     /// <summary>A sentence is read in longer than the word a toast usually holds.</summary>
@@ -21,6 +22,7 @@ internal sealed partial class TrayApplicationContext
     private readonly IUpdateChecker? updateChecker;
     private IUpdateDownloader? updateDownloader;
     private UpdateController? updates;
+    private UpdateHost? updateWindow;
 
     private IUpdateChecker? LoadUpdateChecker()
     {
@@ -39,7 +41,7 @@ internal sealed partial class TrayApplicationContext
     /// neither.</summary>
     private TrayMenuActions WithUpdateItems(TrayMenuActions actions) => updateChecker is null
         ? actions
-        : actions with { CheckForUpdates = () => _ = CheckForUpdatesAsync(), OpenReleasePage = OpenAvailableUpdate };
+        : actions with { CheckForUpdates = () => _ = CheckForUpdatesAsync(), InstallUpdate = OpenAvailableUpdate };
 
     /// <summary>The automatic look follows the setting: armed when it is turned on, cancelled when it is turned off.</summary>
     private void RescheduleUpdates(TraySettings before)
@@ -73,10 +75,12 @@ internal sealed partial class TrayApplicationContext
     /// in.</summary>
     private UpdateInstallation? MakeInstallation()
     {
-        if (updateDownloader is null || MakeUpdatePrompt() is not { } prompt)
+        if (updateDownloader is null)
         {
             return null;
         }
+
+        IUpdatePrompt prompt = MakeUpdatePrompt();
 
         string appFolder = AppContext.BaseDirectory;
         return new UpdateInstallation(
@@ -85,9 +89,19 @@ internal sealed partial class TrayApplicationContext
             CanInstall: Uninstaller.Find(appFolder) is not null);
     }
 
-    /// <summary>The prompt the person is asked in. The app has no window for it, so there is none: the controller then announces a newer
-    /// version and the menu opens its release page.</summary>
-    private static IUpdatePrompt? MakeUpdatePrompt() => null;
+    /// <summary>The window the person is asked in, with the two results of an earlier run's update told as toasts. The toast is posted: a result
+    /// is told while the app starts, before its message loop runs.</summary>
+    private UpdateHost MakeUpdatePrompt()
+    {
+        updateWindow = new UpdateHost(AppVersion.Display, message => OnUiThread(() => Announce(message, UpdateToastMilliseconds)));
+        return updateWindow;
+    }
+
+    private void DisposeUpdates()
+    {
+        updates?.Dispose();
+        updateWindow?.Dispose();
+    }
 
     private async Task CheckForUpdatesAsync()
     {

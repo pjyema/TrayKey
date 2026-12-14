@@ -9,7 +9,7 @@ namespace TrayKey.Tray.Shell;
 /// <summary>What the tray menu's items do, handed over by the app so the menu itself needs no audio, window or settings to be built. The device
 /// menus ask <paramref name="ListDevices"/> which devices are plugged in each time they open, and <paramref name="ChooseDevice"/> is given a
 /// source and the device chosen for it, or <c>null</c> for Windows' default. <paramref name="CheckForUpdates"/>
-/// and <paramref name="OpenReleasePage"/> are given only when the optional update component is installed: without them the menu has no item
+/// and <paramref name="InstallUpdate"/> are given only when the optional update component is installed: without them the menu has no item
 /// for either.</summary>
 internal sealed record TrayMenuActions(
     Action ShowPanel,
@@ -27,4 +27,4 @@ internal sealed record TrayMenuActions(
     Action CopyDiagnostics,
     Func<Task> Quit,
     Action? CheckForUpdates = null,
-    Action? OpenReleasePage = null);
+    Action? InstallUpdate = null);

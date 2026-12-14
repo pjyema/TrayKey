@@ -130,7 +130,10 @@ With a player that uses Windows' media controls, a new song's key shows about 3 
   **Update checker** box (not ticked by default, and not in the portable ZIP) adds `TrayKey.Updates.dll`, the only code in the app that can
   reach the network. With it, the app asks GitHub for the latest release of this project (about a minute after it starts, then at most once a day, or
   when you choose *Check for updates…* in the menu) and tells you if a newer version exists; *Check for updates automatically* in Settings turns the
-  daily look off. It sends one HTTPS request that carries the app's name and version and nothing else, and it never downloads or installs anything.
+  daily look off. That look sends one HTTPS request that carries the app's name and version and nothing else. The window that tells you of a newer
+  version has *Install update*, and only that button downloads anything: the release's checksum list and its setup program, from GitHub, checked against
+  each other before the app closes, lets Setup update it in place and starts it again, with your settings as they were. *Skip this version* and *Later*
+  download nothing. A copy that Setup did not install (the unpacked ZIP never has the checker) cannot update itself.
   Without the file the app has no update menu item or setting and no network code at all; `--self-test` shows no socket either way.
 - Settings and a small log live in `%LOCALAPPDATA%\TrayKey`. The log records what the app did
   (capture started, a track changed, a failure), never a song title or any audio; the titles your player
