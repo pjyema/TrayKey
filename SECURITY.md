@@ -14,9 +14,20 @@ after it starts and then at most once in 24 hours (when *Check for updates autom
 is sent: the request itself, with a `User-Agent` of `TrayKey/<version>` and an `Accept` header, and nothing else: no credentials, no cookies, no
 identifier of you or your PC, no settings, no track titles. GitHub, like any web server, sees the IP address the request comes from. The reply is read
 only up to 256 KB, within 10 seconds, with no redirect followed, and any failure is "could not check". Nothing in the reply is trusted as an address:
-the release page the app can open is built from the release's tag and must be under `github.com/pjyema/TrayKey/releases`, and nothing
-is downloaded or run. The checker is loaded from the app's own folder like the rest of the app, so the advice about unzipping into a folder of your
-own applies to it too.
+the release page the app can open is built from the release's tag and must be under `github.com/pjyema/TrayKey/releases`. The checker is loaded from the
+app's own folder like the rest of the app, so the advice about unzipping into a folder of your own applies to it too.
+
+**Installing an update** is the same optional part doing two more things, and only when you choose *Install update*; nothing is downloaded before that,
+and nothing is installed without it. It makes two more `GET`s, for `SHA256SUMS.txt` and then the setup program of that release, each built from the
+release's tag (`github.com/pjyema/TrayKey/releases/download/<tag>/<file>`) and sent with the same `User-Agent` and nothing else. GitHub answers these with
+a redirect to its own file host, so the downloader follows redirects itself, three at most, and only to `release-assets.githubusercontent.com`,
+`objects.githubusercontent.com` or back to the same release file, over https on the usual port; any other address ends the download. The list is read up
+to 4 KB, the setup up to the size the release states and never past 256 MB, each with a 15-second wait for GitHub to answer and a 30-second limit
+without a byte arriving. The setup is written under `%LOCALAPPDATA%\TrayKey\updates` and is kept only if its SHA-256 is the one `SHA256SUMS.txt` lists for
+it and, when GitHub's reply listed one, the same as that; otherwise it is deleted and nothing is run. A release without that list is not installed.
+**The limit of this check:** both values come from GitHub, so it catches a damaged, cut short or swapped download, not a release published from a
+compromised account; the update is not signed. The app's own releases are not code-signed either, so the same advice as below applies: the
+attestation of each release is the stronger proof.
 
 **To report a vulnerability**, please do not open a public issue. Use GitHub's private
 [**Report a vulnerability**](../../security/advisories/new) form on this repository, or contact the maintainer
