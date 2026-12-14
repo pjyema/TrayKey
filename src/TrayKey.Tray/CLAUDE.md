@@ -86,6 +86,11 @@ Gotchas of the tray app. Rules, commands and conventions are in the [root CLAUDE
   `InstallUpdate` are `null`) and no Settings row (`SettingsWindow` is given `offersUpdates`). `--snapshots` builds those windows with the row and the items by hand and never loads the DLL; `--self-test` loads it but makes no check,
   before it counts sockets. `Tray.Tests` references the Updates project only so that its DLL sits beside the tests; `ArchitectureTests` and `UpdateComponentTests` fail if the tray or any other project references it, and
   `NetworkIsolationTests` if a networking API appears outside it.
+- **`--update-from <folder>` is a beta-only switch**: `UpdateSource.TryRead` reads it in `Main` only when `AppVersion.IsBeta`, so a release ignores it, as it does any other
+  arguments. `LoadUpdateChecker` then uses `LocalUpdateChecker` and `LocalUpdateDownloader` (here in the tray: they only read and write files, so `NetworkIsolationTests` stays green)
+  instead of the component, and everything after them is the code a real update runs, which is how a whole update is tried in Windows Sandbox with two betas (`docs/RELEASING.md`).
+  It works in an unpacked ZIP too, where the window offers no install. The downloader waits 10 ms after each 80 KB chunk so that the bar can be seen and *Cancel* pressed; its tests say zero.
+  Never start a tray with it on a developer machine: an update ends by starting the new version.
 - `UpdateController` is the only logic: an automatic look is armed on a **one-shot** timer (`IOneShotTimer`, a WinForms timer that stops itself when it fires), once about a minute after start and then at most every 24 hours from the last
   look (`UpdateSchedule`; the last look's time is saved even when it failed, so a restart does not ask again within a day), re-armed only when a look ends or the setting changes, so between two looks nothing ticks. A look runs on the pool, one at a
   time, and a failure of any kind is `CouldNotCheck`. An automatic look tells only of a version not yet in `TraySettings.AnnouncedUpdateVersion` and not in `SkippedUpdateVersion` (the toast; it never opens a window, which would steal focus),

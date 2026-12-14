@@ -12,6 +12,7 @@ using TrayKey.Tray.Platform;
 using TrayKey.Tray.Shell;
 using TrayKey.Tray.Styling;
 using TrayKey.Tray.Tools;
+using TrayKey.Tray.Updating;
 
 // Keeps this assembly's imports off the app's folder in a framework-dependent build, and satisfies CA5392.
 // A self-contained build needs the resolver at the top of Main as well: see there.
@@ -74,6 +75,9 @@ internal static class Program
         // waits for it to be gone instead (Windows is still closing that process), and leaves quietly if it never is: the box would be false.
         bool afterCrash = args is [CrashPolicy.RestartArgument];
         string? songToOpen = FileOpenRequest.TryParse(args, out string? asked) && FileOpenRequest.IsAcceptable(asked!) ? asked : null;
+        // Development switch, beta builds only: `--update-from <folder>` reads updates from a folder of release files, to try a whole update in
+        // a disposable Windows without publishing a release. A release build does not know it.
+        string? updateFolder = UpdateSource.TryRead(args, AppVersion.IsBeta, out string folderOfUpdates) ? folderOfUpdates : null;
         using SingleInstanceGate? instance = SingleInstanceGate.TryEnter(SingleInstanceName, afterCrash ? RestartWait : TimeSpan.Zero);
         if (instance is null)
         {
@@ -123,7 +127,7 @@ internal static class Program
         Application.ThreadException += (_, e) => ReportCrash(e.Exception, log, processEnds: false, afterCrash);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => ReportCrash(e.ExceptionObject as Exception, log, e.IsTerminating, afterCrash);
 
-        using var context = new TrayApplicationContext(log, songToOpen);
+        using var context = new TrayApplicationContext(log, songToOpen, updateFolder);
         Application.Run(context);
         return 0;
     }
