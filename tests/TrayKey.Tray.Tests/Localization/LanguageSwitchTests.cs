@@ -112,6 +112,49 @@ public sealed partial class LanguageSwitchTests
     }
 
     [Fact]
+    public void TheUpdateWindow_ChangedToSpanish_SaysEverythingInSpanish_AtEveryStage_AndGoingBackIsTheEnglishItWas()
+    {
+        // No release notes: they are the release's own words, in the language the release was written in.
+        ReleaseInfo release = UpdateWindowTests.Release(notes: string.Empty);
+        Action<UpdateWindow>[] stages =
+        [
+            window => window.ShowOffer(release, installable: true),
+            window => window.ShowOffer(release, installable: false),
+            window => window.ShowDownloading(new DownloadProgress(10_000_000, 52_788_881)),
+            window => window.ShowVerifying(),
+            window => window.ShowClosing(),
+            window => window.ShowFailed(UpdateFailure.DownloadStopped, release),
+            window => window.ShowFailed(UpdateFailure.ChecksumFailed, release),
+            window => window.ShowFailed(UpdateFailure.SetupNotStarted, release),
+        ];
+        foreach (Action<UpdateWindow> stage in stages)
+        {
+            using var window = new UpdateWindow("1.0.1");
+            using (LanguageScope.Use(UiLanguage.English))
+            {
+                stage(window);
+            }
+
+            (string, string)[] english = [.. TextWalk.Of(window)];
+
+            using (LanguageScope.Use(UiLanguage.Spanish))
+            {
+                window.ApplyText();
+
+                Assert.Empty(SameButShouldNotBe(english, [.. TextWalk.Of(window)], PlainEnglish.Fixtures()));
+                Assert.Equal("Actualizar TrayKey", window.Text);
+            }
+
+            using (LanguageScope.Use(UiLanguage.English))
+            {
+                window.ApplyText();
+
+                Assert.Equal(english, TextWalk.Of(window).ToArray());
+            }
+        }
+    }
+
+    [Fact]
     public void ThePanel_ChangedToSpanish_SaysEverythingInSpanish_InEveryState_AndItsTitleNamesTheKeyInSpanish()
     {
         foreach ((string name, PanelState englishState) in SnapshotRunner.States())

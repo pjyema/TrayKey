@@ -175,6 +175,47 @@ public sealed class PseudoLayoutTests
     [Theory]
     [InlineData("qps-ploc")]
     [InlineData("es")]
+    public void TheUpdateWindow_KeepsItsWidth_AndPushesNothingPastIt_AtEveryStage(string tag)
+    {
+        ReleaseInfo release = UpdateWindowTests.Release();
+        Action<UpdateWindow>[] stages =
+        [
+            window => window.ShowOffer(release, installable: true),
+            window => window.ShowOffer(release, installable: false),
+            window => window.ShowDownloading(new DownloadProgress(10_000_000, 52_788_881)),
+            window => window.ShowVerifying(),
+            window => window.ShowClosing(),
+            window => window.ShowFailed(UpdateFailure.DownloadStopped, release),
+            window => window.ShowFailed(UpdateFailure.ChecksumFailed, release),
+            window => window.ShowFailed(UpdateFailure.NotInstalledCopy, release),
+        ];
+        int englishWidth;
+        using (LanguageScope.Use(UiLanguage.English))
+        {
+            using var english = new UpdateWindow("1.0.1");
+            englishWidth = english.Width;
+        }
+
+        using (LanguageScope.Use(UiLanguage.ForTools(tag)!))
+        {
+            foreach (Action<UpdateWindow> stage in stages)
+            {
+                using var window = OffScreen.Shown(new UpdateWindow("1.0.1"));
+                stage(window);
+
+                Assert.Equal(englishWidth, window.Width);
+                Assert.True(Overflowing(window).Count == 0,
+                    $"the update window, {window.Stage}:{Environment.NewLine}{string.Join(Environment.NewLine, Overflowing(window))}");
+                Assert.True(Clipped(window).Count == 0,
+                    $"the update window, {window.Stage}, cuts text off:{Environment.NewLine}{string.Join(Environment.NewLine, Clipped(window))}");
+                Assert.True(window.Height <= window.WorkingArea.Height, $"the update window, {window.Stage}, is taller than the screen");
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData("qps-ploc")]
+    [InlineData("es")]
     public void TheAnalysisWindow_PushesNothingPastItsEdge_InEveryState(string tag)
     {
         var bindings = new AnalysisBindings(
