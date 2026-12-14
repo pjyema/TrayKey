@@ -69,6 +69,32 @@ public sealed class UpdateComponentTests : IDisposable
     }
 
     [Fact]
+    public void TheRealComponent_AlsoMakesTheDownloader_WithTheRunningVersion()
+    {
+        IUpdateDownloader? downloader = UpdateComponent.TryLoadDownloader(AppContext.BaseDirectory, "1.0.1", log.Add);
+
+        Assert.NotNull(downloader);
+        Assert.Equal("TrayKey.Updates", downloader.GetType().Assembly.GetName().Name);
+        Assert.Empty(log);
+    }
+
+    [Fact]
+    public void WithoutTheFile_ThereIsNoDownloaderEither()
+    {
+        Assert.Null(UpdateComponent.TryLoadDownloader(folder.FullName, "1.0.1", log.Add));
+        Assert.Empty(log);
+    }
+
+    [Fact]
+    public void AFileThatIsNotTheComponent_GivesNoDownloader_WithTheReasonLogged()
+    {
+        File.Copy(typeof(IUpdateChecker).Assembly.Location, Path.Combine(folder.FullName, UpdateComponent.FileName));
+
+        Assert.Null(UpdateComponent.TryLoadDownloader(folder.FullName, "1.0.1", log.Add));
+        Assert.Contains("not the update component", Assert.Single(log), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void TheTray_DoesNotReferenceTheUpdateAssembly_SoItsDllIsNeverCopiedIntoTheApp()
     {
         XDocument project = XDocument.Load(Path.Combine(RepositoryRoot(), "src", "TrayKey.Tray", "TrayKey.Tray.csproj"));
