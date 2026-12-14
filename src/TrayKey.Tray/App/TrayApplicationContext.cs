@@ -140,7 +140,6 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         hotkeys = new HotkeyCoordinator(log, notifications, (title, text) => trayIcon.Balloon(6000, title, text, ToolTipIcon.Warning), OnHotkey);
         UpdateIcon();
         iconPromoter = StartIconPromotion();
-        StartUpdateChecks();
 
         // No balloon at launch: a missing model is a state, not an event. The panel says it in its status line
         // and the menu opens with it, and the reason goes to the log.
@@ -199,6 +198,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
 
         hotkeys.Register(settings);
         ShowHotkeysInMenu();
+        StartUpdateChecks();     // after the welcome, panel and hotkeys: an update's report reaches them through ApplySettings (StartupOrderTests)
         ShowAtLaunch();
         // After the first run's welcome, not instead of it, once the message loop runs.
         if (fileToOpen is not null) { OnUiThread(() => analysis.Open(fileToOpen)); }
