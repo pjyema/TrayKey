@@ -110,7 +110,8 @@ Gotchas of the tray app. Rules, commands and conventions are in the [root CLAUDE
   verifying or closing). A close is an answer: `Later`, or `Cancel` while downloading; the cancelled download then reports back through `Offer` (or `Failed`), which the host swallows once (`abandoned`) so the window does not open again by itself.
   The host brings the window forward only for an offer or a failure, never for a progress report (each percent would take the focus from whatever the person went on to). *Updated* and *did not install* are toasts through the host's `announce`
   (posted: they are told while the app starts). Release notes are plain text and the label never reads `&` as a mnemonic. The window tests build windows, so they run with the tray suite on an idle machine; `UpdateWordsTests` do not.
-- **After the restart** (`ReportPendingUpdate`, once at start): the version that runs is compared with `PendingUpdateVersion` (`UpdateAftermath`), the field is cleared, the toast is `Updated` or `DidNotInstall`, and the updates folder is
+- **After the restart** (`ReportPendingUpdate`, once at start, from `StartUpdateChecks`, which is the constructor's last step before `ShowAtLaunch`: clearing the pending version goes through `ApplySettings`,
+  which reaches the welcome, the panel and the listener, so started earlier it was a null reference on every first start after an update; `StartupOrderTests` holds the order): the version that runs is compared with `PendingUpdateVersion` (`UpdateAftermath`), the field is cleared, the toast is `Updated` or `DidNotInstall`, and the updates folder is
   emptied, except `setup.log` after a failure, which the next start removes. A file Setup still holds stays until then; nothing here may stop the app.
 
 ## Painting
