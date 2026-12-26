@@ -120,6 +120,9 @@ internal static class Program
             log.Record("app", "restarted after a crash");
         }
 
+        using var nativeRestart = new NativeCrashRestart(afterCrash);
+        CrashPolicy.NativeRestart = nativeRestart;
+
         ApplicationConfiguration.Initialize();
         FollowSystemColours(SystemColorMode.System);
 
@@ -255,6 +258,11 @@ internal static class Program
     {
         TimeSpan uptime = Stopwatch.GetElapsedTime(StartedAt);
         log.Record("crash", CrashPolicy.Describe(exception?.ToString(), uptime, AppVersion.Full));
+        if (processEnds)
+        {
+            // What happens next is decided below, and Windows starting a copy as well would make two.
+            CrashPolicy.NativeRestart?.Withdraw();
+        }
 
         if (processEnds && CrashPolicy.Decide(afterCrash, uptime, CrashPolicy.Quitting) == CrashResponse.Restart && TryStartNewCopy(log))
         {

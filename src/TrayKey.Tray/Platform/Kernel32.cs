@@ -12,6 +12,13 @@ internal static partial class Kernel32
     [LibraryImport("kernel32.dll")]
     internal static partial IntPtr GetCurrentProcess();
 
+    /// <summary>Asks Windows to start the program again, with these arguments, if it crashes or hangs: see <c>NativeCrashRestart</c>.</summary>
+    [LibraryImport("kernel32.dll", StringMarshalling = StringMarshalling.Utf16)]
+    internal static partial int RegisterApplicationRestart(string commandLine, int flags);
+
+    [LibraryImport("kernel32.dll")]
+    internal static partial int UnregisterApplicationRestart();
+
     /// <summary>Waits for an object to be signalled or the time to pass: 0 if it was, 0x102 if the time did.</summary>
     [LibraryImport("kernel32.dll")]
     internal static partial uint WaitForSingleObject(IntPtr handle, uint milliseconds);
