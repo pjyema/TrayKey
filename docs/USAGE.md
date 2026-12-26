@@ -34,7 +34,7 @@ how often it is right is in [ACCURACY.md](ACCURACY.md), and what to do when some
 
 <p align="center">
   <img src="images/menu-dark.png" width="300" alt="The tray menu: the current key and BPM, now playing, show panel with its hotkey, keep on top, copy, recent tracks, BPM range, pause, start with Windows, settings, log folder, copy diagnostics, quit">
-  <img src="images/settings-dark.png" width="360" alt="The settings window: notation, BPM range, what the panel shows including the light that follows the music, start with Windows, two hotkeys, the welcome, and the version and licences">
+  <img src="images/settings-dark.png" width="360" alt="The settings window: language, key notation, sharps and flats, BPM range, start with Windows and the sound devices, with the version and licence at the foot">
 </p>
 
 <details>

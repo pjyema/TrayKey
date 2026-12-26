@@ -84,7 +84,7 @@ Gotchas of the tray app. Rules, commands and conventions are in the [root CLAUDE
   `TrayKey.Updates.dll` by full path from the app's own folder, only if the file exists, and talk to it through Core's `IUpdateChecker` and `IUpdateDownloader`. A file that is not that assembly, or will not load, is ignored with a line in
   the log; a DLL with a checker and no downloader leaves installing off. Without the file `TrayApplicationContext.updateChecker` is `null`: no `UpdateController`, no timer, no menu items (`TrayMenuActions.CheckForUpdates` and
   `InstallUpdate` are `null`) and no Settings row (`SettingsWindow` is given `offersUpdates`). `--snapshots` builds those windows with the row and the items by hand and never loads the DLL; `--self-test` loads it but makes no check,
-  before it counts sockets. `Tray.Tests` references the Updates project only so that its DLL sits beside the tests; `ArchitectureTests` and `UpdateComponentTests` fail if the tray or any other project references it, and
+  before it counts sockets. The welcome promises that nothing leaves the PC only without it (`WelcomeFacts.ChecksForUpdates`). `Tray.Tests` references the Updates project only so that its DLL sits beside the tests; `ArchitectureTests` and `UpdateComponentTests` fail if the tray or any other project references it, and
   `NetworkIsolationTests` if a networking API appears outside it.
 - **`--update-from <folder>` is a beta-only switch**: `UpdateSource.TryRead` reads it in `Main` only when `AppVersion.IsBeta`, so a release ignores it, as it does any other
   arguments. `LoadUpdateChecker` then uses `LocalUpdateChecker` and `LocalUpdateDownloader` (here in the tray: they only read and write files, so `NetworkIsolationTests` stays green)

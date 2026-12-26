@@ -986,6 +986,10 @@
     <value>No account, no cloud: nothing leaves this PC.</value>
     <comment>The welcome, page 1: a promise about privacy.</comment>
   </data>
+  <data name="Welcome_PrivacyWithUpdates" xml:space="preserve">
+    <value>No account: your audio stays here. Only updates use the network.</value>
+    <comment>The welcome, page 1: the promise about privacy when the update checker is installed.</comment>
+  </data>
   <data name="Welcome_NothingPlaying" xml:space="preserve">
     <value>Play something and the key appears here.</value>
     <comment>The welcome, page 1, beside the key tile: shown while nothing plays.</comment>

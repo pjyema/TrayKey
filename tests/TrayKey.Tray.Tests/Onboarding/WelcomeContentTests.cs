@@ -114,6 +114,24 @@ public partial class WelcomeContentTests
     }
 
     [Fact]
+    public void ThePrivacyLine_PromisesThatNothingLeaves_OnlyWithoutTheUpdateChecker()
+    {
+        WelcomeContent without = With();
+        WelcomeContent with = WelcomeContent.For(new WelcomeFacts(true, PanelKey, null, ChecksForUpdates: true));
+
+        Assert.Equal("No account, no cloud: nothing leaves this PC.", without.Privacy);
+        Assert.Equal("No account: your audio stays here. Only updates use the network.", with.Privacy);
+    }
+
+    [Fact]
+    public void TheLongestFirstPage_WithTheUpdateChecker_StaysUnderSixtyWords()
+    {
+        WelcomeContent content = WelcomeContent.For(new WelcomeFacts(false, null, null, ChecksForUpdates: true));
+
+        Assert.All(PageBodies(content), body => Assert.True(Words(body) < 60, $"a page body is {Words(body)} words: {body}"));
+    }
+
+    [Fact]
     public void TheChoices_UseSettingsOwnWords_NotACopyThatCouldDrift()
     {
         WelcomeContent content = With();
@@ -193,7 +211,7 @@ public partial class WelcomeContentTests
     /// <summary>What each page says in running text: the shortcut table and the choices are not counted.</summary>
     private static IEnumerable<string> PageBodies(WelcomeContent content) =>
     [
-        string.Join(" ", new[] { WelcomeContent.Intro, WelcomeContent.Privacy, content.ModelMissing }.OfType<string>()),
+        string.Join(" ", new[] { WelcomeContent.Intro, content.Privacy, content.ModelMissing }.OfType<string>()),
         WelcomeContent.TrayBody + " " + WelcomeContent.TrayHint,
         string.Join(" ", new[] { content.TryIt, content.TriedIt, content.ChooseAShortcut?.Text }.OfType<string>()),
         WelcomeContent.ChoicesNote,

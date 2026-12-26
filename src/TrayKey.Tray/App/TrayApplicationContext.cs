@@ -149,7 +149,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         // Made before the first reading can arrive: a reading, a setting and the panel's showing all reach the welcome through it.
         welcome = new WelcomeHost(new WelcomeBindings(
             () => new WelcomeFacts(keyMode == KeyDetectionMode.Full, hotkeys.Of(HotkeyAction.TogglePanel), hotkeys.Of(HotkeyAction.CopyKeyAndBpm),
-                CertaintyScale),
+                CertaintyScale, ChecksForUpdates: updateChecker is not null),
             () => settings,
             () => StartupRegistration.IsEnabled,
             () => HeardFrom(Displayed),

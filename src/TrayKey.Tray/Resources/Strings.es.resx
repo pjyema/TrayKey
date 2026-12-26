@@ -250,6 +250,7 @@
   <data name="Welcome_Headline4" xml:space="preserve"><value>Elige cómo funciona</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>Muestra la tonalidad y el tempo de lo que reproduzca este equipo: una primera estimación en segundos y una respuesta estable en unos veinte segundos.</value></data>
   <data name="Welcome_Privacy" xml:space="preserve"><value>Sin cuenta y sin nube: nada sale de este equipo.</value></data>
+  <data name="Welcome_PrivacyWithUpdates" xml:space="preserve"><value>Sin cuenta: el audio no sale de aquí. Solo las actualizaciones usan la red.</value></data>
   <data name="Welcome_NothingPlaying" xml:space="preserve"><value>Reproduce algo y la tonalidad aparecerá aquí.</value></data>
   <data name="Welcome_Listening" xml:space="preserve"><value>Escuchando…</value></data>
   <data name="Welcome_ModelMissing" xml:space="preserve"><value>Falta el modelo de tonalidad, así que las tonalidades se obtienen con un método más sencillo que acierta menos. El panel indica cómo restaurarlo.</value></data>

@@ -247,6 +247,7 @@
   <data name="Welcome_Headline4" xml:space="preserve"><value>[Çĥööšé ĥöŵ îţ ŵöŕķš ·······]</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>[Îţ šĥöŵš ţĥé ķéý åñð ţéṁþö öƒ ŵĥåţéṽéŕ ţĥîš ÞÇ þļåýš: å ƒîŕšţ ĝûéšš ŵîţĥîñ šéçöñðš åñð å šéţţļéð åñšŵéŕ ŵîţĥîñ åƀöûţ ţŵéñţý šéçöñðš. ···············································]</value></data>
   <data name="Welcome_Privacy" xml:space="preserve"><value>[Ñö åççöûñţ, ñö çļöûð: ñöţĥîñĝ ļéåṽéš ţĥîš ÞÇ. ················]</value></data>
+  <data name="Welcome_PrivacyWithUpdates" xml:space="preserve"><value>[Ñö åççöûñţ: ýöûŕ åûðîö šţåýš ĥéŕé. Öñļý ûþðåţéš ûšé ţĥé ñéţŵöŕķ. ·······················]</value></data>
   <data name="Welcome_NothingPlaying" xml:space="preserve"><value>[Þļåý šöṁéţĥîñĝ åñð ţĥé ķéý åþþéåŕš ĥéŕé. ··············]</value></data>
   <data name="Welcome_Listening" xml:space="preserve"><value>[Ļîšţéñîñĝ… ····]</value></data>
   <data name="Welcome_ModelMissing" xml:space="preserve"><value>[Ţĥé ķéý ṁöðéļ îš ṁîššîñĝ, šö ķéýš çöṁé ƒŕöṁ å šîṁþļéŕ ṁéţĥöð ţĥåţ îš ŕîĝĥţ ļéšš öƒţéñ. Ţĥé þåñéļ šåýš ĥöŵ ţö ŕéšţöŕé îţ. ··········································]</value></data>
