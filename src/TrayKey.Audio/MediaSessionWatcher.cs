@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
 
+using Windows.Foundation;
 using Windows.Media.Control;
 
 namespace TrayKey.Audio;
@@ -14,17 +15,26 @@ namespace TrayKey.Audio;
 /// titles stay in memory. The session followed is the one already followed while it plays (so two players at once do not swap the track
 /// back and forth); otherwise a playing session, preferring the system's current one; and when nothing plays, the last one followed, so a
 /// pause is still known to be a pause.
+/// <para>Whether a session plays is not read when it is wanted: Windows' call for it can end the process if it meets the player updating. It is
+/// taken inside each session's own <c>PlaybackInfoChanged</c> and remembered (<see cref="SessionPlayback"/>). Nothing here may call
+/// <c>GetPlaybackInfo</c> or <c>GetTimelineProperties</c> anywhere else.</para>
 /// </remarks>
 public sealed class MediaSessionWatcher : IMediaSessionSource
 {
     private const int Attempts = 3;
     private const int RetryLimit = 5;
 
+    // How long a session just subscribed to is left to say for itself before it is asked: a player that is starting sends several updates, and
+    // a direct question must not fall among them.
+    private static readonly TimeSpan SettleDelay = TimeSpan.FromMilliseconds(250);
+
     private readonly Func<Task<GlobalSystemMediaTransportControlsSessionManager>> request;
     private readonly TimeSpan retryDelay;
     private readonly SemaphoreSlim refreshGate = new(1, 1);
+    private readonly CancellationTokenSource disposing = new();
+    private readonly CancellationToken stop;
     private GlobalSystemMediaTransportControlsSessionManager? manager;
-    private IReadOnlyList<GlobalSystemMediaTransportControlsSession> watched = [];
+    private IReadOnlyList<Watched> watched = [];
     private IReadOnlySet<string> subscribed = new HashSet<string>();   // the apps whose events were subscribed to
     private int retries;
     private string? followedApp;
@@ -45,6 +55,7 @@ public sealed class MediaSessionWatcher : IMediaSessionSource
     {
         this.request = request;
         this.retryDelay = retryDelay;
+        stop = disposing.Token;
     }
 
     private static async Task<GlobalSystemMediaTransportControlsSessionManager> RequestManagerAsync() =>
@@ -94,6 +105,7 @@ public sealed class MediaSessionWatcher : IMediaSessionSource
         }
 
         disposed = true;
+        disposing.Cancel();
         if (manager is not null)
         {
             manager.SessionsChanged -= OnManagerChanged;
@@ -103,7 +115,9 @@ public sealed class MediaSessionWatcher : IMediaSessionSource
         // Wait for a refresh that is mid-way through subscribing, and take the gate for good so no later
         // one starts: otherwise handlers could be attached to sessions after this returns.
         refreshGate.Wait(TimeSpan.FromSeconds(2));
-        Unwatch();
+        Unwatch(watched);
+        watched = [];
+        disposing.Dispose();
     }
 
     private void OnManagerChanged(GlobalSystemMediaTransportControlsSessionManager sender, object args)
@@ -166,8 +180,9 @@ public sealed class MediaSessionWatcher : IMediaSessionSource
                 Watch(sessions);
             }
 
-            GlobalSystemMediaTransportControlsSession? followed = Choose(sessions);
-            followedApp = followed?.SourceAppUserModelId ?? followedApp;
+            await AskTheSilentAsync();
+            Watched? followed = Choose();
+            followedApp = followed?.App ?? followedApp;
             state = followed is null ? null : await ReadAsync(followed);
         }
         catch (Exception)
@@ -189,27 +204,40 @@ public sealed class MediaSessionWatcher : IMediaSessionSource
         }
     }
 
-    private GlobalSystemMediaTransportControlsSession? Choose(IReadOnlyList<GlobalSystemMediaTransportControlsSession> sessions)
+    /// <summary>Asks the sessions that have said nothing since they were subscribed to, after giving them <see cref="SettleDelay"/> to do so.
+    /// </summary>
+    private async Task AskTheSilentAsync()
     {
-        GlobalSystemMediaTransportControlsSession? current = manager!.GetCurrentSession();
-        List<GlobalSystemMediaTransportControlsSession> playing = [.. sessions.Where(IsPlaying)];
+        if (watched.All(w => w.Playback.Answered))
+        {
+            return;
+        }
 
-        return playing.FirstOrDefault(s => s.SourceAppUserModelId == followedApp)
-            ?? playing.FirstOrDefault(s => s.SourceAppUserModelId == current?.SourceAppUserModelId)
-            ?? playing.FirstOrDefault()
-            ?? sessions.FirstOrDefault(s => s.SourceAppUserModelId == followedApp)
-            ?? current;
+        await Task.Delay(SettleDelay, stop);
+        foreach (Watched one in watched)
+        {
+            one.Playback.AskIfSilent();
+        }
     }
 
-    private static bool IsPlaying(GlobalSystemMediaTransportControlsSession session) =>
-        session.GetPlaybackInfo()?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
-
-    private static async Task<MediaSessionState> ReadAsync(GlobalSystemMediaTransportControlsSession session)
+    private Watched? Choose()
     {
-        GlobalSystemMediaTransportControlsSessionMediaProperties properties = await session.TryGetMediaPropertiesAsync();
+        string? current = manager!.GetCurrentSession()?.SourceAppUserModelId;
+        List<Watched> playing = [.. watched.Where(w => w.Playback.IsPlaying)];
+
+        return playing.FirstOrDefault(w => w.App == followedApp)
+            ?? playing.FirstOrDefault(w => w.App == current)
+            ?? playing.FirstOrDefault()
+            ?? watched.FirstOrDefault(w => w.App == followedApp)
+            ?? watched.FirstOrDefault(w => w.App == current);
+    }
+
+    private static async Task<MediaSessionState> ReadAsync(Watched followed)
+    {
+        GlobalSystemMediaTransportControlsSessionMediaProperties properties = await followed.Session.TryGetMediaPropertiesAsync();
         return new MediaSessionState(
-            new NowPlaying(properties.Title ?? string.Empty, properties.Artist ?? string.Empty, session.SourceAppUserModelId),
-            IsPlaying(session));
+            new NowPlaying(properties.Title ?? string.Empty, properties.Artist ?? string.Empty, followed.App),
+            followed.Playback.IsPlaying);
     }
 
     /// <summary>Whether every listed player is one whose events are subscribed to. Players are compared by their app, since a list read
@@ -219,16 +247,44 @@ public sealed class MediaSessionWatcher : IMediaSessionSource
 
     private void Watch(IReadOnlyList<GlobalSystemMediaTransportControlsSession> sessions)
     {
-        Unwatch();
+        // A session still listed keeps its subscription and what was heard from it: the manager hands out the same object again, and
+        // subscribing it anew would mean asking its player again. What was known of an app is also kept for a new session of it.
+        List<Watched> before = [.. watched];
+        HashSet<string> wasPlaying = [.. before.Where(w => w.Playback.IsPlaying).Select(w => w.App)];
+        List<Watched> next = [];
         HashSet<string> done = [];
         bool failed = false;
         foreach (GlobalSystemMediaTransportControlsSession session in sessions)
         {
+            Watched? kept = before.Find(w => w.Subscribed && w.Session.Equals(session));
+            if (kept is not null)
+            {
+                before.Remove(kept);
+                next.Add(kept);
+                done.Add(kept.App);
+                continue;
+            }
+
             try
             {
                 string app = session.SourceAppUserModelId;
+                var playback = new SessionPlayback(() => IsPlaying(session), wasPlaying.Contains(app));
+                TypedEventHandler<GlobalSystemMediaTransportControlsSession, PlaybackInfoChangedEventArgs> announced = (_, _) =>
+                {
+                    if (!disposed)
+                    {
+                        // Inside the update that raised this: the one place where asking is safe.
+                        playback.Announced();
+                        RequestRefresh();
+                    }
+                };
+
+                // Listed before it is subscribed: a session whose subscription fails is still followed, and asked.
+                var one = new Watched(session, app, playback, announced);
+                next.Add(one);
                 session.MediaPropertiesChanged += OnSessionChanged;
-                session.PlaybackInfoChanged += OnSessionChanged;
+                session.PlaybackInfoChanged += announced;
+                one.Subscribed = true;
                 done.Add(app);
             }
             catch (Exception)
@@ -240,7 +296,8 @@ public sealed class MediaSessionWatcher : IMediaSessionSource
             }
         }
 
-        watched = sessions;
+        Unwatch(before);
+        watched = next;
         subscribed = done;
         if (!failed)
         {
@@ -257,21 +314,41 @@ public sealed class MediaSessionWatcher : IMediaSessionSource
         }
     }
 
-    private void Unwatch()
+    private static bool IsPlaying(GlobalSystemMediaTransportControlsSession session) =>
+        session.GetPlaybackInfo()?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
+
+    private void Unwatch(IReadOnlyList<Watched> sessions)
     {
-        foreach (GlobalSystemMediaTransportControlsSession session in watched)
+        foreach (Watched one in sessions)
         {
             try
             {
-                session.MediaPropertiesChanged -= OnSessionChanged;
-                session.PlaybackInfoChanged -= OnSessionChanged;
+                one.Session.MediaPropertiesChanged -= OnSessionChanged;
+                one.Session.PlaybackInfoChanged -= one.Announced;
             }
             catch (Exception)
             {
                 // A session that has gone has nothing left to remove, and the ones after it still do. Dispose runs this too.
             }
         }
+    }
 
-        watched = [];
+    /// <summary>One listed session and the handler to take off it again.</summary>
+    private sealed class Watched(
+        GlobalSystemMediaTransportControlsSession session,
+        string app,
+        SessionPlayback playback,
+        TypedEventHandler<GlobalSystemMediaTransportControlsSession, PlaybackInfoChangedEventArgs> announced)
+    {
+        public GlobalSystemMediaTransportControlsSession Session { get; } = session;
+
+        public string App { get; } = app;
+
+        public SessionPlayback Playback { get; } = playback;
+
+        public TypedEventHandler<GlobalSystemMediaTransportControlsSession, PlaybackInfoChangedEventArgs> Announced { get; } = announced;
+
+        /// <summary>Whether both events took: one that did not is subscribed anew.</summary>
+        public bool Subscribed { get; set; }
     }
 }

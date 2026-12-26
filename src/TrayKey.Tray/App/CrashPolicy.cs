@@ -8,7 +8,8 @@ namespace TrayKey.Tray.App;
 
 /// <summary>What the tray does when it hits an error it cannot recover from, and how the log says it. A crash nobody can catch (one has happened
 /// on the finalizer thread) is better as a line in the log and a second without the icon than as a dead icon behind a dialog, so the tray starts a
-/// new copy of itself. A copy that was itself started after a crash, and fails again soon, is not restarted: that would loop.</summary>
+/// new copy of itself. A copy that was itself started after a crash, and fails again soon, is not restarted: that would loop. A crash in native
+/// code raises nothing here at all: <see cref="NativeCrashRestart"/> is for that one.</summary>
 internal static class CrashPolicy
 {
     /// <summary>The argument a copy started after a crash is given.</summary>
@@ -19,11 +20,22 @@ internal static class CrashPolicy
 
     private static volatile bool quitting;
 
+    /// <summary>What Windows was asked to do after a crash, withdrawn when the person quits; <c>null</c> in a developer tool.</summary>
+    internal static NativeCrashRestart? NativeRestart { get; set; }
+
     /// <summary>Whether the person has asked to quit: an error that ends the process after that is not one to recover from.</summary>
     internal static bool Quitting
     {
         get => quitting;
-        set => quitting = value;
+        set
+        {
+            quitting = value;
+            if (value)
+            {
+                // Quitting can itself crash in native code, and an app that was asked to leave must not come back.
+                NativeRestart?.Withdraw();
+            }
+        }
     }
 
     /// <summary>Restart, unless the person is quitting or this copy was started after a crash and has not yet run for <see cref="Steady"/>.</summary>
