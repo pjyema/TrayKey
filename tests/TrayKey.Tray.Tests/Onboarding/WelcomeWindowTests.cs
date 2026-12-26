@@ -184,6 +184,7 @@ public class WelcomeWindowTests
             new WelcomeFacts(KeyModelPresent: false, PanelHotkey: null, CopyHotkey: null),
             new WelcomeFacts(KeyModelPresent: false, PanelHotkey: PanelKey, CopyHotkey: new Hotkey(HotkeyModifiers.Control | HotkeyModifiers.Alt,
                 Keys.C)),
+            new WelcomeFacts(KeyModelPresent: false, PanelHotkey: null, CopyHotkey: null, ChecksForUpdates: true),
         ];
         var tooTall = new List<string>();
         foreach ((WelcomeFacts facts, int index) in cases.Select((facts, index) => (facts, index)))
@@ -214,7 +215,9 @@ public class WelcomeWindowTests
     {
         using (LanguageScope.Use(UiLanguage.ForTools(tag)!))
         {
-            using WelcomeWindow window = ShownOffScreen(Make(new WelcomeFacts(KeyModelPresent: false, PanelKey, CopyHotkey: null)));
+            // The tallest page: the note about the key model and the longer privacy line of a copy that checks for updates.
+            using WelcomeWindow window = ShownOffScreen(Make(new WelcomeFacts(KeyModelPresent: false, PanelKey, CopyHotkey: null,
+                ChecksForUpdates: true)));
             Rectangle page = window.CurrentPage.RectangleToScreen(window.CurrentPage.ClientRectangle);
             int Lowest() => Descendants(window.CurrentPage).Where(control => control.Visible && control.Height > 0)
                 .Max(control => control.RectangleToScreen(control.ClientRectangle).Bottom);

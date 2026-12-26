@@ -351,6 +351,10 @@ internal static partial class SnapshotRunner
         SaveWelcome(Path.Combine(folder, $"welcome-1-listening-{theme}.png"), dark, page: 0, held, heard: Reading(ListeningState.Buffering, null,
             null));
         SaveWelcome(Path.Combine(folder, $"welcome-1-no-key-model-{theme}.png"), dark, page: 0, held with { KeyModelPresent = false });
+        SaveWelcome(Path.Combine(folder, $"welcome-1-updates-{theme}.png"), dark, page: 0, held with { ChecksForUpdates = true });
+        // The page at its tallest: both the note about the key model and the longer privacy line.
+        SaveWelcome(Path.Combine(folder, $"welcome-1-updates-no-key-model-{theme}.png"), dark, page: 0,
+            held with { ChecksForUpdates = true, KeyModelPresent = false });
         SaveWelcome(Path.Combine(folder, $"welcome-3-no-shortcut-{theme}.png"), dark, page: 2, new WelcomeFacts(KeyModelPresent: true,
             PanelHotkey: null, CopyHotkey: null));
         SaveWelcome(Path.Combine(folder, $"welcome-3-tried-{theme}.png"), dark, page: 2,

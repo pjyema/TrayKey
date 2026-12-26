@@ -19,8 +19,6 @@ internal sealed class WelcomeContent
 
     public static string Intro => Strings.Welcome_Intro;
 
-    public static string Privacy => Strings.Welcome_Privacy;
-
     public static string NothingPlaying => Strings.Welcome_NothingPlaying;
 
     public static string Listening => Strings.Welcome_Listening;
@@ -44,6 +42,7 @@ internal sealed class WelcomeContent
         Headlines = [Strings.Welcome_Headline1, Strings.Welcome_Headline2, Strings.Welcome_Headline3, Strings.Welcome_Headline4];
 
         ModelMissing = facts.KeyModelPresent ? null : Strings.Welcome_ModelMissing;
+        Privacy = facts.ChecksForUpdates ? Strings.Welcome_PrivacyWithUpdates : Strings.Welcome_Privacy;
 
         if (facts.PanelHotkey is { } panel)
         {
@@ -77,6 +76,9 @@ internal sealed class WelcomeContent
     public IReadOnlyList<string> Headlines { get; }
 
     public string? ModelMissing { get; }
+
+    /// <summary>What leaves the PC: nothing, unless this copy can ask for updates.</summary>
+    public string Privacy { get; }
 
     public string TryIt { get; }
 

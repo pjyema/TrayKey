@@ -240,7 +240,7 @@ internal sealed partial class WelcomeWindow
             AccessibleRole = AccessibleRole.None,       // the words say it all
         };
         mutedLabels.Add(glyph);
-        Label words = Body(() => WelcomeContent.Privacy, muted: true, width: ContentWidth - Spacing.L - Spacing.Xs);
+        Label words = Body(() => content.Privacy, muted: true, width: ContentWidth - Spacing.L - Spacing.Xs);
         words.Font = caption;
         words.Margin = Padding.Empty;
 
