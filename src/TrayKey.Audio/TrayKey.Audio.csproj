@@ -18,6 +18,7 @@
     <PackageReference Include="NVorbis" />
     <PackageReference Include="Concentus" />
     <PackageReference Include="Concentus.OggFile" />
+    <PackageReference Include="TagLibSharp" />
   </ItemGroup>
 
   <ItemGroup>

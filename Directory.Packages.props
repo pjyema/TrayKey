@@ -14,6 +14,7 @@
     <PackageVersion Include="Concentus" Version="2.2.3" />
     <PackageVersion Include="Concentus.OggFile" Version="1.0.7" />
     <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.30.0" />
+    <PackageVersion Include="TagLibSharp" Version="2.3.0" />
   </ItemGroup>
 
   <!-- xunit.v3 hosts Microsoft.Testing.Platform itself, so neither Microsoft.NET.Test.Sdk nor the VSTest adapter is
