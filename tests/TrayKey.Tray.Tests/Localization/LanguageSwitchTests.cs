@@ -189,7 +189,7 @@ public sealed partial class LanguageSwitchTests
     {
         var none = new TrayMenuActions(
             () => { }, () => { }, () => { }, _ => { }, () => Task.CompletedTask, () => Task.CompletedTask,
-            _ => [], (_, _) => { }, () => { }, () => { }, () => { },
+            _ => [], (_, _) => { }, () => { }, () => { }, () => { }, () => { },
             () => { }, () => { }, () => Task.CompletedTask);
         using var menu = new TrayContextMenu(none, keyModelMissing: true, new TraySettings(), startsWithWindows: false);
         // the first line says what is playing: a reading sets it, and the app sets it again, so it is not the menu's own

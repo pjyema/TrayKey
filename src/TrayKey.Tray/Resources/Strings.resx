@@ -1442,4 +1442,176 @@
     <value>The microphone the app listens through when the microphone is on.</value>
     <comment>Settings: the caption under the input device box.</comment>
   </data>
+  <data name="Menu_AnalyseFolder" xml:space="preserve">
+    <value>Analyse a folder…</value>
+    <comment>The tray menu: asks for a folder and opens the window that analyses every song in it. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Menu_AnalyseFolderMissing" xml:space="preserve">
+    <value>Analyse a folder… (not installed)</value>
+    <comment>The tray menu's item, greyed, when setup left the song analyser out of this copy. The ellipsis is a single character.</comment>
+  </data>
+  <data name="Batch_TitleBare" xml:space="preserve">
+    <value>Folder analysis - TrayKey</value>
+    <comment>The folder window's title bar before it has a folder (never seen in use, but the window has a name from the start).</comment>
+  </data>
+  <data name="Batch_FolderDialogTitle" xml:space="preserve">
+    <value>Choose a folder of songs to analyse</value>
+    <comment>The title of the folder dialog the tray menu's Analyse a folder opens.</comment>
+  </data>
+  <data name="Batch_ColumnFile" xml:space="preserve">
+    <value>File</value>
+    <comment>The folder window: a column heading, the file's name.</comment>
+  </data>
+  <data name="Batch_ColumnKey" xml:space="preserve">
+    <value>Key</value>
+    <comment>The folder window: a column heading, the musical key the app found.</comment>
+  </data>
+  <data name="Batch_ColumnCertainty" xml:space="preserve">
+    <value>How sure</value>
+    <comment>The folder window: a column heading, how sure the app is of the key.</comment>
+  </data>
+  <data name="Batch_ColumnBpm" xml:space="preserve">
+    <value>BPM</value>
+    <comment>The folder window: a column heading, the tempo the app found.</comment>
+  </data>
+  <data name="Batch_ColumnTaggedKey" xml:space="preserve">
+    <value>Tagged key</value>
+    <comment>The folder window: a column heading, the key already written in the file's tags.</comment>
+  </data>
+  <data name="Batch_ColumnTaggedBpm" xml:space="preserve">
+    <value>Tagged BPM</value>
+    <comment>The folder window: a column heading, the BPM already written in the file's tags.</comment>
+  </data>
+  <data name="Batch_ColumnStatus" xml:space="preserve">
+    <value>Status</value>
+    <comment>The folder window: a column heading, what happened with the file.</comment>
+  </data>
+  <data name="Batch_Files" xml:space="preserve">
+    <value>Songs in the folder</value>
+    <comment>The folder window: the name of the table, for a screen reader.</comment>
+  </data>
+  <data name="Batch_Progress" xml:space="preserve">
+    <value>Progress</value>
+    <comment>The folder window: the name of the progress bar, for a screen reader.</comment>
+  </data>
+  <data name="Batch_Replace" xml:space="preserve">
+    <value>Replace existing tags</value>
+    <comment>The folder window: a tick box, off at start. When ticked, Write tags overwrites key and BPM tags that a file already has.</comment>
+  </data>
+  <data name="Batch_Write" xml:space="preserve">
+    <value>Write tags</value>
+    <comment>The folder window: the button that writes key and BPM into the files' tags.</comment>
+  </data>
+  <data name="Batch_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>The folder window: a button that stops the analysis or the writing.</comment>
+  </data>
+  <data name="Batch_Scanning" xml:space="preserve">
+    <value>Looking for songs…</value>
+    <comment>The folder window's status line while it lists the folder's files.</comment>
+  </data>
+  <data name="Batch_Empty" xml:space="preserve">
+    <value>No audio files in this folder.</value>
+    <comment>The folder window's status line for a folder with no songs.</comment>
+  </data>
+  <data name="Batch_FolderUnreadable" xml:space="preserve">
+    <value>This folder can't be read.</value>
+    <comment>The folder window's status line when the folder cannot be listed.</comment>
+  </data>
+  <data name="Batch_Analysing" xml:space="preserve">
+    <value>Analysing: {0} of {1}</value>
+    <comment>The folder window's status line while it analyses. {0} is how many files are done, {1} how many there are.</comment>
+  </data>
+  <data name="Batch_Analysed" xml:space="preserve">
+    <value>Analysed {0} of {1}</value>
+    <comment>The folder window's status line after the analysis. {0} is how many files were analysed, {1} how many there are.</comment>
+  </data>
+  <data name="Batch_Writing" xml:space="preserve">
+    <value>Writing tags: {0} of {1}</value>
+    <comment>The folder window's status line while it writes. {0} is how many files are done, {1} how many are to be written.</comment>
+  </data>
+  <data name="Batch_Wrote" xml:space="preserve">
+    <value>Tags written to {0} of {1} files</value>
+    <comment>The folder window's status line after writing. {0} is how many files were written, {1} how many were to be.</comment>
+  </data>
+  <data name="Batch_BasicKeys" xml:space="preserve">
+    <value>The key model is missing: these keys come from basic detection and are less accurate.</value>
+    <comment>The folder window: a warning shown only when the key model file is missing.</comment>
+  </data>
+  <data name="Batch_StatusWaiting" xml:space="preserve">
+    <value>Waiting</value>
+    <comment>The folder window, a file's status: not analysed yet.</comment>
+  </data>
+  <data name="Batch_StatusAnalysing" xml:space="preserve">
+    <value>Analysing…</value>
+    <comment>The folder window, a file's status.</comment>
+  </data>
+  <data name="Batch_StatusStopped" xml:space="preserve">
+    <value>Not analysed (cancelled)</value>
+    <comment>The folder window, a file's status after Cancel.</comment>
+  </data>
+  <data name="Batch_StatusReady" xml:space="preserve">
+    <value>Ready to write</value>
+    <comment>The folder window, a file's status: Write tags would change it.</comment>
+  </data>
+  <data name="Batch_StatusTagged" xml:space="preserve">
+    <value>Already tagged</value>
+    <comment>The folder window, a file's status: Write tags would leave it as it is.</comment>
+  </data>
+  <data name="Batch_StatusNothing" xml:space="preserve">
+    <value>Nothing sure enough to write</value>
+    <comment>The folder window, a file's status: too little was heard for a key or BPM to be written.</comment>
+  </data>
+  <data name="Batch_StatusNotWritable" xml:space="preserve">
+    <value>Tags can't be written to this type</value>
+    <comment>The folder window, a file's status: analysed, but of a kind (such as WAV) whose tags are not written.</comment>
+  </data>
+  <data name="Batch_StatusTagsUnread" xml:space="preserve">
+    <value>Its tags can't be read</value>
+    <comment>The folder window, a file's status.</comment>
+  </data>
+  <data name="Batch_StatusUnreadable" xml:space="preserve">
+    <value>Can't be read</value>
+    <comment>The folder window, a file's status: it could not be decoded.</comment>
+  </data>
+  <data name="Batch_StatusTooLong" xml:space="preserve">
+    <value>Longer than {0} minutes</value>
+    <comment>The folder window, a file's status. {0} is the longest length analysed, in minutes.</comment>
+  </data>
+  <data name="Batch_StatusSilent" xml:space="preserve">
+    <value>Silent</value>
+    <comment>The folder window, a file's status: there is nothing to hear in it.</comment>
+  </data>
+  <data name="Batch_StatusFailed" xml:space="preserve">
+    <value>Analysis failed</value>
+    <comment>The folder window, a file's status.</comment>
+  </data>
+  <data name="Batch_StatusWritten" xml:space="preserve">
+    <value>Tags written</value>
+    <comment>The folder window, a file's status after Write tags.</comment>
+  </data>
+  <data name="Batch_StatusReadOnly" xml:space="preserve">
+    <value>Skipped: read-only</value>
+    <comment>The folder window, a file's status after Write tags.</comment>
+  </data>
+  <data name="Batch_StatusInUse" xml:space="preserve">
+    <value>Skipped: open in another program</value>
+    <comment>The folder window, a file's status after Write tags.</comment>
+  </data>
+  <data name="Batch_StatusDiskFull" xml:space="preserve">
+    <value>Not written: the disk is full</value>
+    <comment>The folder window, a file's status after Write tags.</comment>
+  </data>
+  <data name="Batch_StatusUnsupported" xml:space="preserve">
+    <value>Not written: the file seems damaged</value>
+    <comment>The folder window, a file's status after Write tags: it is damaged, or not the kind its name says.</comment>
+  </data>
+  <data name="Batch_StatusNotSafe" xml:space="preserve">
+    <value>Not written: other data would change</value>
+    <comment>The folder window, a file's status after Write tags: the rewritten copy did not keep everything else, so it was thrown away.</comment>
+  </data>
+  <data name="Batch_StatusWriteFailed" xml:space="preserve">
+    <value>Not written: writing failed</value>
+    <comment>The folder window, a file's status after Write tags.</comment>
+  </data>
 </root>

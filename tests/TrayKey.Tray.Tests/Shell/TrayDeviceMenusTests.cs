@@ -29,7 +29,7 @@ public class TrayDeviceMenusTests
                         return source == AudioSource.Microphone ? [Headset] : [Speakers, Headphones];
                     },
                     (source, device) => Chosen.Add((source, device)),
-                    () => { }, () => { }, () => { }, () => { }, () => { }, () => Task.CompletedTask),
+                    () => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => Task.CompletedTask),
                 keyModelMissing: false, settings ?? new TraySettings(), startsWithWindows: false);
         }
 

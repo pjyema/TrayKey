@@ -19,6 +19,11 @@ internal static class AnalysisParts
 {
     public delegate IKeyDetector KeyDetectorMaker(out KeyDetectionMode mode, out string problem);
 
+    /// <summary>What the key and BPM of <see cref="Make"/> are read with, and nothing else.</summary>
+    public static SongAnalyzerParts MakeKeyAndTempo(KeyDetectorMaker key, double windowSeconds) => new(
+        key(out _, out _), new SpectralFluxTempoDetector(SKeyOnnxKeyDetector.ModelSampleRate), null, null, null, null,
+        WindowSeconds: windowSeconds);
+
     public static SongAnalyzerParts Make(KeyDetectorMaker key, Func<IBeatFollower> beats, double windowSeconds, Action<string, string> log)
     {
         MadmomOnnxChordDetector? chords = null;

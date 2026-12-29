@@ -23,6 +23,7 @@
           "NAudio.Core": "[3.3.0, )",
           "NAudio.Wasapi": "[3.3.0, )",
           "NVorbis": "[0.10.5, )",
+          "TagLibSharp": "[2.3.0, )",
           "TrayKey.Core": "[1.1.0, )"
         }
       },
@@ -105,6 +106,12 @@
         "requested": "[0.10.5, )",
         "resolved": "0.10.5",
         "contentHash": "o+IptCG4Avze39HrGeztC+xIp6fOOwGVAwkoa1J++4Ji1WmZ+KIKlFl5wsgxsXqBkmdpfs/vFSUproiLKYa2bw=="
+      },
+      "TagLibSharp": {
+        "type": "CentralTransitive",
+        "requested": "[2.3.0, )",
+        "resolved": "2.3.0",
+        "contentHash": "Qo4z6ZjnIfbR3Us1Za5M2vQ97OWZPmODvVmepxZ8XW0UIVLGdO2T63/N3b23kCcyiwuIe0TQvMEQG8wUCCD1mA=="
       }
     },
     "net10.0-windows10.0.19041/win-x64": {

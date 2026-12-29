@@ -51,4 +51,8 @@ Module notes for `TrayKey.Audio`. The [root CLAUDE.md](../../CLAUDE.md) has the 
   session for the app, the song's position never moved and nothing was read from the file, while a new player in another process played the same file on the same device (so it is not the file, the codec, the speakers' mute or a seek). If the song has not
   moved 1.5 s after a Play, the song and the output are opened again from the same place (the old ones let go on a pool thread: stopping an output joins its thread, which is the thing that may be stuck), once; if that does not move it either the song ends
   like any stop and the log says what the default output looked like (name, muted, volume). A seek re-arms the wait. Not reproduced: the stall was seen only in the long-running copy and simulated here with an output over a silent provider.
+- **A tag is never written into the file itself** (`Tags/TagWriter`): a copy beside it is tagged, checked and swapped in with `File.Replace`. The check
+  (`TagSnapshot`) reads both files with its own parsers, not TagLib's, so it can catch TagLib dropping a frame, a picture or a byte of audio; a format or
+  a change TagLib makes that it does not allow comes out as `NotSafe` and the original stays. Do not loosen it to make a file pass. TagLib also adds or
+  rewrites an ID3v1 tag on MP3 unless told otherwise, which is why the 128 bytes at the end are put back.
 - **No test opens a microphone** but `MicrophoneCaptureTests`, which is off unless `TRAYKEY_MICROPHONE_TESTS=1` and someone agrees to it; the rest use fakes (`CaptureSupervisor`'s factories).

@@ -19,6 +19,16 @@ internal sealed record AnalysisBindings(
     Func<SongAnalyzerParts> MakeParts,
     Action<string, string> Log)
 {
+    private readonly Func<SongAnalyzerParts>? keyAndTempoParts;
+
+    /// <summary>The detectors for the folder window, which wants only the key and BPM; the app's leave out the rest, so that no chord model is
+    /// loaded for each file.</summary>
+    public Func<SongAnalyzerParts> MakeKeyAndTempoParts
+    {
+        get => keyAndTempoParts ?? MakeParts;
+        init => keyAndTempoParts = value;
+    }
+
     /// <summary>Makes the player that plays the song in the window; a test gives a fake, so no sound device is used.</summary>
     public Func<IFilePlayback> NewPlayer { get; init; } = () => new FilePlayback();
 

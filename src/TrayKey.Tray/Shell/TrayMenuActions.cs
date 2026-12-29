@@ -22,6 +22,7 @@ internal sealed record TrayMenuActions(
     Action<AudioSource, AudioDevice?> ChooseDevice,
     Action ToggleStartup,
     Action AnalyseSong,
+    Action AnalyseFolder,
     Action OpenSettings,
     Action OpenLogFolder,
     Action CopyDiagnostics,

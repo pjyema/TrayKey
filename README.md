@@ -75,6 +75,11 @@ What the panel says, label by label:
 The tray icon itself is the key's code on its wheel colour, so a glance is enough. **Win+Shift+K** shows the panel from any program.
 Every setting, shortcut and key of the song window is in [docs/USAGE.md](docs/USAGE.md).
 
+**A whole folder for your DJ library:** *Analyse a folder…* in the tray menu finds the key and BPM of every song in a folder and its
+subfolders, lists them beside what each file is already tagged with, and **Write tags** saves them into MP3, FLAC, Ogg, Opus and M4A
+files. Nothing is written until you press it, tags that are there stay unless you tick *Replace existing tags*, and each file is
+tagged as a copy that is checked before it takes the original's place ([how](docs/USAGE.md#analysing-a-folder-and-writing-tags)).
+
 <details>
 <summary>The tray menu, Settings, the song window, the microphone, and high contrast</summary>
 

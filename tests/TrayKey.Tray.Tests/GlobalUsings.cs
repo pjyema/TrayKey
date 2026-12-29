@@ -14,6 +14,7 @@ global using TrayKey.Core.Updates;
 global using TrayKey.Tray.Analysis;
 global using TrayKey.Tray.Animation;
 global using TrayKey.Tray.App;
+global using TrayKey.Tray.Batch;
 global using TrayKey.Tray.Flyout;
 global using TrayKey.Tray.Hotkeys;
 global using TrayKey.Tray.Localization;

@@ -97,8 +97,9 @@ public partial class NetworkIsolationTests
                 .SelectMany(path => File.ReadLines(path).Where(line => line.Contains("PackageReference", StringComparison.Ordinal))),
         ];
 
-        // NAudio, ONNX Runtime and the Ogg decoders (NVorbis, Concentus) are the app's only packages; none is a networking library.
-        Assert.All(packages, line => Assert.Matches("NAudio|OnnxRuntime|NVorbis|Concentus", line));
+        // NAudio, ONNX Runtime, the Ogg decoders (NVorbis, Concentus) and the tag library are the app's only packages; none is a networking
+        // library.
+        Assert.All(packages, line => Assert.Matches("NAudio|OnnxRuntime|NVorbis|Concentus|TagLibSharp", line));
     }
 
     [Fact]

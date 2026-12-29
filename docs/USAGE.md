@@ -1,6 +1,6 @@
 # USAGE.md - everything the panel, the menu and the song window do
 
-Everything the panel, the tray menu, Settings and the song window do, in full. The [README](../README.md) has the short version;
+Everything the panel, the tray menu, Settings, the song window and the folder window do, in full. The [README](../README.md) has the short version;
 how often it is right is in [ACCURACY.md](ACCURACY.md), and what to do when something is off in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## What it shows
@@ -66,6 +66,33 @@ app listens to Windows' default output, or the one you chose in the tray menu.
 <p align="center">
   <img src="images/cant-hear-dark.png" width="340" alt="The panel saying: Can't hear Spotify. Spotify says it is playing, but no sound is reaching Speakers, the output TrayKey listens to. The player may be using another output, exclusive mode, or protected audio.">
 </p>
+
+## Analysing a folder and writing tags
+
+*Analyse a folder…* in the tray menu (under *Analyse a song…*, and greyed with it if setup left the song analyser out) asks for a
+folder and lists every song in it and in its subfolders: the same file types as the song window, up to 30 minutes each. Hidden files,
+and folders that are only links to other folders, are left out.
+
+- **The key and BPM are the ones the song window would show** for the same file, several files at a time, in the background. *Cancel*
+  stops; what was analysed stays in the list. A file that cannot be read, is too long or is silent says so in its row and the rest go on.
+- **Each row** has the file, the key, how sure (if Settings shows that), the BPM, the key and BPM the file is **already tagged** with,
+  and a status. A `?` after a key or BPM means too little was heard for it to mean much: it is shown but never written.
+- **Nothing is written until you press *Write tags*.** The key is written the way you chose to see keys (`Am`, `8A` or `1m`, with your
+  sharps and flats) and the BPM as a whole number. Only empty tags are filled, unless you tick *Replace existing tags* (off every time
+  you open a folder). The fields are the ones DJ software reads:
+
+  | Files | Key | BPM |
+  |---|---|---|
+  | MP3 | `TKEY` | `TBPM` |
+  | FLAC, Ogg Vorbis, Opus | `INITIALKEY` | `BPM` |
+  | M4A | `initialkey` (freeform atom) | `tmpo` |
+
+  WAV and every other type (`.mp4`, `.aac`, `.wma`, `.aiff`) are analysed and listed, but never written to.
+- **Your files are protected.** A file is never edited where it lies: it is copied beside itself, the copy is tagged, then checked
+  (the audio and every other tag and picture must be unchanged) and only then takes the original's place. A copy that fails the check is
+  thrown away. Read-only files and files another program has open are skipped and say so.
+- If the PC or the app stops in the middle of a write, the song is still whole. A leftover `~traykey-….tmp` beside it is an unfinished
+  copy and can be deleted. A leftover `….traykey-backup` is the song as it was before: if the song itself is missing, rename it back.
 
 ## Listening through the microphone
 

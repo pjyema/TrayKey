@@ -156,7 +156,7 @@ public sealed class OggDecodingTests : IDisposable
         Assert.True(IsBadFile(failure), failure?.GetType().Name);
     }
 
-    private const string VorbisBase64 =
+    internal const string VorbisBase64 =
         "T2dnUwACAAAAAAAAAACAEIkzAAAAAKPFGhMBHgF2b3JiaXMAAAAAAUSsAAAAAAAAcBEBAAAAAAC4AU9nZ1MAAAAAAAAAAAAAgBCJMwEAAADvVJaODj7/////" +
         "//////////8RA3ZvcmJpcwwAAABMYXZmNjMuMS4xMDIBAAAAHgAAAGVuY29kZXI9TGF2YzYzLjEuMTAyIGxpYnZvcmJpcwEFdm9yYmlzIkJDVgEAQAAAJHMY" +
         "KkalcxaEEBpCUBnjHELOa+wZQkwRghwyTFvLJXOQIaSgQohbKIHQkFUAAEAAAIdBeBSEikEIIYQlPViSgyc9CCGEiDl4FIRpQQghhBBCCCGEEEIIIYRFOWiS" +

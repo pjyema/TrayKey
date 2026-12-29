@@ -16,7 +16,7 @@ public class TrayMicrophoneItemTests
                 onToggle();
                 return Task.CompletedTask;
             },
-            _ => [], (_, _) => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => Task.CompletedTask),
+            _ => [], (_, _) => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => Task.CompletedTask),
         keyModelMissing: false, new TraySettings(), startsWithWindows: false);
 
     [Fact]
