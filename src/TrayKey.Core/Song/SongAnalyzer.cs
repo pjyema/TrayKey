@@ -34,16 +34,7 @@ public static class SongAnalyzer
     public static SongReport Analyze(
         float[] samples, int sampleRate, Func<SongAnalyzerParts> parts, IProgress<SongProgress>? progress, CancellationToken cancellation)
     {
-        ArgumentNullException.ThrowIfNull(samples);
-        ArgumentNullException.ThrowIfNull(parts);
-        ArgumentOutOfRangeException.ThrowIfLessThan(sampleRate, 1);
-
-        double duration = (double)samples.Length / sampleRate;
-        if (duration > LongestSeconds)
-        {
-            throw new SongTooLongException(duration);
-        }
-
+        double duration = DurationOf(samples, sampleRate, parts);
         cancellation.ThrowIfCancellationRequested();
         SongAnalyzerParts made = parts();
         try
@@ -52,10 +43,45 @@ public static class SongAnalyzer
         }
         finally
         {
-            foreach (object? part in new object?[] { made.Key, made.Tempo, made.Beats, made.Chords, made.Notes })
-            {
-                (part as IDisposable)?.Dispose();
-            }
+            Dispose(made);
+        }
+    }
+
+    /// <summary>Only the key and BPM of <see cref="Analyze"/>, on the calling thread: the same stage, the same detectors from the same kind of
+    /// factory and the same limits, without the beats, chords, waveform and notes. A beat follower, chord model or notes profiler in
+    /// <paramref name="parts"/> is not used (and is disposed with the rest).</summary>
+    public static SongKeyAndTempo AnalyzeKeyAndTempo(
+        float[] samples, int sampleRate, Func<SongAnalyzerParts> parts, CancellationToken cancellation)
+    {
+        double duration = DurationOf(samples, sampleRate, parts);
+        cancellation.ThrowIfCancellationRequested();
+        SongAnalyzerParts made = parts();
+        try
+        {
+            KeyAndTempoResult found = KeyAndTempo(samples, sampleRate, duration, made, cancellation);
+            return new SongKeyAndTempo(found.Key, found.Tempo);
+        }
+        finally
+        {
+            Dispose(made);
+        }
+    }
+
+    private static double DurationOf(float[] samples, int sampleRate, Func<SongAnalyzerParts> parts)
+    {
+        ArgumentNullException.ThrowIfNull(samples);
+        ArgumentNullException.ThrowIfNull(parts);
+        ArgumentOutOfRangeException.ThrowIfLessThan(sampleRate, 1);
+
+        double duration = (double)samples.Length / sampleRate;
+        return duration > LongestSeconds ? throw new SongTooLongException(duration) : duration;
+    }
+
+    private static void Dispose(SongAnalyzerParts made)
+    {
+        foreach (object? part in new object?[] { made.Key, made.Tempo, made.Beats, made.Chords, made.Notes })
+        {
+            (part as IDisposable)?.Dispose();
         }
     }
 

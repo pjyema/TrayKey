@@ -77,7 +77,7 @@ public sealed class NoPlainEnglishTests
             {
                 var none = new TrayMenuActions(
                     () => { }, () => { }, () => { }, _ => { }, () => Task.CompletedTask, () => Task.CompletedTask,
-                    _ => [], (_, _) => { }, () => { }, () => { },
+                    _ => [], (_, _) => { }, () => { }, () => { }, () => { },
                     () => { }, () => { }, () => { }, () => Task.CompletedTask);
                 using var menu = new TrayContextMenu(none, modelMissing, new TraySettings(), startsWithWindows: false);
                 foreach (bool paused in new[] { false, true })

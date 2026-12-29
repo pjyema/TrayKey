@@ -12,7 +12,7 @@ public sealed class TrayUpdateMenuTests
     private static TrayContextMenu Menu(Action? check = null, Action? open = null) => new(
         new TrayMenuActions(
             () => { }, () => { }, () => { }, _ => { }, () => Task.CompletedTask, () => Task.CompletedTask,
-            _ => [], (_, _) => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => Task.CompletedTask,
+            _ => [], (_, _) => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => Task.CompletedTask,
             check, open),
         keyModelMissing: false, new TraySettings(), startsWithWindows: false);
 

@@ -8,10 +8,10 @@ namespace TrayKey.Tray.Tests;
 [Collection(WindowsCollection.Name)]
 public sealed class TrayAnalyseItemTests
 {
-    private static TrayContextMenu MenuAsking(Action onAnalyse) => new(
+    private static TrayContextMenu MenuAsking(Action onAnalyse, Action? onFolder = null) => new(
         new TrayMenuActions(
             () => { }, () => { }, () => { }, _ => { }, () => Task.CompletedTask, () => Task.CompletedTask,
-            _ => [], (_, _) => { }, () => { }, onAnalyse, () => { }, () => { }, () => { }, () => Task.CompletedTask),
+            _ => [], (_, _) => { }, () => { }, onAnalyse, onFolder ?? (() => { }), () => { }, () => { }, () => { }, () => Task.CompletedTask),
         keyModelMissing: false, new TraySettings(), startsWithWindows: false);
 
     [Fact]
@@ -22,11 +22,28 @@ public sealed class TrayAnalyseItemTests
 
         Assert.Equal("Analyse a song…", menu.AnalyseSong.Text);
         int analyse = menu.Menu.Items.IndexOf(menu.AnalyseSong);
-        Assert.True(analyse > 0 && menu.Menu.Items[analyse + 1].Text == "Settings…");
+        Assert.True(analyse > 0 && menu.Menu.Items[analyse + 1] == menu.AnalyseFolder);
+        Assert.Equal("Settings…", menu.Menu.Items[analyse + 2].Text);
 
         menu.AnalyseSong.PerformClick();
 
         Assert.Equal(1, asked);
+    }
+
+    [Fact]
+    public void TheFolderItem_AsksTheHost_AndIsGreyedWithoutTheSongAnalyser()
+    {
+        int asked = 0;
+        using TrayContextMenu menu = MenuAsking(() => { }, () => asked++);
+
+        Assert.Equal("Analyse a folder…", menu.AnalyseFolder.Text);
+        menu.AnalyseFolder.PerformClick();
+        Assert.Equal(1, asked);
+
+        menu.AnalyserInstalled = false;
+
+        Assert.False(menu.AnalyseFolder.Enabled);
+        Assert.Equal("Analyse a folder… (not installed)", menu.AnalyseFolder.Text);
     }
 
     [Fact]

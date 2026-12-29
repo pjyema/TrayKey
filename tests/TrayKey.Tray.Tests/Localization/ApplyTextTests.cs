@@ -132,7 +132,7 @@ public sealed class ApplyTextTests
     {
         var none = new TrayMenuActions(
             () => { }, () => { }, () => { }, _ => { }, () => Task.CompletedTask, () => Task.CompletedTask,
-            _ => [], (_, _) => { }, () => { }, () => { }, () => { },
+            _ => [], (_, _) => { }, () => { }, () => { }, () => { }, () => { },
             () => { }, () => { }, () => Task.CompletedTask);
         using var menu = new TrayContextMenu(none, keyModelMissing: true, new TraySettings(), startsWithWindows: false);
 

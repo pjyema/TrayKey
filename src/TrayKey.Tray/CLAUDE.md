@@ -78,6 +78,14 @@ Gotchas of the tray app. Rules, commands and conventions are in the [root CLAUDE
 - **The wizard's pictures are drawn, not stock.** `tools/installer/make-wizard-art.ps1` writes `installer/art` (a large light and dark set and a small one, a size for each display scale, byte-for-byte the same on every run; the logo in them is rendered at each size by `tools/icon/render-pngs.mjs`, so the script needs Node and `npm ci` in the website repository beside this one, `Key-find-tray-website`); `TrayKey.iss` names them in four directives. The dark wizard shows Inno Setup's own pictures for any directive without a `...DynamicDark` twin, and a build forced to dark (`/DWizardMode=dark`) is not dynamic, so the script's `PictureTheme` define makes the dark pictures its main ones. `InstallerArtTests` checks the files, their shape and the twins. High contrast and `/NOSTYLE` switch the styling off and show the light pictures.
 - The notes view shows the first stretch that has notes (the measurement at 0 s never has), not a profile at the playhead: that waits for playback.
 
+## The folder window
+
+- `Batch/` is the song window's analysis without the song window: `BatchRunner.Analyse` reads through the same `AnalysisEngine` and takes key and BPM from
+  `SongAnalyzer.AnalyzeKeyAndTempo`, the stage `Analyze` runs first. Change what a file's key or BPM is in that stage only, so the two windows cannot differ
+  (`BatchRunnerTests` compares them). `BatchHost` keeps the one window and is greyed with the song analyser.
+- **Nothing is written but by the *Write tags* button**, and only values the window shows without a `?` (`BatchTags.Wanted`: settled, the chosen notation,
+  a whole BPM). While writing, *Cancel* and closing stop between two files, never inside one, and `Dispose` waits for the file in hand.
+
 ## The optional update check
 
 - **The tray never references `TrayKey.Updates`** (a `ProjectReference` would copy its DLL, and the network code in it, into every copy, the portable ZIP included): `UpdateComponent.TryLoad` and `TryLoadDownloader` load

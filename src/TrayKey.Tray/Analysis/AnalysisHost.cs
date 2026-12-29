@@ -257,25 +257,18 @@ internal sealed class AnalysisHost(
         {
             // Stopped by a new file, Cancel or the window closing; whoever stopped it has said what to show.
         }
-        catch (SongTooLongException)
-        {
-            Tell(run, shown, () => shown.ShowProblem(AnalysisProblem.TooLong));
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or NotSupportedException
-            or System.Runtime.InteropServices.COMException or InvalidDataException or ArgumentException)
-        {
-            bindings.Log("analysis", $"a file could not be read: {Describe(exception)}");
-            Tell(run, shown, () => shown.ShowProblem(AnalysisProblem.Unreadable));
-        }
         catch (Exception exception)
         {
-            bindings.Log("analysis", $"the analysis failed: {Describe(exception)}");
-            Tell(run, shown, () => shown.ShowProblem(AnalysisProblem.Failed));
+            AnalysisProblem problem = AnalysisFailure.Of(exception);
+            if (problem != AnalysisProblem.TooLong)
+            {
+                string what = problem == AnalysisProblem.Unreadable ? "a file could not be read" : "the analysis failed";
+                bindings.Log("analysis", $"{what}: {AnalysisFailure.Describe(exception)}");
+            }
+
+            Tell(run, shown, () => shown.ShowProblem(problem));
         }
     }
-
-    /// <summary>What the log says of an error: its kind and code, never its message, which .NET's file errors fill with the song's path.</summary>
-    private static string Describe(Exception exception) => $"{exception.GetType().Name} (0x{exception.HResult:X8})";
 
     /// <summary>Does <paramref name="action"/> on the UI thread if <paramref name="run"/> is still the analysis the window is waiting for.</summary>
     private void Tell(Run run, AnalysisWindow shown, Action action) =>

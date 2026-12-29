@@ -16,6 +16,7 @@ internal sealed class TrayContextMenu : IDisposable
     private readonly Dictionary<BpmRange, ToolStripMenuItem> ranges = [];
     private readonly ToolStripMenuItem bpmRangeMenu = new();
     private readonly ToolStripMenuItem analyseItem;
+    private readonly ToolStripMenuItem folderItem;
     private readonly ToolStripMenuItem settingsItem;
     private readonly ToolStripMenuItem? checkForUpdatesItem;
     private readonly ToolStripMenuItem? installUpdateItem;
@@ -40,6 +41,7 @@ internal sealed class TrayContextMenu : IDisposable
         Microphone = new ToolStripMenuItem(null, null, async (_, _) => await actions.ToggleMicrophone());
         Startup = new ToolStripMenuItem(null, null, (_, _) => actions.ToggleStartup()) { Checked = startsWithWindows };
         analyseItem = new ToolStripMenuItem(null, null, (_, _) => actions.AnalyseSong());
+        folderItem = new ToolStripMenuItem(null, null, (_, _) => actions.AnalyseFolder());
         settingsItem = new ToolStripMenuItem(null, null, (_, _) => actions.OpenSettings());
         openLogItem = new ToolStripMenuItem(null, null, (_, _) => actions.OpenLogFolder());
         diagnosticsItem = new ToolStripMenuItem(null, null, (_, _) => actions.CopyDiagnostics());
@@ -70,6 +72,7 @@ internal sealed class TrayContextMenu : IDisposable
             inputDevices.Item,
             Startup,
             analyseItem,
+            folderItem,
             settingsItem,
             new ToolStripSeparator(),
             openLogItem,
@@ -165,6 +168,9 @@ internal sealed class TrayContextMenu : IDisposable
     /// <summary>Asks for a song and opens the window that analyses it whole.</summary>
     public ToolStripMenuItem AnalyseSong => analyseItem;
 
+    /// <summary>Asks for a folder and opens the window that analyses its songs. Greyed with <see cref="AnalyseSong"/>.</summary>
+    public ToolStripMenuItem AnalyseFolder => folderItem;
+
     /// <summary>Whether this copy has the song analyser. Without it (setup left it out) the item stays in its place, greyed, and says so, as
     /// the item for a missing key model does; the words follow the language like the rest.</summary>
     public bool AnalyserInstalled
@@ -183,6 +189,8 @@ internal sealed class TrayContextMenu : IDisposable
     {
         analyseItem.Text = analyserInstalled ? Strings.Menu_AnalyseSong : Strings.Menu_AnalyseSongMissing;
         analyseItem.Enabled = analyserInstalled;
+        folderItem.Text = analyserInstalled ? Strings.Menu_AnalyseFolder : Strings.Menu_AnalyseFolderMissing;
+        folderItem.Enabled = analyserInstalled;
     }
 
     /// <summary>Puts every item's words in the language the app speaks now: the ones that never change, the BPM ranges and the pause

@@ -361,4 +361,47 @@
   <data name="Settings_OutputDeviceNote" xml:space="preserve"><value>[Ŵĥéŕé ţĥé åþþ ļîšţéñš ŵĥéñ îţ ļîšţéñš ţö ţĥîš ÞÇ&apos;š šöûñð. ····················]</value></data>
   <data name="Settings_InputDevice" xml:space="preserve"><value>[Îñþûţ ðéṽîçé ·····]</value></data>
   <data name="Settings_InputDeviceNote" xml:space="preserve"><value>[Ţĥé ṁîçŕöþĥöñé ţĥé åþþ ļîšţéñš ţĥŕöûĝĥ ŵĥéñ ţĥé ṁîçŕöþĥöñé îš öñ. ·······················]</value></data>
+  <data name="Menu_AnalyseFolder" xml:space="preserve"><value>[Åñåļýšé å ƒöļðéŕ… ······]</value></data>
+  <data name="Menu_AnalyseFolderMissing" xml:space="preserve"><value>[Åñåļýšé å ƒöļðéŕ… (ñöţ îñšţåļļéð) ············]</value></data>
+  <data name="Batch_TitleBare" xml:space="preserve"><value>[Ƒöļðéŕ åñåļýšîš - ŢŕåýĶéý ·········]</value></data>
+  <data name="Batch_FolderDialogTitle" xml:space="preserve"><value>[Çĥööšé å ƒöļðéŕ öƒ šöñĝš ţö åñåļýšé ·············]</value></data>
+  <data name="Batch_ColumnFile" xml:space="preserve"><value>[Ƒîļé ··]</value></data>
+  <data name="Batch_ColumnKey" xml:space="preserve"><value>[Ķéý ··]</value></data>
+  <data name="Batch_ColumnCertainty" xml:space="preserve"><value>[Ĥöŵ šûŕé ···]</value></data>
+  <data name="Batch_ColumnBpm" xml:space="preserve"><value>[ƁÞṀ ··]</value></data>
+  <data name="Batch_ColumnTaggedKey" xml:space="preserve"><value>[Ţåĝĝéð ķéý ····]</value></data>
+  <data name="Batch_ColumnTaggedBpm" xml:space="preserve"><value>[Ţåĝĝéð ƁÞṀ ····]</value></data>
+  <data name="Batch_ColumnStatus" xml:space="preserve"><value>[Šţåţûš ···]</value></data>
+  <data name="Batch_Files" xml:space="preserve"><value>[Šöñĝš îñ ţĥé ƒöļðéŕ ·······]</value></data>
+  <data name="Batch_Progress" xml:space="preserve"><value>[Þŕöĝŕéšš ···]</value></data>
+  <data name="Batch_Replace" xml:space="preserve"><value>[Ŕéþļåçé éẋîšţîñĝ ţåĝš ········]</value></data>
+  <data name="Batch_Write" xml:space="preserve"><value>[Ŵŕîţé ţåĝš ····]</value></data>
+  <data name="Batch_Cancel" xml:space="preserve"><value>[Çåñçéļ ···]</value></data>
+  <data name="Batch_Scanning" xml:space="preserve"><value>[Ļööķîñĝ ƒöŕ šöñĝš… ·······]</value></data>
+  <data name="Batch_Empty" xml:space="preserve"><value>[Ñö åûðîö ƒîļéš îñ ţĥîš ƒöļðéŕ. ···········]</value></data>
+  <data name="Batch_FolderUnreadable" xml:space="preserve"><value>[Ţĥîš ƒöļðéŕ çåñ&apos;ţ ƀé ŕéåð. ··········]</value></data>
+  <data name="Batch_Analysing" xml:space="preserve"><value>[Åñåļýšîñĝ: {0} öƒ {1} ········]</value></data>
+  <data name="Batch_Analysed" xml:space="preserve"><value>[Åñåļýšéð {0} öƒ {1} ·······]</value></data>
+  <data name="Batch_Writing" xml:space="preserve"><value>[Ŵŕîţîñĝ ţåĝš: {0} öƒ {1} ·········]</value></data>
+  <data name="Batch_Wrote" xml:space="preserve"><value>[Ţåĝš ŵŕîţţéñ ţö {0} öƒ {1} ƒîļéš ············]</value></data>
+  <data name="Batch_BasicKeys" xml:space="preserve"><value>[Ţĥé ķéý ṁöðéļ îš ṁîššîñĝ: ţĥéšé ķéýš çöṁé ƒŕöṁ ƀåšîç ðéţéçţîöñ åñð åŕé ļéšš åççûŕåţé. ······························]</value></data>
+  <data name="Batch_StatusWaiting" xml:space="preserve"><value>[Ŵåîţîñĝ ···]</value></data>
+  <data name="Batch_StatusAnalysing" xml:space="preserve"><value>[Åñåļýšîñĝ… ····]</value></data>
+  <data name="Batch_StatusStopped" xml:space="preserve"><value>[Ñöţ åñåļýšéð (çåñçéļļéð) ·········]</value></data>
+  <data name="Batch_StatusReady" xml:space="preserve"><value>[Ŕéåðý ţö ŵŕîţé ·····]</value></data>
+  <data name="Batch_StatusTagged" xml:space="preserve"><value>[Åļŕéåðý ţåĝĝéð ·····]</value></data>
+  <data name="Batch_StatusNothing" xml:space="preserve"><value>[Ñöţĥîñĝ šûŕé éñöûĝĥ ţö ŵŕîţé ··········]</value></data>
+  <data name="Batch_StatusNotWritable" xml:space="preserve"><value>[Ţåĝš çåñ&apos;ţ ƀé ŵŕîţţéñ ţö ţĥîš ţýþé ············]</value></data>
+  <data name="Batch_StatusTagsUnread" xml:space="preserve"><value>[Îţš ţåĝš çåñ&apos;ţ ƀé ŕéåð ········]</value></data>
+  <data name="Batch_StatusUnreadable" xml:space="preserve"><value>[Çåñ&apos;ţ ƀé ŕéåð ·····]</value></data>
+  <data name="Batch_StatusTooLong" xml:space="preserve"><value>[Ļöñĝéŕ ţĥåñ {0} ṁîñûţéš ·········]</value></data>
+  <data name="Batch_StatusSilent" xml:space="preserve"><value>[Šîļéñţ ···]</value></data>
+  <data name="Batch_StatusFailed" xml:space="preserve"><value>[Åñåļýšîš ƒåîļéð ······]</value></data>
+  <data name="Batch_StatusWritten" xml:space="preserve"><value>[Ţåĝš ŵŕîţţéñ ·····]</value></data>
+  <data name="Batch_StatusReadOnly" xml:space="preserve"><value>[Šķîþþéð: ŕéåð-öñļý ·······]</value></data>
+  <data name="Batch_StatusInUse" xml:space="preserve"><value>[Šķîþþéð: öþéñ îñ åñöţĥéŕ þŕöĝŕåṁ ············]</value></data>
+  <data name="Batch_StatusDiskFull" xml:space="preserve"><value>[Ñöţ ŵŕîţţéñ: ţĥé ðîšķ îš ƒûļļ ···········]</value></data>
+  <data name="Batch_StatusUnsupported" xml:space="preserve"><value>[Ñöţ ŵŕîţţéñ: ţĥé ƒîļé šééṁš ðåṁåĝéð ·············]</value></data>
+  <data name="Batch_StatusNotSafe" xml:space="preserve"><value>[Ñöţ ŵŕîţţéñ: öţĥéŕ ðåţå ŵöûļð çĥåñĝé ·············]</value></data>
+  <data name="Batch_StatusWriteFailed" xml:space="preserve"><value>[Ñöţ ŵŕîţţéñ: ŵŕîţîñĝ ƒåîļéð ··········]</value></data>
 </root>

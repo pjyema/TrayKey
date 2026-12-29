@@ -33,6 +33,7 @@ internal static partial class SnapshotRunner
         }
 
         SaveAnalysisWindows(folder, dark, theme);
+        SaveBatchWindows(folder, dark, theme);
         SavePanelDropCue(Path.Combine(folder, $"panel-drop-cue-{theme}.png"), dark);
     }
 

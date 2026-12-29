@@ -71,6 +71,7 @@ internal static partial class SnapshotRunner
 
         SaveWelcomeWindows(folder, dark, theme);
         SaveAnalysisWindows(folder, dark, theme);
+        SaveBatchWindows(folder, dark, theme);
         SavePanelDropCue(Path.Combine(folder, $"panel-drop-cue-{theme}.png"), dark);
         SaveUpdateWindows(folder, dark, theme);
 
@@ -629,7 +630,8 @@ internal static partial class SnapshotRunner
     {
         Action? update = updates ? () => { } : null;
         var nothing = new TrayMenuActions(() => { }, () => { }, () => { }, _ => { }, () => Task.CompletedTask, () => Task.CompletedTask,
-            SampleDevices, (_, _) => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => Task.CompletedTask, update, update);
+            SampleDevices, (_, _) => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => { }, () => Task.CompletedTask, update,
+            update);
         var sample = new TrayContextMenu(nothing, keyModelMissing: false, new TraySettings { PanelPinned = true, OutputDevice = outputDevice },
             startsWithWindows: true);
 

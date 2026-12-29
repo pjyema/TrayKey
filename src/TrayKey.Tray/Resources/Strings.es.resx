@@ -364,4 +364,133 @@
   <data name="Settings_OutputDeviceNote" xml:space="preserve"><value>De dónde escucha la aplicación cuando escucha el sonido de este equipo.</value></data>
   <data name="Settings_InputDevice" xml:space="preserve"><value>Dispositivo de entrada</value></data>
   <data name="Settings_InputDeviceNote" xml:space="preserve"><value>El micrófono con el que escucha la aplicación cuando el micrófono está activado.</value></data>
+  <data name="Menu_AnalyseFolder" xml:space="preserve">
+    <value>Analizar una carpeta…</value>
+  </data>
+  <data name="Menu_AnalyseFolderMissing" xml:space="preserve">
+    <value>Analizar una carpeta… (no instalado)</value>
+  </data>
+  <data name="Batch_TitleBare" xml:space="preserve">
+    <value>Análisis de carpeta - TrayKey</value>
+  </data>
+  <data name="Batch_FolderDialogTitle" xml:space="preserve">
+    <value>Elige una carpeta de canciones para analizar</value>
+  </data>
+  <data name="Batch_ColumnFile" xml:space="preserve">
+    <value>Archivo</value>
+  </data>
+  <data name="Batch_ColumnKey" xml:space="preserve">
+    <value>Tonalidad</value>
+  </data>
+  <data name="Batch_ColumnCertainty" xml:space="preserve">
+    <value>Seguridad</value>
+  </data>
+  <data name="Batch_ColumnBpm" xml:space="preserve">
+    <value>BPM</value>
+  </data>
+  <data name="Batch_ColumnTaggedKey" xml:space="preserve">
+    <value>Tono en etiqueta</value>
+  </data>
+  <data name="Batch_ColumnTaggedBpm" xml:space="preserve">
+    <value>BPM en etiqueta</value>
+  </data>
+  <data name="Batch_ColumnStatus" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Batch_Files" xml:space="preserve">
+    <value>Canciones de la carpeta</value>
+  </data>
+  <data name="Batch_Progress" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="Batch_Replace" xml:space="preserve">
+    <value>Reemplazar etiquetas existentes</value>
+  </data>
+  <data name="Batch_Write" xml:space="preserve">
+    <value>Escribir etiquetas</value>
+  </data>
+  <data name="Batch_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Batch_Scanning" xml:space="preserve">
+    <value>Buscando canciones…</value>
+  </data>
+  <data name="Batch_Empty" xml:space="preserve">
+    <value>No hay archivos de audio en esta carpeta.</value>
+  </data>
+  <data name="Batch_FolderUnreadable" xml:space="preserve">
+    <value>No se puede leer esta carpeta.</value>
+  </data>
+  <data name="Batch_Analysing" xml:space="preserve">
+    <value>Analizando: {0} de {1}</value>
+  </data>
+  <data name="Batch_Analysed" xml:space="preserve">
+    <value>Analizados: {0} de {1}</value>
+  </data>
+  <data name="Batch_Writing" xml:space="preserve">
+    <value>Escribiendo etiquetas: {0} de {1}</value>
+  </data>
+  <data name="Batch_Wrote" xml:space="preserve">
+    <value>Etiquetas escritas en {0} de {1} archivos</value>
+  </data>
+  <data name="Batch_BasicKeys" xml:space="preserve">
+    <value>Falta el modelo de tonalidad: estas tonalidades vienen de la detección básica y son menos precisas.</value>
+  </data>
+  <data name="Batch_StatusWaiting" xml:space="preserve">
+    <value>En espera</value>
+  </data>
+  <data name="Batch_StatusAnalysing" xml:space="preserve">
+    <value>Analizando…</value>
+  </data>
+  <data name="Batch_StatusStopped" xml:space="preserve">
+    <value>Sin analizar (cancelado)</value>
+  </data>
+  <data name="Batch_StatusReady" xml:space="preserve">
+    <value>Listo para escribir</value>
+  </data>
+  <data name="Batch_StatusTagged" xml:space="preserve">
+    <value>Ya tiene etiquetas</value>
+  </data>
+  <data name="Batch_StatusNothing" xml:space="preserve">
+    <value>Nada bastante seguro que escribir</value>
+  </data>
+  <data name="Batch_StatusNotWritable" xml:space="preserve">
+    <value>Este formato no se etiqueta</value>
+  </data>
+  <data name="Batch_StatusTagsUnread" xml:space="preserve">
+    <value>No se pueden leer sus etiquetas</value>
+  </data>
+  <data name="Batch_StatusUnreadable" xml:space="preserve">
+    <value>No se puede leer</value>
+  </data>
+  <data name="Batch_StatusTooLong" xml:space="preserve">
+    <value>Dura más de {0} minutos</value>
+  </data>
+  <data name="Batch_StatusSilent" xml:space="preserve">
+    <value>En silencio</value>
+  </data>
+  <data name="Batch_StatusFailed" xml:space="preserve">
+    <value>El análisis falló</value>
+  </data>
+  <data name="Batch_StatusWritten" xml:space="preserve">
+    <value>Etiquetas escritas</value>
+  </data>
+  <data name="Batch_StatusReadOnly" xml:space="preserve">
+    <value>Omitido: es de solo lectura</value>
+  </data>
+  <data name="Batch_StatusInUse" xml:space="preserve">
+    <value>Omitido: está abierto en otro programa</value>
+  </data>
+  <data name="Batch_StatusDiskFull" xml:space="preserve">
+    <value>Sin escribir: el disco está lleno</value>
+  </data>
+  <data name="Batch_StatusUnsupported" xml:space="preserve">
+    <value>Sin escribir: el archivo parece dañado</value>
+  </data>
+  <data name="Batch_StatusNotSafe" xml:space="preserve">
+    <value>Sin escribir: cambiarían otros datos</value>
+  </data>
+  <data name="Batch_StatusWriteFailed" xml:space="preserve">
+    <value>Sin escribir: falló la escritura</value>
+  </data>
 </root>

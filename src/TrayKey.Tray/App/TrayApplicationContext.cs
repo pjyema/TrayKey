@@ -8,6 +8,7 @@ using TrayKey.KeyDetection;
 using TrayKey.TempoDetection;
 using TrayKey.Tray.Analysis;
 using TrayKey.Tray.Animation;
+using TrayKey.Tray.Batch;
 using TrayKey.Tray.Flyout;
 using TrayKey.Tray.Hotkeys;
 using TrayKey.Tray.Localization;
@@ -55,6 +56,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
     private SettingsWindow? settingsWindow;
     private readonly WelcomeHost welcome;
     private readonly AnalysisHost analysis;
+    private readonly BatchHost folders;
     private readonly FileOpenWindow fileReceiver;
 
     public TrayApplicationContext(RollingFileLog log, string? fileToOpen = null, string? updateFolder = null)
@@ -97,16 +99,9 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         RefreshStartupEntry();
 
         // The window that analyses a song whole keeps its own detectors, made for each analysis (a detector is not thread-safe).
-        analysis = new AnalysisHost(new AnalysisBindings(
-            () => settings, () => keyMode, () => CertaintyScale,
-            () => AnalysisParts.Make(ChooseKeyDetector, beatFollowers, WindowSeconds, log.Record), log.Record)
-        {
-            // The file plays on the output the PC's sound goes to, whatever the person is listening to the live panel with.
-            Change = ApplySettings,
-            NewPlayer = () => new FilePlayback(log.Record),
-            LightDelay = () => TimeSpan.FromMilliseconds(LightDelays.Effective(settings, AudioSource.ThisPc, captureStatus.Output)),
-            Installed = ModelLocator.HasChordModelFiles,
-        });
+        AnalysisBindings analysisBindings = MakeAnalysisBindings(log);
+        analysis = new AnalysisHost(analysisBindings);
+        folders = new BatchHost(analysisBindings);
 
         analysis.PlayingChanged += OnPlayingChanged;
         panel.SongDropped += (_, path) => analysis.Open(path);
@@ -125,6 +120,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
                 ChooseDevice: ChooseDevice,
                 ToggleStartup: ToggleStartup,
                 AnalyseSong: analysis.OpenWithPicker,
+                AnalyseFolder: folders.OpenWithPicker,
                 OpenSettings: OpenSettings,
                 OpenLogFolder: OpenLogFolder,
                 CopyDiagnostics: CopyDiagnostics,
@@ -543,6 +539,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         settingsWindow?.SyncFrom(settings, StartupRegistration.IsEnabled);
         welcome.Sync();
         analysis.Sync();
+        folders.Sync();
     }
 
     /// <summary>The language changed (chosen, or back to following Windows): the app speaks it from now on and every window, the menu and the
@@ -568,6 +565,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         settingsWindow?.ApplyText();
         welcome.ApplyText();
         analysis.ApplyText();
+        folders.ApplyText();
         updateWindow?.ApplyText();
         Refresh();
     }
@@ -675,6 +673,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         settingsWindow?.SyncFrom(settings, StartupRegistration.IsEnabled);
         welcome.Sync();
         analysis.Sync();
+        folders.Sync();
     }
 
     private void CopyToClipboard()
@@ -786,6 +785,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
             settingsWindow?.Dispose();
             welcome.Dispose();
             analysis.Dispose();
+            folders.Dispose();
             hold?.Dispose();
             fileReceiver.Dispose();
             iconPromoter.Dispose();
