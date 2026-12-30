@@ -108,7 +108,7 @@ never remembered, though the microphone you chose is.
 
 - **It is rough.** A room, a speaker and a microphone blur the music, so expect fewer right keys than from the PC's
   own sound. Measured on GTZAN clips processed to imitate a speaker heard in a room, about 56 % of the keys were exactly
-  right (mean MIREX 0.63, against 0.72 for the same clips from the PC's sound); music only a little louder than a busy
+  right (mean MIREX 0.63, against 0.76 for the same clips from the PC's sound); music only a little louder than a busy
   room does worse, about 0.54 to 0.59. Hold the microphone nearer the music, and give it a few seconds more: sound has to
   last about two seconds before it counts as music, so the first key comes that much later than from the PC's sound.
 - **A quiet room reads as nothing heard.** The app learns the room's own sound (a fan, a street, a refrigerator) and

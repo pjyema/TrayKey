@@ -124,7 +124,7 @@ Write-Host "OK - all six files verified against revision $PinnedRevision" -Foreg
 # Our own ONNX exports of madmom's networks: the 2018 key network (Korzeniowski and Widmer, ISMIR 2018;
 # tools/models/export-madmom-key.py) and the 2016 chord network (Korzeniowski and Widmer, MLSP 2016; tools/models/export-madmom-chords.py),
 # both from madmom_models commit 7e3dc1b0cad499792767074d03c38b194b9b0a79, and the online beat networks. Their weights are
-# CC BY-NC-SA 4.0 (madmom-LICENSE, docs/LICENSES.md sections 2 and 3a). Each is optional: without the key's the app runs S-KEY alone,
+# CC BY-NC-SA 4.0 (madmom-LICENSE, docs/LICENSES.md sections 2 and 3a). Each is optional: without the key's the app's fallback is S-KEY alone,
 # without the chord's the song analysis shows no chords, without the beat's the light has no beat, so a failure here is a warning.
 $ReleaseRepository = 'pjyema/TrayKey'
 # TrayKey's own key networks: a network trained for live windows and S-KEY's network fine-tuned with labelled songs, one graph

@@ -90,7 +90,7 @@ public class TrayKeyDetectionTests
 
         // Its order is the app's own, so an error in it would show as the same wrong interval in every key.
         float[] c = ToneFixtures.RenderProgression(ToneFixtures.CMajorProgression, detector!.RequiredSampleRate);
-        for (int up = 0; up < 12; up += 5)
+        for (int up = 0; up < 12; up++)
         {
             float[] window = Resample(c, Math.Pow(2, up / 12.0));
             Assert.True(detector.TryAnalyze(window, out KeyScores? scores));

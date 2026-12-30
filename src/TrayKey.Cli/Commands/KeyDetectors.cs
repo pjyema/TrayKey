@@ -70,7 +70,7 @@ internal sealed class KeyDetectors(CommandLineOptions options) : IDisposable
                 return ModelLocator.TryCreateSKeyDetector(out why) is { } forced ? Cached(forced, worker) : null;
 
             default:
-                // What the tray runs: the fusion when madmom is here, S-KEY alone when it is not; nothing, not the chroma detector, without S-KEY.
+                // What the tray runs, but nothing rather than the chroma detector when there is no model.
                 IKeyDetector? chosen = KeyDetectorFactory.CreateDefault(out string description, chromaFallback: false, model => Cached(model,
                     worker));
                 why = chosen is null ? description : string.Empty;

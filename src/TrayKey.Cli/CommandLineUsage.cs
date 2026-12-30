@@ -110,7 +110,7 @@ internal static class CommandLineUsage
                   --local-keys <dir>   With --eval, a folder of "<track name>.csv" files ("start;end;key" in
                                         seconds, e.g. 12.5;40.1;F:maj): also score the key shown against the
                                         key of each moment, for music that modulates
-                  --cache <dir>        With --file or --eval, keep S-KEY's answer for every window of audio in
+                  --cache <dir>        With --file or --eval, keep the key model's answer for every window of audio in
                                         this directory and reuse it, so a sweep over --memory or --margin
                                         pays for the model once. Analyses fall on a 2.5 s grid but a run
                                         visits only some of it, so fill the grid first with one run at
@@ -118,7 +118,7 @@ internal static class CommandLineUsage
                                         run per directory; use a fresh one when the detector's code changes
                   --key-only           With --eval, skip tempo and the chroma comparison, for sweeps of key
                                         smoothing. Its --out is not a baseline: it has no tempo results
-                  --one-shot           With --eval, give S-KEY each whole track in one call and score the
+                  --one-shot           With --eval, give the key model each whole track in one call and score the
                                         answer: no windows, no smoothing, as in S-KEY's paper. What the
                                         model does with all the audio at once. Its --out is not a baseline
                   --score <file>       With --eval, score another tool's key predictions (tab-separated
@@ -161,8 +161,8 @@ internal static class CommandLineUsage
                                        With --key-detector fused, S-KEY's and madmom's weights, and a bias on
                                         the minor keys (default: the tray's, 0.387,0.445,0.202; 1,1,0 is the
                                         plain product)
-                                        Default: what the tray runs, S-KEY and madmom fused, or S-KEY
-                                        alone without madmom, else none.
+                                        Default: what the tray runs, TrayKey's own networks; without their
+                                        file S-KEY and madmom fused, or S-KEY alone, else none.
                   --no-media-sessions  Live mode: ignore Windows' media sessions. By default a new track
                                         (title or artist changing in the player) starts a new analysis, and
                                         the track is printed; this shows what the audio alone does.

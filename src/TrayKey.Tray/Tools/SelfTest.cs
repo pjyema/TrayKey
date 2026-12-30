@@ -74,13 +74,13 @@ internal static class SelfTest
             }
         }
 
-        // madmom's network is optional (a copy without it runs S-KEY alone), so its absence is a note; a copy that carries
+        // madmom's network is optional, so its absence is a note; a copy that carries
         // it must be able to run it.
         using (MadmomOnnxKeyDetector? madmom = ModelLocator.TryCreateMadmomDetector(out string madmomProblem))
         {
             if (madmom is null)
             {
-                output.WriteLine($"note  second key model: not in this copy, S-KEY alone ({madmomProblem})");
+                output.WriteLine($"note  second key model: not in this copy ({madmomProblem})");
             }
             else
             {

@@ -148,7 +148,7 @@ menv\Scripts\python.exe tools/models/make-beat-fixtures.py --export models --out
 `models/fetch-models.ps1` downloads TrayKey's own key networks and madmom's files from four prereleases of the repository named in its
 `$ReleaseRepository` (`models-traykey-key-1`, `models-madmom-key-2018`, `models-madmom-chords-2016` and `models-madmom-beats-2016`). A repository created anew has none of them, so
 the maintainer creates all four **before the first push**, with byte-identical files (the script pins each by SHA-256 and the notes below list
-them). Without them every clone runs S-KEY alone, with warnings. Run these from a checkout whose `models/` holds the files (made by the exports
+them). Without them every clone runs S-KEY alone, with no chords and no beat model, and warns. Run these from a checkout whose `models/` holds the files (made by the exports
 above, or fetched from the old repository's releases):
 
 ```powershell
