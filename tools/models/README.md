@@ -56,8 +56,9 @@ Nothing written here goes in git: `models/*` is ignored, as the weights are (`do
 ## madmom's key network
 
 `export-madmom-key.py` converts madmom's 2018 key network (Korzeniowski and Widmer, ISMIR 2018) into
-`madmom-key.onnx`, one graph with raw audio in and 24 probabilities out, like `skey.onnx`: the second opinion of
-the key fusion ([`docs/research/key.md`](../../docs/research/key.md)). Inside the graph is madmom's own pipeline at 22,050 Hz:
+`madmom-key.onnx`, one graph with raw audio in and 24 probabilities out, like `skey.onnx`: what the app
+listens with when its own networks are missing ([`docs/research/key.md`](../../docs/research/key.md)). Inside the graph is madmom's own
+pipeline at 22,050 Hz:
 
 - frames of 4,096 samples every 4,410, centred and zero-padded as madmom's `FramedSignal`;
 - madmom's Hann window, the FFT's magnitude, doubled;
