@@ -75,8 +75,11 @@ public static class ModelLocator
 
     /// <summary>Whether a file is where TrayKey's own key model belongs, the pinned one or not: a copy that has one and cannot use it is broken, and
     /// one that has none only listens with the other models.</summary>
-    public static bool HasTrayKeyModelFile() =>
-        FindDirectory() is { } directory && File.Exists(Path.Combine(directory, TrayKeyModelFileName));
+    public static bool HasTrayKeyModelFile() => HasTrayKeyModelFile(FindDirectory());
+
+    /// <summary>The same, in a given models directory (<c>null</c>: none was found).</summary>
+    internal static bool HasTrayKeyModelFile(string? directory) =>
+        directory is not null && File.Exists(Path.Combine(directory, TrayKeyModelFileName));
 
     /// <summary>Creates the detector of TrayKey's own networks if the model is present and is the one pinned. It is optional: without it the app
     /// runs S-KEY and madmom's network, an expected state reported in <paramref name="reason"/>, not an error.</summary>

@@ -160,6 +160,18 @@ public sealed partial class KnownModelsTests : IDisposable
     }
 
     [Fact]
+    public void TrayKeysOwnDetector_IsNotCreatedFromAnUnexpectedFile_AndTheReasonIsKept()
+    {
+        Write("models/traykey-key.onnx");
+        string models = Path.Combine(folder.FullName, "models");
+
+        Assert.Null(ModelLocator.TryCreateTrayKeyDetector(models, out string reason));
+        Assert.Contains("unexpected file", reason, StringComparison.Ordinal);
+        Assert.Null(KeyDetectorFactory.CreateDefault(models, out string description, chromaFallback: false));
+        Assert.Contains(reason, description, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void MadmomsDetector_IsNotCreatedFromAnUnexpectedFile()
     {
         Write("models/madmom-key.onnx");
