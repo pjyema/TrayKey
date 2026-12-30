@@ -200,7 +200,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         if (fileToOpen is not null) { OnUiThread(() => analysis.Open(fileToOpen)); }
     }
 
-    /// <summary>The default key detector (<see cref="KeyDetectorFactory"/>), and without S-KEY the model-less chroma detector rather than no key at
+    /// <summary>The default key detector (<see cref="KeyDetectorFactory"/>), and without a model the model-less chroma detector rather than no key at
     /// all. "Basic" is shown wherever the tray talks about the key, so this is never mistaken for S-KEY's answer: a component is never
     /// swapped silently.</summary>
     private static IKeyDetector ChooseKeyDetector(out KeyDetectionMode mode, out string modelProblem)
@@ -357,7 +357,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
     }
 
     /// <summary>The scale the certainty words are read on: the one the detector behind the readings was measured on.</summary>
-    private KeyCertaintyScale CertaintyScale => keyDetector is FusedKeyDetector ? KeyCertaintyScale.Fused : KeyCertaintyScale.SKeyAlone;
+    private KeyCertaintyScale CertaintyScale => keyDetector is SKeyOnnxKeyDetector ? KeyCertaintyScale.SKeyAlone : KeyCertaintyScale.Fused;
 
     private PanelState BuildPanelState(ListeningReading? shown)
     {

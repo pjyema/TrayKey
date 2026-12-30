@@ -2,6 +2,8 @@
 
 Implementations of `IKeyDetector`.
 
+- **`TrayKeyOnnxKeyDetector`** - what the app listens with: one ONNX Runtime session over `models/traykey-key.onnx`, which holds our own network, S-KEY's
+  trained further, both front ends and their fusion. The same input as S-KEY's; output `probs[1, 24]`, already in the app's key order.
 - **`SKeyOnnxKeyDetector`** - one ONNX Runtime session over `models/skey.onnx`.
   Input `float32[1, N]`, raw mono PCM at exactly 22,050 Hz; output `scores[1, 24]`.
   The VQT/CQT preprocessing, peak normalisation and frequency cropping are **inside the
@@ -11,9 +13,9 @@ Implementations of `IKeyDetector`.
   matching. No download required. It is the fallback when the model is missing (the tray
   marks the key as basic) and the sanity oracle `--eval` runs beside S-KEY to catch
   preprocessing bugs. Accuracy is in `docs/research/key.md`: solid on many genres, weak on EDM.
-- **`KeyDetectorFactory`** - which detector runs by default: S-KEY fused with madmom's network (`FusedKeyDetector`) when both
-  files are here, S-KEY alone when only that is, and without S-KEY either none or the chroma detector, as the caller asks.
+- **`KeyDetectorFactory`** - which detector runs by default: TrayKey's own networks when their file is here; else S-KEY fused with madmom's
+  network (`FusedKeyDetector`) when both files are, S-KEY alone when only that is, and without S-KEY either none or the chroma detector, as the caller asks.
   The tray and the console harness both call it.
 
-Never hardcode the 24-class ordering - `SKeyLabelMap` reads `skey-keys.json`. It is not the
+Never hardcode S-KEY's 24-class ordering - `SKeyLabelMap` reads `skey-keys.json`. It is not the
 ordering you would guess (majors start at A, minors start at B).

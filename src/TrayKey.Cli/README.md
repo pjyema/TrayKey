@@ -56,8 +56,8 @@ UI-independent: it runs everything with no UI assembly loaded.
   manifest order: the track, when, the window's length, the truth, the model's 24 scores, and the
   window's chroma, bass chroma (30-250 Hz) and tuning in cents. It changes nothing the run measures; it is
   what `tools/research/` screens and fits on, so the research sees exactly what C# computes.
-- `--key-detector fused`: S-KEY and madmom on every window, fused (`FusedKeyDetector`, what the tray runs when both
-  models are present): the softmax of their weighted log-probabilities plus a bias on the minor keys.
+- `--key-detector fused`: S-KEY and madmom on every window, fused (`FusedKeyDetector`, what the tray runs when
+  TrayKey's own networks are missing and both models are present): the softmax of their weighted log-probabilities plus a bias on the minor keys.
   `--fusion-weights s,m[,minor]` sets them; 1,1 with no bias is the plain product. With `--cache` each model keeps
   its own readings, so a sweep of the weights runs neither network again.
 - `--key-detector madmom`: madmom's key network alone (`models/madmom-key.onnx`, the fused detector's second opinion), for
@@ -85,7 +85,7 @@ UI-independent: it runs everything with no UI assembly loaded.
 - `--beats [--file song.wav] [--beats-out song.beats] [--pulse-dump pulse.csv]`: the beats the light is told of, live from the system audio (each with the tempo shown, the pulse's stability, the energy, and how far
   ahead of the sound the beat is) or from a file replayed through the same path; `--pulse-dump` writes the pulse's state at every frame of the panel as CSV. Needs the beat model.
 - `--memory`, `--margin`: override the key smoothing, for tuning with `--eval`.
-- `--cache <dir>`: keeps S-KEY's answer for every window of audio in that directory and reuses it, so
+- `--cache <dir>`: keeps the key model's answer for every window of audio in that directory and reuses it, so
   a sweep over `--memory` or `--margin` pays for the model once. Analyses fall on a 2.5 s grid, but a
   run visits only some of it, so one run at `--interval 2.5` fills the grid first; a different
   `--window` cuts different windows. The file is named for the model's hash and holds one run at a
@@ -94,7 +94,7 @@ UI-independent: it runs everything with no UI assembly loaded.
   settings still reproduces the committed baseline exactly.
 - `--eval ... --key-only`: skips tempo and the chroma comparison, which a key smoothing sweep has no
   use for. Its `--out` is not a baseline.
-- `--eval ... --one-shot`: gives S-KEY each whole track in one call and scores its answer, with no windows and
+- `--eval ... --one-shot`: gives the key detector each whole track in one call and scores its answer, with no windows and
   no smoothing, the way S-KEY's paper evaluates it. It says what the model does with all the audio at
   once, so the gap between it and a normal `--eval` is what the streaming pipeline costs.
 - `--tempo-preferred`, `--tempo-width`, `--tempo-onset`, `--tempo-clarity`, `--tempo-compression`: override

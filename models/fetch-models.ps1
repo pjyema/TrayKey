@@ -5,12 +5,12 @@
 
 <#
 .SYNOPSIS
-    Downloads the pretrained models and their licence files: S-KEY and madmom's key network (the key), and madmom's chord and beat networks.
+    Downloads the pretrained models and their licence files: TrayKey's own key networks, S-KEY and madmom's key network (the key), and madmom's chord and beat networks.
 
 .DESCRIPTION
     This is the only network access a build of this project needs, and it is invoked
     by the user, never automatically by the app. It downloads exactly the files listed
-    below, S-KEY's from Hugging Face and madmom's from this repository's release assets,
+    below, S-KEY's from Hugging Face, TrayKey's own and madmom's from this repository's release assets,
     and verifies every one against a pinned SHA-256.
 
     Nothing downloaded here is ever committed - models/ is gitignored.
@@ -37,7 +37,10 @@
 param(
     [switch]$Force,
 
-    # Fetch S-KEY only; the app then runs without madmom's second opinion.
+    # Leave TrayKey's own key networks out; the app then runs S-KEY and madmom's key network.
+    [switch]$SkipTrayKey,
+
+    # Leave madmom's key network out; without TrayKey's own networks too, the app then runs S-KEY alone.
     [switch]$SkipMadmom,
 
     # Leave madmom's beat networks out; the key's light then follows the energy and the peaks, with no beat.
@@ -124,6 +127,13 @@ Write-Host "OK - all six files verified against revision $PinnedRevision" -Foreg
 # CC BY-NC-SA 4.0 (madmom-LICENSE, docs/LICENSES.md sections 2 and 3a). Each is optional: without the key's the app runs S-KEY alone,
 # without the chord's the song analysis shows no chords, without the beat's the light has no beat, so a failure here is a warning.
 $ReleaseRepository = 'pjyema/TrayKey'
+# TrayKey's own key networks: a network trained for live windows and S-KEY's network fine-tuned with labelled songs, one graph
+# (tools/models/train-key, docs/LICENSES.md section 3b). Optional: without it the app runs the two below.
+$TrayKeyRelease    = 'models-traykey-key-1'
+$TrayKeyFiles = [ordered]@{
+    'traykey-key.onnx'    = '00ce3de1184c0bf350694ca3a174dc0dfcf25fc86506091b9bfb427d4756e908'
+    'traykey-key-LICENSE' = 'd66a802d915747196d12cdaaa5e6a27222f4533e5511ad934bf938ac9f76557d'
+}
 $MadmomRelease     = 'models-madmom-key-2018'
 $MadmomFiles = [ordered]@{
     'madmom-key.onnx'                 = 'ec341eeaa4b87e81393f3b9522ea4ef322643c780b1937fb721b4fe81cf8face'
@@ -213,12 +223,20 @@ function Install-ReleaseFiles([string]$Release, $Files, [string]$What, [string]$
     }
 }
 
-if ($SkipMadmom) {
+if ($SkipTrayKey) {
     Write-Host ""
-    Write-Host "Skipping madmom's key network (-SkipMadmom): the app will run S-KEY alone." -ForegroundColor Yellow
+    Write-Host "Skipping TrayKey's own key networks (-SkipTrayKey): the app will run S-KEY and madmom's key network." -ForegroundColor Yellow
 }
 else {
-    Install-ReleaseFiles $MadmomRelease $MadmomFiles "madmom's key network" "the app will run S-KEY alone. Run this script again, or pass -SkipMadmom."
+    Install-ReleaseFiles $TrayKeyRelease $TrayKeyFiles "TrayKey's own key networks" "the app will run S-KEY and madmom's key network. Run this script again, or pass -SkipTrayKey."
+}
+
+if ($SkipMadmom) {
+    Write-Host ""
+    Write-Host "Skipping madmom's key network (-SkipMadmom): without TrayKey's own networks the app will run S-KEY alone." -ForegroundColor Yellow
+}
+else {
+    Install-ReleaseFiles $MadmomRelease $MadmomFiles "madmom's key network" "without TrayKey's own networks the app will run S-KEY alone. Run this script again, or pass -SkipMadmom."
 }
 
 if ($SkipBeats) {

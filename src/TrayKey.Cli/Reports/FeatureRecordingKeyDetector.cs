@@ -28,10 +28,11 @@ internal sealed class FeatureRecordingKeyDetector(IKeyDetector inner, IReadOnlyL
 
     public int MinimumSampleCount => inner.MinimumSampleCount;
 
-    /// <summary>The name a model's scores go under in the file: "skey", "madmom", "chroma", or "fused" for a fusion.</summary>
+    /// <summary>The name a model's scores go under in the file: "traykey", "skey", "madmom", "chroma", or "fused" for a fusion.</summary>
     public static string ScoreName(IKeyDetector detector) => detector.Name switch
     {
         var name when name.Contains(" + ", StringComparison.Ordinal) => "fused",
+        var name when name.StartsWith("TrayKey", StringComparison.Ordinal) => "traykey",
         var name when name.StartsWith("S-KEY", StringComparison.Ordinal) => "skey",
         var name when name.StartsWith("madmom", StringComparison.Ordinal) => "madmom",
         var name when name.StartsWith("Chroma", StringComparison.Ordinal) => "chroma",

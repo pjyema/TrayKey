@@ -48,7 +48,7 @@ public sealed partial class KnownModelsTests : IDisposable
         Dictionary<string, string> pinned = Pin().Matches(script).GroupBy(match => match.Groups["name"].Value)
             .ToDictionary(group => group.Key, group => group.Select(match => match.Groups["hash"].Value).Distinct().Single());
 
-        Assert.Equal(8, KnownModels.Hashes.Count);
+        Assert.Equal(9, KnownModels.Hashes.Count);
         foreach ((string name, string hash) in KnownModels.Hashes)
         {
             Assert.True(pinned.TryGetValue(name, out string? inScript), $"{name} is not pinned in models/fetch-models.ps1");
@@ -204,6 +204,16 @@ public sealed partial class KnownModelsTests : IDisposable
         Write("app/models/skey.onnx");
 
         string app = Path.Combine(folder.FullName, "app");
+
+        Assert.Equal(Path.Combine(app, "models"), ModelLocator.FindDirectory(fromEnvironment: null, app));
+    }
+
+    [Fact]
+    public void AFolderWithOnlyTheAppsOwnKeyModel_IsAModelsFolder()
+    {
+        Write("own/models/traykey-key.onnx");
+
+        string app = Path.Combine(folder.FullName, "own");
 
         Assert.Equal(Path.Combine(app, "models"), ModelLocator.FindDirectory(fromEnvironment: null, app));
     }
