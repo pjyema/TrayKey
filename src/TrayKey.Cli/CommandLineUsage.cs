@@ -29,6 +29,8 @@ internal static class CommandLineUsage
                   --margin <share>     Lead a new key needs before the display switches (default 0.1)
                   --settle <seconds>   Evidence needed before a key is called settled (default 8)
                   --hold <seconds>     How long a challenger must lead before the display switches (default 4)
+                  --switch-by-likeness Let that lead follow how much the latest reading resembles the evidence, with
+                                        no wait, in place of --margin and --hold
                   --tempo-preferred <bpm>, --tempo-width <octaves>, --tempo-onset <x>, --tempo-clarity <x>,
                   --tempo-compression <x>
                                        Override the tempo detector's settings (defaults 120, 1.0, 0.25,

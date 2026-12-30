@@ -145,6 +145,50 @@ public class KeyTrackerTests
     }
 
     [Fact]
+    public void Update_WithSwitchesByLikeness_ChangesSoonerWhenTheMusicIsOther()
+    {
+        static double SecondsToChange(KeyTracker tracker)
+        {
+            double t = 0;
+            for (int i = 0; i < 6; i++)
+            {
+                tracker.Update(Peaked(CMajor), t += 5, 15);
+            }
+
+            double changed = t;
+            while (tracker.Update(Peaked(BMajor), t += 5, 15)!.Key != BMajor)
+            {
+            }
+
+            return t - changed;
+        }
+
+        Assert.True(SecondsToChange(new KeyTracker(new KeyTrackerOptions { SwitchesByLikeness = true })) < SecondsToChange(new KeyTracker()));
+    }
+
+    [Fact]
+    public void Update_WithSwitchesByLikeness_KeepsTheKeyWhileReadingsResembleTheEvidence()
+    {
+        var tracker = new KeyTracker(new KeyTrackerOptions { SwitchesByLikeness = true });
+        double t = 0;
+        KeyScores before = ListeningLogFixtures.Distribution(("C major", 45), ("A minor", 40));
+        for (int i = 0; i < 6; i++)
+        {
+            tracker.Update(before, t += 5, 15);
+        }
+
+        // The relative takes a lead of a tenth and more, but the reading is still much like the ones before it.
+        KeyScores after = ListeningLogFixtures.Distribution(("A minor", 50), ("C major", 35));
+        for (int i = 0; i < 30; i++)
+        {
+            Assert.Equal(CMajor, tracker.Update(after, t += 5, 15)!.Key);
+        }
+    }
+
+    [Fact]
+    public void SwitchesByLikeness_IsOffByDefault() => Assert.False(new KeyTrackerOptions().SwitchesByLikeness);
+
+    [Fact]
     public void Update_BehavesTheSameWhateverTheAnalysisInterval()
     {
         // Decay and weighting are time-based, so reading twice as often must not make the tracker

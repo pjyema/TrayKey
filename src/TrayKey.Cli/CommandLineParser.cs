@@ -180,6 +180,10 @@ internal static class CommandLineParser
                 options = options with { SwitchHoldSeconds = hold };
                 return Taken.FlagAndValue;
 
+            case "--switch-by-likeness":
+                options = options with { SwitchesByLikeness = true };
+                return Taken.Flag;
+
             case "--tempo-preferred" when TryNumber(value, out double preferred):
                 options = options with { TempoPreferredBpm = preferred };
                 return Taken.FlagAndValue;

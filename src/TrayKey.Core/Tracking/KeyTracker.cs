@@ -104,6 +104,10 @@ public sealed class KeyTracker
             displayed = leader;
             challenger = -1;
         }
+        else if (options.SwitchesByLikeness)
+        {
+            SwitchByLikeness(leader);
+        }
         else if (leader == displayed)
         {
             challenger = -1;
@@ -135,5 +139,38 @@ public sealed class KeyTracker
         double relativeShare = evidence.Share(key.Relative.Index);
 
         return new KeyEstimate(key, share, share + relativeShare, settled, evidence.Total);
+    }
+
+    /// <summary>The challenger is the evidence's leader or, when that is the key on show, the latest reading's own top key; it takes over at
+    /// once if its lead exceeds what the likeness of that reading to the evidence asks for.</summary>
+    private void SwitchByLikeness(int leader)
+    {
+        double sum = 0;
+        int top = 0;
+        for (int i = 0; i < reading.Length; i++)
+        {
+            sum += Math.Max(0, reading[i]);
+            if (reading[i] > reading[top])
+            {
+                top = i;
+            }
+        }
+
+        int candidate = leader != displayed ? leader : top;
+        if (candidate == displayed || !(sum > 0) || !double.IsFinite(sum))
+        {
+            return;
+        }
+
+        double likeness = 0;
+        for (int i = 0; i < reading.Length; i++)
+        {
+            likeness += Math.Sqrt(evidence.Share(i) * Math.Max(0, reading[i]) / sum);
+        }
+
+        if (evidence.Share(candidate) - evidence.Share(displayed) > (options.LikenessSlope * likeness) - options.LikenessOffset)
+        {
+            displayed = candidate;
+        }
     }
 }

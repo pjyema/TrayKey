@@ -20,6 +20,22 @@ public sealed record KeyTrackerOptions
     /// every 5 s, 4 s means "two readings in a row".</summary>
     public double SwitchHoldSeconds { get; init; } = 4.0;
 
+    /// <summary>Lets the lead a settled key's challenger needs follow how much the latest reading resembles the evidence, in place of
+    /// <see cref="SwitchMargin"/> and <see cref="SwitchHoldSeconds"/>. Off by default.</summary>
+    /// <remarks>
+    /// While they agree, the music is the one the evidence was gathered from and a challenger needs a wide lead; when they stop agreeing, the
+    /// music has probably changed (a song nobody announced), and waiting for the old evidence to decay only keeps a dead key on show.
+    /// The likeness is the sum over the keys of sqrt(evidence share x reading): 1 for the same distribution, 0 for nothing in common.
+    /// </remarks>
+    public bool SwitchesByLikeness { get; init; }
+
+    /// <summary>With <see cref="SwitchesByLikeness"/>, how much of the likeness the lead must exceed.</summary>
+    public double LikenessSlope { get; init; } = 1.30;
+
+    /// <summary>With <see cref="SwitchesByLikeness"/>, what is taken off that: below a likeness of offset / slope even a key that trails
+    /// a little may take over.</summary>
+    public double LikenessOffset { get; init; } = 1.05;
+
     /// <summary>Evidence needed before an estimate is reported as settled, in seconds of full-window audio.
     /// Eight means roughly 17 s after music starts, since the first windows are short and count
     /// for less. Lower settles sooner but lets the cold-start guesses - wrong in both logged

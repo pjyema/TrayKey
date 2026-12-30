@@ -91,6 +91,9 @@ internal sealed record CommandLineOptions
 
     public double? SwitchHoldSeconds { get; init; }
 
+    /// <summary><c>--switch-by-likeness</c>: <see cref="KeyTrackerOptions.SwitchesByLikeness"/>, to measure it.</summary>
+    public bool SwitchesByLikeness { get; init; }
+
     public double? TempoPreferredBpm { get; init; }
 
     public double? TempoPreferenceWidth { get; init; }
@@ -284,6 +287,7 @@ internal sealed record CommandLineOptions
             Add(SwitchMargin is not null, $"--margin {SwitchMargin}");
             Add(SettledEvidenceSeconds is not null, $"--settle {SettledEvidenceSeconds}");
             Add(SwitchHoldSeconds is not null, $"--hold {SwitchHoldSeconds}");
+            Add(SwitchesByLikeness, $"--switch-by-likeness");
             Add(TempoPreferredBpm is not null, $"--tempo-preferred {TempoPreferredBpm}");
             Add(TempoPreferenceWidth is not null, $"--tempo-width {TempoPreferenceWidth}");
             Add(TempoMinimumOnset is not null, $"--tempo-onset {TempoMinimumOnset}");
@@ -372,7 +376,7 @@ internal sealed record CommandLineOptions
 
     public LiveAnalyzerOptions ToAnalyzerOptions()
     {
-        var tracker = new KeyTrackerOptions();
+        var tracker = new KeyTrackerOptions { SwitchesByLikeness = SwitchesByLikeness };
         if (MemorySeconds is { } memory)
         {
             tracker = tracker with { MemorySeconds = memory };
