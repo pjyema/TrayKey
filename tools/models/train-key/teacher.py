@@ -2,11 +2,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
 
-"""Labels FMA large's clips with a pair of trained networks, for the students to learn from: train.py --teacher.
+"""Labels FMA large's clips with trained networks, for the students to learn from: train.py --teacher.
 
-    teacher.py <out.npz> <own run> <S-KEY run> [--weights 0.57,0.48]
+    teacher.py <out.npz> <run>=<weight> ...
 
-The pair is the networks trained here and nothing else, so no other model's answers, and no other model's licence, reach the students.
+Their log-probabilities are added up with those weights. They are networks trained here on songs' labels and nothing else, so no other model's
+answers, and no other model's licence, reach the students.
 """
 import argparse
 
@@ -14,12 +15,19 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from corpora import BINS, FEATURES, RUNS, SKEY_BINS, frames, table
-from networks import PitchNet, load_skey, normalise, skey_input, skey_logits
+from corpora import BINS, FEATURES, FINE_BINS, RUNS, frames, table
+from networks import Chroma, FineNet, PitchNet, fine_input, normalise
 
 
-def weights(run):
-    return torch.load(RUNS / f"{run}.pt", map_location="cpu", weights_only=True)["net"]
+KINDS = dict(own=PitchNet, fine=FineNet, chroma=Chroma)
+
+
+def trained(run):
+    """-> what train.py made of a run: its kind, and the network ready to answer"""
+    saved = torch.load(RUNS / f"{run}.pt", map_location="cpu", weights_only=True)
+    net = KINDS[saved["kind"]]()
+    net.load_state_dict(saved["net"])
+    return saved["kind"], net.eval()
 
 
 def answers(name, bins, batch, run, peaks=False):
@@ -42,27 +50,23 @@ def answers(name, bins, batch, run, peaks=False):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("out")
-    p.add_argument("own")
-    p.add_argument("skey")
-    p.add_argument("--weights", default="0.57,0.48")
+    p.add_argument("runs", nargs="+")
     args = p.parse_args()
-    own_weight, skey_weight = map(float, args.weights.split(","))
 
-    own = PitchNet().cuda().eval()
-    own.load_state_dict(weights(args.own))
+    total, names = 0, None
+    for run, weight in (r.split("=") for r in args.runs):
+        kind, net = trained(run)
+        net.cuda()
 
-    def run_own(x, _):
-        with torch.autocast("cuda", torch.bfloat16):
-            return own(normalise(x))
+        def hear(x, peak):
+            # The 84 rows from the bottom, not fine_rows: it is how the shipped pair's clips were labelled.
+            with torch.autocast("cuda", torch.bfloat16, enabled=kind == "own"):
+                return net(normalise(x) if kind == "own" else fine_input(x, peak)[:, :, :84])
 
-    names, a = answers("fmalarge", BINS, 256, run_own)
-    _, chroma, order = load_skey()
-    chroma.load_state_dict(weights(args.skey))
-    chroma.eval()
-    others, b = answers("skey-fmalarge", SKEY_BINS, 48, lambda x, peak: skey_logits(chroma, order, skey_input(x, peak)[:, :, :84]), peaks=True)
-    assert names == others
-    z = own_weight * a + skey_weight * b
-    q = np.exp(z - z.max(1, keepdims=True))
+        clips, a = answers("fmalarge", BINS, 256, hear) if kind == "own" else answers("fine-fmalarge", FINE_BINS, 48, hear, peaks=True)
+        assert names in (None, clips)
+        names, total = clips, total + float(weight) * a
+    q = np.exp(total - total.max(1, keepdims=True))
     q /= q.sum(1, keepdims=True)
     np.savez(args.out, names=np.array(names), probs=q.astype(np.float32))
     print(f"{len(q)} clips, mean top probability {q.max(1).mean():.3f}, minor {(q.argmax(1) >= 12).mean():.3f}")

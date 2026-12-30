@@ -5,7 +5,7 @@
 """What the training scripts share: where the files are, the folds, the label's soft targets, the pseudo-labelled clips and the live windows.
 
 Two folders, both outside the repository: TRAYKEY_FEATURES holds what features.py makes, TRAYKEY_RUNS the networks and their held-out answers.
-For a corpus NAME, NAME.u8 and NAME.json are PitchNet's frames and the table of songs; skey-NAME.u8, .peak and .json are S-KEY's.
+For a corpus NAME, NAME.u8 and NAME.json are PitchNet's frames and the table of songs; fine-NAME.u8, .peak and .json are FineNet's.
 """
 import json
 import math
@@ -27,8 +27,8 @@ from keyharness import key_index  # noqa: E402
 FEATURES, RUNS = Path(os.environ["TRAYKEY_FEATURES"]), Path(os.environ["TRAYKEY_RUNS"])
 LABELLED = ("fmaktrain", "beatport")
 FOLDS = 5                           # fold 5 holds nothing out: the networks that ship
-SKEY_HOP, SKEY_BINS = 512, 99
-OWN_WINDOW, SKEY_WINDOW = 72, 646   # 15 s of each network's frames
+FINE_HOP, FINE_BINS = 512, 99
+OWN_WINDOW, FINE_WINDOW = 72, 646   # 15 s of each network's frames
 CORPUS_SHARE = {"fmaktrain": 0.75, "beatport": 0.25}
 
 
@@ -92,7 +92,7 @@ class Average:
 
 
 class ClipStream:
-    """Batches of pseudo-labelled clips read from disk by a thread: stored frames, frame peaks (S-KEY's only) and the teacher's probabilities.
+    """Batches of pseudo-labelled clips read from disk by a thread: stored frames, frame peaks (FineNet's only) and the teacher's probabilities.
 
     Never a labelled song, a clip by an artist of FMAKv2's test part, or one by an artist of the held-out fold.
     """
@@ -151,9 +151,9 @@ def own_span(end: float, window: float, count: int) -> tuple[int, int]:
     return first, max(last, first + 1)
 
 
-def skey_span(end: float, window: float, count: int) -> tuple[int, int]:
-    first = max(0, round((end - window) * SR / SKEY_HOP))
-    return first, min(count, first + round(window * SR / SKEY_HOP) + 1)
+def fine_span(end: float, window: float, count: int) -> tuple[int, int]:
+    first = max(0, round((end - window) * SR / FINE_HOP))
+    return first, min(count, first + round(window * SR / FINE_HOP) + 1)
 
 
 __all__ = ["BINS", "SR", "key_index"]

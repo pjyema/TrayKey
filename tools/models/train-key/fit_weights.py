@@ -4,7 +4,7 @@
 
 """Fits how much each network counts, and a bias on the minor keys, on what the networks of folds 0 to 4 said of the songs they did not hear.
 
-    fit_weights.py --own n1-f0 n1-f1 n1-f2 n1-f3 n1-f4 --skey k1-f0 k1-f1 k1-f2 k1-f3 k1-f4
+    fit_weights.py --own n1-f0 n1-f1 n1-f2 n1-f3 n1-f4 --fine f1-f0 f1-f1 f1-f2 f1-f3 f1-f4
 
 Three numbers, by log loss over the app's own readings of FMAKv2's training songs. Every song counts the same, and the major songs together count
 as much as the minor ones: fitted on the songs as they come, the bias only repeats how many of them are minor.
@@ -49,9 +49,9 @@ def fit(scores, y, w):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--own", nargs="+", required=True)
-    p.add_argument("--skey", nargs="+", required=True)
+    p.add_argument("--fine", nargs="+", required=True)
     args = p.parse_args()
-    (a, keys), (b, _) = held_out(args.own), held_out(args.skey)
+    (a, keys), (b, _) = held_out(args.own), held_out(args.fine)
     readings = sorted(a.keys() & b.keys())
     names, song = np.unique([r[0] for r in readings], return_inverse=True)
     y = np.array([keys[r[0]] for r in readings])

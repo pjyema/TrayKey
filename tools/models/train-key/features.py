@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
 
-"""Turns audio into the two spectrograms the networks read, stored as bytes: PitchNet's, and S-KEY's VQT with each frame's peak.
+"""Turns audio into the two spectrograms the networks read, stored as bytes: PitchNet's, and FineNet's VQT with each frame's peak.
 
     features.py meta <fma_metadata.zip> <FMAKv2 train manifest> <FMAKv2 test manifest>
     features.py songs fmaktrain <manifest>        a labelled corpus: "path | key" lines, whole songs
@@ -20,15 +20,14 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import nnAudio.features.vqt as vqt_module
 import numpy as np
 import soundfile
 import soxr
 import torch
 
-from corpora import FEATURES, SKEY_HOP
+from corpora import FEATURES, FINE_HOP
 from frontend import HOP, N1, SR, FrontEnd, quantise
-from networks import load_skey
+from networks import fine_spectrogram
 
 
 def decode(source) -> np.ndarray:
@@ -39,7 +38,8 @@ def decode(source) -> np.ndarray:
 
 # Clips whose artist is one of FMAKv2-test's under a name the credits do not tell: three found by comparing the audio, one by its titles.
 OTHER_NAMES = (117301, 118735, 124537, 12190)
-CREDITS = re.compile(r"\s*(?:/|,|;|&|\+|\(|\)|\[|\]|\bw/|\bfeat(?:uring)?\b\.?|\bft\b\.?|\bvs\b\.?|\bremix(?:es|ed by)\b|\bwith\b|\band\b)\s*", re.IGNORECASE)
+CREDITS = re.compile(r"\s*(?:/|,|;|&|\+|\(|\)|\[|\]|\bw/|\bfeat(?:uring)?\b\.?|\bft\b\.?|\bvs\b\.?|\bremix(?:es|ed by)\b|\bwith\b|\band\b)\s*",
+                     re.IGNORECASE)
 
 
 def credited(name: str) -> set[str]:
@@ -52,16 +52,16 @@ class Writer:
     """Writes a corpus's five files under temporary names, and gives them their own only once all of it is there."""
 
     def __init__(self, name):
-        self.paths = [FEATURES / f"{name}.u8", FEATURES / f"skey-{name}.u8", FEATURES / f"skey-{name}.peak"]
+        self.paths = [FEATURES / f"{name}.u8", FEATURES / f"fine-{name}.u8", FEATURES / f"fine-{name}.peak"]
         self.files = [open(f"{p}.part", "wb") for p in self.paths]
         self.tables, self.offsets, self.name, self.bad = ([], []), [0, 0], name, []
-        self.front_end, self.vqt = FrontEnd().cuda().eval(), load_skey()[0]
+        self.front_end, self.vqt = FrontEnd().cuda().eval(), fine_spectrogram().cuda().eval()
 
     def add(self, batch):
         """batch: (name, label, samples) of one length."""
         x = torch.from_numpy(np.stack([y for _, _, y in batch])).cuda()
         own = self._own(x)
-        vqt, peak = self._skey(x)
+        vqt, peak = self._fine(x)
         for f, a in zip(self.files, (own, vqt, peak)):
             f.write(np.ascontiguousarray(a).tobytes())
         for name, label, y in batch:
@@ -76,22 +76,22 @@ class Writer:
             parts.append(quantise(self.front_end(x[:, i * HOP:i * HOP + (n - 1) * HOP + N1])).transpose(1, 2).cpu())
         return torch.cat(parts, 1).numpy()
 
-    def _skey(self, x):
-        parts, block, pad = [], SKEY_HOP * 8192, SKEY_HOP * 40
+    def _fine(self, x):
+        parts, block, pad = [], FINE_HOP * 8192, FINE_HOP * 40
         for i in range(0, x.shape[1], block):
             low, high = max(0, i - pad), min(x.shape[1], i + block + pad)
-            m = vqt_module.VQT.forward(self.vqt, x[:, low:high], "Magnitude", "librosa")
-            start = (i - low) // SKEY_HOP
+            m = self.vqt(x[:, low:high], "Magnitude", "librosa")
+            start = (i - low) // FINE_HOP
             parts.append(20 * torch.log10(m.clamp_min(1e-5))[..., start:start + 8192 if high < x.shape[1] else None])
         q = ((torch.cat(parts, 2) + 90) * 2).round().clamp(0, 255).byte().transpose(1, 2)
-        padded = torch.nn.functional.pad(x.abs(), (0, q.shape[1] * SKEY_HOP - x.shape[1]))
-        return q.cpu().numpy(), padded.reshape(len(x), -1, SKEY_HOP).amax(2).cpu().numpy()
+        padded = torch.nn.functional.pad(x.abs(), (0, q.shape[1] * FINE_HOP - x.shape[1]))
+        return q.cpu().numpy(), padded.reshape(len(x), -1, FINE_HOP).amax(2).cpu().numpy()
 
     def close(self):
         for f, p in zip(self.files, self.paths):
             f.close()
             Path(f"{p}.part").replace(p)
-        for prefix, tracks in zip(("", "skey-"), self.tables):
+        for prefix, tracks in zip(("", "fine-"), self.tables):
             (FEATURES / f"{prefix}{self.name}.json").write_text(json.dumps(dict(bad=self.bad, tracks=tracks), ensure_ascii=False), encoding="utf-8")
         print(f"{self.name}: {len(self.tables[0])} files, {len(self.bad)} left out {self.bad[:20]}")
 
@@ -116,7 +116,8 @@ def meta(args):
     names = set().union(*(credited(name[a]) for a in test_artists))
     test_artists |= {a for a in name if credited(name[a]) & names} | {artist[str(i)] for i in OTHER_NAMES}
     (FEATURES / "fma-meta.json").write_text(json.dumps(dict(artist=artist, train=train, test=test, test_artists=sorted(test_artists))))
-    print(f"{len(train)} training songs, {sum(artist[str(i)] in test_artists for i in train)} of them by the test part's artists, who go by {len(test_artists)} ids")
+    theirs = sum(artist[str(i)] in test_artists for i in train)
+    print(f"{len(train)} training songs, {theirs} of them by the test part's artists, who go by {len(test_artists)} ids")
 
 
 def songs(args):

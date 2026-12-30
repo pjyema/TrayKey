@@ -2,12 +2,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
 
-"""The two networks: TrayKey's own (PitchNet), and S-KEY's ChromaNet, loaded from Deezer's source and checkpoint to be fine-tuned."""
-import hashlib
+"""The two networks that ship, PitchNet and FineNet, and a third that only helps to label the clips: ChromaNet, the shape S-KEY uses, from random
+weights."""
 import os
 import sys
 from pathlib import Path
 
+import nnAudio.features.vqt as vqt_module
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -15,7 +16,8 @@ import torch.nn.functional as F
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "research"))
 from keyharness import key_index  # noqa: E402
 
-SKEY_SHA256 = "78dfd0ad4fa9434bf7cec70a25934b7c575bda9c80e994700140770ad3a5ead4"
+OCTAVES, FINE_OCTAVES = 8, 7
+FINE_ROW = 7                        # training cuts 84 of the 99 rows from row 0 to 15 at random; read from the middle, it hears what it knows best
 
 
 class LayerNorm(nn.Module):
@@ -56,12 +58,14 @@ class PitchNet(nn.Module):
     The octaves are folded by learned weights for each, so the bass keeps its own say. Output: C major .. B major, C minor .. B minor.
     """
 
+    octaves = OCTAVES
+
     def __init__(self, c=48, d=128, n1=3, n2=3, drop=0.1, p=0.2):
         super().__init__()
         self.stem = nn.Conv2d(1, c, (9, 4), stride=(3, 2), padding=(3, 1))      # a semitone a row, row 0 = A0; 2.5 frames a second
         self.b1 = nn.ModuleList([Block(c, 13, 3, drop=drop) for _ in range(n1)])
         self.down = nn.ModuleList([nn.Conv2d(c, c, (1, 2), stride=(1, 2)) if i < 1 else nn.Identity() for i in range(n1)])
-        self.fold = nn.Conv2d(c * 8, d, 1)
+        self.fold = nn.Conv2d(c * OCTAVES, d, 1)
         self.n = LayerNorm(d)
         self.b2 = nn.ModuleList([Block(d, 12, 3, circular=True, drop=drop) for _ in range(n2)])
         self.att = nn.Conv2d(d, 1, 1)
@@ -74,7 +78,7 @@ class PitchNet(nn.Module):
         for block, down in zip(self.b1, self.down):
             x = down(block(x))
         n, c, s, t = x.shape
-        x = x.reshape(n, c, 8, 12, t).reshape(n, c * 8, 12, t)
+        x = x.reshape(n, c * self.octaves, 12, t)
         x = F.gelu(self.n(self.fold(x)))
         for block in self.b2:
             x = block(x)
@@ -93,25 +97,55 @@ def normalise(x):
     return ((x - m) / s).unsqueeze(1)
 
 
-def load_skey(device="cuda"):
-    """-> S-KEY's VQT, its ChromaNet, and for each key in the app's order the network's output that means it."""
-    source = Path(os.environ["SKEY_SOURCE"])                                    # a checkout of deezer/skey at the commit README.md names
-    checkpoint = source / "skey" / "models" / "skey.pt"
-    if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != SKEY_SHA256:
-        raise SystemExit(f"{checkpoint} is not the pinned checkpoint.")
-    if str(source) not in sys.path:
-        sys.path.insert(0, str(source))
-    from skey.key_detection import key_map, load_checkpoint, load_model_components
-    order = [0] * 24
-    for i, name in key_map.items():
-        tonic, mode = name.split()
-        order[key_index(("Eb" if tonic == "D#" else tonic) + " " + mode.lower())] = i
-    vqt, net, _ = load_model_components(load_checkpoint(str(checkpoint)), torch.device(device))
-    return vqt, net, order
+class FineNet(PitchNet):
+    """PitchNet's shape on the other spectrogram: a bin a semitone over seven octaves from A0, 43 frames a second, so where chords change is sharp."""
+
+    octaves = FINE_OCTAVES
+
+    def __init__(self, c=32, d=96, n1=3, n2=3, drop=0.1, p=0.2):
+        super().__init__(c, d, n1, n2, drop, p)
+        self.stem = nn.Conv2d(1, c, (3, 9), stride=(1, 5), padding=(1, 4))
+        self.fold = nn.Conv2d(c * FINE_OCTAVES, d, 1)
+
+    def forward(self, x):                                                       # [B, 1, 84, T], as fine_input gives it
+        return super().forward((x - 0.5) / 0.25)
 
 
-def skey_input(q, peak, eq=0.0, fmask=0):
-    """Stored VQT frames [B, T, 99] and frame peaks [B, T] -> S-KEY's input [B, 1, 99, T]: the window peak-normalised, 80 dB of range."""
+class Chroma(nn.Module):
+    """ChromaNet as in S-KEY's source (MIT), none of whose weights are read: its softmax left out, its answers in the app's order."""
+
+    def __init__(self):
+        super().__init__()
+        source = os.environ["SKEY_SOURCE"]                                      # a checkout of deezer/skey at the commit README.md names
+        if source not in sys.path:
+            sys.path.insert(0, source)
+        from skey.chromanet import ChromaNet
+        from skey.key_detection import key_map
+        self.net = ChromaNet(n_bins=84, n_harmonics=1, out_channels=[2, 3, 40, 40, 30, 10, 3], kernels=[7, 7, 7, 7, 7, 5, 5], temperature=1)
+        for m in self.net.modules():
+            if getattr(m, "gamma", None) is not None:
+                nn.init.constant_(m.gamma, 0.1)
+        order = [0] * 24
+        for i, name in key_map.items():
+            tonic, mode = name.split()
+            order[key_index(("Eb" if tonic == "D#" else tonic) + " " + mode.lower())] = i
+        self.register_buffer("order", torch.tensor(order))
+
+    def forward(self, x):
+        net = self.net
+        for block, down in zip(net.convnext_blocks, net.time_downsampling_blocks):
+            x = block(down(x))
+        x = net.global_average_pool(net.octave_pool(x))
+        return net.flatten(net.batch_norm(net.classifier(x)))[:, self.order]
+
+
+def fine_spectrogram():
+    """nnAudio's variable-Q transform with the settings S-KEY chose: 99 semitones from A0, a frame every 512 samples at 22,050 Hz."""
+    return vqt_module.VQT(fmin=27.5, n_bins=99, verbose=False)
+
+
+def fine_input(q, peak, eq=0.0, fmask=0):
+    """Stored VQT frames [B, T, 99] and frame peaks [B, T] -> [B, 1, 99, T]: the window peak-normalised, 80 dB of range as 0 to 1."""
     db = q.float() / 2 - 90 - 20 * torch.log10(peak.amax(1).clamp_min(1e-4))[:, None, None]
     if eq > 0:
         db = db + F.interpolate(torch.randn(len(q), 1, 7, device=q.device) * eq, 99, mode="linear", align_corners=True)
@@ -124,9 +158,11 @@ def skey_input(q, peak, eq=0.0, fmask=0):
     return (db / 80 + 1).transpose(1, 2)[:, None]
 
 
-def skey_logits(net, order, x):
-    """ChromaNet without its softmax, in the app's key order."""
-    for block, down in zip(net.convnext_blocks, net.time_downsampling_blocks):
-        x = block(down(x))
-    x = net.global_average_pool(net.octave_pool(x))
-    return net.flatten(net.batch_norm(net.classifier(x)))[:, order]
+def fine_rows(x):
+    """The 84 rows FineNet is read on, of fine_input's 99."""
+    return x[:, :, FINE_ROW:FINE_ROW + 12 * FINE_OCTAVES]
+
+
+def lifted(answers):
+    """[B, 24] for fine_rows, which are the music FINE_ROW semitones down -> for the music itself."""
+    return torch.roll(answers.reshape(-1, 2, 12), FINE_ROW, 2).reshape(-1, 24)
