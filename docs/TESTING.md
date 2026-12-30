@@ -116,7 +116,7 @@ Use the files from the release (the draft on GitHub's Releases page, or `artifac
 | 47 | **Start it from the Start menu, then install again over it** (the same or a newer version). | The installer asks to close the running app first. Settings and hotkeys survive the reinstall (recent tracks are kept in memory only, so they start empty). On the options page *Start TrayKey when I sign in to Windows* is ticked when the app starts with Windows now (whether Setup or the app's own Settings turned it on) and the desktop shortcut box when this copy's shortcut exists; unticking either and installing removes it (Settings > Apps > Startup no longer lists the app; the desktop icon is gone). Another copy's start entry is left alone. |
 | 48 | **Uninstall** from Settings > Apps > Installed apps. | It asks to close the app if it runs. Afterwards: no Start menu entry, no folder in `%LOCALAPPDATA%\Programs`, no start-with-Windows entry; a question *Keep your settings?* (*Keep*, the default, or *Delete*) comes after the files are gone: *Keep* leaves `%LOCALAPPDATA%\TrayKey` (settings, log) as it was, *Delete* removes that folder and nothing else; `/VERYSILENT` asks nothing and keeps it. A start-with-Windows entry that belongs to another copy of the app is still there afterwards. |
 | 49 | **The portable ZIP**: Extract All into a new folder, run `TrayKey.exe`. | The same app. `README.txt`, `LICENSE.txt`, `LICENSE-EXCEPTION.txt`, `THIRD-PARTY-NOTICES.txt` and `models\` (with `PROVENANCE.txt`) are beside it. |
-| 50 | **`TrayKey.exe --self-test`** in a terminal in either copy's folder. | The version and folder, a "pass" line for each part (the two key models, basic key detection, tempo, the beat model, the chord model, the Spanish words, the panel, no network) and a "note" for the update component if it is absent, then "All steps passed."; exit code 0. |
+| 50 | **`TrayKey.exe --self-test`** in a terminal in either copy's folder. | The version and folder, a "pass" line for each part (the three key models, basic key detection, tempo, the beat model, the chord model, the Spanish words, the panel, no network) and a "note" for the update component if it is absent, then "All steps passed."; exit code 0. |
 
 ## Settings and panel controls
 
@@ -135,7 +135,7 @@ The numbers continue from the release table so that every item keeps its number.
 |---|---|---|
 | 55 | **A slow piece with long rests, on Spotify or YouTube.** Play music with silences of a few seconds (solo piano or guitar, or a track with a silent break) with the tray running and the panel open. Then pause the player. Then play a song from a player with no media session (an app that Windows' media controls do not list), if you have one. | While the player says it plays, the key stays on screen through every rest: bright, not "Last heard", the badge kept in the tray, and it does not change to each chord. It settles after about as much music as any song needs (18 s of it, not of clock time). Pausing the player dims it to "Last heard" and the note, as before. With no media session, a silence of a second still starts a new analysis, as it did. |
 
-## Two key models
+## The key models
 
 | # | Do | Expect |
 |---|---|---|

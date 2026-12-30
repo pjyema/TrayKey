@@ -108,8 +108,8 @@ foreach ($file in 'skey.onnx', 'skey-keys.json', 'manifest.json', 'LICENSE', 'Co
 }
 $modelHash = (Get-FileHash (Join-Path $models 'skey.onnx') -Algorithm SHA256).Hash.ToLowerInvariant()
 $provenance = @"
-The key model: S-KEY, by Deezer Research
-=========================================
+The fallback key model: S-KEY, by Deezer Research
+=================================================
 
 skey.onnx        SHA-256 $modelHash
 
@@ -163,8 +163,8 @@ if (-not ($madmomFiles | Where-Object { -not (Test-Path (Join-Path $root "models
     $provenance += @"
 
 
-The second key model: madmom's key network, by CP JKU
-=====================================================
+The fallback's second key model: madmom's key network, by CP JKU
+================================================================
 
 madmom-key.onnx  SHA-256 $madmomHash
 

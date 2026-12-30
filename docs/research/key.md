@@ -137,12 +137,12 @@ networks had not heard (five folds of FMAKv2's training songs), and only three s
 |---|---|---|---|
 | S-KEY and madmom, weights fitted again | 1.658 | 0.713 | 0.649 |
 | S-KEY's network trained further, alone | 1.510 | 0.727 | 0.66 |
-| Our own network, alone | 1.487 | 0.745 | 0.66 |
+| Our own network, alone | 1.495 | 0.743 | 0.66 |
 | The two together | 1.457 | 0.741 | 0.692 |
 | **The two together, taught with FMA large's clips (ships)** | **1.438** | **0.750** | **0.701** |
-| The same and madmom | 1.434 | 0.755 | 0.701 |
+| The same with madmom and a bigger network of our own | 1.434 | 0.755 | 0.701 |
 
-- **The two networks are wrong in different places,** so a pair beats five of either kind (1.449 for five, with no clips).
+- **The two networks are wrong in different places,** so a pair (1.457 without the clips) does nearly as well as five networks of the two kinds (1.449).
 - **madmom has nothing left to add.** Beside the new pair it lowers the held-out log loss by 0.003, where 0.01 was the bar set beforehand. Leaving
   it out also leaves out its non-commercial licence: the clips were labelled by our networks alone, so nothing of madmom's is distilled in them.
 - **The clips help most where the app is weakest,** in the first seconds.
@@ -160,7 +160,7 @@ networks had not heard (five folds of FMAKv2's training songs), and only three s
 
 - **It is right sooner because its early readings are better.** The first reading, on 3 s of music, is right 65 % of the time on GiantSteps+ (60 % before)
   and 53 % on GTZAN (47 %). A key that never comes counts as 60 s in the table's means. The key still settles at 18.5 s.
-- **Relative and fifth errors fell; parallel ones did not** (GTZAN: relative 52 to 33, fifths 83 to 54, parallel 59 to 68 tracks). Major against minor on
+- **On GTZAN relative and fifth errors fell, parallel ones did not** (relative 52 to 33, fifths 83 to 54, parallel 59 to 68 tracks; on FMAKv2-test they fell, 26 to 17). Major against minor on
   one tonic is what is left to win.
 - **Silences no longer cost anything:** with 6 s of silence after every 3 s of music GTZAN scores 0.758, against 0.708 for the fusion.
 - **Through a microphone it gains nothing.** On GTZAN clips made to sound like a speaker in a room: 0.629 to 0.625, 0.626 to 0.629 when quiet, and
@@ -247,7 +247,7 @@ joined** (`KeySections`).
 |---|---|---|
 | 8 nats, 20 s minimum | 0.156 | 99 % |
 | 20 nats, 30 s | 0.026 | 97 % |
-| **20 nats, 30 s, relatives joined (ships)** | **0.022**, and 0.011 with the own networks | **84 % of 50 hard cuts in C#, and 86 % with the own networks** |
+| **20 nats, 30 s, relatives joined (ships)** | **0.022**, and 0.015 with the own networks | **84 % of 50 hard cuts in C#, and 86 % with the own networks** |
 
 **Where a boundary is drawn.** A reading is stamped with the end of its 15 s window, so a section used to start 9-15 s late. `KeyBoundaryFit`
 moves each decided boundary to the time that makes the readings within 40 s of it likeliest, where a window holds a growing share of the new
