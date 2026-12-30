@@ -69,7 +69,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         panel = new InfoPanel();
         _ = panel.Handle;
 
-        keyDetector = ChooseKeyDetector(out keyMode, out string modelProblem);
+        keyDetector = ChooseKeyDetector(out keyMode, out string chosenModel);
         var tempoDetector = new SpectralFluxTempoDetector(SKeyOnnxKeyDetector.ModelSampleRate);
         beatFollowers = BeatFollowerFactory();
         listener = new ListenerHost(
@@ -140,7 +140,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         // No balloon at launch: a missing model is a state, not an event. The panel says it in its status line
         // and the menu opens with it, and the reason goes to the log.
         string language = $"{UiLanguage.Current.Tag} ({(settings.Language is null ? "following Windows" : "chosen")})";
-        string detection = keyMode == KeyDetectionMode.Full ? keyDetector.Name : $"the basic fallback ({modelProblem})";
+        string detection = keyMode == KeyDetectionMode.Full ? chosenModel : $"the basic fallback ({chosenModel})";
         log.Record("app", $"started; language is {language}; key detection is {detection}");
         // Made before the first reading can arrive: a reading, a setting and the panel's showing all reach the welcome through it.
         welcome = new WelcomeHost(new WelcomeBindings(
@@ -200,15 +200,13 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         if (fileToOpen is not null) { OnUiThread(() => analysis.Open(fileToOpen)); }
     }
 
-    /// <summary>The default key detector (<see cref="KeyDetectorFactory"/>), and without S-KEY the model-less chroma detector rather than no key at
+    /// <summary>The default key detector (<see cref="KeyDetectorFactory"/>), and without a model the model-less chroma detector rather than no key at
     /// all. "Basic" is shown wherever the tray talks about the key, so this is never mistaken for S-KEY's answer: a component is never
     /// swapped silently.</summary>
-    private static IKeyDetector ChooseKeyDetector(out KeyDetectionMode mode, out string modelProblem)
+    private static IKeyDetector ChooseKeyDetector(out KeyDetectionMode mode, out string description)
     {
-        IKeyDetector detector = KeyDetectorFactory.CreateDefault(out string description, chromaFallback: true)!;
-        bool basic = detector is ChromaTemplateKeyDetector;
-        mode = basic ? KeyDetectionMode.Basic : KeyDetectionMode.Full;
-        modelProblem = basic ? description : string.Empty;
+        IKeyDetector detector = KeyDetectorFactory.CreateDefault(out description, chromaFallback: true)!;
+        mode = detector is ChromaTemplateKeyDetector ? KeyDetectionMode.Basic : KeyDetectionMode.Full;
         return detector;
     }
 
@@ -357,7 +355,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
     }
 
     /// <summary>The scale the certainty words are read on: the one the detector behind the readings was measured on.</summary>
-    private KeyCertaintyScale CertaintyScale => keyDetector is FusedKeyDetector ? KeyCertaintyScale.Fused : KeyCertaintyScale.SKeyAlone;
+    private KeyCertaintyScale CertaintyScale => keyDetector is SKeyOnnxKeyDetector ? KeyCertaintyScale.SKeyAlone : KeyCertaintyScale.Fused;
 
     private PanelState BuildPanelState(ListeningReading? shown)
     {

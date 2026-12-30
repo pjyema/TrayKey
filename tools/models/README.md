@@ -2,10 +2,9 @@
 
 Development-only Python. It exports S-KEY from Deezer's own checkpoint and madmom's key, chord and beat networks from their pickles, and
 checks the exports. The app never
-runs it, and nothing here ships. The export was made for an experiment in transposition averaging, which was
+runs it, and nothing here ships. `train-key/` trains TrayKey's own key networks, which do ([its README](train-key/README.md)). The export was made for an experiment in transposition averaging, which was
 not adopted; the app ships the community export, which gives the same key on every track checked
-(`docs/research/key.md`). The tooling stays for later work: fine-tuning S-KEY or putting another
-front end in front of ChromaNet starts from here.
+(`docs/research/key.md`). The tooling stays for later work on S-KEY's front end.
 
 ## Why our own export
 
@@ -146,13 +145,16 @@ menv\Scripts\python.exe tools/models/make-beat-fixtures.py --export models --out
 
 ### Publishing the model releases in a new repository
 
-`models/fetch-models.ps1` downloads madmom's files from three prereleases of the repository named in its `$ReleaseRepository`
-(`models-madmom-key-2018`, `models-madmom-chords-2016` and `models-madmom-beats-2016`). A repository created anew has none of them, so
-the maintainer creates all three **before the first push**, with byte-identical files (the script pins each by SHA-256 and the notes below list
-them). Without them every clone runs S-KEY alone, with warnings. Run these from a checkout whose `models/` holds the files (made by the exports
+`models/fetch-models.ps1` downloads TrayKey's own key networks and madmom's files from four prereleases of the repository named in its
+`$ReleaseRepository` (`models-traykey-key-1`, `models-madmom-key-2018`, `models-madmom-chords-2016` and `models-madmom-beats-2016`). A repository created anew has none of them, so
+the maintainer creates all four **before the first push**, with byte-identical files (the script pins each by SHA-256 and the notes below list
+them). Without them every clone runs S-KEY alone, with no chords and no beat model, and warns. Run these from a checkout whose `models/` holds the files (made by the exports
 above, or fetched from the old repository's releases):
 
 ```powershell
+gh release create models-traykey-key-1 --repo pjyema/TrayKey --prerelease --title "Model files: TrayKey's own key networks" `
+    --notes-file tools/models/traykey-key-release-notes.md models\traykey-key.onnx models\traykey-key-LICENSE
+
 gh release create models-madmom-key-2018 --repo pjyema/TrayKey --prerelease --title "Model files: madmom's 2018 key network" `
     --notes-file tools/models/madmom-key-release-notes.md `
     models\madmom-key.onnx models\madmom-key-keys.json models\madmom-LICENSE models\madmom-key-export-manifest.json

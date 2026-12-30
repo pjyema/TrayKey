@@ -15,7 +15,7 @@ winget install Git.Git                     # if git is not installed yet
 git clone https://github.com/pjyema/TrayKey.git
 cd TrayKey
 
-pwsh models/fetch-models.ps1               # once: S-KEY and madmom's key, chord and beat networks, each hash-checked
+pwsh models/fetch-models.ps1               # once: TrayKey's own key networks, S-KEY, and madmom's key, chord and beat networks, each hash-checked
 dotnet build
 dotnet test                                # passes with no audio device and even without the models
 dotnet run --project src/TrayKey.Tray  # the tray app; needs a real audio output device
@@ -107,15 +107,19 @@ database, and a known vulnerability at any severity fails it (`NU1901`-`NU1904`,
 
 `models/fetch-models.ps1` fetches them, each file checked against a SHA-256 pinned in the script:
 
-S-KEY (Deezer Research, ICASSP 2025) comes from a community ONNX export, [`aaatmy/skey-onnx`](https://huggingface.co/aaatmy/skey-onnx),
-pinned to a commit (not `main`), under the MIT licence. Madmom's key, chord and beat networks are this project's own exports, fetched
-from three prereleases of the repository (`models-madmom-key-2018`, `models-madmom-chords-2016`, `models-madmom-beats-2016`) under
-CC BY-NC-SA 4.0 (non-commercial). Each is optional: without S-KEY the tray falls back to the basic chroma-template detector; without the
-madmom key network the app runs S-KEY alone; without the chord network the song analysis shows no chords; without the beat networks the key's light follows
-the energy and the peaks and finds no beat. [`models/README.md`](../models/README.md) lists every file, its size and its purpose, and
-the script's `-SkipMadmom`, `-SkipChords` and `-SkipBeats` leave each madmom set out on purpose.
+TrayKey's own key networks (`traykey-key.onnx`) are what the app listens with. They are trained by `tools/models/train-key` and fetched from the
+prerelease `models-traykey-key-1`; without them the app fuses the next two.
 
-S-KEY's input is raw mono float32 PCM at exactly 22,050 Hz, shape `[1, N]`, at least 3 s. The chain is: upstream
+S-KEY (Deezer Research, ICASSP 2025) comes from a community ONNX export, [`aaatmy/skey-onnx`](https://huggingface.co/aaatmy/skey-onnx),
+pinned to a commit (not `main`). The export says MIT; since October 2026 Deezer allows the weights for non-commercial research only
+([`LICENSES.md`](LICENSES.md), section 3). Madmom's key, chord and beat networks are this project's own exports, fetched
+from three prereleases of the repository (`models-madmom-key-2018`, `models-madmom-chords-2016`, `models-madmom-beats-2016`) under
+CC BY-NC-SA 4.0 (non-commercial). Each is optional: without TrayKey's own networks and S-KEY the tray falls back to the basic chroma-template detector; without the
+madmom key network too the app runs S-KEY alone; without the chord network the song analysis shows no chords; without the beat networks the key's light follows
+the energy and the peaks and finds no beat. [`models/README.md`](../models/README.md) lists every file, its size and its purpose, and
+the script's `-SkipTrayKey`, `-SkipMadmom`, `-SkipChords` and `-SkipBeats` leave each set out on purpose.
+
+The input of both, S-KEY's and TrayKey's own, is raw mono float32 PCM at exactly 22,050 Hz, shape `[1, N]`, at least 3 s. S-KEY's chain is: upstream
 checkpoint (`deezer/skey`, file `skey/models/skey.pt`, pinned by commit and SHA-256 in the export's `manifest.json`),
 then the community export, then our pinned files. Each link is pinned by a commit or a hash, so a change anywhere
 fails the fetch instead of passing silently. `tools/models/README.md` says how the exports are made and checked.
@@ -126,7 +130,7 @@ GitHub CLI (`gh release download`), so run `gh auth login` once. `-Force` downlo
 `models/` is gitignored on purpose: weights never live in git. Release ZIPs carry them beside the
 exe with their licence files (`LICENSES.md` section 3). The application never uses the
 network. A build needs it only for `models/fetch-models.ps1`, and only when you run it (the dataset scripts in `tools/datasets/` are
-developer tools, run by hand). Without S-KEY the tray
+developer tools, run by hand). Without any key model the tray
 falls back to the basic chroma-template detector, and the console harness shows tempo only unless
 run with `--key-detector chroma`.
 
@@ -154,7 +158,7 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"      # also silences the .NET SDK's own C
 
 | Missing thing | What to do on the new machine |
 |---|---|
-| `models/skey.onnx`, `models/madmom-key.onnx` and friends | `pwsh models/fetch-models.ps1` |
+| `models/traykey-key.onnx`, `models/skey.onnx`, `models/madmom-key.onnx` and friends | `pwsh models/fetch-models.ps1` |
 | The research corpora (GiantSteps, GTZAN, FMAKv2, Ballroom and others) and DEMAND, for the microphone's room check | `tools/datasets/README.md`: one script each, to a folder outside the repo (a folder of your own, `%USERPROFILE%\datasets` say). Only `--eval` and the baselines in `docs/eval/` need them; a build, the tests and the app do not |
 | Your music library for `--eval` | Keep it outside the repo (never commit audio); point `--eval` at a folder of files whose names carry the true key, see the README |
 | `bin/`, `obj/`, `TestResults/`, `artifacts/` | Regenerated by `dotnet build`, `dotnet test` and the release script |
@@ -163,7 +167,7 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"      # also silences the .NET SDK's own C
 
 ```powershell
 dotnet --version                                         # 10.0.4xx
-pwsh models/fetch-models.ps1                             # "OK - all six files verified", then one "OK - ... verified." line each for madmom's key, chord and beat networks
+pwsh models/fetch-models.ps1                             # "OK - all six files verified", then one "OK - ... verified." line each for TrayKey's own key networks and madmom's key, chord and beat networks
 dotnet build                                             # 0 warnings, 0 errors
 dotnet test                                              # all pass; the model-dependent tests are skipped only without models/
 pwsh tools/check-tracked-files.ps1                       # "ok N tracked files: no model weights, no audio."

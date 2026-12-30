@@ -48,7 +48,7 @@ public sealed partial class KnownModelsTests : IDisposable
         Dictionary<string, string> pinned = Pin().Matches(script).GroupBy(match => match.Groups["name"].Value)
             .ToDictionary(group => group.Key, group => group.Select(match => match.Groups["hash"].Value).Distinct().Single());
 
-        Assert.Equal(8, KnownModels.Hashes.Count);
+        Assert.Equal(9, KnownModels.Hashes.Count);
         foreach ((string name, string hash) in KnownModels.Hashes)
         {
             Assert.True(pinned.TryGetValue(name, out string? inScript), $"{name} is not pinned in models/fetch-models.ps1");
@@ -160,6 +160,18 @@ public sealed partial class KnownModelsTests : IDisposable
     }
 
     [Fact]
+    public void TrayKeysOwnDetector_IsNotCreatedFromAnUnexpectedFile_AndTheReasonIsKept()
+    {
+        Write("models/traykey-key.onnx");
+        string models = Path.Combine(folder.FullName, "models");
+
+        Assert.Null(ModelLocator.TryCreateTrayKeyDetector(models, out string reason));
+        Assert.Contains("unexpected file", reason, StringComparison.Ordinal);
+        Assert.Null(KeyDetectorFactory.CreateDefault(models, out string description, chromaFallback: false));
+        Assert.Contains(reason, description, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void MadmomsDetector_IsNotCreatedFromAnUnexpectedFile()
     {
         Write("models/madmom-key.onnx");
@@ -204,6 +216,16 @@ public sealed partial class KnownModelsTests : IDisposable
         Write("app/models/skey.onnx");
 
         string app = Path.Combine(folder.FullName, "app");
+
+        Assert.Equal(Path.Combine(app, "models"), ModelLocator.FindDirectory(fromEnvironment: null, app));
+    }
+
+    [Fact]
+    public void AFolderWithOnlyTheAppsOwnKeyModel_IsAModelsFolder()
+    {
+        Write("own/models/traykey-key.onnx");
+
+        string app = Path.Combine(folder.FullName, "own");
 
         Assert.Equal(Path.Combine(app, "models"), ModelLocator.FindDirectory(fromEnvironment: null, app));
     }

@@ -13,14 +13,15 @@ namespace TrayKey.Core.Tracking;
 /// pipeline and, per band of the confidence on display, how often the key on display was right was counted
 /// (<c>docs/research/key.md</c>). For the fusion of S-KEY and madmom, pooled by time over GiantSteps+, GTZAN and FMAKv2-test, 0.6 and
 /// up is right 83 % of the time, 0.4 to 0.6 about 65 %, and below 0.4 about half; when the key's own confidence is below 0.4, a Camelot
-/// confidence of 0.4 or more has the key or its relative right 73 % of the time. S-KEY alone (a copy without the madmom file) needs higher
+/// confidence of 0.4 or more has the key or its relative right 73 % of the time. TrayKey's own networks are right 87 %, 63 % and 67 % of the
+/// time at the same thresholds, so they share the scale. S-KEY alone (a copy without the madmom file) needs higher
 /// thresholds for the same words, measured over GiantSteps Key, GTZAN and a set of labelled songs: 0.8 and up right 80 % of the time, 0.6
 /// to 0.8 about 70 %, and a Camelot confidence of 0.7 or more the key or its relative 78 %. The chroma fallback's confidence means less
 /// still, so the UI gives it no grades at all.
 /// </remarks>
 public sealed record KeyCertaintyScale(double ConfidentAt, double FairlySureAt, double RelativeAt)
 {
-    /// <summary>The fusion of S-KEY and madmom: 83 %, 65 % and 73 % measured.</summary>
+    /// <summary>TrayKey's own networks (87 %, 63 % and 67 % measured), and the fusion of S-KEY and madmom (83 %, 65 % and 73 %).</summary>
     public static KeyCertaintyScale Fused { get; } = new(0.60, 0.40, 0.40);
 
     /// <summary>S-KEY alone: 80 %, 70 % and 78 % measured.</summary>

@@ -7,8 +7,31 @@ using TrayKey.KeyDetection;
 namespace TrayKey.Tests;
 
 /// <summary>Which key detector the tray and the console harness run by default: one decision, in one place.</summary>
-public class KeyDetectorFactoryTests
+public class KeyDetectorFactoryTests : IDisposable
 {
+    private readonly DirectoryInfo folder = Directory.CreateTempSubdirectory("traykey-factory-");
+
+    public void Dispose()
+    {
+        folder.Delete(recursive: true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>A models directory as a copy without TrayKey's own networks has it.</summary>
+    private string WithoutItsOwnNetworks()
+    {
+        foreach (string file in new[]
+                 {
+                     ModelLocator.SKeyModelFileName, ModelLocator.SKeyLabelsFileName,
+                     ModelLocator.MadmomModelFileName, ModelLocator.MadmomLabelsFileName,
+                 })
+        {
+            File.Copy(Path.Combine(ModelLocator.FindDirectory()!, file), Path.Combine(folder.FullName, file));
+        }
+
+        return folder.FullName;
+    }
+
     private static bool HasSKey()
     {
         using SKeyOnnxKeyDetector? skey = ModelLocator.TryCreateSKeyDetector(out _);
@@ -19,6 +42,29 @@ public class KeyDetectorFactoryTests
     {
         using MadmomOnnxKeyDetector? madmom = ModelLocator.TryCreateMadmomDetector(out _);
         return madmom is not null;
+    }
+
+    private static bool HasTrayKey()
+    {
+        using TrayKeyOnnxKeyDetector? own = ModelLocator.TryCreateTrayKeyDetector(out _);
+        return own is not null;
+    }
+
+    [Fact]
+    public void WithItsOwnNetworks_TheAppListensWithThemAlone()
+    {
+        Assert.SkipUnless(HasTrayKey(), "TrayKey's own key model is not on this machine.");
+        var wrapped = new List<IKeyDetector>();
+
+        using IKeyDetector? detector = KeyDetectorFactory.CreateDefault(out string description, chromaFallback: false, wrap: model =>
+        {
+            wrapped.Add(model);
+            return model;
+        });
+
+        Assert.IsType<TrayKeyOnnxKeyDetector>(detector);
+        Assert.Equal("TrayKey", description);
+        Assert.Same(detector, Assert.Single(wrapped));
     }
 
     [Fact]
@@ -44,11 +90,11 @@ public class KeyDetectorFactoryTests
     }
 
     [Fact]
-    public void WithBothModels_TheDetectorIsTheFusionOfThem()
+    public void WithBothModels_AndNotItsOwn_TheDetectorIsTheFusionOfThem()
     {
         Assert.SkipUnless(HasSKey() && HasMadmom(), "S-KEY and madmom's key network are not both fetched on this machine.");
 
-        using IKeyDetector? detector = KeyDetectorFactory.CreateDefault(out string description, chromaFallback: false);
+        using IKeyDetector? detector = KeyDetectorFactory.CreateDefault(WithoutItsOwnNetworks(), out string description, chromaFallback: false);
 
         Assert.IsType<FusedKeyDetector>(detector);
         Assert.Equal("S-KEY + madmom", description);
@@ -60,7 +106,7 @@ public class KeyDetectorFactoryTests
         Assert.SkipUnless(HasSKey() && HasMadmom(), "S-KEY and madmom's key network are not both fetched on this machine.");
         var wrapped = new List<IKeyDetector>();
 
-        IKeyDetector? detector = KeyDetectorFactory.CreateDefault(out _, chromaFallback: false, wrap: model =>
+        IKeyDetector? detector = KeyDetectorFactory.CreateDefault(WithoutItsOwnNetworks(), out _, chromaFallback: false, wrap: model =>
         {
             wrapped.Add(model);
             return model;

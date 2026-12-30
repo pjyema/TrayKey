@@ -21,6 +21,7 @@ public static class KnownModels
     /// </summary>
     public static IReadOnlyDictionary<string, string> Hashes { get; } = new Dictionary<string, string>(StringComparer.Ordinal)
     {
+        ["traykey-key.onnx"] = "05af047c9a2f2304a83dc960f9812f04a84551b4cf5e483a6bbb3f992a83c510",
         ["skey.onnx"] = "50bac66d5b02868afad07a0b159f08495cc3f5d8492654587e828ed4686412b1",
         ["skey-keys.json"] = "e13a27bae5731b7a5335e22b110ff75fa0dba8a04f436f16768169a212297e71",
         ["madmom-key.onnx"] = "ec341eeaa4b87e81393f3b9522ea4ef322643c780b1937fb721b4fe81cf8face",

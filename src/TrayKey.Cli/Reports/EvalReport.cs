@@ -14,7 +14,7 @@ internal sealed record EvalReport
     /// older reports.</summary>
     public string? Machine { get; init; }
 
-    /// <summary>The key detector that ran: "S-KEY (ONNX) + madmom (ONNX)" for the fusion the tray runs, "S-KEY (ONNX)" alone.
+    /// <summary>The key detector that ran, by its own name: "S-KEY (ONNX) + madmom (ONNX)" for the fusion of the two.
     /// <c>--compare</c> notes when two reports' detectors differ. Null in older reports.</summary>
     public string? KeyDetector { get; init; }
 

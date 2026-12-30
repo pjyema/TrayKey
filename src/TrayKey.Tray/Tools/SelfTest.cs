@@ -18,9 +18,9 @@ namespace TrayKey.Tray.Tools;
 
 /// <summary><c>TrayKey.exe --self-test</c>: proves a copy of the app works as unpacked, without audio hardware. The release workflow runs it on
 /// the ZIP it built, on a machine that never built the app, and a person can run it when the key never appears. It loads the key models
-/// from where the app looks for them, runs S-KEY (and madmom's network, when the copy carries it) and the tempo detector on fifteen
-/// seconds of synthesised music (an A minor progression over a 120 BPM beat), and builds the panel off screen, which loads the Windows
-/// Desktop runtime the app carries. Each step prints one line; the exit code is 0 only when every step passed. Nothing is written anywhere
+/// from where the app looks for them, runs TrayKey's own networks and madmom's (when the copy carries them), S-KEY and the tempo detector on
+/// fifteen seconds of synthesised music (an A minor progression over a 120 BPM beat), and builds the panel off screen, which loads the
+/// Windows Desktop runtime the app carries. Each step prints one line; the exit code is 0 only when every step passed. Nothing is written anywhere
 /// and no device is opened.</summary>
 internal static class SelfTest
 {
@@ -41,6 +41,26 @@ internal static class SelfTest
         ReportVisualCppRuntime(output, Report, AppContext.BaseDirectory);
         float[] music = Music();
 
+        // TrayKey's own networks are what the app listens with when this copy carries them. Without them it runs S-KEY and madmom's, which is a note;
+        // a file that is there and cannot be used is a failure, or the app would listen with the others and nobody would know.
+        using (TrayKeyOnnxKeyDetector? own = ModelLocator.TryCreateTrayKeyDetector(out string ownProblem))
+        {
+            if (own is null && ModelLocator.HasTrayKeyModelFile())
+            {
+                Report(false, $"TrayKey's own key model: {ownProblem}");
+            }
+            else if (own is null)
+            {
+                output.WriteLine($"note  TrayKey's own key model: not in this copy ({ownProblem})");
+            }
+            else
+            {
+                bool analysed = own.TryAnalyze(music, out KeyScores? scores);
+                Report(analysed,
+                    analysed ? $"TrayKey's own key model: heard {KeyNames.Musical(scores!.Best)}" : "TrayKey's own key model: no answer");
+            }
+        }
+
         using (SKeyOnnxKeyDetector? skey = ModelLocator.TryCreateSKeyDetector(out string problem))
         {
             if (skey is null)
@@ -54,13 +74,13 @@ internal static class SelfTest
             }
         }
 
-        // madmom's network is optional (a copy without it runs S-KEY alone), so its absence is a note; a copy that carries
+        // madmom's network is optional, so its absence is a note; a copy that carries
         // it must be able to run it.
         using (MadmomOnnxKeyDetector? madmom = ModelLocator.TryCreateMadmomDetector(out string madmomProblem))
         {
             if (madmom is null)
             {
-                output.WriteLine($"note  second key model: not in this copy, S-KEY alone ({madmomProblem})");
+                output.WriteLine($"note  second key model: not in this copy ({madmomProblem})");
             }
             else
             {
