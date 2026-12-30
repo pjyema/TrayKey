@@ -201,6 +201,8 @@ separate check. Against the first pair no corpus is told apart from no change: o
 | Tracks composed for this, their key certain (2,346 of them in the training) | not told from nothing on real songs: +0.003 ± 0.004. As a *test* they are useful; see below |
 | Both networks joined and trained further as one | worse: -0.012 ± 0.007 |
 | Detuned songs brought to concert pitch before listening | worse: -0.023 ± 0.010; the tuning estimate adds errors of its own |
+| FineNet hearing 7 s at once, not 3 | nothing: 0.000 ± 0.003 in the pair, +0.001 ± 0.002 as a third network |
+| Six windows in ten through a room, not three | nothing on clean songs: -0.003 ± 0.005 |
 | A second round of teaching, by the students | +0.005 ± 0.004, worth 0.001 of MIREX |
 | Our own network with twice the parameters | no better: log loss 1.531 against 1.511, and 1.475 against 1.458 with the clips |
 | More training steps on the labelled songs | worse: 6,000 steps 1.511, 3,000 steps 1.477, 1,500 steps 1.470. Labels are the limit, not the network |
