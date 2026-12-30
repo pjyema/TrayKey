@@ -405,13 +405,15 @@ public sealed class UpdateDownloaderTests : IDisposable
     [Fact]
     public async Task ASlowBody_IsNotAStall()
     {
-        // The limit counts from the last byte, not from the start, so a download that keeps arriving can take longer than the limit.
+        // The limit counts from the last byte, not from the start, so a download that keeps arriving can take longer than the limit: fifteen reads
+        // of 160 ms are 2.4 s against a limit of 2 s. The gap between the two is wide because a busy build machine can hold one read up for
+        // hundreds of milliseconds.
         server.Routes[FakeReleaseServer.InstallerAsset] = () => new HttpResponseMessage(HttpStatusCode.OK)
         {
-            Content = new StreamContent(new ChunkedStream(server.Setup, 20_000, delayPerRead: TimeSpan.FromMilliseconds(60))),
+            Content = new StreamContent(new ChunkedStream(server.Setup, 20_000, delayPerRead: TimeSpan.FromMilliseconds(160))),
         };
 
-        UpdateDownload result = await Downloader(stall: TimeSpan.FromMilliseconds(400)).DownloadAsync(server.Release(), Folder,
+        UpdateDownload result = await Downloader(stall: TimeSpan.FromSeconds(2)).DownloadAsync(server.Release(), Folder,
             new RecordingProgress(), TestContext.Current.CancellationToken);
 
         Assert.Equal(DownloadOutcome.Ready, result.Outcome);
