@@ -15,7 +15,7 @@ dotnet run -c Release --project src/TrayKey.Cli
 **The 1.0.0 run:** on the 1.0.0 release as a user gets it (the installer, or the ZIP unpacked, never a build that has started the app from a build
 folder: that rewrites the *Start with Windows* entry), start with the release rows 46-50, then rows 98-142, 143-168 and 169-174 (143-168 are the analysis window: its checks are in the order they were built, 168 being the last of them: the window's frame, the loading view, Narrator on the timeline, the beat light on real songs, the Tempo module, the keyboard and a drop on the panel, and the chords' own checks, 164-168: where a change falls, the beat, following the song, the words and the unsure mark; rows 152 and 160 went with the chart export and their numbers are not reused): the languages (98-111), the panel's
 motion and Settings on a small screen (112-117), the microphone (118-127), what the beta's testing turned up (128-136) and choosing the output or the
-microphone (137-142); then the icon (169), the update check (170), playing again after the sound output changes (171), chord tidying (172), the Sound card in Settings (173) and the notice's link with the beta's log (174). Installing an update from the app is rows 176-184, run in Windows Sandbox; 183 and 184 need the owner. Rows 118-127 need a microphone and
+microphone (137-142); then the icon (169), the update check (170), playing again after the sound output changes (171), chord tidying (172), the Sound card in Settings (173) and the notice's link with the beta's log (174). Installing an update from the app is rows 176-184, run in Windows Sandbox; 183 and 184 need the owner. Rows 185-191 are the folder window and its tags, which came after 1.1.0. Rows 118-127 need a microphone and
 rows 127 and 133 music from a phone or a speaker; 132 needs Bluetooth headphones and wired ones; 137-141 need a second output (headphones, HDMI, USB) and
 141 a second microphone (a headset, a webcam); 170 needs a build installed with the update checker ticked and a newer release published. Run 11 and 12 with a few songs whose key you know, and the
 songs you keep as a veto against `docs/eval`'s baselines (`/eval`). Record it in the log below.
@@ -340,6 +340,21 @@ says *from GitHub*, and the folder pauses a few milliseconds between chunks so t
 | 182 | **A copy Setup did not install.** Unpack beta.1's ZIP to a folder of its own and start `TrayKey.exe --update-from C:\release\next` from it, then choose *Check for updates…*. | The switch works here too (the folder's checker and downloader are part of the beta, not of the component the ZIP leaves out), but the window has no *Install update*: it says this copy was not installed with Setup and cannot update itself, and offers *Open release page*. Nothing is downloaded. Without the switch the ZIP has no menu item and no window at all. |
 | 183 | **What Windows says.** During 176, write down whether SmartScreen, a User Account Control prompt or anything else appears when the app starts the downloaded setup. | Nothing appears besides Setup's own progress window. The project is not signed, so a prompt is possible; it is recorded here, not a failure of the update. |
 | 184 | **The real download.** Once, with the owner's yes: run `TheLatestReleasesRealSetup_IsDownloadedAndChecked` of `tests/TrayKey.Tests` with the runner's `--explicit only` option (it needs the network and downloads about 53 MB). | It passes: GitHub's real redirect, the sums and the digest are what the fakes pretend. It runs nothing it downloads. |
+
+## Analysing a folder and writing tags
+
+Use a folder of **copies** made for this: these rows write into the files. Put in it a few songs of each kind (MP3, FLAC, Ogg Vorbis or Opus, M4A, WAV),
+some with cover art and some already tagged with a key, one in a subfolder, and a file that is not audio renamed to `.mp3`.
+
+| # | Do | Expect |
+|---|---|---|
+| 185 | **The list.** Tray menu, *Analyse a folder…*, choose the folder. Open two of its songs with *Analyse a song…* and compare. | Every song is listed, the one in the subfolder too, and the count at the foot rises to all of them. The key and BPM are the ones the song window shows. The renamed file says it can't be read and the rest go on. Nothing in the folder has changed (sort by date modified in Explorer). |
+| 186 | **Cancel, close and open again.** Press *Cancel* while it analyses. Then choose the folder again, close the window while it analyses, and choose it once more. | *Cancel* keeps what was analysed and marks the rest as not analysed. Closing stops the work (Task Manager: the processor goes quiet). The third time it starts afresh, and *Replace existing tags* is off. |
+| 187 | **Write tags.** With *Replace existing tags* off press *Write tags*. Look at the files in the DJ program or tag editor you use, and play one of each kind. | The files with empty tags have the key in the notation chosen in Settings and a whole BPM; a tag that was there is as it was; cover art and the other tags are untouched and the songs play. WAV files say tags can't be written to this type, and a value with a `?` was not written. No `~traykey-` or `.traykey-backup` file is left. |
+| 188 | **Replace.** Tick *Replace existing tags*, change the notation in Settings, and press *Write tags* again. | The tags that differed are overwritten, in the new notation; the rows show the new values. |
+| 189 | **Files that must not be touched.** Make one song read-only, and open another in a player that keeps it open; press *Write tags*. | Each says why it was skipped (read-only, open in another program), both are as they were, and the others are written. |
+| 190 | **Quit while writing.** With a folder of large FLAC files, press *Write tags* and choose *Quit* in the tray menu at once. | The app ends after the file in hand. Every song plays; the ones not reached are as they were. |
+| 191 | **High contrast, Spanish, keyboard and Narrator.** The window in each; reach the list and every button with Tab. | Nothing is cut off, every word is in the language chosen, and each row is read with its file, key, BPM and status. |
 
 ## Log
 
