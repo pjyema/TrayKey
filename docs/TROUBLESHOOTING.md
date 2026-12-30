@@ -4,8 +4,8 @@ The [README](../README.md) has the short version; everything the app does is in 
 
 - **No key ever appears.** Run `TrayKey.exe --self-test` from a terminal in its folder: it checks the
   key models, the detectors and the panel, and says which step fails.
-- **Is the second key model there?** The self-test's "second key model" line says. Without
-  `models\madmom-key.onnx` the app runs S-KEY alone and is right a little less often.
+- **Are the app's own key networks there?** The self-test's "TrayKey's own key model" line says. Without
+  `models\traykey-key.onnx` the app runs S-KEY and madmom's network, and is right a little less often.
 - **"Basic key detection".** The key model file is missing from `models\` beside the app. Reinstall, or
   extract the ZIP again, and start the app again.
 - **"Can't hear" a player.** Set the player to play through the default output, or choose the output it plays through

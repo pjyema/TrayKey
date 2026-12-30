@@ -7,8 +7,8 @@ notes that belong to one machine or one person go in an untracked `CLAUDE.local.
 ## What this is
 
 A Windows 11 system-tray app (C# on .NET 10, WinForms) that listens to system audio through WASAPI loopback and shows
-the live musical key and BPM. The key is S-KEY fused with madmom's key network (`FusedKeyDetector.Default`); without
-madmom's file the app runs S-KEY alone, and without S-KEY a chroma-template fallback (shown as "basic"). BPM comes from
+the live musical key and BPM. The key comes from TrayKey's own networks (`TrayKeyOnnxKeyDetector`); without
+their file the app fuses S-KEY with madmom's key network (`FusedKeyDetector.Default`), and without S-KEY runs a chroma-template fallback (shown as "basic"). BPM comes from
 spectral-flux pulse analysis; madmom's online beat networks, ported to C#, drive the key tile's beat light. It also
 follows media sessions (now playing, recent tracks), and a switch makes it listen to the microphone instead of the PC's sound.
 Everything runs on the machine: no network, no telemetry, no account, bar one optional installer part that checks GitHub for a newer version and, only when asked, downloads it.
@@ -39,7 +39,7 @@ is written: `docs/CODE_STYLE.md`; how a change is made: `CONTRIBUTING.md`.
   replay and the tests all drive that one class. Never fork the loop per host.
 - **UI lives only in `TrayKey.Tray`.** The CLI running the whole pipeline with no UI assembly loaded is the standing
   proof that this holds.
-- **Detectors are swappable by construction.** The S-KEY, madmom, fused and chroma detectors all sit behind
+- **Detectors are swappable by construction.** TrayKey's own, the S-KEY, madmom, fused and chroma detectors all sit behind
   `IKeyDetector`; tests use a fake.
 - **Every module is testable alone.** Audio capture is the only part that needs hardware; everything downstream takes
   `float[]`.
@@ -53,7 +53,7 @@ is written: `docs/CODE_STYLE.md`; how a change is made: `CONTRIBUTING.md`.
 `dotnet` may not be on `PATH`. Full setup and every dependency: `docs/SETUP.md`.
 
 ```powershell
-pwsh models/fetch-models.ps1                  # once: S-KEY and madmom's networks, each pinned by SHA-256
+pwsh models/fetch-models.ps1                  # once: TrayKey's own key networks, S-KEY and madmom's, each pinned by SHA-256
 dotnet build                                  # all projects; warnings are errors (analyzers at latest-recommended)
 dotnet test                                   # must pass with no audio device; skips model-dependent tests without models/
 dotnet format --verify-no-changes

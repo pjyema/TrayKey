@@ -116,12 +116,12 @@ share exactly right:
 
 | | GiantSteps+ (544 EDM tracks) | GTZAN (837 clips, 9 genres) | FMAKv2 (640 songs, 17 genres) |
 |---|---|---|---|
-| **TrayKey, live** | **0.81** (77 %) | **0.72** (66 %) | **0.76** (71 %) |
+| **TrayKey, live** | **0.83** (80 %) | **0.76** (71 %) | **0.78** (74 %) |
 | Mixed In Key 10.3, whole files | 0.83 (79 %) | - | - |
 | rekordbox 7.12, whole files | 0.72 (65 %) | - | - |
 
-Mixed In Key and rekordbox read each whole file; TrayKey's figure is what the tray showed, live. Mixed In Key is still a little
-ahead, by a gap of 0.02 that these 544 tracks cannot tell apart from none. Mixed In Key Live, which also listens live, was not measured.
+Mixed In Key and rekordbox read each whole file; TrayKey's figure is what the tray showed, live. It and Mixed In Key
+score the same on these 544 tracks. Mixed In Key Live, which also listens live, was not measured.
 
 Tempo is within 4 % of the true BPM on 69 to 73 % of tracks, and on 86 to 92 % once the octave error a BPM range folds away is allowed.
 With a player that uses Windows' media controls, a new song's key shows about 3 to 4 seconds after it starts. Every corpus, the beat light and the caveats are in
@@ -186,7 +186,7 @@ conventions, and [`docs/research/`](docs/research/README.md) what was measured b
 **How it works.** WASAPI loopback capture (NAudio), or the microphone through a level stage that treats a quiet room as
 silence → mono at 22,050 Hz → a rolling 15 s window, started
 over at an announced track change (or, without a media session, after a silence) → two key networks through ONNX
-Runtime, S-KEY and madmom's, with their answers fused, and our own spectral-flux detector for the tempo; the first
+Runtime, one of our own and S-KEY's trained further, with their answers fused, and our own spectral-flux detector for the tempo; the first
 reading at 3 s and then every 2.5-5 s → smoothing that weighs evidence over time and holds a settled answer → a
 WinForms panel drawn to look like Windows 11's own flyouts. While nothing plays, it runs no timers at all: the next
 sound wakes it.
@@ -194,13 +194,18 @@ sound wakes it.
 
 ## Credits
 
-Key detection fuses Deezer Research's **S-KEY** with **madmom**'s key network; madmom's chord and beat networks name the chords and time the
-key tile's light. Audio capture is [NAudio](https://github.com/naudio/NAudio), inference [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+Key detection fuses a network of our own with Deezer Research's **S-KEY**, trained further; **madmom**'s chord and beat networks name the chords and
+time the key tile's light. Audio capture is [NAudio](https://github.com/naudio/NAudio), inference [ONNX Runtime](https://github.com/microsoft/onnxruntime).
 
 <details>
 <summary>Every component, its authors, its paper and its licence</summary>
 
-**Key detection** fuses two networks. **S-KEY** by Deezer Research runs through a pinned ONNX export
+**Key detection** fuses two networks in one file, both trained for this project ([`tools/models/train-key`](tools/models/train-key/README.md)): a small one of
+our own, and S-KEY's, which started from Deezer's weights. They learned from the key labels of FMAKv2 (Kong), FMAK (Wong and Hernandez) and Beatport EDM Key
+(Faraldo), and from clips of the [Free Music Archive](https://github.com/mdeff/fma) (Defferrard et al.). A copy without that file fuses S-KEY as Deezer
+released it with madmom's key network, as below.
+
+**S-KEY** by Deezer Research runs through a pinned ONNX export
 ([`aaatmy/skey-onnx`](https://huggingface.co/aaatmy/skey-onnx)) of
 [`deezer/skey`](https://github.com/deezer/skey) (MIT, Copyright (c) 2019-present, Deezer SA). Its
 architecture derives from ConvNeXt and its front end from nnAudio, both MIT.
@@ -241,6 +246,7 @@ in [`docs/LICENSES.md`](docs/LICENSES.md).
 | Part | Licence |
 |---|---|
 | The code | GPL-3.0-or-later |
+| TrayKey's own key networks | GPL-3.0-or-later; the part that is S-KEY's, MIT |
 | S-KEY's key network | MIT, as Deezer released it (the ONNX copy's licence is asserted, not declared: [docs/LICENSES.md](docs/LICENSES.md)) |
 | madmom's key, chord and beat networks | CC BY-NC-SA 4.0: non-commercial; separate files the app can run without |
 
@@ -250,6 +256,6 @@ code, not the name: if you change TrayKey and pass it on, please give your copy 
 
 The release also carries madmom's key, chord and beat networks, which are separate files under their own licence: their weights may be used for
 non-commercial purposes only (CC BY-NC-SA 4.0), so those files may not be used commercially. Built
-without the key file (`pwsh models/fetch-models.ps1 -SkipMadmom`) the app runs S-KEY alone, without the chord files (`-SkipChords`) the song window shows no chords, and without the beat files (`-SkipBeats`) the light has no beat; a copy without them has no such limit.
+without the key file (`pwsh models/fetch-models.ps1 -SkipMadmom`) nothing changes while the app's own key networks are there, without the chord files (`-SkipChords`) the song window shows no chords, and without the beat files (`-SkipBeats`) the light has no beat; a copy without them has no such limit.
 
 A personal project, given away free; each release's page says what it changed.

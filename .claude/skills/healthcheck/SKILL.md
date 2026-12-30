@@ -7,7 +7,7 @@ Run these in order. After each step, report pass or fail before the next, and st
 fails rather than continuing past it.
 
 1. `dotnet --version`: expect `10.0.4xx`.
-2. `pwsh models/fetch-models.ps1`: expect `OK - all six files verified` (S-KEY's), then `OK - madmom's key network verified.`,
+2. `pwsh models/fetch-models.ps1`: expect `OK - all six files verified` (S-KEY's), then `OK - TrayKey's own key networks verified.`, `OK - madmom's key network verified.`,
    `OK - madmom's chord network verified.` and `OK - madmom's beat networks verified.`. A warning that one of those networks is not available is a failure here:
    the app would run without them.
 3. `dotnet build`: expect 0 warnings, 0 errors.

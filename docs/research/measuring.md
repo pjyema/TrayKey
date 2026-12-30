@@ -103,9 +103,10 @@ scorer:
 | On GiantSteps Key (604) | Exact | Mean MIREX | On GiantSteps+ (544) |
 |---|---|---|---|
 | Mixed In Key 10.3 (whole files) | 69 % | 0.742 | 0.833 |
-| **TrayKey, live, fused** | 68 % | **0.730** | **0.812** |
+| **TrayKey, live, its own networks** | 70 % | **0.747** | **0.833** |
+| TrayKey, live, S-KEY and madmom fused | 68 % | 0.730 | 0.812 |
 | TrayKey, live, S-KEY alone | 63 % | 0.694 | 0.779 |
 | rekordbox 7.12 | 57 % | 0.641 | 0.722 |
 
-The 0.021 gap to Mixed In Key on GiantSteps+ is too small for 544 tracks to tell apart from none. Mixed In Key reads whole files; the
-tray reads 15 s windows of a stream.
+On both sets of labels the own networks and Mixed In Key are level: +0.000 (-0.023, +0.024) on GiantSteps+, +0.005 (-0.017, +0.027) on GiantSteps
+Key. Mixed In Key reads whole files; the tray reads 15 s windows of a stream.

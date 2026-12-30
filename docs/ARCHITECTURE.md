@@ -13,7 +13,7 @@ graph TD
     Tray[TrayKey.Tray<br/>WinForms UI, the app]
     Cli[TrayKey.Cli<br/>console harness]
     Audio[TrayKey.Audio<br/>WASAPI capture, media sessions]
-    Key[TrayKey.KeyDetection<br/>S-KEY, madmom, chroma]
+    Key[TrayKey.KeyDetection<br/>own networks, S-KEY, madmom, chroma]
     Tempo[TrayKey.TempoDetection<br/>pulse, beat networks]
     Chord[TrayKey.ChordDetection<br/>madmom chord network]
     Eval[TrayKey.Evaluation<br/>replay and scoring]
@@ -50,7 +50,7 @@ tests (`ArchitectureTests`), so they cannot rot:
 - **The code that judges the program is not part of it.** `TrayKey.Evaluation` (scoring keys, tempos and
   beats, comparing runs) is used by the console harness and the tests only, and references Core and nothing else. The replay itself (`AudioReplay`, files on a simulated clock) lives
   in Core, beside `LiveAnalyzer`, so the song analysis can use it.
-- **Detectors are swappable by construction.** S-KEY, madmom's network, the fusion of the two and the chroma-template detector all sit behind
+- **Detectors are swappable by construction.** TrayKey's own networks, S-KEY, madmom's network, the fusion of the last two and the chroma-template detector all sit behind
   `IKeyDetector`; tests use a fake. Everything downstream of capture takes `float[]`, so only audio capture needs hardware.
 
 - **The only code that may reach the network is `TrayKey.Updates`, and it is optional.** Its checker makes one HTTPS GET to GitHub's "latest release" endpoint; its
@@ -93,8 +93,9 @@ the PC's sound. The microphone is open only while the switch is on, what it hear
 
 ## Detection
 
-- **Key:** S-KEY (an ONNX model, MIT) fused with madmom's key network (also ONNX, non-commercial licence) by `FusedKeyDetector.Default`. Without
-  madmom's file the app runs S-KEY alone; without S-KEY, a chroma-template detector (shown as "basic"). `KeyDetectorFactory` chooses, and the tray
+- **Key:** TrayKey's own networks, one ONNX model that holds two networks, their front ends and their fusion (`TrayKeyOnnxKeyDetector`; trained by
+  `tools/models/train-key`). Without that file, S-KEY (an ONNX model, MIT) fused with madmom's key network (also ONNX, non-commercial licence) by
+  `FusedKeyDetector.Default`; without madmom's file too, S-KEY alone; without S-KEY, a chroma-template detector (shown as "basic"). `KeyDetectorFactory` chooses, and the tray
   and the console tool both call it.
 - **Tempo:** spectral-flux pulse analysis over a 40-240 BPM grid. madmom's online beat networks, ported to C#, drive the key tile's beat light.
 - **Models** come from `models/fetch-models.ps1` (each file pinned by SHA-256) or ship inside the release. `ModelLocator` looks in

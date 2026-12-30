@@ -1,23 +1,25 @@
 # Key detection: what was tried, and what ships
 
-The key on the panel comes from S-KEY and madmom's key network fused into one detector (`FusedKeyDetector.Default`). It reads a 15 s
-window every 2.5 to 5 s, and `KeyTracker` smooths the readings. Without madmom's file the app runs S-KEY alone. Without S-KEY it runs a
+The key on the panel comes from TrayKey's own networks, two of them fused in one model file (`TrayKeyOnnxKeyDetector`). They read a 15 s
+window every 2.5 to 5 s, and `KeyTracker` smooths the readings. Without that file the app fuses S-KEY and madmom's key network
+(`FusedKeyDetector.Default`), what it listened with before; without madmom's file too it runs S-KEY alone. Without S-KEY it runs a
 chroma-template fallback, shown as "basic". The scores below use our MIREX scorer (a fifth above only; see [Measuring](measuring.md)).
 
 ## Where it stands
 
 | Live, mean MIREX (exact) | GiantSteps+ (544) | GTZAN (837) | FMAKv2-test (640) | GiantSteps Key (604) |
 |---|---|---|---|---|
-| **Fused (ships)** | **0.812** (77.2 %) | **0.716** (65.8 %) | **0.757** (71.1 %) | **0.730** (68.0 %) |
+| **TrayKey's own networks (ships)** | **0.833** (79.6 %) | **0.757** (71.3 %) | **0.782** (74.1 %) | **0.747** (69.9 %) |
+| S-KEY and madmom, fused | 0.812 (77.2 %) | 0.716 (65.8 %) | 0.757 (71.1 %) | 0.730 (68.0 %) |
 | madmom alone | 0.798 (75.6 %) | 0.670 (61.1 %) | 0.726 (66.6 %) | 0.712 (66.4 %) |
 | S-KEY alone | 0.779 (72.6 %) | 0.652 (58.8 %) | 0.732 (68.9 %) | 0.694 (63.6 %) |
 | Chroma fallback | 0.605 | 0.558 | 0.654 | 0.539 |
 
-Other corpora, fused against S-KEY alone:
+Other corpora:
 
-- **Isophonics, 223 pop and rock songs:** 0.760 against 0.686, +0.074 (+0.038 to +0.113).
-- **BPSD, solo piano:** 0.884 against 0.898, an interval holding zero.
-- **Winterreise, voice and piano:** 0.887 against 0.867, an interval holding zero.
+- **BPSD, solo piano:** 0.912, against 0.884 fused and 0.898 for S-KEY alone; every interval holds zero (by piece, against the fusion: -0.022 to +0.082).
+- **Winterreise, voice and piano:** 0.904, against 0.887 and 0.867; the intervals hold zero.
+- **Isophonics, 223 pop and rock songs:** fused 0.760 against S-KEY's 0.686, +0.074 (+0.038 to +0.113). The own networks were not run on it.
 
 ## Choosing the first model: S-KEY
 
@@ -89,7 +91,7 @@ than EDM. Exported to ONNX at 22,050 Hz, it matches madmom's network to 1.2e-7 a
   where madmom alone is worse than S-KEY. It fixes what S-KEY's front end breaks: fifth errors fall by a third, and detuned tracks gain most.
 - **Live, the gain grows rather than shrinks:** +0.044 per 15 s window. Short noisy readings disagree more, and the fusion settles more of
   those disagreements right.
-- **What ships** is S-KEY at weight 0.387, madmom at 0.445, and +0.202 on the twelve minor keys. These weights were fitted on FMAKv2's
+- **The weights:** S-KEY 0.387, madmom 0.445, and +0.202 on the twelve minor keys. These weights were fitted on FMAKv2's
   training songs only. The weights under one soften an overconfident product. The minor bias corrects both models' lean towards major.
 - **Against S-KEY alone, pooled over three test corpora: +0.041 (+0.029, +0.053).** Every corpus's interval is clear of zero. It is the
   largest gain this project has measured. The display also changes key 20-25 % less often. The fitted weights beat the plain product by
@@ -117,10 +119,72 @@ the window's length, or its chroma. A third of the tracks where they disagree an
 were run on the deciding corpora. None is adopted: none is told apart from no change pooled, and two lose on GTZAN. A gain on one corpus
 that costs GTZAN is a fit to that corpus.
 
-## Training a model of our own
+## Training networks of our own
 
-Not done. The literature's repeatable levers are ensembles and more labelled data, but no new labelled corpus is free of the ones we
-evaluate on. Fine-tuning S-KEY would start from the export tooling in `tools/models/`.
+The fusion above stopped improving because its two models were fixed, as they came. What moved the score was labels: the key labels of FMAKv2's training songs and
+Beatport EDM Key (5,600 songs, those of FMAKv2-test's artists left out), and then FMA large's 96,000 clips labelled by the networks themselves.
+`tools/models/train-key` is the recipe.
+
+**What ships** is two networks in one graph, their log-probabilities added up:
+
+- **Our own**, 0.42 million parameters: 36 bins an octave, equivariant to transposition, octaves folded by learned weights so the bass keeps its say.
+- **S-KEY's network trained further.** Its features came from a million songs, but its sense of major and minor from a heuristic; labels mend that.
+
+Both were trained on 3-15 s windows with the song's key as the answer, the condition the app reads in. Every choice was made on songs by artists the
+networks had not heard (five folds of FMAKv2's training songs), and only three sets of networks were ever scored on the deciding pool.
+
+| On held-out FMAKv2 training songs (one fold, 1,131 songs) | Log loss | Mean MIREX, live | Windows under 7 s |
+|---|---|---|---|
+| S-KEY and madmom, weights fitted again | 1.658 | 0.713 | 0.649 |
+| S-KEY's network trained further, alone | 1.510 | 0.727 | 0.66 |
+| Our own network, alone | 1.487 | 0.745 | 0.66 |
+| The two together | 1.457 | 0.741 | 0.692 |
+| **The two together, taught with FMA large's clips (ships)** | **1.438** | **0.750** | **0.701** |
+| The same and madmom | 1.434 | 0.755 | 0.701 |
+
+- **The two networks are wrong in different places,** so a pair beats five of either kind (1.449 for five, with no clips).
+- **madmom has nothing left to add.** Beside the new pair it lowers the held-out log loss by 0.003, where 0.01 was the bar set beforehand. Leaving
+  it out also leaves out its non-commercial licence: the clips were labelled by our networks alone, so nothing of madmom's is distilled in them.
+- **The clips help most where the app is weakest,** in the first seconds.
+
+**What it gained**, against the fusion, through the app itself:
+
+| | Mean MIREX | Change (95 % interval) | Exactly right | First right key, mean |
+|---|---|---|---|---|
+| GiantSteps+ (544) | 0.812 -> 0.833 | +0.021 (+0.000, +0.043) | 77.2 -> 79.6 % | 15.5 -> 13.0 s |
+| GTZAN (837) | 0.716 -> 0.757 | +0.041 (+0.019, +0.063) | 65.8 -> 71.3 % | 19.1 -> 16.5 s |
+| **Deciding pool** | | **+0.031 (+0.016, +0.046)** | | |
+| FMAKv2-test (640) | 0.757 -> 0.782 | +0.025 (+0.005, +0.045) | 71.1 -> 74.1 % | |
+| GiantSteps Key (604) | 0.730 -> 0.747 | +0.017 (-0.002, +0.036) | 68.0 -> 69.9 % | |
+| **Held-out pool, scored once** | | **+0.021 (+0.007, +0.035)** | | |
+
+- **It is right sooner because its early readings are better.** The first reading, on 3 s of music, is right 65 % of the time on GiantSteps+ (60 % before)
+  and 53 % on GTZAN (47 %). A key that never comes counts as 60 s in the table's means. The key still settles at 18.5 s.
+- **Relative and fifth errors fell; parallel ones did not** (GTZAN: relative 52 to 33, fifths 83 to 54, parallel 59 to 68 tracks). Major against minor on
+  one tonic is what is left to win.
+- **Silences no longer cost anything:** with 6 s of silence after every 3 s of music GTZAN scores 0.758, against 0.708 for the fusion.
+- **Through a microphone it gains nothing.** On GTZAN clips made to sound like a speaker in a room: 0.629 to 0.625, 0.626 to 0.629 when quiet, and
+  0.618 to 0.634 for a phone's speaker, every interval holding zero. No network here was trained on a room's echo.
+- **Track changes are as before:** announced, the first key shows at a median 3 s and settles at 18 s; unannounced, the new key takes 23-26 s.
+- **The cost:** 91 ms of one core for a reading, against 53 ms (i7-12700F), so about 2 % of one core once the key has settled. The memory is the same to
+  within 25 MB, and the file is 3.0 MB.
+
+**Tried on the way, and dropped:**
+
+| Idea | Result |
+|---|---|
+| Our own network with twice the parameters | no better: log loss 1.531 against 1.511, and 1.475 against 1.458 with the clips |
+| More training steps on the labelled songs | worse: 6,000 steps 1.511, 3,000 steps 1.477, 1,500 steps 1.470. Labels are the limit, not the network |
+| No random equaliser, detuning or masks | worse: 1.545 against 1.511 |
+| No credit for neighbouring keys in the labels | worse: 1.523 against 1.511 |
+| Eight recipes averaged | 1.460, the same as the best of them: their mistakes are shared |
+| A bias on the minor keys fitted on the songs as they come | follows the mix of modes: -0.08 on one fold, +0.25 on another. The major and the minor songs now count half each |
+| A key reading every 1 or 1.5 s, and settling on less evidence | no setting has the right key sooner on both training corpora without losing score. Settling at 13.5 s instead of 18.5 s keeps the score on FMAKv2 (+0.002) but brings the right key 0.2-0.5 s later |
+| A third family of network beside the two | not run: madmom's, a stronger model than any left to try, adds 0.003 |
+
+**What it cannot show.** The networks learned from FMA and Beatport's previews. FMAKv2-test comes from the same archive as FMAKv2's training songs, by other
+artists, so its gain is the most flattering of the four. The Beatport tracks cannot judge the pair against the old fusion, because madmom's network was
+trained on them.
 
 ## The chroma fallback
 
@@ -140,18 +204,19 @@ Its confidence means little (right 37 % of the time on EDM when it claims 0.7 or
 
 Each word is a measured hit rate of the key on display, pooled by time over GiantSteps+, GTZAN and FMAKv2-test (`KeyCertaintyScale`):
 
-| Confidence on display | How often the key shown was right | Word |
-|---|---|---|
-| 0.6 and up | 83 % | Confident |
-| 0.4 to 0.6 | 64-67 % | Fairly sure |
-| below 0.4, and the Camelot confidence 0.4 or more | key or relative right 73 % | Could also be the relative |
-| below that | | Unsure |
+| Confidence on display | How often the key shown was right: own networks | S-KEY and madmom | Word |
+|---|---|---|---|
+| 0.6 and up | 87 % (49 % of the time) | 83 % | Confident |
+| 0.4 to 0.6 | 65 % | 64-67 % | Fairly sure |
+| below 0.4, and the Camelot confidence 0.4 or more | key or relative right 67 % | 73 % | Could also be the relative |
+| below that | key or relative right 47 % | | Unsure |
 
-S-KEY alone keeps its own scale (`KeyCertaintyScale.SKeyAlone`: Confident from 0.8, Fairly sure from 0.6). The fusion spreads its evidence,
-so the same hit rates sit lower on its scale. "Confident" means about four times in five, not "nearly always". The relative grade needs its
-own table: it is shown only when the key's own confidence is low, where the relative is right less often than the unconditional table says.
+Both share one scale (`KeyCertaintyScale.Fused`), since the words stay as true. S-KEY alone keeps its own (`KeyCertaintyScale.SKeyAlone`: Confident
+from 0.8, Fairly sure from 0.6). A fusion spreads its evidence, so the same hit rates sit lower on its scale. "Confident" means more than four times in
+five, not "nearly always". The relative grade needs its own table: it is shown only when the key's own confidence is low, where the relative is right
+less often than the unconditional table says.
 
-On solo piano the bands are looser (below 0.4 the key is right 33-48 % of the time), because a sonata movement visits several keys.
+With S-KEY and madmom on solo piano the bands are looser (below 0.4 the key is right 33-48 % of the time), because a sonata movement visits several keys.
 
 ## Track changes
 
@@ -182,7 +247,7 @@ joined** (`KeySections`).
 |---|---|---|
 | 8 nats, 20 s minimum | 0.156 | 99 % |
 | 20 nats, 30 s | 0.026 | 97 % |
-| **20 nats, 30 s, relatives joined (ships)** | **0.022** | **84 % of 50 hard cuts in C#, median 11 s after the cut** |
+| **20 nats, 30 s, relatives joined (ships)** | **0.022**, and 0.011 with the own networks | **84 % of 50 hard cuts in C#, and 86 % with the own networks** |
 
 **Where a boundary is drawn.** A reading is stamped with the end of its 15 s window, so a section used to start 9-15 s late. `KeyBoundaryFit`
 moves each decided boundary to the time that makes the readings within 40 s of it likeliest, where a window holds a growing share of the new
