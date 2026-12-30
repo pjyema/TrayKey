@@ -1,0 +1,14 @@
+# tools/models/train-key. torch and torchaudio come from PyTorch's own index, which has the CUDA builds.
+--extra-index-url https://download.pytorch.org/whl/cu130
+cffi==2.1.1
+einops==0.8.2
+nnaudio==0.3.3
+numpy==2.2.6
+onnx==1.23.0
+onnxruntime==1.30.0
+scipy==1.17.1
+soundfile==0.14.0
+soxr==1.1.0
+torch==2.14.0+cu130
+torchaudio==2.11.0+cu130
+tqdm==4.70.2
