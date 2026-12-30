@@ -68,9 +68,9 @@ Licences
   option) any later version, with additional permissions (LICENSE.txt and
   LICENSE-EXCEPTION.txt). It comes with NO WARRANTY, to the extent the law allows. The
   components it is built on and its models are listed with their own licences in
-  THIRD-PARTY-NOTICES.txt and in the models folder. The models are S-KEY, by Deezer
-  Research, and madmom's key, chord and beat networks, by the Institute of Computational
-  Perception, JKU Linz.
+  THIRD-PARTY-NOTICES.txt and in the models folder. The models are TrayKey's own
+  key networks, S-KEY, by Deezer Research, and madmom's key, chord and beat networks, by
+  the Institute of Computational Perception, JKU Linz.
 
   madmom's networks are licensed for non-commercial use only (CC BY-NC-SA 4.0), so those
   files may not be used commercially. TrayKey runs without them, and nothing else in this

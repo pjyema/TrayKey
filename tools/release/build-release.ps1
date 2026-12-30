@@ -127,9 +127,35 @@ packaged. TrayKey still runs without this folder, with a simpler, less accurate 
 A copy made by the installer with the song analyser left out has no madmom-chords* files, though they are described here.
 "@
 
-# madmom's key network, the key's second opinion, when fetch-models.ps1 got it: with its licence, which is non-commercial
-# (docs/LICENSES.md section 3).
+# TrayKey's own key networks, what the app listens with, when fetch-models.ps1 got them (docs/LICENSES.md section 3b).
 $missingModels = @()
+$ownFiles = 'traykey-key.onnx', 'traykey-key-LICENSE'
+if (-not ($ownFiles | Where-Object { -not (Test-Path (Join-Path $root "models\$_")) })) {
+    foreach ($file in $ownFiles) { Copy-Item (Join-Path $root "models\$file") $models }
+    $ownHash = (Get-FileHash (Join-Path $models 'traykey-key.onnx') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $provenance += @"
+
+
+TrayKey's own key networks: what the app listens with
+=====================================================
+
+traykey-key.onnx  SHA-256 $ownHash
+
+What       A small network trained for live windows, and S-KEY's network (above) trained further, fused in one graph.
+Trained    By tools/models/train-key in TrayKey's source, on the key labels of FMAKv2 (Kong; Zenodo 12759100) and FMAK
+           (Wong, Hernandez; Zenodo 10719860), both CC BY 4.0, and Beatport EDM Key (Faraldo; Zenodo 1101082),
+           CC BY-SA 4.0, and on clips of the Free Music Archive (FMA large) that the networks labelled themselves.
+           No audio and no other model's answers are in it.
+Licence    GPL-3.0-or-later, with S-KEY's, ConvNeXt's and nnAudio's MIT notices (traykey-key-LICENSE).
+"@
+}
+else {
+    Write-Warning "TrayKey's own key networks are not in models/: this build listens with S-KEY and madmom's key network."
+    $missingModels += "TrayKey's own key networks (release models-traykey-key-1)"
+}
+
+# madmom's key network, S-KEY's second opinion when the app's own networks are missing: with its licence, which is non-commercial
+# (docs/LICENSES.md section 3).
 $madmomFiles = 'madmom-key.onnx', 'madmom-key-keys.json', 'madmom-LICENSE', 'madmom-key-export-manifest.json'
 if (-not ($madmomFiles | Where-Object { -not (Test-Path (Join-Path $root "models\$_")) })) {
     foreach ($file in $madmomFiles) { Copy-Item (Join-Path $root "models\$file") $models }

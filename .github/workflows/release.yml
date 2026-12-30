@@ -72,11 +72,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: pwsh models/fetch-models.ps1
 
-      # Without madmom's files the madmom tests are skipped and the build looks green, so a missing release must fail here.
-      - name: Check the madmom models are present
+      # Without these files their tests are skipped and the build looks green, so a missing release must fail here.
+      - name: Check the models are present
         shell: pwsh
         run: |
-          $missing = 'madmom-key.onnx', 'madmom-chords.onnx', 'madmom-beats.json' |
+          $missing = 'traykey-key.onnx', 'madmom-key.onnx', 'madmom-chords.onnx', 'madmom-beats.json' |
               Where-Object { -not (Test-Path (Join-Path models $_)) }
           if ($missing) { throw "Missing after the fetch: $($missing -join ', '). Publish the model releases (tools/models/README.md)." }
 
