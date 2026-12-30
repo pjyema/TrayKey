@@ -1,5 +1,5 @@
 {
-  "GeneratedAt": "2026-12-30T00:56:54.2435588+00:00",
+  "GeneratedAt": "2026-12-30T15:27:07.0121309+00:00",
   "Machine": "12th Gen Intel(R) Core(TM) i7-12700F, 20 threads; Microsoft Windows 10.0.26300; .NET 10.0.16; ONNX Runtime 1.30.0",
   "KeyDetector": "TrayKey (ONNX)",
   "Settings": "--key-only",
@@ -14,8 +14,8 @@
       "MixableShare": 1,
       "SettleSeconds": 19.705215419501133,
       "KeyChangesPerMinute": 0.6069578565716837,
-      "Confidence": 0.5612961151608546,
-      "CamelotConfidence": 0.730385758184577
+      "Confidence": 0.6599903805464852,
+      "CamelotConfidence": 0.7901935776236867
     },
     {
       "Name": "Beethoven_Op002No1-01_FG58",
@@ -27,8 +27,8 @@
       "MixableShare": 1,
       "SettleSeconds": 20.463492063492062,
       "KeyChangesPerMinute": 0.5704454907642159,
-      "Confidence": 0.7385827379213485,
-      "CamelotConfidence": 0.8326555322193612
+      "Confidence": 0.7694633346719741,
+      "CamelotConfidence": 0.8443864226631487
     },
     {
       "Name": "Beethoven_Op002No1-01_FJ62",
@@ -36,12 +36,12 @@
       "SettledKey": "G# major",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0.45982202904672703,
+      "OnKeyShare": 0.4843755731809667,
       "MixableShare": 1,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 0.5479117336146747,
-      "Confidence": 0.6107474796540027,
-      "CamelotConfidence": 0.7146992567787971
+      "Confidence": 0.6427621326098413,
+      "CamelotConfidence": 0.7161509316878238
     },
     {
       "Name": "Beethoven_Op002No1-01_WK64",
@@ -53,8 +53,8 @@
       "MixableShare": 1,
       "SettleSeconds": 20.263945578231294,
       "KeyChangesPerMinute": 0.4520511436244729,
-      "Confidence": 0.6823241132028325,
-      "CamelotConfidence": 0.7777842616230245
+      "Confidence": 0.745694350673641,
+      "CamelotConfidence": 0.8247137149414029
     },
     {
       "Name": "Beethoven_Op002No2-01_AS35",
@@ -62,12 +62,12 @@
       "SettledKey": "A major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5752980477371494,
-      "MixableShare": 0.840736767901431,
+      "OnKeyShare": 0.5885699837453634,
+      "MixableShare": 0.8540087039096451,
       "SettleSeconds": 19.375963718820863,
       "KeyChangesPerMinute": 1.0703094247095513,
-      "Confidence": 0.6368671117484804,
-      "CamelotConfidence": 0.6705395616424846
+      "Confidence": 0.6596507507555744,
+      "CamelotConfidence": 0.699485759399814
     },
     {
       "Name": "Beethoven_Op002No2-01_FG58",
@@ -75,12 +75,12 @@
       "SettledKey": "A major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5859473357674386,
-      "MixableShare": 0.8797911619969984,
+      "OnKeyShare": 0.5592342606556604,
+      "MixableShare": 0.826365011773442,
       "SettleSeconds": 19.206349206349206,
-      "KeyChangesPerMinute": 0.769192307379246,
-      "Confidence": 0.6339427628701776,
-      "CamelotConfidence": 0.6711252649642481
+      "KeyChangesPerMinute": 1.0768692303309444,
+      "Confidence": 0.629376272220758,
+      "CamelotConfidence": 0.6739859278635029
     },
     {
       "Name": "Beethoven_Op002No2-01_FJ62",
@@ -88,12 +88,12 @@
       "SettledKey": "A major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5500963053833026,
-      "MixableShare": 0.7811279323486336,
+      "OnKeyShare": 0.5500963053833025,
+      "MixableShare": 0.7689683730346689,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 0.9837595229005321,
-      "Confidence": 0.5300778433045356,
-      "CamelotConfidence": 0.5772432070016573
+      "Confidence": 0.5856632946501716,
+      "CamelotConfidence": 0.6282569368038814
     },
     {
       "Name": "Beethoven_Op002No2-01_WK64",
@@ -101,12 +101,12 @@
       "SettledKey": "A major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.479291078545625,
+      "OnKeyShare": 0.4665908609491769,
       "MixableShare": 0.6697943424923476,
       "SettleSeconds": 19.735147392290248,
       "KeyChangesPerMinute": 1.5018771141915779,
-      "Confidence": 0.5959862742263744,
-      "CamelotConfidence": 0.6496324101505719
+      "Confidence": 0.6139122971317217,
+      "CamelotConfidence": 0.6752769566242965
     },
     {
       "Name": "Beethoven_Op002No3-01_AS35",
@@ -114,12 +114,12 @@
       "SettledKey": "C major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5328015004008054,
-      "MixableShare": 0.8131206001603223,
+      "OnKeyShare": 0.5497905367498669,
+      "MixableShare": 0.8046260819857912,
       "SettleSeconds": 18.75736961451247,
-      "KeyChangesPerMinute": 1.1907613837493323,
-      "Confidence": 0.6475173345871885,
-      "CamelotConfidence": 0.7331490581193802
+      "KeyChangesPerMinute": 1.0915312684368879,
+      "Confidence": 0.6855086164374172,
+      "CamelotConfidence": 0.7513932143463977
     },
     {
       "Name": "Beethoven_Op002No3-01_FG58",
@@ -127,12 +127,12 @@
       "SettledKey": "C major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5486725663716814,
-      "MixableShare": 0.9026548672566371,
+      "OnKeyShare": 0.5309734513274338,
+      "MixableShare": 0.8849557522123894,
       "SettleSeconds": 19.375963718820863,
-      "KeyChangesPerMinute": 0.8261624348998988,
-      "Confidence": 0.6007761398824824,
-      "CamelotConfidence": 0.7062956021394518
+      "KeyChangesPerMinute": 0.9294327392623862,
+      "Confidence": 0.6176522537642211,
+      "CamelotConfidence": 0.7230736709586696
     },
     {
       "Name": "Beethoven_Op002No3-01_FJ62",
@@ -141,11 +141,11 @@
       "Relation": "same",
       "Mirex": 1,
       "OnKeyShare": 0.5158057232651433,
-      "MixableShare": 0.7791394527174338,
+      "MixableShare": 0.7876340891513788,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 1.0915460869389115,
-      "Confidence": 0.5068840244027211,
-      "CamelotConfidence": 0.6451965394415453
+      "Confidence": 0.5556757435374694,
+      "CamelotConfidence": 0.6887236370902685
     },
     {
       "Name": "Beethoven_Op002No3-01_WK64",
@@ -153,12 +153,12 @@
       "SettledKey": "C major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5652173913043478,
-      "MixableShare": 0.9130434782608694,
+      "OnKeyShare": 0.5565217391304348,
+      "MixableShare": 0.9304347826086956,
       "SettleSeconds": 20.90249433106576,
-      "KeyChangesPerMinute": 0.6958961588575912,
-      "Confidence": 0.558302199625334,
-      "CamelotConfidence": 0.6581282000788125
+      "KeyChangesPerMinute": 0.5964824218779352,
+      "Confidence": 0.6199241458636321,
+      "CamelotConfidence": 0.7004299403017465
     },
     {
       "Name": "Beethoven_Op007-01_AS35",
@@ -166,12 +166,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4987632997783713,
-      "MixableShare": 0.9533733302119415,
+      "OnKeyShare": 0.510419967225386,
+      "MixableShare": 0.9650299976589561,
       "SettleSeconds": 18.308390022675738,
       "KeyChangesPerMinute": 0.6746058374464063,
-      "Confidence": 0.552550078495839,
-      "CamelotConfidence": 0.5765609982734006
+      "Confidence": 0.6335176025077764,
+      "CamelotConfidence": 0.657015003397041
     },
     {
       "Name": "Beethoven_Op007-01_FG58",
@@ -183,8 +183,8 @@
       "MixableShare": 0.9673699802242304,
       "SettleSeconds": 19.775056689342403,
       "KeyChangesPerMinute": 0.6308916602131012,
-      "Confidence": 0.5617512075283481,
-      "CamelotConfidence": 0.631861257202934
+      "Confidence": 0.5883616029483459,
+      "CamelotConfidence": 0.6458474084397098
     },
     {
       "Name": "Beethoven_Op007-01_FJ62",
@@ -192,25 +192,25 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5087219571940718,
+      "OnKeyShare": 0.4984869979689482,
       "MixableShare": 0.9590601630995059,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 0.5947784654769538,
-      "Confidence": 0.5748566076823324,
-      "CamelotConfidence": 0.6341552773755854
+      "Confidence": 0.5875099233425795,
+      "CamelotConfidence": 0.6413500668121397
     },
     {
       "Name": "Beethoven_Op007-01_WK64",
       "TrueKey": "D# major",
-      "SettledKey": "Bb major",
-      "Relation": "fifth above",
-      "Mirex": 0.5,
-      "OnKeyShare": 0.44299182586829877,
-      "MixableShare": 0.8905876800812729,
+      "SettledKey": "D# major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.4927246985586292,
+      "MixableShare": 0.9502671273096694,
       "SettleSeconds": 18.448072562358277,
-      "KeyChangesPerMinute": 0.8099074391498114,
-      "Confidence": 0.5541210788510634,
-      "CamelotConfidence": 0.5984347210951959
+      "KeyChangesPerMinute": 0.5785053136784367,
+      "Confidence": 0.5588597692032425,
+      "CamelotConfidence": 0.5966521518850252
     },
     {
       "Name": "Beethoven_Op010No1-01_AS35",
@@ -218,12 +218,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5237232730440483,
-      "MixableShare": 1,
+      "OnKeyShare": 0.44751899673109596,
+      "MixableShare": 0.9428467927652857,
       "SettleSeconds": 18.228571428571428,
-      "KeyChangesPerMinute": 1.0794061063545446,
-      "Confidence": 0.6197502733088698,
-      "CamelotConfidence": 0.6558495982000312
+      "KeyChangesPerMinute": 1.5111685488963627,
+      "Confidence": 0.710641631246166,
+      "CamelotConfidence": 0.7375207841250232
     },
     {
       "Name": "Beethoven_Op010No1-01_FG58",
@@ -235,8 +235,8 @@
       "MixableShare": 0.9674749818880058,
       "SettleSeconds": 20.01451247165533,
       "KeyChangesPerMinute": 1.3002639559698979,
-      "Confidence": 0.7326344606658339,
-      "CamelotConfidence": 0.7653664681441589
+      "Confidence": 0.7326031513833358,
+      "CamelotConfidence": 0.7645255179491842
     },
     {
       "Name": "Beethoven_Op010No1-01_FJ62",
@@ -247,9 +247,9 @@
       "OnKeyShare": 0.4801356492600814,
       "MixableShare": 0.9480135649260081,
       "SettleSeconds": 18.13877551020408,
-      "KeyChangesPerMinute": 1.1839771998626,
-      "Confidence": 0.7523966509238925,
-      "CamelotConfidence": 0.7826872437682793
+      "KeyChangesPerMinute": 1.3813067331730333,
+      "Confidence": 0.7754607125121903,
+      "CamelotConfidence": 0.8017260231695446
     },
     {
       "Name": "Beethoven_Op010No1-01_WK64",
@@ -261,8 +261,8 @@
       "MixableShare": 0.9570779532873608,
       "SettleSeconds": 18.926984126984127,
       "KeyChangesPerMinute": 1.1503733340951974,
-      "Confidence": 0.7253740132437048,
-      "CamelotConfidence": 0.7712437936717671
+      "Confidence": 0.743882052827409,
+      "CamelotConfidence": 0.7839350153454054
     },
     {
       "Name": "Beethoven_Op010No2-01_AS35",
@@ -270,12 +270,12 @@
       "SettledKey": "C major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.29248667486674873,
-      "MixableShare": 0.9137178871788718,
+      "OnKeyShare": 0.3442559425594256,
+      "MixableShare": 0.8619486194861948,
       "SettleSeconds": 19.006802721088434,
-      "KeyChangesPerMinute": 0.9827289290438517,
-      "Confidence": 0.5340253973155352,
-      "CamelotConfidence": 0.5726064284223688
+      "KeyChangesPerMinute": 1.3758205006613924,
+      "Confidence": 0.5703757841990948,
+      "CamelotConfidence": 0.5980138854775683
     },
     {
       "Name": "Beethoven_Op010No2-01_FG58",
@@ -283,12 +283,12 @@
       "SettledKey": "C major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.28813559322033894,
+      "OnKeyShare": 0.288135593220339,
       "MixableShare": 0.8983050847457626,
       "SettleSeconds": 18.917006802721087,
       "KeyChangesPerMinute": 0.9660770408103654,
-      "Confidence": 0.4480776468975714,
-      "CamelotConfidence": 0.49388705486674733
+      "Confidence": 0.5037699167498793,
+      "CamelotConfidence": 0.5449304884566006
     },
     {
       "Name": "Beethoven_Op010No2-01_FJ62",
@@ -297,11 +297,11 @@
       "Relation": "fifth above",
       "Mirex": 0.5,
       "OnKeyShare": 0.350006495571169,
-      "MixableShare": 0.9207324994598989,
+      "MixableShare": 0.9048789993518785,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 1.269046488539733,
-      "Confidence": 0.5901867266252965,
-      "CamelotConfidence": 0.6260538486861036
+      "Confidence": 0.6518821482660974,
+      "CamelotConfidence": 0.6778570149884592
     },
     {
       "Name": "Beethoven_Op010No2-01_WK64",
@@ -309,12 +309,12 @@
       "SettledKey": "C major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.3427690110391478,
-      "MixableShare": 0.9061098587198783,
+      "OnKeyShare": 0.3427690110391479,
+      "MixableShare": 0.8591647880798174,
       "SettleSeconds": 18.926984126984127,
-      "KeyChangesPerMinute": 1.0743098121108197,
-      "Confidence": 0.6039875063371349,
-      "CamelotConfidence": 0.6374695910829775
+      "KeyChangesPerMinute": 1.253361447462623,
+      "Confidence": 0.647061879142853,
+      "CamelotConfidence": 0.6712335145580655
     },
     {
       "Name": "Beethoven_Op010No3-01_AS35",
@@ -322,25 +322,25 @@
       "SettledKey": "A major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.3273879069169176,
-      "MixableShare": 0.8385730976600602,
+      "OnKeyShare": 0.31393566505525605,
+      "MixableShare": 0.9058343069683684,
       "SettleSeconds": 18.6875283446712,
-      "KeyChangesPerMinute": 0.9293880510060527,
-      "Confidence": 0.5625876267976482,
-      "CamelotConfidence": 0.619020744670914
+      "KeyChangesPerMinute": 1.0842860595070616,
+      "Confidence": 0.5649702453373966,
+      "CamelotConfidence": 0.6195392631248021
     },
     {
       "Name": "Beethoven_Op010No3-01_FG58",
       "TrueKey": "D major",
-      "SettledKey": "D major",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.42682926829268275,
-      "MixableShare": 0.8902439024390244,
+      "SettledKey": "A major",
+      "Relation": "fifth above",
+      "Mirex": 0.5,
+      "OnKeyShare": 0.4268292682926828,
+      "MixableShare": 0.9024390243902439,
       "SettleSeconds": 19.615419501133786,
       "KeyChangesPerMinute": 1.127468734686921,
-      "Confidence": 0.48615447531467465,
-      "CamelotConfidence": 0.5530254301084863
+      "Confidence": 0.5450289721083458,
+      "CamelotConfidence": 0.5992735428516976
     },
     {
       "Name": "Beethoven_Op010No3-01_FJ62",
@@ -348,25 +348,25 @@
       "SettledKey": "D major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5241331841084071,
+      "OnKeyShare": 0.5105369893686474,
       "MixableShare": 0.9048266368216816,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 0.9389437013472978,
-      "Confidence": 0.5565446326064128,
-      "CamelotConfidence": 0.6645787291949767
+      "Confidence": 0.548266907930152,
+      "CamelotConfidence": 0.6612978441963527
     },
     {
       "Name": "Beethoven_Op010No3-01_WK64",
       "TrueKey": "D major",
-      "SettledKey": "D major",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.4285714285714285,
-      "MixableShare": 0.9090909090909091,
+      "SettledKey": "A major",
+      "Relation": "fifth above",
+      "Mirex": 0.5,
+      "OnKeyShare": 0.37662337662337675,
+      "MixableShare": 0.8571428571428573,
       "SettleSeconds": 18.76734693877551,
-      "KeyChangesPerMinute": 1.0481935892792467,
-      "Confidence": 0.18528380489735433,
-      "CamelotConfidence": 0.21912272602546368
+      "KeyChangesPerMinute": 1.4974194132560665,
+      "Confidence": 0.4347873365710468,
+      "CamelotConfidence": 0.5106284081284769
     },
     {
       "Name": "Beethoven_Op013-01_AS35",
@@ -374,12 +374,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5591377558426477,
-      "MixableShare": 0.8497060531281754,
+      "OnKeyShare": 0.5290789664682828,
+      "MixableShare": 0.8296668602119321,
       "SettleSeconds": 19.98458049886621,
-      "KeyChangesPerMinute": 1.1652568497373548,
-      "Confidence": 0.4576202085661525,
-      "CamelotConfidence": 0.489814802239179
+      "KeyChangesPerMinute": 1.2817825347110903,
+      "Confidence": 0.48704562295548337,
+      "CamelotConfidence": 0.530911218788414
     },
     {
       "Name": "Beethoven_Op013-01_FG58",
@@ -387,12 +387,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4731182795698925,
-      "MixableShare": 0.7634408602150538,
+      "OnKeyShare": 0.5161290322580645,
+      "MixableShare": 0.7849462365591399,
       "SettleSeconds": 19.016780045351474,
-      "KeyChangesPerMinute": 1.8717742665700832,
-      "Confidence": 0.4871389669077906,
-      "CamelotConfidence": 0.5342018592102938
+      "KeyChangesPerMinute": 1.6222043643607387,
+      "Confidence": 0.5728360286993129,
+      "CamelotConfidence": 0.6184199923230553
     },
     {
       "Name": "Beethoven_Op013-01_FJ62",
@@ -400,12 +400,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.38297158371050366,
-      "MixableShare": 0.783964747650485,
+      "OnKeyShare": 0.39279136790820895,
+      "MixableShare": 0.7643251792550745,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 1.7140261580516085,
-      "Confidence": 0.19488121416643925,
-      "CamelotConfidence": 0.23352218704875607
+      "KeyChangesPerMinute": 1.5997577475148346,
+      "Confidence": 0.17081037643271346,
+      "CamelotConfidence": 0.20274226858700772
     },
     {
       "Name": "Beethoven_Op013-01_WK64",
@@ -413,12 +413,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4454545454545454,
-      "MixableShare": 0.7909090909090909,
+      "OnKeyShare": 0.42727272727272714,
+      "MixableShare": 0.7727272727272727,
       "SettleSeconds": 20.393650793650792,
       "KeyChangesPerMinute": 1.5901799078825487,
-      "Confidence": 0.46394845580084976,
-      "CamelotConfidence": 0.5178891618455629
+      "Confidence": 0.4841009267675315,
+      "CamelotConfidence": 0.5281469304474891
     },
     {
       "Name": "Beethoven_Op014No1-01_AS35",
@@ -426,25 +426,25 @@
       "SettledKey": "E major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5487294868283507,
-      "MixableShare": 0.871065567665243,
+      "OnKeyShare": 0.44558194096054526,
+      "MixableShare": 0.8452786811982917,
       "SettleSeconds": 18.61768707482993,
-      "KeyChangesPerMinute": 1.1896259759282826,
-      "Confidence": 0.7285992118376732,
-      "CamelotConfidence": 0.7727953540535785
+      "KeyChangesPerMinute": 1.784438963892424,
+      "Confidence": 0.7525623707147295,
+      "CamelotConfidence": 0.8031877579467017
     },
     {
       "Name": "Beethoven_Op014No1-01_FG58",
       "TrueKey": "E major",
-      "SettledKey": "E major",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.42376706644081286,
-      "MixableShare": 0.8257900433425713,
+      "SettledKey": "B major",
+      "Relation": "fifth above",
+      "Mirex": 0.5,
+      "OnKeyShare": 0.3433624710604612,
+      "MixableShare": 0.7453854479622196,
       "SettleSeconds": 20.243990929705216,
-      "KeyChangesPerMinute": 1.543281882827227,
-      "Confidence": 0.8260193470377037,
-      "CamelotConfidence": 0.8659209232809366
+      "KeyChangesPerMinute": 1.6976100711099498,
+      "Confidence": 0.8369329474604061,
+      "CamelotConfidence": 0.8765495618906542
     },
     {
       "Name": "Beethoven_Op014No1-01_FJ62",
@@ -452,12 +452,12 @@
       "SettledKey": "E major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.45613373861157036,
-      "MixableShare": 0.8988155792765714,
+      "OnKeyShare": 0.41818958084028457,
+      "MixableShare": 0.8355753163244285,
       "SettleSeconds": 18.08888888888889,
-      "KeyChangesPerMinute": 1.3137890251447106,
-      "Confidence": 0.4612355256196007,
-      "CamelotConfidence": 0.48514960483859504
+      "KeyChangesPerMinute": 1.4597655834941228,
+      "Confidence": 0.5588984289894036,
+      "CamelotConfidence": 0.5825645126149059
     },
     {
       "Name": "Beethoven_Op014No1-01_WK64",
@@ -465,38 +465,38 @@
       "SettledKey": "E major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5526315789473685,
-      "MixableShare": 0.8157894736842105,
+      "OnKeyShare": 0.44736842105263164,
+      "MixableShare": 0.8157894736842106,
       "SettleSeconds": 18.917006802721087,
-      "KeyChangesPerMinute": 1.0614618625612622,
-      "Confidence": 0.751168078698192,
-      "CamelotConfidence": 0.7972872867013588
+      "KeyChangesPerMinute": 1.3647366804359087,
+      "Confidence": 0.7791639985576271,
+      "CamelotConfidence": 0.8187712453849655
     },
     {
       "Name": "Beethoven_Op014No2-01_AS35",
       "TrueKey": "G major",
-      "SettledKey": "D major",
-      "Relation": "fifth above",
-      "Mirex": 0.5,
-      "OnKeyShare": 0.41008394384021507,
-      "MixableShare": 0.8638655255015881,
+      "SettledKey": "G major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.410083943840215,
+      "MixableShare": 0.8184873673354509,
       "SettleSeconds": 18.408163265306122,
       "KeyChangesPerMinute": 1.0400084898652233,
-      "Confidence": 0.6462188629828247,
-      "CamelotConfidence": 0.7086482502602247
+      "Confidence": 0.6969187210846238,
+      "CamelotConfidence": 0.7511033220584913
     },
     {
       "Name": "Beethoven_Op014No2-01_FG58",
       "TrueKey": "G major",
-      "SettledKey": "G major",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.42570893711433133,
-      "MixableShare": 0.7966052485613256,
+      "SettledKey": "D major",
+      "Relation": "fifth above",
+      "Mirex": 0.5,
+      "OnKeyShare": 0.4137445399708799,
+      "MixableShare": 0.8564272342785828,
       "SettleSeconds": 19.10657596371882,
-      "KeyChangesPerMinute": 1.1068767752487962,
-      "Confidence": 0.6422561305849683,
-      "CamelotConfidence": 0.698898979998886
+      "KeyChangesPerMinute": 0.9685171783426967,
+      "Confidence": 0.6216922823184045,
+      "CamelotConfidence": 0.6862602097757721
     },
     {
       "Name": "Beethoven_Op014No2-01_FJ62",
@@ -505,11 +505,11 @@
       "Relation": "fifth above",
       "Mirex": 0.5,
       "OnKeyShare": 0.4026530239289556,
-      "MixableShare": 0.8729048987082885,
+      "MixableShare": 0.8220668581916037,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 1.1732785153016179,
-      "Confidence": 0.6007140276517737,
-      "CamelotConfidence": 0.6827084133758098
+      "Confidence": 0.6702416883801045,
+      "CamelotConfidence": 0.7473784435907055
     },
     {
       "Name": "Beethoven_Op014No2-01_WK64",
@@ -517,12 +517,12 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.41786363756160555,
-      "MixableShare": 0.8137163640197137,
+      "OnKeyShare": 0.40622091031283764,
+      "MixableShare": 0.7904309095221778,
       "SettleSeconds": 18.807256235827666,
-      "KeyChangesPerMinute": 0.9433568264258073,
-      "Confidence": 0.584051085639748,
-      "CamelotConfidence": 0.630323071963646
+      "KeyChangesPerMinute": 1.0781220873437798,
+      "Confidence": 0.6220929139586515,
+      "CamelotConfidence": 0.6696660624096804
     },
     {
       "Name": "Beethoven_Op022-01_AS35",
@@ -530,12 +530,12 @@
       "SettledKey": "F major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.4410439107481922,
-      "MixableShare": 1,
+      "OnKeyShare": 0.3760490166491448,
+      "MixableShare": 0.9220061270811433,
       "SettleSeconds": 18.398185941043085,
-      "KeyChangesPerMinute": 0.5994989222160343,
-      "Confidence": 0.7197435621458375,
-      "CamelotConfidence": 0.8109802797614031
+      "KeyChangesPerMinute": 0.8992483833240515,
+      "Confidence": 0.7360380260779351,
+      "CamelotConfidence": 0.8110312316190853
     },
     {
       "Name": "Beethoven_Op022-01_FG58",
@@ -543,12 +543,12 @@
       "SettledKey": "F major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.4186046511627907,
+      "OnKeyShare": 0.43023255813953487,
       "MixableShare": 0.8837209302325582,
       "SettleSeconds": 19.1265306122449,
       "KeyChangesPerMinute": 0.6729974891038502,
-      "Confidence": 0.708356324975436,
-      "CamelotConfidence": 0.777967240614295
+      "Confidence": 0.7630261670205589,
+      "CamelotConfidence": 0.8131157204119309
     },
     {
       "Name": "Beethoven_Op022-01_FJ62",
@@ -556,12 +556,12 @@
       "SettledKey": "F major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.41964225110211834,
-      "MixableShare": 0.8790921356462745,
+      "OnKeyShare": 0.4196422511021184,
+      "MixableShare": 0.9032737085170197,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 0.6988501880715199,
-      "Confidence": 0.7437350335000371,
-      "CamelotConfidence": 0.7985545819228371
+      "Confidence": 0.7720769711104807,
+      "CamelotConfidence": 0.8181909663231501
     },
     {
       "Name": "Beethoven_Op022-01_WK64",
@@ -569,12 +569,12 @@
       "SettledKey": "F major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.3720930232558139,
-      "MixableShare": 0.883720930232558,
+      "OnKeyShare": 0.3953488372093023,
+      "MixableShare": 0.9069767441860466,
       "SettleSeconds": 18.71746031746032,
-      "KeyChangesPerMinute": 0.9421964847453902,
-      "Confidence": 0.7568937872586707,
-      "CamelotConfidence": 0.8196740935890434
+      "KeyChangesPerMinute": 0.8075969869246201,
+      "Confidence": 0.8030590307665373,
+      "CamelotConfidence": 0.8556371960876048
     },
     {
       "Name": "Beethoven_Op026-01_AS35",
@@ -582,12 +582,12 @@
       "SettledKey": "G# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8710885137733589,
-      "MixableShare": 0.8710885137733589,
+      "OnKeyShare": 0.8624944146915828,
+      "MixableShare": 0.8624944146915828,
       "SettleSeconds": 19.296145124716553,
       "KeyChangesPerMinute": 0.4014565925438617,
-      "Confidence": 0.7363181201651199,
-      "CamelotConfidence": 0.8016628070106508
+      "Confidence": 0.7331265151214785,
+      "CamelotConfidence": 0.783746840550293
     },
     {
       "Name": "Beethoven_Op026-01_FG58",
@@ -598,9 +598,9 @@
       "OnKeyShare": 0.9120838630879138,
       "MixableShare": 0.9120838630879138,
       "SettleSeconds": 18.807256235827666,
-      "KeyChangesPerMinute": 0.43497320459850736,
-      "Confidence": 0.7595326938973802,
-      "CamelotConfidence": 0.7836552537431591
+      "KeyChangesPerMinute": 0.28998213639900494,
+      "Confidence": 0.7722181590806529,
+      "CamelotConfidence": 0.7944368089029895
     },
     {
       "Name": "Beethoven_Op026-01_FJ62",
@@ -608,12 +608,12 @@
       "SettledKey": "G# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5756751337686795,
-      "MixableShare": 0.8322436575364547,
+      "OnKeyShare": 0.6151472143483371,
+      "MixableShare": 0.842111677681369,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 1.1481357157163896,
-      "Confidence": 0.3168249102007926,
-      "CamelotConfidence": 0.46885498950650506
+      "KeyChangesPerMinute": 1.4925764304313065,
+      "Confidence": 0.29523254734658877,
+      "CamelotConfidence": 0.4721474785737755
     },
     {
       "Name": "Beethoven_Op026-01_WK64",
@@ -621,12 +621,12 @@
       "SettledKey": "G# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8816886374968835,
-      "MixableShare": 0.8816886374968835,
+      "OnKeyShare": 0.8924442159062579,
+      "MixableShare": 0.8924442159062579,
       "SettleSeconds": 20.323809523809523,
       "KeyChangesPerMinute": 0.6240872193730259,
-      "Confidence": 0.7472659123337634,
-      "CamelotConfidence": 0.7736518317759842
+      "Confidence": 0.7293130188416633,
+      "CamelotConfidence": 0.7567684216480199
     },
     {
       "Name": "Beethoven_Op027No1-01_AS35",
@@ -634,12 +634,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8843774331694444,
-      "MixableShare": 0.8843774331694444,
+      "OnKeyShare": 0.8678599236222223,
+      "MixableShare": 0.8678599236222223,
       "SettleSeconds": 19.39591836734694,
       "KeyChangesPerMinute": 0.3770542402357059,
-      "Confidence": 0.3489191944767902,
-      "CamelotConfidence": 0.40897837572150975
+      "Confidence": 0.5130425847113848,
+      "CamelotConfidence": 0.5639940999080086
     },
     {
       "Name": "Beethoven_Op027No1-01_FG58",
@@ -651,8 +651,8 @@
       "MixableShare": 0.875572129914684,
       "SettleSeconds": 19.974603174603175,
       "KeyChangesPerMinute": 0.3560289451801539,
-      "Confidence": 0.7565656256418503,
-      "CamelotConfidence": 0.8025803991184103
+      "Confidence": 0.7858593389131602,
+      "CamelotConfidence": 0.8217575028623308
     },
     {
       "Name": "Beethoven_Op027No1-01_FJ62",
@@ -660,12 +660,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8469081282425518,
-      "MixableShare": 0.8469081282425518,
+      "OnKeyShare": 0.8298979202695019,
+      "MixableShare": 0.8298979202695019,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 0.5816328863352467,
-      "Confidence": 0.5974662335589134,
-      "CamelotConfidence": 0.6510807201721245
+      "KeyChangesPerMinute": 0.7755105151136623,
+      "Confidence": 0.6747991283720446,
+      "CamelotConfidence": 0.707494486712295
     },
     {
       "Name": "Beethoven_Op027No1-01_WK64",
@@ -677,8 +677,8 @@
       "MixableShare": 0.8310307369838281,
       "SettleSeconds": 18.887074829931972,
       "KeyChangesPerMinute": 0.42582570113988033,
-      "Confidence": 0.7382465943872436,
-      "CamelotConfidence": 0.7811022969322634
+      "Confidence": 0.7617131004827301,
+      "CamelotConfidence": 0.7931061003753769
     },
     {
       "Name": "Beethoven_Op027No2-01_AS35",
@@ -687,11 +687,11 @@
       "Relation": "same",
       "Mirex": 1,
       "OnKeyShare": 0.7312998237212655,
-      "MixableShare": 0.8925199294885062,
+      "MixableShare": 0.8746065844032571,
       "SettleSeconds": 18.71746031746032,
       "KeyChangesPerMinute": 1.0182318139026276,
-      "Confidence": 0.7809954710191647,
-      "CamelotConfidence": 0.8276688546704355
+      "Confidence": 0.7899110867707259,
+      "CamelotConfidence": 0.8502523719049659
     },
     {
       "Name": "Beethoven_Op027No2-01_FG58",
@@ -699,12 +699,12 @@
       "SettledKey": "C# minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5670781579092347,
+      "OnKeyShare": 0.5787787482360122,
       "MixableShare": 0.8712935064054481,
       "SettleSeconds": 19.93469387755102,
       "KeyChangesPerMinute": 1.21871085018055,
-      "Confidence": 0.6708801241211897,
-      "CamelotConfidence": 0.748729557870889
+      "Confidence": 0.7504782130642912,
+      "CamelotConfidence": 0.8255340412491691
     },
     {
       "Name": "Beethoven_Op027No2-01_FJ62",
@@ -712,12 +712,12 @@
       "SettledKey": "C# minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5104055892849786,
-      "MixableShare": 0.8560016439073467,
+      "OnKeyShare": 0.5680049317220398,
+      "MixableShare": 0.870401479516612,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 1.4882165049422236,
-      "Confidence": 0.6390344552695716,
-      "CamelotConfidence": 0.7652506185544007
+      "KeyChangesPerMinute": 1.6535738943802483,
+      "Confidence": 0.749198707862774,
+      "CamelotConfidence": 0.8442478219128461
     },
     {
       "Name": "Beethoven_Op027No2-01_WK64",
@@ -725,12 +725,12 @@
       "SettledKey": "C# minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.6116200499868126,
-      "MixableShare": 0.8751635874957611,
+      "OnKeyShare": 0.6671028999886965,
+      "MixableShare": 0.8751635874957613,
       "SettleSeconds": 18.90702947845805,
-      "KeyChangesPerMinute": 1.4357165077856904,
-      "Confidence": 0.7671847541797228,
-      "CamelotConfidence": 0.8356748926569546
+      "KeyChangesPerMinute": 1.276192451365058,
+      "Confidence": 0.7592384225084927,
+      "CamelotConfidence": 0.8400601890548656
     },
     {
       "Name": "Beethoven_Op028-01_AS35",
@@ -738,12 +738,12 @@
       "SettledKey": "D major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4640166097176617,
-      "MixableShare": 0.8357470255586383,
+      "OnKeyShare": 0.4380819295427098,
+      "MixableShare": 0.8271021321669877,
       "SettleSeconds": 18.418140589569163,
       "KeyChangesPerMinute": 1.3122504480985455,
-      "Confidence": 0.7735011946979092,
-      "CamelotConfidence": 0.8136619071369298
+      "Confidence": 0.7901599103999591,
+      "CamelotConfidence": 0.8338429472778119
     },
     {
       "Name": "Beethoven_Op028-01_FG58",
@@ -751,12 +751,12 @@
       "SettledKey": "D major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.48113207547169823,
-      "MixableShare": 0.8301886792452832,
+      "OnKeyShare": 0.5000000000000001,
+      "MixableShare": 0.8018867924528303,
       "SettleSeconds": 19.39591836734694,
-      "KeyChangesPerMinute": 1.428730449345238,
-      "Confidence": 0.7649705986903245,
-      "CamelotConfidence": 0.7952678670593503
+      "KeyChangesPerMinute": 1.09902342257326,
+      "Confidence": 0.8151269733350186,
+      "CamelotConfidence": 0.8430969834083805
     },
     {
       "Name": "Beethoven_Op028-01_FJ62",
@@ -764,12 +764,12 @@
       "SettledKey": "D major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5475550208668355,
-      "MixableShare": 0.8459761773163695,
+      "OnKeyShare": 0.4609166206072933,
+      "MixableShare": 0.8363496883986425,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 1.3449870639455952,
-      "Confidence": 0.7455400116176729,
-      "CamelotConfidence": 0.780778323463743
+      "Confidence": 0.7866399603565123,
+      "CamelotConfidence": 0.8225049682805402
     },
     {
       "Name": "Beethoven_Op028-01_WK64",
@@ -778,24 +778,24 @@
       "Relation": "same",
       "Mirex": 1,
       "OnKeyShare": 0.43908795729986166,
-      "MixableShare": 0.8015234310445662,
+      "MixableShare": 0.784264598961485,
       "SettleSeconds": 19.475736961451247,
       "KeyChangesPerMinute": 1.3099603523541241,
-      "Confidence": 0.8061095022740451,
-      "CamelotConfidence": 0.8385687800277635
+      "Confidence": 0.8039120054646742,
+      "CamelotConfidence": 0.8390381972312222
     },
     {
       "Name": "Beethoven_Op031No1-01_AS35",
       "TrueKey": "G major",
-      "SettledKey": "G major",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.3605291875069349,
-      "MixableShare": 0.5984718154113312,
+      "SettledKey": "B minor",
+      "Relation": "other",
+      "Mirex": 0,
+      "OnKeyShare": 0.34565777326291,
+      "MixableShare": 0.5836004011673064,
       "SettleSeconds": 18.298412698412697,
       "KeyChangesPerMinute": 1.1937896640837535,
-      "Confidence": 0.68184962029032,
-      "CamelotConfidence": 0.7285912322795893
+      "Confidence": 0.6709367400256295,
+      "CamelotConfidence": 0.6980809815334094
     },
     {
       "Name": "Beethoven_Op031No1-01_FG58",
@@ -803,25 +803,25 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.6153846153846154,
-      "MixableShare": 0.7076923076923077,
+      "OnKeyShare": 0.6153846153846155,
+      "MixableShare": 0.6769230769230771,
       "SettleSeconds": 18.98684807256236,
-      "KeyChangesPerMinute": 1.2331689285638194,
-      "Confidence": 0.6605225246249289,
-      "CamelotConfidence": 0.6773674608076652
+      "KeyChangesPerMinute": 1.0570019387689882,
+      "Confidence": 0.634697579813702,
+      "CamelotConfidence": 0.6526679042010206
     },
     {
       "Name": "Beethoven_Op031No1-01_FJ62",
       "TrueKey": "G major",
-      "SettledKey": "G major",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.4309002265397393,
-      "MixableShare": 0.7012226189333631,
+      "SettledKey": "D major",
+      "Relation": "fifth above",
+      "Mirex": 0.5,
+      "OnKeyShare": 0.3170802718476871,
+      "MixableShare": 0.67276763026035,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 1.4711342263263465,
-      "Confidence": 0.5466533978582249,
-      "CamelotConfidence": 0.5653585424418234
+      "Confidence": 0.5912984599477796,
+      "CamelotConfidence": 0.6055803998132402
     },
     {
       "Name": "Beethoven_Op031No1-01_WK64",
@@ -829,25 +829,25 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5932767662483062,
-      "MixableShare": 0.5932767662483062,
+      "OnKeyShare": 0.5932767662483059,
+      "MixableShare": 0.6475065307485319,
       "SettleSeconds": 20.75283446712018,
       "KeyChangesPerMinute": 0.9363720008493172,
-      "Confidence": 0.7545883007410095,
-      "CamelotConfidence": 0.7806450231874711
+      "Confidence": 0.7379460692816293,
+      "CamelotConfidence": 0.7576286143043613
     },
     {
       "Name": "Beethoven_Op031No2-01_AS35",
       "TrueKey": "D minor",
-      "SettledKey": "D minor",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.39218880487209057,
-      "MixableShare": 0.7549148406742301,
+      "SettledKey": "A minor",
+      "Relation": "fifth above",
+      "Mirex": 0.5,
+      "OnKeyShare": 0.2549411156496595,
+      "MixableShare": 0.5980603387057375,
       "SettleSeconds": 18.667573696145126,
-      "KeyChangesPerMinute": 1.2549160147047562,
-      "Confidence": 0.7310800537902177,
-      "CamelotConfidence": 0.7785390849067685
+      "KeyChangesPerMinute": 1.4830825628328936,
+      "Confidence": 0.7155187172023488,
+      "CamelotConfidence": 0.7717821962145048
     },
     {
       "Name": "Beethoven_Op031No2-01_FG58",
@@ -855,12 +855,12 @@
       "SettledKey": "D minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5628404612635267,
+      "OnKeyShare": 0.5885557282480252,
       "MixableShare": 0.9485694660310031,
       "SettleSeconds": 19.45578231292517,
       "KeyChangesPerMinute": 0.8898335009197635,
-      "Confidence": 0.7058682877525165,
-      "CamelotConfidence": 0.7600094355332352
+      "Confidence": 0.6996920013299677,
+      "CamelotConfidence": 0.7573681608963886
     },
     {
       "Name": "Beethoven_Op031No2-01_FJ62",
@@ -868,12 +868,12 @@
       "SettledKey": "D minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.564971588212719,
-      "MixableShare": 0.8653483487325082,
+      "OnKeyShare": 0.44067775627349587,
+      "MixableShare": 0.7617701554498223,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 1.0830653943369515,
-      "Confidence": 0.7345889519681671,
-      "CamelotConfidence": 0.7849240423518369
+      "KeyChangesPerMinute": 1.3237465930784962,
+      "Confidence": 0.7002160008710804,
+      "CamelotConfidence": 0.7723836649136983
     },
     {
       "Name": "Beethoven_Op031No2-01_WK64",
@@ -881,12 +881,12 @@
       "SettledKey": "A minor",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.35294117647058826,
-      "MixableShare": 0.7882352941176473,
+      "OnKeyShare": 0.2823529411764706,
+      "MixableShare": 0.7176470588235295,
       "SettleSeconds": 21.31156462585034,
-      "KeyChangesPerMinute": 1.8620759543080625,
-      "Confidence": 0.7447768024679081,
-      "CamelotConfidence": 0.784656876925262
+      "KeyChangesPerMinute": 1.7379375573541918,
+      "Confidence": 0.7393194022153838,
+      "CamelotConfidence": 0.7947109257921002
     },
     {
       "Name": "Beethoven_Op031No3-01_AS35",
@@ -894,12 +894,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.42607463391591877,
-      "MixableShare": 0.8545111006140765,
+      "OnKeyShare": 0.5299952763344355,
+      "MixableShare": 0.8752952290977798,
       "SettleSeconds": 18.56780045351474,
-      "KeyChangesPerMinute": 1.0865379526328949,
-      "Confidence": 0.1791341946249044,
-      "CamelotConfidence": 0.24173249081812867
+      "KeyChangesPerMinute": 0.9658115134514621,
+      "Confidence": 0.19171315889663085,
+      "CamelotConfidence": 0.23331202317335936
     },
     {
       "Name": "Beethoven_Op031No3-01_FG58",
@@ -907,12 +907,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5723313402053074,
-      "MixableShare": 0.8716994020615921,
+      "OnKeyShare": 0.5830230567001747,
+      "MixableShare": 0.9144662680410615,
       "SettleSeconds": 19.515646258503402,
-      "KeyChangesPerMinute": 1.1168942853508719,
-      "Confidence": 0.455694244831949,
-      "CamelotConfidence": 0.50649266421036
+      "KeyChangesPerMinute": 0.8686955552729003,
+      "Confidence": 0.5759092753684243,
+      "CamelotConfidence": 0.6191987803892952
     },
     {
       "Name": "Beethoven_Op031No3-01_FJ62",
@@ -920,12 +920,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5551064595995384,
-      "MixableShare": 0.8551509403347335,
+      "OnKeyShare": 0.5654528210042005,
+      "MixableShare": 0.8654973017393954,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 0.8414803948969997,
-      "Confidence": 0.44065094686962697,
-      "CamelotConfidence": 0.4891696306476491
+      "Confidence": 0.4701644561139803,
+      "CamelotConfidence": 0.5122625342113827
     },
     {
       "Name": "Beethoven_Op031No3-01_WK64",
@@ -933,12 +933,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5789473684210528,
-      "MixableShare": 0.8631578947368421,
+      "OnKeyShare": 0.5894736842105264,
+      "MixableShare": 0.8842105263157894,
       "SettleSeconds": 18.97687074829932,
       "KeyChangesPerMinute": 0.8556682361463239,
-      "Confidence": 0.343246967279551,
-      "CamelotConfidence": 0.41390822688465273
+      "Confidence": 0.4633312137572575,
+      "CamelotConfidence": 0.5255103356215254
     },
     {
       "Name": "Beethoven_Op049No1-01_AS35",
@@ -950,8 +950,8 @@
       "MixableShare": 0.8709798011659016,
       "SettleSeconds": 18.677551020408163,
       "KeyChangesPerMinute": 1.2099296539765807,
-      "Confidence": 0.4248631452141323,
-      "CamelotConfidence": 0.4575405082584328
+      "Confidence": 0.452620125574229,
+      "CamelotConfidence": 0.4849052275805043
     },
     {
       "Name": "Beethoven_Op049No1-01_FG58",
@@ -959,25 +959,25 @@
       "SettledKey": "G minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5856038227709649,
-      "MixableShare": 0.8791344483081981,
+      "OnKeyShare": 0.602870330155508,
+      "MixableShare": 0.8964009556927413,
       "SettleSeconds": 19.216326530612246,
       "KeyChangesPerMinute": 0.9832749611372276,
-      "Confidence": 0.43273441195550516,
-      "CamelotConfidence": 0.4598972492456167
+      "Confidence": 0.4288679597105471,
+      "CamelotConfidence": 0.4552311202936758
     },
     {
       "Name": "Beethoven_Op049No1-01_FJ62",
       "TrueKey": "G minor",
-      "SettledKey": "G minor",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.48430196632055406,
+      "SettledKey": "Bb major",
+      "Relation": "relative",
+      "Mirex": 0.3,
+      "OnKeyShare": 0.36970240328067716,
       "MixableShare": 0.9236002913067488,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 0.8656194503316489,
-      "Confidence": 0.3281256495106337,
-      "CamelotConfidence": 0.3884080334004241
+      "KeyChangesPerMinute": 0.43280972516582444,
+      "Confidence": 0.3234655582313192,
+      "CamelotConfidence": 0.40126543227799355
     },
     {
       "Name": "Beethoven_Op049No1-01_WK64",
@@ -985,12 +985,12 @@
       "SettledKey": "G minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4937993347960646,
-      "MixableShare": 0.8899563771295793,
+      "OnKeyShare": 0.559825508518317,
+      "MixableShare": 0.9119651017036634,
       "SettleSeconds": 19.425850340136055,
-      "KeyChangesPerMinute": 0.7419620774938169,
-      "Confidence": 0.47736812633637504,
-      "CamelotConfidence": 0.5204002406252338
+      "KeyChangesPerMinute": 1.2366034624896949,
+      "Confidence": 0.4940566490186302,
+      "CamelotConfidence": 0.5433982227719547
     },
     {
       "Name": "Beethoven_Op049No2-01_AS35",
@@ -1002,8 +1002,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.458049886621314,
       "KeyChangesPerMinute": 0.4549685975378047,
-      "Confidence": 0.7153575718779291,
-      "CamelotConfidence": 0.7534053757319396
+      "Confidence": 0.7694452390400306,
+      "CamelotConfidence": 0.7959416687057012
     },
     {
       "Name": "Beethoven_Op049No2-01_FG58",
@@ -1015,8 +1015,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.877097505668935,
       "KeyChangesPerMinute": 0.9395572789057672,
-      "Confidence": 0.7355112093728698,
-      "CamelotConfidence": 0.757495543427418
+      "Confidence": 0.8179816773912293,
+      "CamelotConfidence": 0.8357500241407103
     },
     {
       "Name": "Beethoven_Op049No2-01_FJ62",
@@ -1028,8 +1028,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 0.46846459577932165,
-      "Confidence": 0.40521530997619226,
-      "CamelotConfidence": 0.42025605857254694
+      "Confidence": 0.4188817855893585,
+      "CamelotConfidence": 0.43032746863799637
     },
     {
       "Name": "Beethoven_Op049No2-01_WK64",
@@ -1037,12 +1037,12 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5490196078431373,
+      "OnKeyShare": 0.5098039215686274,
       "MixableShare": 1,
       "SettleSeconds": 20.63310657596372,
-      "KeyChangesPerMinute": 0.8873596522998913,
-      "Confidence": 0.5033962325464202,
-      "CamelotConfidence": 0.5269361415295472
+      "KeyChangesPerMinute": 1.1091995653748643,
+      "Confidence": 0.5700091183769167,
+      "CamelotConfidence": 0.5932656212890227
     },
     {
       "Name": "Beethoven_Op053-01_AS35",
@@ -1050,12 +1050,12 @@
       "SettledKey": "C major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.41236573924059344,
-      "MixableShare": 0.5145630019813598,
+      "OnKeyShare": 0.4208821778023239,
+      "MixableShare": 0.5401123176665512,
       "SettleSeconds": 19.79501133786848,
-      "KeyChangesPerMinute": 1.4921970388855497,
-      "Confidence": 0.700831930121712,
-      "CamelotConfidence": 0.7712756241052476
+      "KeyChangesPerMinute": 1.5916768414779197,
+      "Confidence": 0.7517390394366943,
+      "CamelotConfidence": 0.7964390330764511
     },
     {
       "Name": "Beethoven_Op053-01_FG58",
@@ -1063,12 +1063,12 @@
       "SettledKey": "C major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.3982300884955753,
-      "MixableShare": 0.6460176991150444,
+      "OnKeyShare": 0.3893805309734515,
+      "MixableShare": 0.6548672566371683,
       "SettleSeconds": 19.994557823129252,
-      "KeyChangesPerMinute": 1.2392436523498482,
-      "Confidence": 0.61704121240013,
-      "CamelotConfidence": 0.6559270928234762
+      "KeyChangesPerMinute": 1.1359733479873608,
+      "Confidence": 0.6696096775520314,
+      "CamelotConfidence": 0.7125886258185465
     },
     {
       "Name": "Beethoven_Op053-01_FJ62",
@@ -1076,12 +1076,12 @@
       "SettledKey": "C major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.3744443784017988,
-      "MixableShare": 0.6990998275856753,
+      "OnKeyShare": 0.3506891016322466,
+      "MixableShare": 0.6119971460973179,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 1.2045351705150185,
-      "Confidence": 0.5532091894705536,
-      "CamelotConfidence": 0.6047999406273407
+      "KeyChangesPerMinute": 1.389848273671175,
+      "Confidence": 0.5550376503258005,
+      "CamelotConfidence": 0.6024565697786504
     },
     {
       "Name": "Beethoven_Op053-01_WK64",
@@ -1089,12 +1089,12 @@
       "SettledKey": "C major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.34202148888265166,
-      "MixableShare": 0.6389142317038943,
+      "OnKeyShare": 0.3259732325139359,
+      "MixableShare": 0.6148418471508205,
       "SettleSeconds": 19.086621315192744,
-      "KeyChangesPerMinute": 1.2202364714555551,
-      "Confidence": 0.670004148623357,
-      "CamelotConfidence": 0.7192428917626885
+      "KeyChangesPerMinute": 1.3141008154136746,
+      "Confidence": 0.707912909632529,
+      "CamelotConfidence": 0.7509484386230809
     },
     {
       "Name": "Beethoven_Op054-01_AS35",
@@ -1102,12 +1102,12 @@
       "SettledKey": "F major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8570085737887031,
+      "OnKeyShare": 0.8212607172358789,
       "MixableShare": 0.8570085737887031,
       "SettleSeconds": 18.6875283446712,
-      "KeyChangesPerMinute": 0.4064421230103384,
-      "Confidence": 0.5625749865580095,
-      "CamelotConfidence": 0.5992497604603575
+      "KeyChangesPerMinute": 0.6096631845155075,
+      "Confidence": 0.5947972766437267,
+      "CamelotConfidence": 0.6222770346575438
     },
     {
       "Name": "Beethoven_Op054-01_FG58",
@@ -1115,12 +1115,12 @@
       "SettledKey": "F major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8485637045307175,
-      "MixableShare": 0.8485637045307175,
+      "OnKeyShare": 0.831737449478575,
+      "MixableShare": 0.831737449478575,
       "SettleSeconds": 19.10657596371882,
       "KeyChangesPerMinute": 0.3837634694306145,
-      "Confidence": 0.6981784972056996,
-      "CamelotConfidence": 0.7442515355570876
+      "Confidence": 0.7129379699488898,
+      "CamelotConfidence": 0.7519401046819786
     },
     {
       "Name": "Beethoven_Op054-01_FJ62",
@@ -1131,9 +1131,9 @@
       "OnKeyShare": 0.8493466093514049,
       "MixableShare": 0.8493466093514049,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 0.5728114999882378,
-      "Confidence": 0.7179616149408921,
-      "CamelotConfidence": 0.7601569587223641
+      "KeyChangesPerMinute": 0.7637486666509836,
+      "Confidence": 0.7242460517619869,
+      "CamelotConfidence": 0.7524231582990526
     },
     {
       "Name": "Beethoven_Op054-01_WK64",
@@ -1141,12 +1141,12 @@
       "SettledKey": "F major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8440027063637687,
-      "MixableShare": 0.8440027063637687,
+      "OnKeyShare": 0.8596024357273917,
+      "MixableShare": 0.8596024357273917,
       "SettleSeconds": 19.16643990929705,
       "KeyChangesPerMinute": 0.3417611159546643,
-      "Confidence": 0.6494224200458008,
-      "CamelotConfidence": 0.6915820219338705
+      "Confidence": 0.700866312193688,
+      "CamelotConfidence": 0.731624505176837
     },
     {
       "Name": "Beethoven_Op057-01_AS35",
@@ -1154,12 +1154,12 @@
       "SettledKey": "F minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.41390466559322064,
-      "MixableShare": 0.5580264691358714,
+      "OnKeyShare": 0.3370397037038068,
+      "MixableShare": 0.4619452667741041,
       "SettleSeconds": 19.05668934240363,
-      "KeyChangesPerMinute": 1.4543669229319982,
-      "Confidence": 0.7142302474516758,
-      "CamelotConfidence": 0.8054693531281466
+      "KeyChangesPerMinute": 1.3424925442449214,
+      "Confidence": 0.6781055605819369,
+      "CamelotConfidence": 0.7836001384325701
     },
     {
       "Name": "Beethoven_Op057-01_FG58",
@@ -1167,12 +1167,12 @@
       "SettledKey": "F minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.41320907994622297,
-      "MixableShare": 0.5447311827168971,
+      "OnKeyShare": 0.40309199511770955,
+      "MixableShare": 0.5244970130598704,
       "SettleSeconds": 19.894784580498865,
       "KeyChangesPerMinute": 1.5291387212171796,
-      "Confidence": 0.739194871627147,
-      "CamelotConfidence": 0.7945502178112831
+      "Confidence": 0.7452588744472759,
+      "CamelotConfidence": 0.8041729116901657
     },
     {
       "Name": "Beethoven_Op057-01_FJ62",
@@ -1180,12 +1180,12 @@
       "SettledKey": "F minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.35409522886948624,
-      "MixableShare": 0.40867873065516347,
+      "OnKeyShare": 0.41777598095277635,
+      "MixableShare": 0.5269429845241307,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 1.1669237378893473,
-      "Confidence": 0.6900947315286984,
-      "CamelotConfidence": 0.7516626561267716
+      "KeyChangesPerMinute": 1.485175666404624,
+      "Confidence": 0.7415037924087243,
+      "CamelotConfidence": 0.7975458651342557
     },
     {
       "Name": "Beethoven_Op057-01_WK64",
@@ -1193,12 +1193,12 @@
       "SettledKey": "F minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4129851261926066,
-      "MixableShare": 0.49303260898452383,
+      "OnKeyShare": 0.42187929094726406,
+      "MixableShare": 0.4841384442298664,
       "SettleSeconds": 19.86485260770975,
-      "KeyChangesPerMinute": 1.3491051853362568,
-      "Confidence": 0.7658348153672202,
-      "CamelotConfidence": 0.8171824470709788
+      "KeyChangesPerMinute": 1.245327863387314,
+      "Confidence": 0.7788182242583388,
+      "CamelotConfidence": 0.8401526252904791
     },
     {
       "Name": "Beethoven_Op078-01_AS35",
@@ -1206,12 +1206,12 @@
       "SettledKey": "F# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.7007321818585821,
+      "OnKeyShare": 0.6882626894360231,
       "MixableShare": 1,
       "SettleSeconds": 18.917006802721087,
       "KeyChangesPerMinute": 1.1519202589077915,
-      "Confidence": 0.36525444693008113,
-      "CamelotConfidence": 0.40791482607303836
+      "Confidence": 0.3970162837129448,
+      "CamelotConfidence": 0.43737712600285394
     },
     {
       "Name": "Beethoven_Op078-01_FG58",
@@ -1219,12 +1219,12 @@
       "SettledKey": "F# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.6662914812772418,
+      "OnKeyShare": 0.6801960028906902,
       "MixableShare": 1,
       "SettleSeconds": 19.785034013605443,
       "KeyChangesPerMinute": 1.7588704940500792,
-      "Confidence": 0.38603489654172196,
-      "CamelotConfidence": 0.43816700746875215
+      "Confidence": 0.48241483481092906,
+      "CamelotConfidence": 0.5172988822728357
     },
     {
       "Name": "Beethoven_Op078-01_FJ62",
@@ -1236,8 +1236,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.13877551020408,
       "KeyChangesPerMinute": 1.122402654316844,
-      "Confidence": 0.4879858827961843,
-      "CamelotConfidence": 0.5208508384037208
+      "Confidence": 0.5397854220375566,
+      "CamelotConfidence": 0.5727329056479631
     },
     {
       "Name": "Beethoven_Op078-01_WK64",
@@ -1245,12 +1245,12 @@
       "SettledKey": "F# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.7603378966568938,
+      "OnKeyShare": 0.7124054759882724,
       "MixableShare": 1,
       "SettleSeconds": 19.695238095238096,
-      "KeyChangesPerMinute": 0.8314106046642575,
-      "Confidence": 0.40316757856204133,
-      "CamelotConfidence": 0.45066380085332186
+      "KeyChangesPerMinute": 1.1085474728856766,
+      "Confidence": 0.39631774903085026,
+      "CamelotConfidence": 0.4287135358971741
     },
     {
       "Name": "Beethoven_Op079-01_AS35",
@@ -1258,12 +1258,12 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4303004241899269,
-      "MixableShare": 0.9088480678703883,
+      "OnKeyShare": 0.4530884072223298,
+      "MixableShare": 0.7949081527083737,
       "SettleSeconds": 18.487981859410432,
-      "KeyChangesPerMinute": 1.2775859092027515,
-      "Confidence": 0.7001500844867192,
-      "CamelotConfidence": 0.7604428010445088
+      "KeyChangesPerMinute": 1.533103091043302,
+      "Confidence": 0.7558629414377711,
+      "CamelotConfidence": 0.8070670179223575
     },
     {
       "Name": "Beethoven_Op079-01_FG58",
@@ -1271,12 +1271,12 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5740740740740741,
-      "MixableShare": 0.8333333333333333,
+      "OnKeyShare": 0.5370370370370372,
+      "MixableShare": 0.7222222222222223,
       "SettleSeconds": 18.857142857142858,
       "KeyChangesPerMinute": 1.6813130254103203,
-      "Confidence": 0.7769479620918436,
-      "CamelotConfidence": 0.8049277093160551
+      "Confidence": 0.7982842712960468,
+      "CamelotConfidence": 0.824877777283317
     },
     {
       "Name": "Beethoven_Op079-01_FJ62",
@@ -1284,12 +1284,12 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.43254610716194164,
-      "MixableShare": 0.7803404285788162,
+      "OnKeyShare": 0.46915603573213893,
+      "MixableShare": 0.7071205714384216,
       "SettleSeconds": 18.039002267573697,
-      "KeyChangesPerMinute": 1.455066856716215,
-      "Confidence": 0.7033180649082396,
-      "CamelotConfidence": 0.7360535530903022
+      "KeyChangesPerMinute": 1.247200162899613,
+      "Confidence": 0.7992517490813896,
+      "CamelotConfidence": 0.8254959590721112
     },
     {
       "Name": "Beethoven_Op079-01_WK64",
@@ -1297,12 +1297,12 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.6168926818972863,
+      "OnKeyShare": 0.5765655957812112,
       "MixableShare": 0.8790187416517746,
       "SettleSeconds": 20.75283446712018,
       "KeyChangesPerMinute": 1.8221471449240536,
-      "Confidence": 0.7104514774341351,
-      "CamelotConfidence": 0.735798439207886
+      "Confidence": 0.7760853249043281,
+      "CamelotConfidence": 0.7973329621731523
     },
     {
       "Name": "Beethoven_Op081a-01_AS35",
@@ -1310,12 +1310,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5003190872543588,
+      "OnKeyShare": 0.5128111100729998,
       "MixableShare": 0.8750797718135898,
       "SettleSeconds": 19.894784580498865,
       "KeyChangesPerMinute": 1.2981672151015213,
-      "Confidence": 0.6791415615667499,
-      "CamelotConfidence": 0.7126602519325224
+      "Confidence": 0.7064030932025646,
+      "CamelotConfidence": 0.7382632743058657
     },
     {
       "Name": "Beethoven_Op081a-01_FG58",
@@ -1323,12 +1323,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.490226688735238,
+      "OnKeyShare": 0.47681160159669167,
       "MixableShare": 0.9060943900301753,
       "SettleSeconds": 19.216326530612246,
       "KeyChangesPerMinute": 1.2358938896817573,
-      "Confidence": 0.806081751212738,
-      "CamelotConfidence": 0.8287467717301082
+      "Confidence": 0.721503494968738,
+      "CamelotConfidence": 0.7472744667188812
     },
     {
       "Name": "Beethoven_Op081a-01_FJ62",
@@ -1336,12 +1336,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4367786339892954,
-      "MixableShare": 0.8748396964420657,
+      "OnKeyShare": 0.43677863398929534,
+      "MixableShare": 0.8748396964420656,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 1.0115558320710274,
-      "Confidence": 0.5300739538188702,
-      "CamelotConfidence": 0.5760543245904628
+      "Confidence": 0.6269777422538463,
+      "CamelotConfidence": 0.6648897971334977
     },
     {
       "Name": "Beethoven_Op081a-01_WK64",
@@ -1349,12 +1349,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.564102564102564,
-      "MixableShare": 0.9487179487179485,
+      "OnKeyShare": 0.5384615384615384,
+      "MixableShare": 0.9487179487179488,
       "SettleSeconds": 19.19637188208617,
       "KeyChangesPerMinute": 1.183146203066522,
-      "Confidence": 0.7934323901901343,
-      "CamelotConfidence": 0.8313419660088947
+      "Confidence": 0.8332318363692205,
+      "CamelotConfidence": 0.8600609510022532
     },
     {
       "Name": "Beethoven_Op090-01_AS35",
@@ -1362,12 +1362,12 @@
       "SettledKey": "E minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5658422266563259,
+      "OnKeyShare": 0.5813478614186,
       "MixableShare": 0.8759549219018075,
       "SettleSeconds": 20.15419501133787,
       "KeyChangesPerMinute": 1.2424381786052172,
-      "Confidence": 0.42812875038867326,
-      "CamelotConfidence": 0.5269553751561473
+      "Confidence": 0.47907001138029076,
+      "CamelotConfidence": 0.5994404265483183
     },
     {
       "Name": "Beethoven_Op090-01_FG58",
@@ -1375,12 +1375,12 @@
       "SettledKey": "E minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5064581535145735,
+      "OnKeyShare": 0.5240846480319101,
       "MixableShare": 0.8413615493439698,
       "SettleSeconds": 18.807256235827666,
-      "KeyChangesPerMinute": 1.4038437517811433,
-      "Confidence": 0.5139526193936831,
-      "CamelotConfidence": 0.6732106564569447
+      "KeyChangesPerMinute": 1.203294644383837,
+      "Confidence": 0.5078391175675887,
+      "CamelotConfidence": 0.6938256573637969
     },
     {
       "Name": "Beethoven_Op090-01_FJ62",
@@ -1388,12 +1388,12 @@
       "SettledKey": "E minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5285108881221035,
-      "MixableShare": 0.8374175476283114,
+      "OnKeyShare": 0.5610273785964413,
+      "MixableShare": 0.8536757928654806,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 1.2999388982396711,
-      "Confidence": 0.35833418789080357,
-      "CamelotConfidence": 0.5300364332572574
+      "Confidence": 0.4734208429298927,
+      "CamelotConfidence": 0.6325399813287811
     },
     {
       "Name": "Beethoven_Op090-01_WK64",
@@ -1401,12 +1401,12 @@
       "SettledKey": "E minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5925925925925926,
-      "MixableShare": 0.9444444444444444,
+      "OnKeyShare": 0.5555555555555556,
+      "MixableShare": 0.8518518518518519,
       "SettleSeconds": 19.435827664399092,
-      "KeyChangesPerMinute": 1.0066685131133222,
-      "Confidence": 0.5819380899448806,
-      "CamelotConfidence": 0.7039235134802871
+      "KeyChangesPerMinute": 1.4093359183586511,
+      "Confidence": 0.5909248829287289,
+      "CamelotConfidence": 0.6984880796383234
     },
     {
       "Name": "Beethoven_Op101-01_AS35",
@@ -1414,38 +1414,38 @@
       "SettledKey": "E major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.47803386701506606,
+      "OnKeyShare": 0.43264550762507176,
       "MixableShare": 1,
       "SettleSeconds": 19.286167800453516,
-      "KeyChangesPerMinute": 0.5090648559400327,
-      "Confidence": 0.4604698792788332,
-      "CamelotConfidence": 0.48851797531186497
+      "KeyChangesPerMinute": 1.2726621398500817,
+      "Confidence": 0.3726011525487486,
+      "CamelotConfidence": 0.3979827830538227
     },
     {
       "Name": "Beethoven_Op101-01_FG58",
       "TrueKey": "A major",
-      "SettledKey": "A major",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.5227272727272727,
+      "SettledKey": "E major",
+      "Relation": "fifth above",
+      "Mirex": 0.5,
+      "OnKeyShare": 0.4772727272727273,
       "MixableShare": 1,
       "SettleSeconds": 19.635374149659864,
-      "KeyChangesPerMinute": 0.5097598002573844,
-      "Confidence": 0.48019953401073673,
-      "CamelotConfidence": 0.5062373613766855
+      "KeyChangesPerMinute": 0.7646397003860765,
+      "Confidence": 0.4449041025939334,
+      "CamelotConfidence": 0.4699996571657274
     },
     {
       "Name": "Beethoven_Op101-01_FJ62",
       "TrueKey": "A major",
-      "SettledKey": "E major",
-      "Relation": "fifth above",
-      "Mirex": 0.5,
-      "OnKeyShare": 0.49989078089396655,
-      "MixableShare": 1,
+      "SettledKey": "A major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5475202303326363,
+      "MixableShare": 0.8094822022453204,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 0.5325243364225514,
-      "Confidence": 0.2312803520529665,
-      "CamelotConfidence": 0.26788692796670216
+      "KeyChangesPerMinute": 0.798786504633827,
+      "Confidence": 0.22610197289971806,
+      "CamelotConfidence": 0.2559104890576935
     },
     {
       "Name": "Beethoven_Op101-01_WK64",
@@ -1457,8 +1457,8 @@
       "MixableShare": 1,
       "SettleSeconds": 20.263945578231294,
       "KeyChangesPerMinute": 0.5720771850170261,
-      "Confidence": 0.6004801575760961,
-      "CamelotConfidence": 0.6280124345999613
+      "Confidence": 0.5190672661754689,
+      "CamelotConfidence": 0.5411437369046094
     },
     {
       "Name": "Beethoven_Op106-01_AS35",
@@ -1466,12 +1466,12 @@
       "SettledKey": "Bb major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.43709421126736064,
+      "OnKeyShare": 0.4370942112673606,
       "MixableShare": 0.5729680223407564,
       "SettleSeconds": 18.368253968253967,
       "KeyChangesPerMinute": 0.9037886883297004,
-      "Confidence": 0.5581808555138237,
-      "CamelotConfidence": 0.5909271715320915
+      "Confidence": 0.6997212332233455,
+      "CamelotConfidence": 0.7254609434427173
     },
     {
       "Name": "Beethoven_Op106-01_FG58",
@@ -1480,11 +1480,11 @@
       "Relation": "same",
       "Mirex": 1,
       "OnKeyShare": 0.44243124237720594,
-      "MixableShare": 0.532361687155076,
+      "MixableShare": 0.523368642677289,
       "SettleSeconds": 19.09659863945578,
       "KeyChangesPerMinute": 0.9441066952364596,
-      "Confidence": 0.4753718514256182,
-      "CamelotConfidence": 0.5176108986891871
+      "Confidence": 0.5837129891521698,
+      "CamelotConfidence": 0.6207086312480413
     },
     {
       "Name": "Beethoven_Op106-01_FJ62",
@@ -1492,12 +1492,12 @@
       "SettledKey": "Bb major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.4463987332145854,
-      "MixableShare": 0.5847990499109391,
+      "OnKeyShare": 0.4536829604091303,
+      "MixableShare": 0.5775148227163941,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 0.7685482706017991,
-      "Confidence": 0.47488091933353926,
-      "CamelotConfidence": 0.5193168797664997
+      "KeyChangesPerMinute": 0.6831540183127103,
+      "Confidence": 0.552383328890396,
+      "CamelotConfidence": 0.5848427847005934
     },
     {
       "Name": "Beethoven_Op106-01_WK64",
@@ -1506,11 +1506,11 @@
       "Relation": "same",
       "Mirex": 1,
       "OnKeyShare": 0.45801526717557245,
-      "MixableShare": 0.6030534351145038,
+      "MixableShare": 0.5954198473282443,
       "SettleSeconds": 19.60544217687075,
       "KeyChangesPerMinute": 0.699524397433491,
-      "Confidence": 0.5684433105788564,
-      "CamelotConfidence": 0.5981222534459015
+      "Confidence": 0.6235133838124386,
+      "CamelotConfidence": 0.6466863815719254
     },
     {
       "Name": "Beethoven_Op109-01_AS35",
@@ -1518,12 +1518,12 @@
       "SettledKey": "E major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.6265963858222258,
-      "MixableShare": 1,
+      "OnKeyShare": 0.5332454822777823,
+      "MixableShare": 0.9533245482277781,
       "SettleSeconds": 19.625396825396827,
-      "KeyChangesPerMinute": 0.5225560138179135,
-      "Confidence": 0.7136492638422902,
-      "CamelotConfidence": 0.7789174068551435
+      "KeyChangesPerMinute": 0.7838340207268703,
+      "Confidence": 0.7330950572470406,
+      "CamelotConfidence": 0.7994348925552945
     },
     {
       "Name": "Beethoven_Op109-01_FG58",
@@ -1531,12 +1531,12 @@
       "SettledKey": "E major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.506966370912905,
-      "MixableShare": 0.9481017232539899,
+      "OnKeyShare": 0.5329155092859099,
+      "MixableShare": 1,
       "SettleSeconds": 19.076643990929707,
-      "KeyChangesPerMinute": 1.1536102201320242,
-      "Confidence": 0.6512340670836012,
-      "CamelotConfidence": 0.7034203982788223
+      "KeyChangesPerMinute": 0.8652076650990181,
+      "Confidence": 0.7118823117531029,
+      "CamelotConfidence": 0.7592886029090334
     },
     {
       "Name": "Beethoven_Op109-01_FJ62",
@@ -1545,11 +1545,11 @@
       "Relation": "same",
       "Mirex": 1,
       "OnKeyShare": 0.5013025215053127,
-      "MixableShare": 0.9050100040962499,
+      "MixableShare": 0.9287575030721875,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 0.7966815973375699,
-      "Confidence": 0.630821608462172,
-      "CamelotConfidence": 0.6918660493917356
+      "KeyChangesPerMinute": 1.0622421297834266,
+      "Confidence": 0.6919526686549184,
+      "CamelotConfidence": 0.7525963002981207
     },
     {
       "Name": "Beethoven_Op109-01_WK64",
@@ -1561,8 +1561,8 @@
       "MixableShare": 1,
       "SettleSeconds": 19.66530612244898,
       "KeyChangesPerMinute": 0.6337117401925564,
-      "Confidence": 0.6601366419010672,
-      "CamelotConfidence": 0.708028989081087
+      "Confidence": 0.7246369419461973,
+      "CamelotConfidence": 0.7748270884024047
     },
     {
       "Name": "Beethoven_Op110-01_AS35",
@@ -1571,11 +1571,11 @@
       "Relation": "same",
       "Mirex": 1,
       "OnKeyShare": 0.5607825631935759,
-      "MixableShare": 0.9201422842170137,
+      "MixableShare": 0.8802134263255205,
       "SettleSeconds": 18.57777777777778,
-      "KeyChangesPerMinute": 0.9199128806113469,
-      "Confidence": 0.7015290821314025,
-      "CamelotConfidence": 0.8018360165359384
+      "KeyChangesPerMinute": 1.0732316940465714,
+      "Confidence": 0.7092027348006374,
+      "CamelotConfidence": 0.7843723059136045
     },
     {
       "Name": "Beethoven_Op110-01_FG58",
@@ -1583,12 +1583,12 @@
       "SettledKey": "G# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.557632718195539,
-      "MixableShare": 0.8609702828614552,
+      "OnKeyShare": 0.5449936530011257,
+      "MixableShare": 0.8736093480558684,
       "SettleSeconds": 20.812698412698413,
       "KeyChangesPerMinute": 1.0211363424861082,
-      "Confidence": 0.5675823010158284,
-      "CamelotConfidence": 0.6479169401377848
+      "Confidence": 0.6010681481190844,
+      "CamelotConfidence": 0.656477187371652
     },
     {
       "Name": "Beethoven_Op110-01_FJ62",
@@ -1596,12 +1596,12 @@
       "SettledKey": "G# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5607827749217198,
-      "MixableShare": 0.8828754066457918,
+      "OnKeyShare": 0.5461422007524438,
+      "MixableShare": 0.8975159808150679,
       "SettleSeconds": 18.029024943310656,
-      "KeyChangesPerMinute": 1.1760388279486051,
-      "Confidence": 0.6590714759149685,
-      "CamelotConfidence": 0.7129464914241694
+      "KeyChangesPerMinute": 1.0080332810988044,
+      "Confidence": 0.688552431061137,
+      "CamelotConfidence": 0.7344326093034009
     },
     {
       "Name": "Beethoven_Op110-01_WK64",
@@ -1613,8 +1613,8 @@
       "MixableShare": 0.8544367530064264,
       "SettleSeconds": 19.914739229024942,
       "KeyChangesPerMinute": 1.1695544554455444,
-      "Confidence": 0.6934187726445638,
-      "CamelotConfidence": 0.7524665591692434
+      "Confidence": 0.6998672687650234,
+      "CamelotConfidence": 0.7662728192108565
     },
     {
       "Name": "Beethoven_Op111-01_AS35",
@@ -1622,12 +1622,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.552417935779704,
-      "MixableShare": 0.6669156731383844,
+      "OnKeyShare": 0.5211912801364276,
+      "MixableShare": 0.5420090505652785,
       "SettleSeconds": 19.066666666666666,
-      "KeyChangesPerMinute": 1.2091593408792918,
-      "Confidence": 0.28199428408955357,
-      "CamelotConfidence": 0.30350596971045973
+      "KeyChangesPerMinute": 1.3300752749672209,
+      "Confidence": 0.30381188646960905,
+      "CamelotConfidence": 0.3224016196836643
     },
     {
       "Name": "Beethoven_Op111-01_FG58",
@@ -1635,12 +1635,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5374035563465241,
-      "MixableShare": 0.665390238501221,
+      "OnKeyShare": 0.5576829358312984,
+      "MixableShare": 0.6653902385012209,
       "SettleSeconds": 19.74512471655329,
       "KeyChangesPerMinute": 1.2966922363837958,
-      "Confidence": 0.3876752208754834,
-      "CamelotConfidence": 0.41596610985337
+      "Confidence": 0.3513825748434769,
+      "CamelotConfidence": 0.3827014320635854
     },
     {
       "Name": "Beethoven_Op111-01_FJ62",
@@ -1648,12 +1648,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5641258177256027,
-      "MixableShare": 0.7030916748812618,
+      "OnKeyShare": 0.5443319293843535,
+      "MixableShare": 0.6734008423693879,
       "SettleSeconds": 18.029024943310656,
       "KeyChangesPerMinute": 1.3816847572565427,
-      "Confidence": 0.32296477895202363,
-      "CamelotConfidence": 0.34551478420212156
+      "Confidence": 0.3552486748893824,
+      "CamelotConfidence": 0.37823449435608303
     },
     {
       "Name": "Beethoven_Op111-01_WK64",
@@ -1661,30 +1661,31 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5392156862745101,
-      "MixableShare": 0.676470588235294,
+      "OnKeyShare": 0.5098039215686276,
+      "MixableShare": 0.6372549019607843,
       "SettleSeconds": 19.19637188208617,
-      "KeyChangesPerMinute": 1.4831582759869615,
-      "Confidence": 0.4757475925831899,
-      "CamelotConfidence": 0.5029696360684155
+      "KeyChangesPerMinute": 1.2549800796812751,
+      "Confidence": 0.4918144670875768,
+      "CamelotConfidence": 0.5199256334134578
     }
   ],
   "Summary": {
     "TrackCount": 128,
     "Key": {
       "TrackCount": 128,
-      "ExactCount": 107,
-      "ExactShare": 0.8359375,
-      "MeanMirex": 0.91171875,
-      "MeanMirexBothFifths": 0.91171875,
-      "KeySignatureShare": 0.8671875,
-      "MeanOnKeyShare": 0.526604533573931,
-      "MeanMixableShare": 0.8475814483354392,
+      "ExactCount": 101,
+      "ExactShare": 0.7890625,
+      "MeanMirex": 0.8828125,
+      "MeanMirexBothFifths": 0.8828125,
+      "KeySignatureShare": 0.828125,
+      "MeanOnKeyShare": 0.5178950332415627,
+      "MeanMixableShare": 0.8352494127608853,
       "MedianSettleSeconds": 18.926984126984127,
-      "KeyChangesPerMinute": 1.0568817793795195,
+      "KeyChangesPerMinute": 1.0904152275217582,
       "ErrorBreakdown": {
-        "relative": 4,
-        "fifth above": 17
+        "relative": 5,
+        "fifth above": 21,
+        "other": 1
       }
     },
     "Calibration": {
@@ -1692,108 +1693,108 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 15702.640181406254,
-          "MeanConfidence": 0.19654351408700974,
-          "HitRate": 0.37671944740716345
+          "Seconds": 14952.678367347276,
+          "MeanConfidence": 0.1976856000375071,
+          "HitRate": 0.35684717863573423
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 7660.785306122594,
-          "MeanConfidence": 0.34959201550045615,
-          "HitRate": 0.48437219357320666
+          "Seconds": 7291.556009070429,
+          "MeanConfidence": 0.34971885225521493,
+          "HitRate": 0.45620114989033206
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 7717.88517006817,
-          "MeanConfidence": 0.44966233778766934,
-          "HitRate": 0.5418325915982919
+          "Seconds": 7459.709931972929,
+          "MeanConfidence": 0.4498195874242069,
+          "HitRate": 0.5454469957930396
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 7993.971836734844,
-          "MeanConfidence": 0.5489824012660248,
-          "HitRate": 0.5939961085983579
+          "Seconds": 7598.637188208755,
+          "MeanConfidence": 0.5491241009927403,
+          "HitRate": 0.586055859760026
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 6706.831428571539,
-          "MeanConfidence": 0.6482665335746568,
-          "HitRate": 0.6318309027354913
+          "Seconds": 7021.89927437654,
+          "MeanConfidence": 0.6486196500161692,
+          "HitRate": 0.6248119884149379
         },
         {
           "Lower": 0.7,
           "Upper": 0.8,
-          "Seconds": 3559.253197278941,
-          "MeanConfidence": 0.7408346391263915,
-          "HitRate": 0.7326300952862345
+          "Seconds": 4633.94222222228,
+          "MeanConfidence": 0.7426302322099577,
+          "HitRate": 0.6606117224784777
         },
         {
           "Lower": 0.8,
           "Upper": 0.9,
-          "Seconds": 496.0946485260778,
-          "MeanConfidence": 0.8307982829135725,
-          "HitRate": 0.9798078177423352
+          "Seconds": 879.0387755102059,
+          "MeanConfidence": 0.8289137167890004,
+          "HitRate": 0.9316259953087284
         }
       ],
       "Camelot": [
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 10267.931519274587,
-          "MeanConfidence": 0.21405031248147305,
-          "HitRate": 0.40778979478144123
+          "Seconds": 9837.190476190675,
+          "MeanConfidence": 0.21419005607069944,
+          "HitRate": 0.3732031180666781
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 6844.120952381074,
-          "MeanConfidence": 0.350560104946888,
-          "HitRate": 0.482577983227893
+          "Seconds": 6630.404716553408,
+          "MeanConfidence": 0.3506398107085187,
+          "HitRate": 0.4661853237853756
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 7398.802222222358,
-          "MeanConfidence": 0.45145727830931326,
-          "HitRate": 0.5548227641357049
+          "Seconds": 6971.509795918491,
+          "MeanConfidence": 0.4516068209850134,
+          "HitRate": 0.5373241520455572
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 7981.29501133802,
-          "MeanConfidence": 0.5513055738937898,
-          "HitRate": 0.5977440563908024
+          "Seconds": 7753.0569614513915,
+          "MeanConfidence": 0.5519633656641644,
+          "HitRate": 0.6156191036716987
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 8218.417732426456,
-          "MeanConfidence": 0.6490409015030442,
-          "HitRate": 0.6721223092575891
+          "Seconds": 7850.7013151928895,
+          "MeanConfidence": 0.6495194380406765,
+          "HitRate": 0.6593168873501366
         },
         {
           "Lower": 0.7,
           "Upper": 0.8,
-          "Seconds": 6898.711247165649,
-          "MeanConfidence": 0.7463175311852986,
-          "HitRate": 0.742988179007411
+          "Seconds": 7574.678367347072,
+          "MeanConfidence": 0.7480130292814283,
+          "HitRate": 0.7064131646926871
         },
         {
           "Lower": 0.8,
           "Upper": 0.9,
-          "Seconds": 2188.1141496598593,
-          "MeanConfidence": 0.829108294915135,
-          "HitRate": 0.8054340874446436
+          "Seconds": 3179.8512018140827,
+          "MeanConfidence": 0.8317212811719756,
+          "HitRate": 0.7905103133863562
         },
         {
           "Lower": 0.9,
           "Upper": 1,
           "Seconds": 40.068934240362815,
-          "MeanConfidence": 0.9040364023428323,
+          "MeanConfidence": 0.9067837384601224,
           "HitRate": 1
         }
       ],
@@ -1801,50 +1802,50 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 10267.931519274587,
-          "MeanConfidence": 0.21405031248147305,
-          "HitRate": 0.40778979478144123
+          "Seconds": 9837.190476190675,
+          "MeanConfidence": 0.21419005607069944,
+          "HitRate": 0.3732031180666781
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 6844.120952381074,
-          "MeanConfidence": 0.350560104946888,
-          "HitRate": 0.482577983227893
+          "Seconds": 6630.404716553408,
+          "MeanConfidence": 0.3506398107085187,
+          "HitRate": 0.4661853237853756
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 4455.747573696202,
-          "MeanConfidence": 0.43910739636610313,
-          "HitRate": 0.5429239478854301
+          "Seconds": 4028.6319274376892,
+          "MeanConfidence": 0.43978636260782233,
+          "HitRate": 0.5486984356218202
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 1099.4277097505676,
-          "MeanConfidence": 0.5389219624083582,
-          "HitRate": 0.571768136141413
+          "Seconds": 1001.7233560090718,
+          "MeanConfidence": 0.5420130253819233,
+          "HitRate": 0.5849999999999997
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 460.7927437641726,
-          "MeanConfidence": 0.6435019577730758,
-          "HitRate": 0.7608695652173914
+          "Seconds": 475.81859410430854,
+          "MeanConfidence": 0.6455276662947986,
+          "HitRate": 0.6421052631578943
         },
         {
           "Lower": 0.7,
           "Upper": 0.8,
-          "Seconds": 200.34467120181404,
-          "MeanConfidence": 0.739032465383202,
-          "HitRate": 0.8500000000000005
+          "Seconds": 225.3877551020407,
+          "MeanConfidence": 0.7420503947114114,
+          "HitRate": 0.9333333333333333
         },
         {
           "Lower": 0.8,
           "Upper": 0.9,
-          "Seconds": 35.06031746031747,
-          "MeanConfidence": 0.8354689389651794,
+          "Seconds": 45.07755102040817,
+          "MeanConfidence": 0.8286503971845557,
           "HitRate": 1
         }
       ]

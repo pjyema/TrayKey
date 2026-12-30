@@ -116,12 +116,12 @@ share exactly right:
 
 | | GiantSteps+ (544 EDM tracks) | GTZAN (837 clips, 9 genres) | FMAKv2 (640 songs, 17 genres) |
 |---|---|---|---|
-| **TrayKey, live** | **0.83** (80 %) | **0.76** (71 %) | **0.78** (74 %) |
+| **TrayKey, live** | **0.84** (81 %) | **0.76** (71 %) | **0.79** (75 %) |
 | Mixed In Key 10.3, whole files | 0.83 (79 %) | - | - |
 | rekordbox 7.12, whole files | 0.72 (65 %) | - | - |
 
 Mixed In Key and rekordbox read each whole file; TrayKey's figure is what the tray showed, live. It and Mixed In Key
-score the same on these 544 tracks. Mixed In Key Live, which also listens live, was not measured.
+cannot be told apart on these 544 tracks. Mixed In Key Live, which also listens live, was not measured.
 
 Tempo is within 4 % of the true BPM on 69 to 73 % of tracks, and on 86 to 92 % once the octave error a BPM range folds away is allowed.
 With a player that uses Windows' media controls, a new song's key shows about 3 to 4 seconds after it starts. Every corpus, the beat light and the caveats are in

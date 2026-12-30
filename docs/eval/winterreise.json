@@ -1,5 +1,5 @@
 {
-  "GeneratedAt": "2026-12-30T00:54:22.621395+00:00",
+  "GeneratedAt": "2026-12-30T15:27:43.8564688+00:00",
   "Machine": "12th Gen Intel(R) Core(TM) i7-12700F, 20 threads; Microsoft Windows 10.0.26300; .NET 10.0.16; ONNX Runtime 1.30.0",
   "KeyDetector": "TrayKey (ONNX)",
   "Settings": "--key-only",
@@ -14,8 +14,8 @@
       "MixableShare": 0.7758620689655172,
       "SettleSeconds": 19.24625850340136,
       "KeyChangesPerMinute": 0.19638287386964806,
-      "Confidence": 0.22617998635202063,
-      "CamelotConfidence": 0.24066671765514444
+      "Confidence": 0.23984590633521805,
+      "CamelotConfidence": 0.25223868960012397
     },
     {
       "Name": "Schubert_D911-01_SC06",
@@ -23,12 +23,12 @@
       "SettledKey": "C minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.7337551586392294,
-      "MixableShare": 0.7337551586392294,
+      "OnKeyShare": 0.6848381480632808,
+      "MixableShare": 0.6848381480632808,
       "SettleSeconds": 18.158730158730158,
-      "KeyChangesPerMinute": 0.5586659805214329,
-      "Confidence": 0.23323873039727902,
-      "CamelotConfidence": 0.24482994191964413
+      "KeyChangesPerMinute": 0.9311099675357215,
+      "Confidence": 0.24298044307981753,
+      "CamelotConfidence": 0.25304027349886377
     },
     {
       "Name": "Schubert_D911-02_HU33",
@@ -40,8 +40,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.328344671201815,
       "KeyChangesPerMinute": 0,
-      "Confidence": 0.17087239101701368,
-      "CamelotConfidence": 0.26888598021320737
+      "Confidence": 0.1714331369359231,
+      "CamelotConfidence": 0.2719359872534533
     },
     {
       "Name": "Schubert_D911-02_SC06",
@@ -53,8 +53,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.75736961451247,
       "KeyChangesPerMinute": 0,
-      "Confidence": 0.19619540073589306,
-      "CamelotConfidence": 0.2497922094705501
+      "Confidence": 0.15699956580407137,
+      "CamelotConfidence": 0.2163643990359782
     },
     {
       "Name": "Schubert_D911-03_HU33",
@@ -66,8 +66,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.388208616780044,
       "KeyChangesPerMinute": 0.8261624348998988,
-      "Confidence": 0.4353107755328572,
-      "CamelotConfidence": 0.6171692715174655
+      "Confidence": 0.49377034814501103,
+      "CamelotConfidence": 0.6651377553622002
     },
     {
       "Name": "Schubert_D911-03_SC06",
@@ -75,12 +75,12 @@
       "SettledKey": "F# major",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0.254713021176883,
-      "MixableShare": 0.5943303827460603,
+      "OnKeyShare": 0.25471302117688305,
+      "MixableShare": 0.745286978823117,
       "SettleSeconds": 19.186394557823128,
       "KeyChangesPerMinute": 1.3532976272795343,
-      "Confidence": 0.16205983748648567,
-      "CamelotConfidence": 0.2219123252172381
+      "Confidence": 0.16285011838086424,
+      "CamelotConfidence": 0.5580584084158628
     },
     {
       "Name": "Schubert_D911-04_HU33",
@@ -92,8 +92,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.50793650793651,
       "KeyChangesPerMinute": 0,
-      "Confidence": 0.6737302062756327,
-      "CamelotConfidence": 0.7630619563688834
+      "Confidence": 0.6723635583073435,
+      "CamelotConfidence": 0.7701093904002658
     },
     {
       "Name": "Schubert_D911-04_SC06",
@@ -105,8 +105,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.338321995464852,
       "KeyChangesPerMinute": 0,
-      "Confidence": 0.5970336733492282,
-      "CamelotConfidence": 0.6707067246070318
+      "Confidence": 0.6654503241980545,
+      "CamelotConfidence": 0.7282971583200746
     },
     {
       "Name": "Schubert_D911-05_HU33",
@@ -118,8 +118,8 @@
       "MixableShare": 0.86,
       "SettleSeconds": 20.802721088435373,
       "KeyChangesPerMinute": 0.4478263665812536,
-      "Confidence": 0.8103734012649865,
-      "CamelotConfidence": 0.836082341482696
+      "Confidence": 0.8294438119861312,
+      "CamelotConfidence": 0.848568346652052
     },
     {
       "Name": "Schubert_D911-05_SC06",
@@ -127,12 +127,12 @@
       "SettledKey": "D major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8701042083225519,
+      "OnKeyShare": 0.8144345833179312,
       "MixableShare": 0.8701042083225519,
       "SettleSeconds": 19.52562358276644,
-      "KeyChangesPerMinute": 0.4211457839264283,
-      "Confidence": 0.8206788320106685,
-      "CamelotConfidence": 0.8464389871846402
+      "KeyChangesPerMinute": 0.8422915678528566,
+      "Confidence": 0.830120240364826,
+      "CamelotConfidence": 0.8524845997498917
     },
     {
       "Name": "Schubert_D911-06_HU33",
@@ -140,12 +140,12 @@
       "SettledKey": "D minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.7659574468085106,
+      "OnKeyShare": 0.7446808510638299,
       "MixableShare": 1,
       "SettleSeconds": 18.378231292517007,
       "KeyChangesPerMinute": 0.9583484244838827,
-      "Confidence": 0.6258844330874809,
-      "CamelotConfidence": 0.7823791213257408
+      "Confidence": 0.6326651054639947,
+      "CamelotConfidence": 0.8092310835473109
     },
     {
       "Name": "Schubert_D911-06_SC06",
@@ -153,12 +153,12 @@
       "SettledKey": "D minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.796273082122879,
+      "OnKeyShare": 0.7057277852886029,
       "MixableShare": 1,
       "SettleSeconds": 19.16643990929705,
       "KeyChangesPerMinute": 1.015699193352122,
-      "Confidence": 0.5705592891310775,
-      "CamelotConfidence": 0.736331265637472
+      "Confidence": 0.6112273916087545,
+      "CamelotConfidence": 0.8060525969659401
     },
     {
       "Name": "Schubert_D911-07_HU33",
@@ -166,12 +166,12 @@
       "SettledKey": "D minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.515151515151515,
-      "MixableShare": 0.515151515151515,
+      "OnKeyShare": 0.5454545454545453,
+      "MixableShare": 0.5454545454545453,
       "SettleSeconds": 18.657596371882086,
       "KeyChangesPerMinute": 1.3310394784498372,
-      "Confidence": 0.5529962867064794,
-      "CamelotConfidence": 0.620269697465914
+      "Confidence": 0.5933820611678718,
+      "CamelotConfidence": 0.6504328177578628
     },
     {
       "Name": "Schubert_D911-07_SC06",
@@ -179,12 +179,12 @@
       "SettledKey": "D minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5624544388450446,
-      "MixableShare": 0.5624544388450446,
+      "OnKeyShare": 0.3792061530009615,
+      "MixableShare": 0.5041150306910506,
       "SettleSeconds": 18.857142857142858,
-      "KeyChangesPerMinute": 1.2852646304499884,
-      "Confidence": 0.4774505524037044,
-      "CamelotConfidence": 0.590979055924483
+      "KeyChangesPerMinute": 1.6065807880624856,
+      "Confidence": 0.152548906362953,
+      "CamelotConfidence": 0.20990025393445122
     },
     {
       "Name": "Schubert_D911-08_HU33",
@@ -192,12 +192,12 @@
       "SettledKey": "F major",
       "Relation": "parallel",
       "Mirex": 0.2,
-      "OnKeyShare": 0.45000000000000007,
+      "OnKeyShare": 0.3500000000000001,
       "MixableShare": 0.45000000000000007,
       "SettleSeconds": 18.378231292517007,
-      "KeyChangesPerMinute": 1.5625246051367652,
-      "Confidence": 0.47085517495006535,
-      "CamelotConfidence": 0.4956271314431493
+      "KeyChangesPerMinute": 2.0833661401823536,
+      "Confidence": 0.5159161964997847,
+      "CamelotConfidence": 0.5411355319612053
     },
     {
       "Name": "Schubert_D911-08_SC06",
@@ -208,9 +208,9 @@
       "OnKeyShare": 0.1568488585235794,
       "MixableShare": 0.41826362272954504,
       "SettleSeconds": 18.27845804988662,
-      "KeyChangesPerMinute": 2.706991773036643,
-      "Confidence": 0.6319757887963299,
-      "CamelotConfidence": 0.6454795840154287
+      "KeyChangesPerMinute": 1.624195063821986,
+      "Confidence": 0.6685806868228638,
+      "CamelotConfidence": 0.6811118735828886
     },
     {
       "Name": "Schubert_D911-09_HU33",
@@ -222,8 +222,8 @@
       "MixableShare": 0.8636363636363636,
       "SettleSeconds": 18.61768707482993,
       "KeyChangesPerMinute": 1.4375226367258243,
-      "Confidence": 0.1872440966775892,
-      "CamelotConfidence": 0.2116696477359312
+      "Confidence": 0.16954995005422224,
+      "CamelotConfidence": 0.1904383005725674
     },
     {
       "Name": "Schubert_D911-09_SC06",
@@ -234,9 +234,9 @@
       "OnKeyShare": 0.821091985357115,
       "MixableShare": 0.821091985357115,
       "SettleSeconds": 18.448072562358277,
-      "KeyChangesPerMinute": 1.257644412053614,
-      "Confidence": 0.17132994231414977,
-      "CamelotConfidence": 0.2291635514593509
+      "KeyChangesPerMinute": 0.8384296080357428,
+      "Confidence": 0.18669821241158166,
+      "CamelotConfidence": 0.2443446445156696
     },
     {
       "Name": "Schubert_D911-10_HU33",
@@ -248,8 +248,8 @@
       "MixableShare": 0.9142857142857143,
       "SettleSeconds": 18.298412698412697,
       "KeyChangesPerMinute": 0.6304923845288702,
-      "Confidence": 0.3169849593132203,
-      "CamelotConfidence": 0.3865650484623907
+      "Confidence": 0.3255505319972926,
+      "CamelotConfidence": 0.4036685646202392
     },
     {
       "Name": "Schubert_D911-10_SC06",
@@ -261,8 +261,8 @@
       "MixableShare": 0.8455149538838918,
       "SettleSeconds": 18.817233560090703,
       "KeyChangesPerMinute": 0.6774582054884867,
-      "Confidence": 0.23563171165002852,
-      "CamelotConfidence": 0.31217598269994173
+      "Confidence": 0.2887882794605672,
+      "CamelotConfidence": 0.37159200414341415
     },
     {
       "Name": "Schubert_D911-11_HU33",
@@ -270,12 +270,12 @@
       "SettledKey": "G major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.9361702127659575,
-      "MixableShare": 0.9361702127659575,
+      "OnKeyShare": 0.851063829787234,
+      "MixableShare": 0.851063829787234,
       "SettleSeconds": 18.448072562358277,
-      "KeyChangesPerMinute": 0.47917421224194134,
-      "Confidence": 0.29677484389151654,
-      "CamelotConfidence": 0.3260407802442277
+      "KeyChangesPerMinute": 0.9583484244838827,
+      "Confidence": 0.27569632887187506,
+      "CamelotConfidence": 0.29597069834116335
     },
     {
       "Name": "Schubert_D911-11_SC06",
@@ -287,8 +287,8 @@
       "MixableShare": 0.8950515690147027,
       "SettleSeconds": 19.39591836734694,
       "KeyChangesPerMinute": 0.7716517430113898,
-      "Confidence": 0.45862267563886244,
-      "CamelotConfidence": 0.4992488758679367
+      "Confidence": 0.395831677363166,
+      "CamelotConfidence": 0.4307993526743663
     },
     {
       "Name": "Schubert_D911-12_HU33",
@@ -296,12 +296,12 @@
       "SettledKey": "B minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 1,
-      "MixableShare": 1,
+      "OnKeyShare": 0.888888888888889,
+      "MixableShare": 0.888888888888889,
       "SettleSeconds": 19.405895691609977,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.3644084876996358,
-      "CamelotConfidence": 0.42084697065217436
+      "KeyChangesPerMinute": 0.3993118435349511,
+      "Confidence": 0.16335184150847526,
+      "CamelotConfidence": 0.2097011760791585
     },
     {
       "Name": "Schubert_D911-12_SC06",
@@ -309,12 +309,12 @@
       "SettledKey": "A minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 1,
-      "MixableShare": 1,
+      "OnKeyShare": 0.6275615081591804,
+      "MixableShare": 0.6275615081591804,
       "SettleSeconds": 19.346031746031745,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.36160708968339106,
-      "CamelotConfidence": 0.4336049297674248
+      "KeyChangesPerMinute": 0.42039450354046526,
+      "Confidence": 0.20359510494757987,
+      "CamelotConfidence": 0.24016267875057806
     },
     {
       "Name": "Schubert_D911-13_HU33",
@@ -326,8 +326,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.418140589569163,
       "KeyChangesPerMinute": 0,
-      "Confidence": 0.3295713486569771,
-      "CamelotConfidence": 0.3516660181086979
+      "Confidence": 0.3603662632925885,
+      "CamelotConfidence": 0.37355743571041494
     },
     {
       "Name": "Schubert_D911-13_SC06",
@@ -339,8 +339,8 @@
       "MixableShare": 0.8301548030170266,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 1.047864352652689,
-      "Confidence": 0.17463879169585741,
-      "CamelotConfidence": 0.2707905349464284
+      "Confidence": 0.20277008540164582,
+      "CamelotConfidence": 0.2787118890007667
     },
     {
       "Name": "Schubert_D911-14_HU33",
@@ -352,8 +352,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.368253968253967,
       "KeyChangesPerMinute": 0.6845345889170591,
-      "Confidence": 0.45849122782892127,
-      "CamelotConfidence": 0.5062945881612848
+      "Confidence": 0.4753602213137056,
+      "CamelotConfidence": 0.5101062800102176
     },
     {
       "Name": "Schubert_D911-14_SC06",
@@ -361,12 +361,12 @@
       "SettledKey": "Bb minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8082966382131942,
+      "OnKeyShare": 0.8466373105705554,
       "MixableShare": 1,
       "SettleSeconds": 18.707482993197278,
       "KeyChangesPerMinute": 0.823834022663842,
-      "Confidence": 0.46807046330659513,
-      "CamelotConfidence": 0.5119125429873064
+      "Confidence": 0.5023541031931397,
+      "CamelotConfidence": 0.5363884971182931
     },
     {
       "Name": "Schubert_D911-15_HU33",
@@ -374,12 +374,12 @@
       "SettledKey": "B minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.7,
+      "OnKeyShare": 0.7499999999999999,
       "MixableShare": 1,
       "SettleSeconds": 18.378231292517007,
       "KeyChangesPerMinute": 1.0416830700911768,
-      "Confidence": 0.47687339349403324,
-      "CamelotConfidence": 0.5864029749461444
+      "Confidence": 0.5021047448659249,
+      "CamelotConfidence": 0.5943777640330595
     },
     {
       "Name": "Schubert_D911-15_SC06",
@@ -387,12 +387,12 @@
       "SettledKey": "Bb minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.6933766695294222,
+      "OnKeyShare": 0.7444805579411852,
       "MixableShare": 1,
       "SettleSeconds": 18.83718820861678,
       "KeyChangesPerMinute": 1.0616239395797158,
-      "Confidence": 0.45341301493863184,
-      "CamelotConfidence": 0.5175134239334656
+      "Confidence": 0.49669085762015786,
+      "CamelotConfidence": 0.5634153726014528
     },
     {
       "Name": "Schubert_D911-16_HU33",
@@ -400,12 +400,12 @@
       "SettledKey": "D minor",
       "Relation": "parallel",
       "Mirex": 0.2,
-      "OnKeyShare": 0.22727272727272727,
-      "MixableShare": 0.22727272727272727,
+      "OnKeyShare": 0.5,
+      "MixableShare": 0.5,
       "SettleSeconds": 21.600907029478456,
-      "KeyChangesPerMinute": 0.4697786394528836,
-      "Confidence": 0.29421119081942737,
-      "CamelotConfidence": 0.342481663751538
+      "KeyChangesPerMinute": 1.409335918358651,
+      "Confidence": 0.3392857935606331,
+      "CamelotConfidence": 0.374986718244704
     },
     {
       "Name": "Schubert_D911-16_SC06",
@@ -413,12 +413,12 @@
       "SettledKey": "C# minor",
       "Relation": "parallel",
       "Mirex": 0.2,
-      "OnKeyShare": 0.41648542510432596,
-      "MixableShare": 0.41648542510432596,
+      "OnKeyShare": 0.46953220464029627,
+      "MixableShare": 0.46953220464029627,
       "SettleSeconds": 18.71746031746032,
       "KeyChangesPerMinute": 1.6446659616716999,
-      "Confidence": 0.3046129941300776,
-      "CamelotConfidence": 0.36500101200692486
+      "Confidence": 0.30970285151846416,
+      "CamelotConfidence": 0.3517653750465093
     },
     {
       "Name": "Schubert_D911-17_HU33",
@@ -426,12 +426,12 @@
       "SettledKey": "D major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8235294117647061,
+      "OnKeyShare": 0.8529411764705883,
       "MixableShare": 1,
       "SettleSeconds": 21.271655328798186,
       "KeyChangesPerMinute": 0.6388989496559218,
-      "Confidence": 0.46012521098458126,
-      "CamelotConfidence": 0.4841272485735487
+      "Confidence": 0.4858417768556355,
+      "CamelotConfidence": 0.5082079254531411
     },
     {
       "Name": "Schubert_D911-17_SC06",
@@ -443,8 +443,8 @@
       "MixableShare": 1,
       "SettleSeconds": 25.01315192743764,
       "KeyChangesPerMinute": 0.6475327192458668,
-      "Confidence": 0.48329696998147526,
-      "CamelotConfidence": 0.5430256774784913
+      "Confidence": 0.5285824401179937,
+      "CamelotConfidence": 0.5719822367268719
     },
     {
       "Name": "Schubert_D911-18_HU33",
@@ -452,12 +452,12 @@
       "SettledKey": "D minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.659379703422241,
-      "MixableShare": 0.659379703422241,
+      "OnKeyShare": 0.6812405931555181,
+      "MixableShare": 0.6812405931555181,
       "SettleSeconds": 18.23854875283447,
-      "KeyChangesPerMinute": 1.3502976166175402,
-      "Confidence": 0.251840053063593,
-      "CamelotConfidence": 0.29792260818912303
+      "KeyChangesPerMinute": 2.7005952332350804,
+      "Confidence": 0.3626535637282874,
+      "CamelotConfidence": 0.40628572811811525
     },
     {
       "Name": "Schubert_D911-18_SC06",
@@ -469,8 +469,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.597732426303853,
       "KeyChangesPerMinute": 1.4816025945403557,
-      "Confidence": 0.3052605078963523,
-      "CamelotConfidence": 0.34951310539665126
+      "Confidence": 0.33747242542451644,
+      "CamelotConfidence": 0.3778545945457204
     },
     {
       "Name": "Schubert_D911-19_HU33",
@@ -482,8 +482,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.378231292517007,
       "KeyChangesPerMinute": 0,
-      "Confidence": 0.6006497984638501,
-      "CamelotConfidence": 0.6989316547244486
+      "Confidence": 0.6073600491794875,
+      "CamelotConfidence": 0.7247488806359542
     },
     {
       "Name": "Schubert_D911-19_SC06",
@@ -495,8 +495,8 @@
       "MixableShare": 1,
       "SettleSeconds": 18.63764172335601,
       "KeyChangesPerMinute": 0.8571273083481478,
-      "Confidence": 0.2992261533369902,
-      "CamelotConfidence": 0.3180329972190137
+      "Confidence": 0.2991994968818079,
+      "CamelotConfidence": 0.3200469759647248
     },
     {
       "Name": "Schubert_D911-20_HU33",
@@ -508,8 +508,8 @@
       "MixableShare": 0.7906976744186047,
       "SettleSeconds": 20.922448979591838,
       "KeyChangesPerMinute": 0.515241088432195,
-      "Confidence": 0.6806086610916013,
-      "CamelotConfidence": 0.7204260241168797
+      "Confidence": 0.644689963463855,
+      "CamelotConfidence": 0.6906200231667385
     },
     {
       "Name": "Schubert_D911-20_SC06",
@@ -521,8 +521,8 @@
       "MixableShare": 0.823797823797824,
       "SettleSeconds": 18.747392290249433,
       "KeyChangesPerMinute": 0.5239500207916674,
-      "Confidence": 0.6064412589877701,
-      "CamelotConfidence": 0.647014906085192
+      "Confidence": 0.6273354276593,
+      "CamelotConfidence": 0.6738443033546074
     },
     {
       "Name": "Schubert_D911-21_HU33",
@@ -530,12 +530,12 @@
       "SettledKey": "F major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8205128205128205,
-      "MixableShare": 0.8205128205128205,
+      "OnKeyShare": 0.8461538461538461,
+      "MixableShare": 0.8461538461538461,
       "SettleSeconds": 18.318367346938775,
       "KeyChangesPerMinute": 0.5704454907642158,
-      "Confidence": 0.37644208324649076,
-      "CamelotConfidence": 0.38908418444328413
+      "Confidence": 0.42581865263906,
+      "CamelotConfidence": 0.4358303108165319
     },
     {
       "Name": "Schubert_D911-21_SC06",
@@ -543,12 +543,12 @@
       "SettledKey": "D# major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.7960630793662518,
-      "MixableShare": 0.7960630793662518,
+      "OnKeyShare": 0.8187227372144461,
+      "MixableShare": 0.8187227372144461,
       "SettleSeconds": 18.76734693877551,
       "KeyChangesPerMinute": 0.5083397692298826,
-      "Confidence": 0.521990967325077,
-      "CamelotConfidence": 0.5445157108266168
+      "Confidence": 0.6042255178071515,
+      "CamelotConfidence": 0.6237987108053531
     },
     {
       "Name": "Schubert_D911-22_HU33",
@@ -556,12 +556,12 @@
       "SettledKey": "F# minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.6666666666666666,
-      "MixableShare": 0.6666666666666666,
+      "OnKeyShare": 0.8333333333333334,
+      "MixableShare": 0.8333333333333334,
       "SettleSeconds": 18.418140589569163,
       "KeyChangesPerMinute": 0.7986236870699022,
-      "Confidence": 0.3271638279027886,
-      "CamelotConfidence": 0.3375770678873266
+      "Confidence": 0.44979320094974107,
+      "CamelotConfidence": 0.45618277716425776
     },
     {
       "Name": "Schubert_D911-22_SC06",
@@ -573,8 +573,8 @@
       "MixableShare": 0.6256960451684753,
       "SettleSeconds": 18.597732426303853,
       "KeyChangesPerMinute": 0.8443574203891574,
-      "Confidence": 0.23614750735330908,
-      "CamelotConfidence": 0.24705219233041914
+      "Confidence": 0.2826058919383752,
+      "CamelotConfidence": 0.29369885255516576
     },
     {
       "Name": "Schubert_D911-23_HU33",
@@ -586,8 +586,8 @@
       "MixableShare": 0.8181818181818183,
       "SettleSeconds": 18.28843537414966,
       "KeyChangesPerMinute": 0.9982796088373777,
-      "Confidence": 0.609791316888789,
-      "CamelotConfidence": 0.783537563384108
+      "Confidence": 0.5824553813255171,
+      "CamelotConfidence": 0.7448134531722557
     },
     {
       "Name": "Schubert_D911-23_SC06",
@@ -599,8 +599,8 @@
       "MixableShare": 0.6129139975987948,
       "SettleSeconds": 18.827210884353743,
       "KeyChangesPerMinute": 1.7403021890712707,
-      "Confidence": 0.722417210974221,
-      "CamelotConfidence": 0.808269915136431
+      "Confidence": 0.7178290168475145,
+      "CamelotConfidence": 0.8100186543813463
     },
     {
       "Name": "Schubert_D911-24_HU33",
@@ -612,8 +612,8 @@
       "MixableShare": 1,
       "SettleSeconds": 19.086621315192744,
       "KeyChangesPerMinute": 0.3327598696124593,
-      "Confidence": 0.7994933181969988,
-      "CamelotConfidence": 0.8322272278112071
+      "Confidence": 0.7908454209859145,
+      "CamelotConfidence": 0.8266178771993803
     },
     {
       "Name": "Schubert_D911-24_SC06",
@@ -621,12 +621,12 @@
       "SettledKey": "G minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 1,
-      "MixableShare": 1,
+      "OnKeyShare": 0.920480019200768,
+      "MixableShare": 0.920480019200768,
       "SettleSeconds": 18.847165532879817,
       "KeyChangesPerMinute": 0.29414249569791584,
-      "Confidence": 0.8257270830284615,
-      "CamelotConfidence": 0.8564192073490503
+      "Confidence": 0.8347052890079534,
+      "CamelotConfidence": 0.8683370183114854
     }
   ],
   "Summary": {
@@ -638,10 +638,10 @@
       "MeanMirex": 0.9041666666666667,
       "MeanMirexBothFifths": 0.9041666666666667,
       "KeySignatureShare": 0.9166666666666666,
-      "MeanOnKeyShare": 0.7717755812963468,
-      "MeanMixableShare": 0.8363228078931413,
+      "MeanOnKeyShare": 0.7637324326962832,
+      "MeanMixableShare": 0.8360817564988219,
       "MedianSettleSeconds": 18.647619047619045,
-      "KeyChangesPerMinute": 0.710753226853963,
+      "KeyChangesPerMinute": 0.7871783050103031,
       "ErrorBreakdown": {
         "relative": 2,
         "parallel": 4
@@ -652,50 +652,50 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 1758.4221315192644,
-          "MeanConfidence": 0.21552108500993694,
-          "HitRate": 0.6738970889383247
+          "Seconds": 1672.8048979591756,
+          "MeanConfidence": 0.21757387768608316,
+          "HitRate": 0.6369132805795993
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 1229.2758276643988,
-          "MeanConfidence": 0.3481312588414087,
-          "HitRate": 0.7392355184174234
+          "Seconds": 1063.7362358276669,
+          "MeanConfidence": 0.34879381891890515,
+          "HitRate": 0.6965619492735657
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 1269.709387755102,
-          "MeanConfidence": 0.4487548727086191,
-          "HitRate": 0.7650030224567632
+          "Seconds": 1144.8094331065772,
+          "MeanConfidence": 0.45073175834008666,
+          "HitRate": 0.7593713722685165
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 999.5214512471684,
-          "MeanConfidence": 0.5489423107713423,
-          "HitRate": 0.8095814377928157
+          "Seconds": 1137.3665306122466,
+          "MeanConfidence": 0.54866909436372,
+          "HitRate": 0.7622003999213375
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 945.8962358276672,
-          "MeanConfidence": 0.6497355448889749,
-          "HitRate": 0.8828369087575918
+          "Seconds": 963.7287981859437,
+          "MeanConfidence": 0.650948497338521,
+          "HitRate": 0.8850048611261434
         },
         {
           "Lower": 0.7,
           "Upper": 0.8,
-          "Seconds": 688.2713832199562,
-          "MeanConfidence": 0.7509077089937121,
-          "HitRate": 0.9854458084350001
+          "Seconds": 768.4092517006824,
+          "MeanConfidence": 0.7446456380361252,
+          "HitRate": 0.960891021791109
         },
         {
           "Lower": 0.8,
           "Upper": 0.9,
-          "Seconds": 163.35963718820855,
-          "MeanConfidence": 0.8242365596739645,
+          "Seconds": 303.60090702947844,
+          "MeanConfidence": 0.8259493672442895,
           "HitRate": 1
         }
       ],
@@ -703,50 +703,57 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 955.331700680275,
-          "MeanConfidence": 0.23491491762067454,
-          "HitRate": 0.6932338776658827
+          "Seconds": 871.9386848072587,
+          "MeanConfidence": 0.23628809271722376,
+          "HitRate": 0.6281554258532392
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 993.1007709750594,
-          "MeanConfidence": 0.35469435238452945,
-          "HitRate": 0.7782100470767204
+          "Seconds": 892.928435374152,
+          "MeanConfidence": 0.35161972866409297,
+          "HitRate": 0.7308919384316335
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 987.0401814058987,
-          "MeanConfidence": 0.4513768659279895,
-          "HitRate": 0.7738201331762802
+          "Seconds": 1008.9585487528376,
+          "MeanConfidence": 0.44961698163913155,
+          "HitRate": 0.7793708031307373
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 1167.3251700680285,
-          "MeanConfidence": 0.5458011277783941,
-          "HitRate": 0.8283728678701094
+          "Seconds": 1117.952653061226,
+          "MeanConfidence": 0.5507832720448015,
+          "HitRate": 0.8118329034902492
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 1202.5993650793653,
-          "MeanConfidence": 0.6510712810390699,
-          "HitRate": 0.8370441412698052
+          "Seconds": 1136.8812698412712,
+          "MeanConfidence": 0.6539428497700235,
+          "HitRate": 0.8320299572782013
         },
         {
           "Lower": 0.7,
           "Upper": 0.8,
-          "Seconds": 1052.694965986397,
-          "MeanConfidence": 0.7491995204390868,
-          "HitRate": 0.9476631062552167
+          "Seconds": 1113.1765986394569,
+          "MeanConfidence": 0.7485630307094597,
+          "HitRate": 0.9235103528363454
         },
         {
           "Lower": 0.8,
           "Upper": 0.9,
-          "Seconds": 696.3639002267591,
-          "MeanConfidence": 0.8369606208061708,
+          "Seconds": 892.5853968253992,
+          "MeanConfidence": 0.8402577673263312,
+          "HitRate": 1
+        },
+        {
+          "Lower": 0.9,
+          "Upper": 1,
+          "Seconds": 20.034467120181404,
+          "MeanConfidence": 0.9080398900827065,
           "HitRate": 1
         }
       ],
@@ -754,50 +761,50 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 955.331700680275,
-          "MeanConfidence": 0.23491491762067454,
-          "HitRate": 0.6932338776658827
+          "Seconds": 871.9386848072587,
+          "MeanConfidence": 0.23628809271722376,
+          "HitRate": 0.6281554258532392
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 993.1007709750594,
-          "MeanConfidence": 0.35469435238452945,
-          "HitRate": 0.7782100470767204
+          "Seconds": 892.928435374152,
+          "MeanConfidence": 0.35161972866409297,
+          "HitRate": 0.7308919384316335
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 578.4727437641735,
-          "MeanConfidence": 0.43992377299480645,
-          "HitRate": 0.826833093381242
+          "Seconds": 598.251972789117,
+          "MeanConfidence": 0.4353205868460006,
+          "HitRate": 0.7953481404933612
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 250.43083900226767,
-          "MeanConfidence": 0.5339216130101131,
-          "HitRate": 0.8599999999999997
+          "Seconds": 198.1204535147393,
+          "MeanConfidence": 0.5455840785459011,
+          "HitRate": 0.8988773407048003
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 135.23265306122445,
-          "MeanConfidence": 0.6517302560596739,
-          "HitRate": 0.8148148148148149
+          "Seconds": 75.12925170068029,
+          "MeanConfidence": 0.6580215326386413,
+          "HitRate": 0.6666666666666669
         },
         {
           "Lower": 0.7,
           "Upper": 0.8,
-          "Seconds": 60.10340136054422,
-          "MeanConfidence": 0.7462379771321204,
-          "HitRate": 0.7499999999999997
+          "Seconds": 85.14648526077099,
+          "MeanConfidence": 0.7500011710828375,
+          "HitRate": 0.9411764705882354
         },
         {
           "Lower": 0.8,
           "Upper": 0.9,
-          "Seconds": 15.025850340136053,
-          "MeanConfidence": 0.8268708316631039,
+          "Seconds": 15.025850340136046,
+          "MeanConfidence": 0.822030090694199,
           "HitRate": 1
         }
       ]
