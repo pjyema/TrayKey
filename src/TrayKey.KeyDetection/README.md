@@ -2,8 +2,8 @@
 
 Implementations of `IKeyDetector`.
 
-- **`TrayKeyOnnxKeyDetector`** - what the app listens with: one ONNX Runtime session over `models/traykey-key.onnx`, which holds our own network, S-KEY's
-  trained further, both front ends and their fusion. The same input as S-KEY's; output `probs[1, 24]`, already in the app's key order.
+- **`TrayKeyOnnxKeyDetector`** - what the app listens with: one ONNX Runtime session over `models/traykey-key.onnx`, which holds our own two
+  networks, their front ends and their fusion. The same input as S-KEY's; output `probs[1, 24]`, already in the app's key order.
 - **`SKeyOnnxKeyDetector`** - one ONNX Runtime session over `models/skey.onnx`.
   Input `float32[1, N]`, raw mono PCM at exactly 22,050 Hz; output `scores[1, 24]`.
   The VQT/CQT preprocessing, peak normalisation and frequency cropping are **inside the

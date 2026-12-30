@@ -26,8 +26,8 @@ madmom's key network):
 
 | File | Size | Purpose |
 |---|---|---|
-| `traykey-key.onnx` | 2,969,160 bytes | TrayKey's own network and S-KEY's trained further, with their front ends and their fusion, opset 17 |
-| `traykey-key-LICENSE` | small | GPL-3.0-or-later, with S-KEY's, ConvNeXt's and nnAudio's MIT notices |
+| `traykey-key.onnx` | 3,830,791 bytes | TrayKey's own two networks, with their front ends and their fusion, opset 17 |
+| `traykey-key-LICENSE` | small | GPL-3.0-or-later, with nnAudio's MIT notice |
 
 and, from this repository's release `models-madmom-key-2018` (S-KEY's second opinion, when the app's own networks are missing;
 `-SkipMadmom` leaves it out):

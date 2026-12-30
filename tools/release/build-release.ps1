@@ -141,12 +141,12 @@ TrayKey's own key networks: what the app listens with
 
 traykey-key.onnx  SHA-256 $ownHash
 
-What       A small network trained for live windows, and S-KEY's network (above) trained further, fused in one graph.
+What       Two small networks trained from nothing for live windows, their spectrograms and their fusion, in one graph.
 Trained    By tools/models/train-key in TrayKey's source, on the key labels of FMAKv2 (Kong; Zenodo 12759100) and FMAK
            (Wong, Hernandez; Zenodo 10719860), both CC BY 4.0, and Beatport EDM Key (Faraldo; Zenodo 1101082),
            CC BY-SA 4.0, and on clips of the Free Music Archive (FMA large) that the networks labelled themselves.
            No audio and no other model's answers are in it.
-Licence    GPL-3.0-or-later, with S-KEY's, ConvNeXt's and nnAudio's MIT notices (traykey-key-LICENSE).
+Licence    GPL-3.0-or-later, with nnAudio's MIT notice (traykey-key-LICENSE).
 "@
 }
 else {

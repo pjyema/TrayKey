@@ -7,8 +7,8 @@ using Microsoft.ML.OnnxRuntime;
 
 namespace TrayKey.KeyDetection;
 
-/// <summary>Key detection using TrayKey's own networks, in one ONNX graph: a small transposition-equivariant network trained for live windows, and
-/// S-KEY's network fine-tuned with labelled songs (<c>tools/models/train-key</c>; what it gains: <c>docs/research/key.md</c>).</summary>
+/// <summary>Key detection using TrayKey's own networks, in one ONNX graph: two small transposition-equivariant networks trained for live windows, one
+/// that hears pitch finely and one that hears time finely (<c>tools/models/train-key</c>; what they gain: <c>docs/research/key.md</c>).</summary>
 /// <remarks>
 /// The graph holds both front ends and the fusion of the two answers, so it takes raw mono PCM at exactly 22,050 Hz and does its own
 /// normalising: do not pre-normalise. Its 24 outputs are probabilities in the app's own key order, so it has no label file. Not
@@ -19,7 +19,7 @@ public sealed class TrayKeyOnnxKeyDetector : IKeyDetector
     /// <summary>The graph's input rate: its frames and filters assume it.</summary>
     public const int ModelSampleRate = 22050;
 
-    /// <summary>The shortest window it was trained on, and the shortest S-KEY's part can read.</summary>
+    /// <summary>The shortest window it was trained on.</summary>
     public const double MinimumSeconds = 3.0;
 
     private readonly InferenceSession session;

@@ -127,12 +127,12 @@ Write-Host "OK - all six files verified against revision $PinnedRevision" -Foreg
 # CC BY-NC-SA 4.0 (madmom-LICENSE, docs/LICENSES.md sections 2 and 3a). Each is optional: without the key's the app's fallback is S-KEY alone,
 # without the chord's the song analysis shows no chords, without the beat's the light has no beat, so a failure here is a warning.
 $ReleaseRepository = 'pjyema/TrayKey'
-# TrayKey's own key networks: a network trained for live windows and S-KEY's network fine-tuned with labelled songs, one graph
+# TrayKey's own key networks: two small networks trained from nothing for live windows, one graph
 # (tools/models/train-key, docs/LICENSES.md section 3b). Optional: without it the app runs the two below.
 $TrayKeyRelease    = 'models-traykey-key-1'
 $TrayKeyFiles = [ordered]@{
-    'traykey-key.onnx'    = '00ce3de1184c0bf350694ca3a174dc0dfcf25fc86506091b9bfb427d4756e908'
-    'traykey-key-LICENSE' = 'd66a802d915747196d12cdaaa5e6a27222f4533e5511ad934bf938ac9f76557d'
+    'traykey-key.onnx'    = '05af047c9a2f2304a83dc960f9812f04a84551b4cf5e483a6bbb3f992a83c510'
+    'traykey-key-LICENSE' = '709d811a2761f8309b25600515df00572a6ee82f5d0794dfc75102ce415dd3c2'
 }
 $MadmomRelease     = 'models-madmom-key-2018'
 $MadmomFiles = [ordered]@{

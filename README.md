@@ -186,7 +186,7 @@ conventions, and [`docs/research/`](docs/research/README.md) what was measured b
 **How it works.** WASAPI loopback capture (NAudio), or the microphone through a level stage that treats a quiet room as
 silence → mono at 22,050 Hz → a rolling 15 s window, started
 over at an announced track change (or, without a media session, after a silence) → two key networks through ONNX
-Runtime, one of our own and S-KEY's trained further, with their answers fused, and our own spectral-flux detector for the tempo; the first
+Runtime, both our own, with their answers fused, and our own spectral-flux detector for the tempo; the first
 reading at 3 s and then every 2.5-5 s → smoothing that weighs evidence over time and holds a settled answer → a
 WinForms panel drawn to look like Windows 11's own flyouts. While nothing plays, it runs no timers at all: the next
 sound wakes it.
@@ -194,14 +194,14 @@ sound wakes it.
 
 ## Credits
 
-Key detection fuses a network of our own with Deezer Research's **S-KEY**, trained further; **madmom**'s chord and beat networks name the chords and
-time the key tile's light. Audio capture is [NAudio](https://github.com/naudio/NAudio), inference [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+Key detection fuses two small networks of our own; Deezer Research's **S-KEY** and **madmom**'s key network stand in for them in a copy without
+their file, and madmom's chord and beat networks name the chords and time the key tile's light. Audio capture is [NAudio](https://github.com/naudio/NAudio), inference [ONNX Runtime](https://github.com/microsoft/onnxruntime).
 
 <details>
 <summary>Every component, its authors, its paper and its licence</summary>
 
-**Key detection** fuses two networks in one file, both trained for this project ([`tools/models/train-key`](tools/models/train-key/README.md)): a small one of
-our own, and S-KEY's, which started from Deezer's weights. They learned from the key labels of FMAKv2 (Kong), FMAK (Wong and Hernandez) and Beatport EDM Key
+**Key detection** fuses two small networks in one file, both of our own and trained from nothing
+([`tools/models/train-key`](tools/models/train-key/README.md)). They learned from the key labels of FMAKv2 (Kong), FMAK (Wong and Hernandez) and Beatport EDM Key
 (Faraldo), and from clips of the [Free Music Archive](https://github.com/mdeff/fma) (Defferrard et al.). A copy without that file fuses S-KEY as Deezer
 released it with madmom's key network, as below.
 
@@ -246,8 +246,8 @@ in [`docs/LICENSES.md`](docs/LICENSES.md).
 | Part | Licence |
 |---|---|
 | The code | GPL-3.0-or-later |
-| TrayKey's own key networks | GPL-3.0-or-later; the part that is S-KEY's, MIT |
-| S-KEY's key network | MIT, as Deezer released it (the ONNX copy's licence is asserted, not declared: [docs/LICENSES.md](docs/LICENSES.md)) |
+| TrayKey's own key networks | GPL-3.0-or-later; one of their spectrograms is nnAudio's, MIT |
+| S-KEY's key network | MIT when it was taken; since October 2026 Deezer allows its weights for non-commercial research only, an open question: [docs/LICENSES.md](docs/LICENSES.md) |
 | madmom's key, chord and beat networks | CC BY-NC-SA 4.0: non-commercial; separate files the app can run without |
 
 The code is [GPL-3.0-or-later](LICENSE), with the additional permissions in [`LICENSE-EXCEPTION.txt`](LICENSE-EXCEPTION.txt); it comes with
