@@ -213,7 +213,7 @@ internal static class DisplayText
         text = keyMode switch
         {
             KeyDetectionMode.Unavailable => Words.Format(Strings.Tooltip_KeyModelMissing, text),
-            // Never mistaken for S-KEY's answer.
+            // Never mistaken for a key model's answer.
             KeyDetectionMode.Basic => Words.Format(Strings.Tooltip_BasicDetection, text),
             _ => text,
         };

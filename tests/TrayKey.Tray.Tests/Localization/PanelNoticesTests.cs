@@ -31,7 +31,7 @@ public class PanelNoticesTests
     {
         string text = string.Join(" ", PanelNotices.ModelMissing.Lines);
 
-        Assert.Contains(@"models\skey.onnx", text, StringComparison.Ordinal);
+        Assert.Contains(@"models\traykey-key.onnx", text, StringComparison.Ordinal);
         Assert.Contains("start it again", text, StringComparison.Ordinal);
     }
 }

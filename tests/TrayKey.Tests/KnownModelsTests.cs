@@ -251,6 +251,16 @@ public sealed partial class KnownModelsTests : IDisposable
         Assert.Null(ModelLocator.FindDirectory(fromEnvironment: null, below));
     }
 
+    [Theory]
+    [InlineData("traykey-key.onnx")]
+    [InlineData("madmom-key.onnx")]
+    public void AModelsFolderBesideTheApp_IsFoundByAnyKeyModelTheAppListensWith(string file)
+    {
+        Write("models/" + file);
+
+        Assert.Equal(Path.Combine(folder.FullName, "models"), ModelLocator.FindDirectory(fromEnvironment: null, folder.FullName));
+    }
+
     [Fact]
     public void ACheckoutWithNoModels_DoesNotSendTheSearchFurtherUp()
     {

@@ -145,7 +145,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         // Made before the first reading can arrive: a reading, a setting and the panel's showing all reach the welcome through it.
         welcome = new WelcomeHost(new WelcomeBindings(
             () => new WelcomeFacts(keyMode == KeyDetectionMode.Full, hotkeys.Of(HotkeyAction.TogglePanel), hotkeys.Of(HotkeyAction.CopyKeyAndBpm),
-                CertaintyScale, ChecksForUpdates: updateChecker is not null),
+                KeyCertaintyScale.Fused, ChecksForUpdates: updateChecker is not null),
             () => settings,
             () => StartupRegistration.IsEnabled,
             () => HeardFrom(Displayed),
@@ -201,7 +201,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
     }
 
     /// <summary>The default key detector (<see cref="KeyDetectorFactory"/>), and without a model the model-less chroma detector rather than no key at
-    /// all. "Basic" is shown wherever the tray talks about the key, so this is never mistaken for S-KEY's answer: a component is never
+    /// all. "Basic" is shown wherever the tray talks about the key, so this is never mistaken for a model's answer: a component is never
     /// swapped silently.</summary>
     private static IKeyDetector ChooseKeyDetector(out KeyDetectionMode mode, out string description)
     {
@@ -354,9 +354,6 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         }
     }
 
-    /// <summary>The scale the certainty words are read on: the one the detector behind the readings was measured on.</summary>
-    private KeyCertaintyScale CertaintyScale => keyDetector is SKeyOnnxKeyDetector ? KeyCertaintyScale.SKeyAlone : KeyCertaintyScale.Fused;
-
     private PanelState BuildPanelState(ListeningReading? shown)
     {
         return new PanelState
@@ -367,7 +364,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
             HeldForPlayback = hold?.Held == true,
             Source = listener.Source,
             KeyMode = keyMode,
-            CertaintyScale = CertaintyScale,
+            CertaintyScale = KeyCertaintyScale.Fused,
             Notation = settings.Notation,
             Accidentals = settings.Accidentals,
             ShowCertainty = settings.ShowCertainty,

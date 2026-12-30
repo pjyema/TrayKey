@@ -94,8 +94,8 @@ the PC's sound. The microphone is open only while the switch is on, what it hear
 ## Detection
 
 - **Key:** TrayKey's own networks, one ONNX model that holds two networks, their front ends and their fusion (`TrayKeyOnnxKeyDetector`; trained by
-  `tools/models/train-key`). Without that file, S-KEY (an ONNX model, MIT) fused with madmom's key network (also ONNX, non-commercial licence) by
-  `FusedKeyDetector.Default`; without madmom's file too, S-KEY alone; without S-KEY, a chroma-template detector (shown as "basic"). `KeyDetectorFactory` chooses, and the tray
+  `tools/models/train-key`). Without that file, madmom's key network (also ONNX, non-commercial licence); without that too, a chroma-template
+  detector (shown as "basic"). S-KEY and its fusion with madmom's are only for comparing, and no release carries S-KEY. `KeyDetectorFactory` chooses, and the tray
   and the console tool both call it.
 - **Tempo:** spectral-flux pulse analysis over a 40-240 BPM grid. madmom's online beat networks, ported to C#, drive the key tile's beat light.
 - **Models** come from `models/fetch-models.ps1` (each file pinned by SHA-256) or ship inside the release. `ModelLocator` looks in

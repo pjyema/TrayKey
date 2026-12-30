@@ -397,17 +397,18 @@ public class WelcomeWindowTests
     public void WithCertaintyTurnedOff_TheWelcomeSaysNothingOfHowSure_AndTheScaleChangesTheWord()
     {
         using WelcomeWindow quiet = Make(settings: new TraySettings { ShowCertainty = false });
-        using WelcomeWindow sKeyAlone = Make(new WelcomeFacts(KeyModelPresent: true, PanelKey, CopyHotkey: null, KeyCertaintyScale.SKeyAlone));
+        using WelcomeWindow stricter = Make(new WelcomeFacts(KeyModelPresent: true, PanelKey, CopyHotkey: null,
+            new KeyCertaintyScale(ConfidentAt: 0.80, FairlySureAt: 0.60, RelativeAt: 0.70)));
         ListeningReading reading = Reading(ListeningState.Listening) with
         {
             Key = new KeyEstimate(KeyNotation.Parse("A minor"), 0.7, 0.95, true, 15),
         };
 
         quiet.ShowHeard(reading);
-        sKeyAlone.ShowHeard(reading);
+        stricter.ShowHeard(reading);
 
         Assert.False(Named<Label>(quiet, "HeardCertainty").Visible);
-        Assert.Equal("Fairly sure", Named<Label>(sKeyAlone, "HeardCertainty").Text);       // 0.7 is "Confident" on the fused scale
+        Assert.Equal("Fairly sure", Named<Label>(stricter, "HeardCertainty").Text);       // 0.7 is "Confident" on the app's own scale
     }
 
     [Fact]

@@ -18,7 +18,7 @@ namespace TrayKey.Tray.Tools;
 
 /// <summary><c>TrayKey.exe --self-test</c>: proves a copy of the app works as unpacked, without audio hardware. The release workflow runs it on
 /// the ZIP it built, on a machine that never built the app, and a person can run it when the key never appears. It loads the key models
-/// from where the app looks for them, runs TrayKey's own networks and madmom's (when the copy carries them), S-KEY and the tempo detector on
+/// from where the app looks for them, runs TrayKey's own networks, madmom's (when the copy carries them) and the tempo detector on
 /// fifteen seconds of synthesised music (an A minor progression over a 120 BPM beat), and builds the panel off screen, which loads the
 /// Windows Desktop runtime the app carries. Each step prints one line; the exit code is 0 only when every step passed. Nothing is written anywhere
 /// and no device is opened.</summary>
@@ -41,8 +41,9 @@ internal static class SelfTest
         ReportVisualCppRuntime(output, Report, AppContext.BaseDirectory);
         float[] music = Music();
 
-        // TrayKey's own networks are what the app listens with when this copy carries them. Without them it runs S-KEY and madmom's, which is a note;
-        // a file that is there and cannot be used is a failure, or the app would listen with the others and nobody would know.
+        // TrayKey's own networks are what the app listens with when this copy carries them. Without them it runs madmom's, which is a note;
+        // a file that is there and cannot be used is a failure, or the app would listen with the other and nobody would know.
+        bool ownRuns = false;
         using (TrayKeyOnnxKeyDetector? own = ModelLocator.TryCreateTrayKeyDetector(out string ownProblem))
         {
             if (own is null && ModelLocator.HasTrayKeyModelFile())
@@ -56,37 +57,29 @@ internal static class SelfTest
             else
             {
                 bool analysed = own.TryAnalyze(music, out KeyScores? scores);
+                ownRuns = true;
                 Report(analysed,
                     analysed ? $"TrayKey's own key model: heard {KeyNames.Musical(scores!.Best)}" : "TrayKey's own key model: no answer");
             }
         }
 
-        using (SKeyOnnxKeyDetector? skey = ModelLocator.TryCreateSKeyDetector(out string problem))
-        {
-            if (skey is null)
-            {
-                Report(false, $"key model: {problem}");
-            }
-            else
-            {
-                bool analysed = skey.TryAnalyze(music, out KeyScores? scores);
-                Report(analysed, analysed ? $"key model: S-KEY heard {KeyNames.Musical(scores!.Best)}" : "key model: S-KEY gave no answer");
-            }
-        }
-
-        // madmom's network is optional, so its absence is a note; a copy that carries
-        // it must be able to run it.
+        // madmom's network is optional beside TrayKey's own, so its absence is a note; with neither the app has only the basic detector, which no
+        // complete copy does.
         using (MadmomOnnxKeyDetector? madmom = ModelLocator.TryCreateMadmomDetector(out string madmomProblem))
         {
-            if (madmom is null)
+            if (madmom is null && !ownRuns)
             {
-                output.WriteLine($"note  second key model: not in this copy ({madmomProblem})");
+                Report(false, $"key model: none to listen with ({madmomProblem})");
+            }
+            else if (madmom is null)
+            {
+                output.WriteLine($"note  fallback key model: not in this copy ({madmomProblem})");
             }
             else
             {
                 bool analysed = madmom.TryAnalyze(music, out KeyScores? scores);
                 Report(analysed,
-                    analysed ? $"second key model: madmom heard {KeyNames.Musical(scores!.Best)}" : "second key model: madmom gave no answer");
+                    analysed ? $"fallback key model: madmom heard {KeyNames.Musical(scores!.Best)}" : "fallback key model: madmom gave no answer");
             }
         }
 

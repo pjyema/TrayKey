@@ -25,21 +25,9 @@ public class KeyCertaintyTests
         Assert.Equal(expected, KeyCertaintyScale.Fused.Of(Estimate(confidence, camelot)));
     }
 
-    [Theory]
-    [InlineData(0.80, 0.85, KeyCertainty.Confident)]
-    [InlineData(0.79, 0.85, KeyCertainty.FairlySure)]
-    [InlineData(0.60, 0.60, KeyCertainty.FairlySure)]
-    [InlineData(0.59, 0.72, KeyCertainty.ProbablyRelative)]
-    [InlineData(0.59, 0.69, KeyCertainty.Unsure)]
-    public void Of_GradesSKeyAlone_At11sThresholds(double confidence, double camelot, KeyCertainty expected)
-    {
-        Assert.Equal(expected, KeyCertaintyScale.SKeyAlone.Of(Estimate(confidence, camelot)));
-    }
-
     [Fact]
     public void Of_SaysNothingOfAKeyThatHasNotSettled_HoweverSureItLooks()
     {
         Assert.Equal(KeyCertainty.Settling, KeyCertaintyScale.Fused.Of(Estimate(0.99, 0.99, settled: false)));
-        Assert.Equal(KeyCertainty.Settling, KeyCertaintyScale.SKeyAlone.Of(Estimate(0.99, 0.99, settled: false)));
     }
 }

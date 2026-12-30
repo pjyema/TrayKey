@@ -15,7 +15,7 @@ public class SelfTestChordTests
     public void ACopyWithTheChordModel_FindsAmDmEAm_InOrder_OnTheSelfTestsOwnMusic()
     {
         Assert.SkipWhen(
-            !ModelLocator.TryReadChordModel(out _, out _) || ModelLocator.TryCreateSKeyDetector(out _) is null,
+            !ModelLocator.TryReadChordModel(out _, out _) || !ModelLocator.HasTrayKeyModelFile(),
             "The chord and key models are not fetched on this machine.");
         using var output = new StringWriter();
 
@@ -29,7 +29,7 @@ public class SelfTestChordTests
     public void ACopyWithoutTheChordModel_NotesItAndStillPasses()
     {
         Assert.SkipWhen(ModelLocator.TryReadChordModel(out _, out _), "This machine has the chord model: the other test covers it.");
-        Assert.SkipWhen(ModelLocator.TryCreateSKeyDetector(out _) is null, "The key model is not fetched on this machine.");
+        Assert.SkipWhen(!ModelLocator.HasTrayKeyModelFile(), "The key model is not fetched on this machine.");
         using var output = new StringWriter();
 
         int exit = SelfTest.Run(output);

@@ -60,7 +60,7 @@
   <data name="Notes_Heard" xml:space="preserve"><value>Notas oídas: {0}.</value></data>
   <data name="Notice_ModelMissingTitle" xml:space="preserve"><value>Detección básica de tonalidad</value></data>
   <data name="Notice_ModelMissingWhat" xml:space="preserve"><value>Falta el modelo de tonalidad, por lo que la tonalidad se obtiene con un método más simple, que acierta menos, y la aplicación no indica cuánta seguridad tiene.</value></data>
-  <data name="Notice_RestoreModel" xml:space="preserve"><value>Para restaurarlo, vuelve a instalar TrayKey o extrae de nuevo su ZIP, de modo que models\skey.onnx quede junto a la aplicación, y vuelve a iniciarla. En un clon del código, ejecuta models\fetch-models.ps1.</value></data>
+  <data name="Notice_RestoreModel" xml:space="preserve"><value>Para restaurarlo, vuelve a instalar TrayKey o extrae de nuevo su ZIP, de modo que models\traykey-key.onnx quede junto a la aplicación, y vuelve a iniciarla. En un clon del código, ejecuta models\fetch-models.ps1.</value></data>
   <data name="Notice_DefaultOutput" xml:space="preserve"><value>la salida predeterminada</value></data>
   <data name="Notice_CantHearTitle" xml:space="preserve"><value>No se oye {0}</value></data>
   <data name="Notice_CantHearBody" xml:space="preserve"><value>{0} indica que se está reproduciendo, pero no llega sonido a {1}, la salida que escucha TrayKey.</value></data>
