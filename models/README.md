@@ -10,7 +10,8 @@ Populate it with:
 pwsh models/fetch-models.ps1
 ```
 
-That downloads, from https://huggingface.co/aaatmy/skey-onnx :
+That downloads, from https://huggingface.co/aaatmy/skey-onnx, S-KEY, to compare detectors and for the tests (the app never listens with it, and no
+release carries it: Deezer allows its weights for non-commercial research only):
 
 | File | Size | Purpose |
 |---|---|---|
@@ -21,7 +22,7 @@ That downloads, from https://huggingface.co/aaatmy/skey-onnx :
 | `ConvNeXt-LICENSE` | small | MIT - the architecture derives from ConvNeXt |
 | `nnAudio-LICENSE` | small | MIT - the in-graph VQT front-end derives from nnAudio |
 
-and, from this repository's release `models-traykey-key-1` (what the app listens with; `-SkipTrayKey` leaves it out, and the app then fuses S-KEY and
+and, from this repository's release `models-traykey-key-1` (what the app listens with; `-SkipTrayKey` leaves it out, and the app then listens with
 madmom's key network):
 
 | File | Size | Purpose |
@@ -29,7 +30,7 @@ madmom's key network):
 | `traykey-key.onnx` | 3,830,791 bytes | TrayKey's own two networks, with their front ends and their fusion, opset 17 |
 | `traykey-key-LICENSE` | small | GPL-3.0-or-later, with nnAudio's MIT notice |
 
-and, from this repository's release `models-madmom-key-2018` (S-KEY's second opinion, when the app's own networks are missing;
+and, from this repository's release `models-madmom-key-2018` (what the app listens with when its own networks are missing;
 `-SkipMadmom` leaves it out):
 
 | File | Size | Purpose |

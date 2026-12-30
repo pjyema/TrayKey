@@ -194,7 +194,7 @@ sound wakes it.
 
 ## Credits
 
-Key detection fuses two small networks of our own; Deezer Research's **S-KEY** and **madmom**'s key network stand in for them in a copy without
+Key detection fuses two small networks of our own; **madmom**'s key network stands in for them in a copy without
 their file, and madmom's chord and beat networks name the chords and time the key tile's light. Audio capture is [NAudio](https://github.com/naudio/NAudio), inference [ONNX Runtime](https://github.com/microsoft/onnxruntime).
 
 <details>
@@ -202,12 +202,11 @@ their file, and madmom's chord and beat networks name the chords and time the ke
 
 **Key detection** fuses two small networks in one file, both of our own and trained from nothing
 ([`tools/models/train-key`](tools/models/train-key/README.md)). They learned from the key labels of FMAKv2 (Kong), FMAK (Wong and Hernandez) and Beatport EDM Key
-(Faraldo), and from clips of the [Free Music Archive](https://github.com/mdeff/fma) (Defferrard et al.). A copy without that file fuses S-KEY as Deezer
-released it with madmom's key network, as below.
+(Faraldo), and from clips of the [Free Music Archive](https://github.com/mdeff/fma) (Defferrard et al.). A copy without that file listens with madmom's key network, as below.
 
-**S-KEY** by Deezer Research runs through a pinned ONNX export
+**S-KEY** by Deezer Research was the app's first key network, up to version 1.1.0. No release carries it now; the source can still fetch it to compare against, as a pinned ONNX export
 ([`aaatmy/skey-onnx`](https://huggingface.co/aaatmy/skey-onnx)) of
-[`deezer/skey`](https://github.com/deezer/skey) (MIT, Copyright (c) 2019-present, Deezer SA). Its
+[`deezer/skey`](https://github.com/deezer/skey) (code MIT, Copyright (c) 2019-present, Deezer SA; weights for non-commercial research only). Its
 architecture derives from ConvNeXt and its front end from nnAudio, both MIT.
 
 > Kong, Q., Meseguer-Brocal, G., Lostanlen, V., Lagrange, M., Peeters, G. *S-KEY: Self-supervised
@@ -247,7 +246,6 @@ in [`docs/LICENSES.md`](docs/LICENSES.md).
 |---|---|
 | The code | GPL-3.0-or-later |
 | TrayKey's own key networks | GPL-3.0-or-later; one of their spectrograms is nnAudio's, MIT |
-| S-KEY's key network | MIT when it was taken; since October 2026 Deezer allows its weights for non-commercial research only, an open question: [docs/LICENSES.md](docs/LICENSES.md) |
 | madmom's key, chord and beat networks | CC BY-NC-SA 4.0: non-commercial; separate files the app can run without |
 
 The code is [GPL-3.0-or-later](LICENSE), with the additional permissions in [`LICENSE-EXCEPTION.txt`](LICENSE-EXCEPTION.txt); it comes with

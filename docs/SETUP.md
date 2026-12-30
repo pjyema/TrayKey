@@ -108,14 +108,13 @@ database, and a known vulnerability at any severity fails it (`NU1901`-`NU1904`,
 `models/fetch-models.ps1` fetches them, each file checked against a SHA-256 pinned in the script:
 
 TrayKey's own key networks (`traykey-key.onnx`) are what the app listens with. They are trained by `tools/models/train-key` and fetched from the
-prerelease `models-traykey-key-1`; without them the app fuses the next two.
+prerelease `models-traykey-key-1`; without them the app listens with madmom's key network.
 
 S-KEY (Deezer Research, ICASSP 2025) comes from a community ONNX export, [`aaatmy/skey-onnx`](https://huggingface.co/aaatmy/skey-onnx),
-pinned to a commit (not `main`). The export says MIT; since October 2026 Deezer allows the weights for non-commercial research only
-([`LICENSES.md`](LICENSES.md), section 3). Madmom's key, chord and beat networks are this project's own exports, fetched
+pinned to a commit (not `main`). It is there to compare detectors and for the tests: the app never listens with it and no release carries it,
+since Deezer allows the weights for non-commercial research only ([`LICENSES.md`](LICENSES.md), section 3). Madmom's key, chord and beat networks are this project's own exports, fetched
 from three prereleases of the repository (`models-madmom-key-2018`, `models-madmom-chords-2016`, `models-madmom-beats-2016`) under
-CC BY-NC-SA 4.0 (non-commercial). Each is optional: without TrayKey's own networks and S-KEY the tray falls back to the basic chroma-template detector; without the
-madmom key network too the app runs S-KEY alone; without the chord network the song analysis shows no chords; without the beat networks the key's light follows
+CC BY-NC-SA 4.0 (non-commercial). Each is optional: without TrayKey's own networks and madmom's key network the tray falls back to the basic chroma-template detector; without the chord network the song analysis shows no chords; without the beat networks the key's light follows
 the energy and the peaks and finds no beat. [`models/README.md`](../models/README.md) lists every file, its size and its purpose, and
 the script's `-SkipTrayKey`, `-SkipMadmom`, `-SkipChords` and `-SkipBeats` leave each set out on purpose.
 

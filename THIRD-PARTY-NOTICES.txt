@@ -25,8 +25,6 @@ It is built on the work below. Each component keeps its own licence; the texts f
   Microsoft Visual C++ runtime (for ONNX       Visual Studio's Distributable vcruntime140.dll,
     Runtime's native library)                    Code, unmodified              vcruntime140_1.dll, msvcp140.dll,
                                                                                msvcp140_1.dll
-  S-KEY key model (Deezer Research)            MIT                           models\skey.onnx
-    with ConvNeXt and nnAudio parts            MIT                           models\*LICENSE
   nnAudio's spectrogram, in TrayKey's own key  MIT                           models\traykey-key.onnx
     networks (when this copy carries them)
   madmom's key network (CP JKU), converted     CC BY-NC-SA 4.0               models\madmom-key.onnx
@@ -38,6 +36,8 @@ It is built on the work below. Each component keeps its own licence; the texts f
     to JSON (when this copy carries it)          (non-commercial)              models\madmom-LICENSE
   Beat tracking code written after madmom's    BSD, 2 clauses               TrayKey.TempoDetection.dll
   mir_eval's scoring, in the source only       MIT                           (TrayKey.Evaluation: not in the app)
+  S-KEY key model (Deezer Research), which     non-commercial research only  (models\skey.onnx: not in the app)
+    the source's script can fetch
 
 The models' own licence files are in the models folder, beside the models, with a note on
 where they come from (models\PROVENANCE.txt). madmom's weights are licensed for non-commercial
@@ -45,10 +45,6 @@ use only, so those files may not be used commercially. The app runs without them
 in this copy has that limit.
 
 Research this app relies on:
-
-  Kong, Q., Meseguer-Brocal, G., Lostanlen, V., Lagrange, M., Peeters, G. "S-KEY: Self-supervised
-  Learning of Major and Minor Keys from Audio." ICASSP 2025. arXiv:2501.12907.
-  https://github.com/deezer/skey
 
   Korzeniowski, F., Widmer, G. "Genre-Agnostic Key Classification with Convolutional Neural
   Networks." ISMIR 2018. https://github.com/CPJKU/madmom
@@ -788,18 +784,21 @@ Runtime does.
 
 
 -------------------------------------------------------------------------------
-S-KEY key model (models\skey.onnx)
+S-KEY key model (models\skey.onnx): not in the app
 -------------------------------------------------------------------------------
 
 https://github.com/deezer/skey
 
-MIT License, Copyright (c) 2019-present, Deezer SA. The architecture derives
-from ConvNeXt (MIT, Copyright (c) Meta Platforms, Inc. and affiliates) and the
-front end baked into the graph from nnAudio (MIT). The full licence texts are
-in the models folder: LICENSE, ConvNeXt-LICENSE and nnAudio-LICENSE.
+No copy of the app carries it. models/fetch-models.ps1 in the source fetches it, with
+its licence files, to compare key detectors. Its code is MIT, Copyright (c)
+2019-present, Deezer SA; Deezer allows its weights for non-commercial research only.
 
-TrayKey's own key networks (models\traykey-key.onnx, when this copy carries it)
-hold nothing of S-KEY's. One of their two spectrograms is nnAudio's:
+
+-------------------------------------------------------------------------------
+TrayKey's own key networks (models\traykey-key.onnx), when this copy carries them
+-------------------------------------------------------------------------------
+
+They hold nothing of S-KEY's. One of their two spectrograms is nnAudio's:
 models\traykey-key-LICENSE has its notice in full.
 
 
