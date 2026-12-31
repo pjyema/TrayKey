@@ -19,8 +19,10 @@ internal static class LiveNotesFeed
     {
         clock ??= () => Environment.TickCount64;
         PitchProfile? last = null;
-        while (!cancellation.IsCancellationRequested)
+        while (true)
         {
+            // A stop can land just as a wait ends, where the wait no longer sees it: it must still end the loop the promised way.
+            cancellation.ThrowIfCancellationRequested();
             LiveNotesReading reading = live.Measure(clock());
             if (Changed(last, reading.Profile))
             {

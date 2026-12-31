@@ -138,6 +138,17 @@ public class LiveNotesFeedTests
     }
 
     [Fact]
+    public async Task AStopThatNoWaitSees_StillEndsWithTheCancellation()
+    {
+        // A stop can land just as a wait ends, between two measurements. A token cancelled before the loop starts stands for that moment.
+        var live = new LiveNotes(new ListeningBuffer(Rate, 15), new FixedProfiler(), windowSeconds: 1);
+        using var stop = new CancellationTokenSource();
+        await stop.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => LiveNotesFeed.RunAsync(live, _ => { }, stop.Token));
+    }
+
+    [Fact]
     public async Task WhenMusicComesBack_ItHearsItAgain()
     {
         var buffer = new ListeningBuffer(Rate, 15);
