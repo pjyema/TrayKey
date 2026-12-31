@@ -12,7 +12,8 @@ parallel key), with the share exactly right:
 | | GiantSteps+ (544 EDM tracks, expert labels) | GTZAN (837 clips, 9 genres) | FMAKv2 (640 full songs, 17 genres) |
 |---|---|---|---|
 | **TrayKey, live** (its own networks) | **0.85** (81 %) | **0.77** (72 %) | **0.80** (75 %) |
-| TrayKey, live (S-KEY and madmom, without its own) | 0.81 (77 %) | 0.72 (66 %) | 0.76 (71 %) |
+| TrayKey, live (madmom alone, when its own networks are missing) | 0.80 (76 %) | 0.67 (61 %) | 0.73 (67 %) |
+| TrayKey 1.1, live (S-KEY and madmom) | 0.81 (77 %) | 0.72 (66 %) | 0.76 (71 %) |
 | TrayKey, live (S-KEY alone) | 0.78 (73 %) | 0.65 (59 %) | 0.73 (69 %) |
 | Mixed In Key 10.3 (whole files) | 0.83 (79 %) | - | - |
 | rekordbox 7.12 (whole files) | 0.72 (65 %) | - | - |
@@ -22,7 +23,7 @@ Key's original labels (604 tracks), TrayKey scores 0.75 (71 %), Mixed In Key 0.7
 two cannot be told apart. Those labels are older, and experts re-annotating the
 set disagreed with 18 % of them.
 
-The rows for S-KEY were measured before a settled key gave way sooner to a new song, which moved TrayKey's own row by 0.006 at most.
+The rows for madmom and S-KEY were measured before a settled key gave way sooner to a new song, which moved TrayKey's own row by 0.006 at most.
 
 The networks learned from some of FMAKv2's other songs, by other artists, so its column flatters them a little. None of the
 songs in the table was learned from.
