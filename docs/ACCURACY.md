@@ -40,8 +40,8 @@ It is weakest on waltzes and on jazz and classical without a steady beat.
 **Track changes:** with a player that uses Windows' media controls (Spotify, browsers, most players),
 the old key disappears as soon as the next track starts, and the new one shows after about 3 to 4 seconds (5 to 10
 through a slow crossfade) and settles after about 18. With
-no media controls, a gapless change takes about half a minute to show, as the evidence of the old song
-fades. The recent tracks list keeps for each song the key it was in longest and its typical tempo, so a
+no media controls, a gapless change usually takes about 20 seconds to show, as the readings stop resembling the old song's; about
+one change in 60 never shows within 75 s, mostly to a song whose key is hard to hear. The recent tracks list keeps for each song the key it was in longest and its typical tempo, so a
 song with an outro in another key keeps its own key.
 
 **The beat** (the key tile's light), replayed through the live pulse, on the app's own tempo, over GTZAN's 998 clips and Ballroom's 685, scored as the beat-tracking field does (a beat is right within 70 ms; *continuity* asks for a

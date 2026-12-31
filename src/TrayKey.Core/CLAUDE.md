@@ -77,4 +77,5 @@ Module notes for `TrayKey.Core`. The [root CLAUDE.md](../../CLAUDE.md) has the a
   if a window ending at `t` holds `(t - c) / w` of new music, each key counted with its relative. 190 spliced songs: error 8.7 s late to 0.4 s early (mean absolute 3.2 s); six songs with
   a change heard by ear: within 0.4 to 6 s (`docs/research/key.md`, "Key sections in the song window"). `--sections-eval --splices` now scores the signed error.
 - **`KeyTracker` and `TempoTracker` defaults are fitted to two logged sessions** (`ListeningLogFixtures.cs` in `tests/TrayKey.Tests`). A change to the accumulation or
-  hysteresis defaults that makes those real-music sessions display worse is wrong, even if it looks fine on synthetic fixtures.
+  hysteresis defaults that makes those real-music sessions display worse is wrong, even if it looks fine on synthetic fixtures. The lead a settled key's challenger needs
+  (`LikenessSlope`, `LikenessOffset`) was fitted on training songs and confirmed on others (`docs/research/key.md`, "Track changes"): change it only with the same measurement.

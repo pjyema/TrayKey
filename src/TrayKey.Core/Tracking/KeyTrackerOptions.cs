@@ -12,28 +12,19 @@ public sealed record KeyTrackerOptions
     /// Longer is steadier; shorter follows key changes (and track changes without a gap) faster.</summary>
     public double MemorySeconds { get; init; } = 15.0;
 
-    /// <summary>How far a challenger must lead the displayed key, in share of evidence, before it may
-    /// replace it. This is what stops the display flickering between near-tied relative keys.</summary>
-    public double SwitchMargin { get; init; } = 0.10;
-
-    /// <summary>How long a challenger must hold that lead before the display changes, in seconds of music heard. With readings
-    /// every 5 s, 4 s means "two readings in a row".</summary>
-    public double SwitchHoldSeconds { get; init; } = 4.0;
-
-    /// <summary>Lets the lead a settled key's challenger needs follow how much the latest reading resembles the evidence, in place of
-    /// <see cref="SwitchMargin"/> and <see cref="SwitchHoldSeconds"/>. Off by default.</summary>
+    /// <summary>How much of the likeness between the latest reading and the evidence a settled key's challenger must lead it by, in share of
+    /// evidence, after <see cref="LikenessOffset"/> is taken off.</summary>
     /// <remarks>
-    /// While they agree, the music is the one the evidence was gathered from and a challenger needs a wide lead; when they stop agreeing, the
-    /// music has probably changed (a song nobody announced), and waiting for the old evidence to decay only keeps a dead key on show.
-    /// The likeness is the sum over the keys of sqrt(evidence share x reading): 1 for the same distribution, 0 for nothing in common.
+    /// While they agree, the music is the one the evidence was gathered from and a challenger needs a wide lead, which is what stops the
+    /// display flickering between near-tied relative keys. When they stop agreeing, the music has probably changed (a song nobody
+    /// announced), and waiting for the old evidence to decay only keeps a dead key on show. The likeness is the sum over the keys of
+    /// sqrt(evidence share x reading): 1 for the same distribution, 0 for nothing in common. Both constants were fitted on training songs
+    /// and confirmed on others (<c>docs/research/key.md</c>, "Track changes").
     /// </remarks>
-    public bool SwitchesByLikeness { get; init; }
-
-    /// <summary>With <see cref="SwitchesByLikeness"/>, how much of the likeness the lead must exceed.</summary>
     public double LikenessSlope { get; init; } = 1.30;
 
-    /// <summary>With <see cref="SwitchesByLikeness"/>, what is taken off that: below a likeness of offset / slope even a key that trails
-    /// a little may take over.</summary>
+    /// <summary>What is taken off the lead <see cref="LikenessSlope"/> asks for: a reading just like the evidence asks for a lead of slope
+    /// less offset, and below a likeness of offset / slope even a key that trails a little may take over.</summary>
     public double LikenessOffset { get; init; } = 1.05;
 
     /// <summary>Evidence needed before an estimate is reported as settled, in seconds of full-window audio.
@@ -51,8 +42,8 @@ public sealed record KeyTrackerOptions
     internal void Validate()
     {
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(MemorySeconds, 0, nameof(MemorySeconds));
-        ArgumentOutOfRangeException.ThrowIfNegative(SwitchMargin, nameof(SwitchMargin));
-        ArgumentOutOfRangeException.ThrowIfNegative(SwitchHoldSeconds, nameof(SwitchHoldSeconds));
+        ArgumentOutOfRangeException.ThrowIfNegative(LikenessSlope, nameof(LikenessSlope));
+        ArgumentOutOfRangeException.ThrowIfNegative(LikenessOffset, nameof(LikenessOffset));
         ArgumentOutOfRangeException.ThrowIfNegative(SettledEvidenceSeconds, nameof(SettledEvidenceSeconds));
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(FullWindowSeconds, 0, nameof(FullWindowSeconds));
     }

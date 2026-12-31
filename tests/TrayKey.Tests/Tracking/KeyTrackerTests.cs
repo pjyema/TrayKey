@@ -102,74 +102,30 @@ public class KeyTrackerTests
     }
 
     [Fact]
-    public void Update_SwitchesOnlyAfterTheChallengerHoldsItsLead()
+    public void Update_ShowsANewSongTheMomentItsKeyLeads()
     {
-        var tracker = new KeyTracker(new KeyTrackerOptions { SwitchHoldSeconds = 4 });
+        var tracker = new KeyTracker();
         double t = 0;
         for (int i = 0; i < 6; i++)
         {
             tracker.Update(Peaked(CMajor), t += 5, 15);
         }
 
-        // A decisive change: the first reading that puts A minor ahead only nominates it...
-        KeyEstimate? estimate;
+        // Another song, with nobody announcing it. Its readings are unlike the evidence, so its key needs no second reading to confirm it.
+        KeyEstimate shown;
         do
         {
-            estimate = tracker.Update(Peaked(AMinor), t += 5, 15);
+            shown = tracker.Update(Peaked(BMajor), t += 5, 15)!;
         }
-        while (tracker.Share(AMinor) - tracker.Share(CMajor) < tracker.Options.SwitchMargin);
+        while (tracker.Share(BMajor) < tracker.Share(CMajor));
 
-        Assert.Equal(CMajor, estimate!.Key);
-
-        // ...and the next one, still ahead, confirms it.
-        estimate = tracker.Update(Peaked(AMinor), t += 5, 15);
-        Assert.Equal(AMinor, estimate!.Key);
+        Assert.Equal(BMajor, shown.Key);
     }
 
     [Fact]
-    public void Update_KeepsTheDisplayedKeyWhenAChallengerLeadsByLessThanTheMargin()
+    public void Update_KeepsTheKeyWhileReadingsResembleTheEvidence()
     {
-        var tracker = new KeyTracker(new KeyTrackerOptions { SwitchMargin = 0.2 });
-        double t = 0;
-        for (int i = 0; i < 6; i++)
-        {
-            tracker.Update(Peaked(CMajor), t += 5, 15);
-        }
-
-        // A near-tie that slightly favours A minor, forever: never a convincing lead.
-        KeyScores nearTie = ListeningLogFixtures.Distribution(("A minor", 42), ("C major", 38));
-        for (int i = 0; i < 30; i++)
-        {
-            Assert.Equal(CMajor, tracker.Update(nearTie, t += 5, 15)!.Key);
-        }
-    }
-
-    [Fact]
-    public void Update_WithSwitchesByLikeness_ChangesSoonerWhenTheMusicIsOther()
-    {
-        static double SecondsToChange(KeyTracker tracker)
-        {
-            double t = 0;
-            for (int i = 0; i < 6; i++)
-            {
-                tracker.Update(Peaked(CMajor), t += 5, 15);
-            }
-
-            double changed = t;
-            while (tracker.Update(Peaked(BMajor), t += 5, 15)!.Key != BMajor)
-            {
-            }
-
-            return t - changed;
-        }
-
-        Assert.True(SecondsToChange(new KeyTracker(new KeyTrackerOptions { SwitchesByLikeness = true })) < SecondsToChange(new KeyTracker()));
-    }
-
-    [Fact]
-    public void Update_WithSwitchesByLikeness_KeepsTheKeyWhileReadingsResembleTheEvidence()
-    {
-        var tracker = new KeyTracker(new KeyTrackerOptions { SwitchesByLikeness = true });
+        var tracker = new KeyTracker();
         double t = 0;
         KeyScores before = ListeningLogFixtures.Distribution(("C major", 45), ("A minor", 40));
         for (int i = 0; i < 6; i++)
@@ -186,7 +142,24 @@ public class KeyTrackerTests
     }
 
     [Fact]
-    public void SwitchesByLikeness_IsOffByDefault() => Assert.False(new KeyTrackerOptions().SwitchesByLikeness);
+    public void Update_FollowsAClearLeadEvenWhenReadingsResembleTheEvidence()
+    {
+        // The same music for good, so the likeness is as high as it gets: a key that leads by more than slope less offset must still win.
+        var tracker = new KeyTracker();
+        double t = 0;
+        for (int i = 0; i < 6; i++)
+        {
+            tracker.Update(ListeningLogFixtures.Distribution(("C major", 45), ("A minor", 40)), t += 5, 15);
+        }
+
+        KeyEstimate? estimate = null;
+        for (int i = 0; i < 30; i++)
+        {
+            estimate = tracker.Update(ListeningLogFixtures.Distribution(("A minor", 65), ("C major", 20)), t += 5, 15);
+        }
+
+        Assert.Equal(AMinor, estimate!.Key);
+    }
 
     [Fact]
     public void Update_BehavesTheSameWhateverTheAnalysisInterval()
@@ -283,6 +256,6 @@ public class KeyTrackerTests
     public void Constructor_RejectsNonsenseOptions()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => new KeyTracker(new KeyTrackerOptions { MemorySeconds = 0 }));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new KeyTracker(new KeyTrackerOptions { SwitchMargin = -0.1 }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new KeyTracker(new KeyTrackerOptions { LikenessSlope = -0.1 }));
     }
 }

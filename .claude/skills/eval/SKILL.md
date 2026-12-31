@@ -77,7 +77,7 @@ style (read it first): the table for this run, then bullets each graded High, Me
 dates, pull request numbers or plan codes: say what was tried, the numbers, and what was adopted or not. Say what the numbers show and
 what they cannot show, and what the sample size supports.
 
-If accuracy looks poor, name the likely knob (`KeyTracker` memory or margin, `MinimumOnsetStrength`,
+If accuracy looks poor, name the likely knob (`KeyTracker` memory or likeness constants, `MinimumOnsetStrength`,
 `MinimumPulseClarity`, the 120 BPM preference). Do not change it here: tuning is its own change, measured before and after,
 and a decision for the maintainer.
 

@@ -85,14 +85,7 @@ internal sealed record CommandLineOptions
 
     public double? MemorySeconds { get; init; }
 
-    public double? SwitchMargin { get; init; }
-
     public double? SettledEvidenceSeconds { get; init; }
-
-    public double? SwitchHoldSeconds { get; init; }
-
-    /// <summary><c>--switch-by-likeness</c>: <see cref="KeyTrackerOptions.SwitchesByLikeness"/>, to measure it.</summary>
-    public bool SwitchesByLikeness { get; init; }
 
     public double? TempoPreferredBpm { get; init; }
 
@@ -284,10 +277,7 @@ internal sealed record CommandLineOptions
             Add(WindowSeconds != defaults.WindowSeconds, $"--window {WindowSeconds}");
             Add(IntervalSeconds != defaults.IntervalSeconds, $"--interval {IntervalSeconds}");
             Add(MemorySeconds is not null, $"--memory {MemorySeconds}");
-            Add(SwitchMargin is not null, $"--margin {SwitchMargin}");
             Add(SettledEvidenceSeconds is not null, $"--settle {SettledEvidenceSeconds}");
-            Add(SwitchHoldSeconds is not null, $"--hold {SwitchHoldSeconds}");
-            Add(SwitchesByLikeness, $"--switch-by-likeness");
             Add(TempoPreferredBpm is not null, $"--tempo-preferred {TempoPreferredBpm}");
             Add(TempoPreferenceWidth is not null, $"--tempo-width {TempoPreferenceWidth}");
             Add(TempoMinimumOnset is not null, $"--tempo-onset {TempoMinimumOnset}");
@@ -376,25 +366,15 @@ internal sealed record CommandLineOptions
 
     public LiveAnalyzerOptions ToAnalyzerOptions()
     {
-        var tracker = new KeyTrackerOptions { SwitchesByLikeness = SwitchesByLikeness };
+        var tracker = new KeyTrackerOptions();
         if (MemorySeconds is { } memory)
         {
             tracker = tracker with { MemorySeconds = memory };
         }
 
-        if (SwitchMargin is { } margin)
-        {
-            tracker = tracker with { SwitchMargin = margin };
-        }
-
         if (SettledEvidenceSeconds is { } settled)
         {
             tracker = tracker with { SettledEvidenceSeconds = settled };
-        }
-
-        if (SwitchHoldSeconds is { } hold)
-        {
-            tracker = tracker with { SwitchHoldSeconds = hold };
         }
 
         return new LiveAnalyzerOptions

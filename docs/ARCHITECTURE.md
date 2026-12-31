@@ -77,7 +77,8 @@ capture ──► ListeningBuffer ──► LiveAnalyzer.Analyze(now) ──► 
   alone while it does not. It reads a window of *music* (the audible blocks, joined, for the key; the window of time for the tempo, since a beat needs
   real time), runs the detectors, and feeds the trackers.
 - **The trackers** (`KeyTracker`, `TempoTracker`) turn many detector readings into what is shown: confidence is agreement across readings, never a
-  detector's own score, and a settled answer is held steady rather than flickering between related keys.
+  detector's own score, and a settled answer is held steady rather than flickering between related keys. A settled key gives way to another
+  the sooner the less the latest reading resembles the evidence, so a new song nobody announced shows without waiting for the old one to fade.
 - **Media sessions** (`MediaSessionWatcher` in Audio, `TrackFollower` in Core) tell the loop when a player moves to a different track, so the old key
   leaves at once and the new one starts from nothing, even with no gap. `TrackHistory` joins what was announced to what was heard, and files each
   track with the key it was in longest (`DisplayTally`, the same definition the evaluation scores).

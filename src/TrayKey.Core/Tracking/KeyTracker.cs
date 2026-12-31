@@ -9,15 +9,15 @@ namespace TrayKey.Core.Tracking;
 
 /// <summary>Turns a stream of noisy per-window key readings into a stable displayed key.</summary>
 /// <remarks>
-/// Individual readings flicker: on real music the top class wanders between the true key, its relative and its fifth neighbours from one
-/// 15 s window to the next, but the true key is nearly always <i>among</i> the top few, so the 24-class distributions are added up over
-/// time rather than trusting any single arg-max. Three mechanisms, in order of importance: an exponentially decayed sum of score vectors,
+/// Individual readings flicker: on real music the top class wanders between the true key, its relative and its fifth neighbours from one 15
+/// s window to the next, but the true key is nearly always <i>among</i> the top few, so the 24-class distributions are added up over time
+/// rather than trusting any single arg-max. Three mechanisms, in order of importance: an exponentially decayed sum of score vectors,
 /// weighted by how much <i>new</i> audio each reading covers (windows overlap) and decaying with time, so behaviour does not change with
-/// the analysis interval; hysteresis, so that once settled a challenger must lead by
-/// <see cref="KeyTrackerOptions.SwitchMargin"/> for <see cref="KeyTrackerOptions.SwitchHoldSeconds"/> before the display changes; and
-/// warm-up, where the display follows the evidence leader freely and is marked unsettled, so early guesses neither stick nor masquerade as
-/// answers. Probabilities are summed rather than log-probabilities multiplied: a product is sharper, but one confidently wrong window can
-/// veto the true key for a long time. Not thread-safe.
+/// the analysis interval; hysteresis, so that once settled a challenger must lead, by more the more the latest reading resembles the
+/// evidence (<see cref="KeyTrackerOptions.LikenessSlope"/>), before the display changes; and warm-up, where the display follows the
+/// evidence leader freely and is marked unsettled, so early guesses neither stick nor masquerade as answers. Probabilities are summed
+/// rather than log-probabilities multiplied: a product is sharper, but one confidently wrong window can veto the true key for a long time.
+/// Not thread-safe.
 /// </remarks>
 public sealed class KeyTracker
 {
@@ -26,8 +26,6 @@ public sealed class KeyTracker
     private readonly double[] reading = new double[MusicalKey.Count];
 
     private int displayed = -1;
-    private int challenger = -1;
-    private double challengerSinceSeconds;
 
     public KeyTracker(KeyTrackerOptions? options = null)
     {
@@ -60,7 +58,7 @@ public sealed class KeyTracker
         }
 
         evidence.Add(reading, nowSeconds, windowSeconds);
-        return Current = Decide(nowSeconds);
+        return Current = Decide();
     }
 
     /// <summary>Forgets everything. Call when the music changes underneath us - a pause, a track change,
@@ -69,14 +67,13 @@ public sealed class KeyTracker
     {
         evidence.Clear();
         displayed = -1;
-        challenger = -1;
         Current = null;
     }
 
     /// <summary>Share of current evidence for a key. For diagnostics and tests.</summary>
     public double Share(MusicalKey key) => evidence.Share(key.Index);
 
-    private KeyEstimate? Decide(double nowSeconds)
+    private KeyEstimate? Decide()
     {
         if (evidence.Total <= 0)
         {
@@ -102,36 +99,10 @@ public sealed class KeyTracker
             // protects a settled answer; applied to a guess made from a few seconds of audio, it
             // is exactly how the display gets stuck on the wrong key.
             displayed = leader;
-            challenger = -1;
         }
-        else if (options.SwitchesByLikeness)
+        else
         {
             SwitchByLikeness(leader);
-        }
-        else if (leader == displayed)
-        {
-            challenger = -1;
-        }
-        else if (evidence.Share(leader) - evidence.Share(displayed) < options.SwitchMargin)
-        {
-            // Leading, but not convincingly: keep what we have, and make the challenger start
-            // over if it ever does pull clear.
-            challenger = -1;
-        }
-        else if (challenger != leader)
-        {
-            challenger = leader;
-            challengerSinceSeconds = nowSeconds;
-            if (options.SwitchHoldSeconds <= 0)
-            {
-                displayed = leader;
-                challenger = -1;
-            }
-        }
-        else if (nowSeconds - challengerSinceSeconds >= options.SwitchHoldSeconds)
-        {
-            displayed = leader;
-            challenger = -1;
         }
 
         MusicalKey key = MusicalKey.FromIndex(displayed);

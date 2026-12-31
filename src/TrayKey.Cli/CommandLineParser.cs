@@ -168,21 +168,9 @@ internal static class CommandLineParser
                 options = options with { MemorySeconds = memory };
                 return Taken.FlagAndValue;
 
-            case "--margin" when TryNumber(value, out double margin):
-                options = options with { SwitchMargin = margin };
-                return Taken.FlagAndValue;
-
             case "--settle" when TryNumber(value, out double settle):
                 options = options with { SettledEvidenceSeconds = settle };
                 return Taken.FlagAndValue;
-
-            case "--hold" when TryNumber(value, out double hold):
-                options = options with { SwitchHoldSeconds = hold };
-                return Taken.FlagAndValue;
-
-            case "--switch-by-likeness":
-                options = options with { SwitchesByLikeness = true };
-                return Taken.Flag;
 
             case "--tempo-preferred" when TryNumber(value, out double preferred):
                 options = options with { TempoPreferredBpm = preferred };

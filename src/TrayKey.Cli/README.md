@@ -84,9 +84,9 @@ UI-independent: it runs everything with no UI assembly loaded.
   `--beats --pool run.json=baseline.json` pools corpora. Needs the beat model (`models/madmom-beats.json`).
 - `--beats [--file song.wav] [--beats-out song.beats] [--pulse-dump pulse.csv]`: the beats the light is told of, live from the system audio (each with the tempo shown, the pulse's stability, the energy, and how far
   ahead of the sound the beat is) or from a file replayed through the same path; `--pulse-dump` writes the pulse's state at every frame of the panel as CSV. Needs the beat model.
-- `--memory`, `--margin`: override the key smoothing, for tuning with `--eval`.
+- `--memory`, `--settle`: override the key smoothing, for tuning with `--eval`.
 - `--cache <dir>`: keeps the key model's answer for every window of audio in that directory and reuses it, so
-  a sweep over `--memory` or `--margin` pays for the model once. Analyses fall on a 2.5 s grid, but a
+  a sweep over `--memory` or `--settle` pays for the model once. Analyses fall on a 2.5 s grid, but a
   run visits only some of it, so one run at `--interval 2.5` fills the grid first; a different
   `--window` cuts different windows. The file is named for the model's hash and holds one run at a
   time; with `--jobs` each further worker writes its own file beside it (`.w1`, `.w2`...), and every
