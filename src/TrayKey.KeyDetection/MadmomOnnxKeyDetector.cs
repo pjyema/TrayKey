@@ -14,7 +14,8 @@ namespace TrayKey.KeyDetection;
 /// 24 bands per octave from 65 to 2,100 Hz, log10(1 + x)), so, like S-KEY's, it takes raw mono PCM at exactly 22,050 Hz and does no
 /// spectral work here; it gives madmom's own key on every track checked (100 of 100, probabilities within 0.003). Unlike S-KEY it does not
 /// normalise the level, since madmom was trained on audio as it comes off a record. Its weights are CC BY-NC-SA 4.0
-/// (<c>docs/LICENSES.md</c>): a second opinion beside S-KEY, optional at run time. Not thread-safe: it reuses one input buffer between calls.
+/// (<c>docs/LICENSES.md</c>): the fallback for TrayKey's own networks, optional at run time. Not thread-safe: it reuses one
+/// input buffer between calls.
 /// </remarks>
 public sealed class MadmomOnnxKeyDetector : IKeyDetector
 {

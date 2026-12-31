@@ -1,9 +1,10 @@
 # Key detection: what was tried, and what ships
 
 The key on the panel comes from TrayKey's own networks, two of them fused in one model file (`TrayKeyOnnxKeyDetector`). They read a 15 s
-window every 2.5 to 5 s, and `KeyTracker` smooths the readings. Without that file the app fuses S-KEY and madmom's key network
-(`FusedKeyDetector.Default`), what it listened with before; without madmom's file too it runs S-KEY alone. Without S-KEY it runs a
-chroma-template fallback, shown as "basic". The scores below use our MIREX scorer (a fifth above only; see [Measuring](measuring.md)).
+window every 2.5 to 5 s, and `KeyTracker` smooths the readings. Without that file the app listens with madmom's key network alone, and
+without that too with a chroma-template fallback, shown as "basic". Before it had networks of its own it fused S-KEY and madmom's
+(`FusedKeyDetector.Default`), which stays in the source to compare against: Deezer's terms for S-KEY's weights ([LICENSES.md](../LICENSES.md),
+section 3) keep them out of the releases. The scores below use our MIREX scorer (a fifth above only; see [Measuring](measuring.md)).
 
 ## Where it stands
 
@@ -11,7 +12,7 @@ chroma-template fallback, shown as "basic". The scores below use our MIREX score
 |---|---|---|---|---|
 | **TrayKey's own networks (ships)** | **0.845** (81.1 %) | **0.767** (71.9 %) | **0.795** (75.5 %) | **0.752** (70.7 %) |
 | S-KEY and madmom, fused | 0.812 (77.2 %) | 0.716 (65.8 %) | 0.757 (71.1 %) | 0.730 (68.0 %) |
-| madmom alone | 0.798 (75.6 %) | 0.670 (61.1 %) | 0.726 (66.6 %) | 0.712 (66.4 %) |
+| madmom alone (the fallback) | 0.798 (75.6 %) | 0.670 (61.1 %) | 0.726 (66.6 %) | 0.712 (66.4 %) |
 | S-KEY alone | 0.779 (72.6 %) | 0.652 (58.8 %) | 0.732 (68.9 %) | 0.694 (63.6 %) |
 | Chroma fallback | 0.605 | 0.573 | 0.654 | 0.529 |
 
@@ -254,8 +255,8 @@ Each word is a measured hit rate of the key on display, pooled by time over Gian
 | below 0.4, and the Camelot confidence 0.4 or more | key or relative right 70 % | 73 % | Could also be the relative |
 | below that | key or relative right 53 % | | Unsure |
 
-Both share one scale (`KeyCertaintyScale.Fused`), since the words stay as true. S-KEY alone keeps its own (`KeyCertaintyScale.SKeyAlone`: Confident
-from 0.8, Fairly sure from 0.6). A fusion spreads its evidence, so the same hit rates sit lower on its scale. "Confident" means more than four times in
+Both share one scale (`KeyCertaintyScale.Fused`), since the words stay as true. madmom's network alone, the fallback, shares it too: over GiantSteps+
+and GTZAN it is right 82 %, 61 % and 72 % of the time in the first three rows. "Confident" means more than four times in
 five, not "nearly always". The relative grade needs its own table: it is shown only when the key's own confidence is low, where the relative is right
 less often than the unconditional table says.
 

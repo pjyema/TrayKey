@@ -157,10 +157,10 @@ internal static class CommandLineUsage
                                         model is present).
                   --fusion-weights <s,m[,minor]>
                                        With --key-detector fused, S-KEY's and madmom's weights, and a bias on
-                                        the minor keys (default: the tray's, 0.387,0.445,0.202; 1,1,0 is the
+                                        the minor keys (default: fitted, 0.387,0.445,0.202; 1,1,0 is the
                                         plain product)
                                         Default: what the tray runs, TrayKey's own networks; without their
-                                        file S-KEY and madmom fused, or S-KEY alone, else none.
+                                        file madmom's network, else none.
                   --no-media-sessions  Live mode: ignore Windows' media sessions. By default a new track
                                         (title or artist changing in the player) starts a new analysis, and
                                         the track is printed; this shows what the audio alone does.

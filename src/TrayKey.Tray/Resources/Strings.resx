@@ -227,7 +227,7 @@
     <comment>The panel's notice when the key model file is missing: what it means.</comment>
   </data>
   <data name="Notice_RestoreModel" xml:space="preserve">
-    <value>To restore it, reinstall TrayKey or extract its ZIP again, so that models\skey.onnx is beside the app, and start it again. In a clone of the code, run models\fetch-models.ps1.</value>
+    <value>To restore it, reinstall TrayKey or extract its ZIP again, so that models\traykey-key.onnx is beside the app, and start it again. In a clone of the code, run models\fetch-models.ps1.</value>
     <comment>The panel's notice when the key model file is missing: how to put it back. File names and paths stay as they are.</comment>
   </data>
   <data name="Notice_DefaultOutput" xml:space="preserve">

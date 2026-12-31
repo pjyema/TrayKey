@@ -1,7 +1,7 @@
 # tests/
 
 xUnit v3 on Microsoft.Testing.Platform. `dotnet test` must pass **with no audio device and
-with no downloaded model** - tests needing `skey.onnx` skip themselves when `ModelLocator`
+with no downloaded model** - tests needing a model skip themselves when `ModelLocator`
 cannot find it.
 
 - **Synthesised fixtures**, generated at test time rather than committed: chord progressions

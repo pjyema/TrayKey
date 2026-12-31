@@ -20,10 +20,11 @@ public static class ModelLocator
     /// <summary>TrayKey's own key networks, one file: what the app listens with when this copy has it.</summary>
     public const string TrayKeyModelFileName = "traykey-key.onnx";
 
+    /// <summary>S-KEY's network, for comparing detectors in a source checkout: the app never listens with it and no release carries it.</summary>
     public const string SKeyModelFileName = "skey.onnx";
     public const string SKeyLabelsFileName = "skey-keys.json";
 
-    /// <summary>madmom's key network: optional, beside S-KEY's files.</summary>
+    /// <summary>madmom's key network: what the app listens with when TrayKey's own networks are missing.</summary>
     public const string MadmomModelFileName = "madmom-key.onnx";
     public const string MadmomLabelsFileName = "madmom-key-keys.json";
 
@@ -43,7 +44,7 @@ public static class ModelLocator
     /// <summary>
     /// The folder the models are read from: the environment override if it names a folder; else <c>models</c> beside the executable (a published
     /// build); else the <c>models</c> folder of the source checkout the executable was built in, which is the nearest parent that holds
-    /// <see cref="SolutionFileName"/>. A folder with neither TrayKey's own key model nor S-KEY's is not one.
+    /// <see cref="SolutionFileName"/>. A folder with no key model is not one.
     /// </summary>
     internal static string? FindDirectory(string? fromEnvironment, string baseDirectory)
     {
@@ -71,10 +72,10 @@ public static class ModelLocator
     }
 
     private static bool HoldsAKeyModel(string directory) =>
-        File.Exists(Path.Combine(directory, TrayKeyModelFileName)) || File.Exists(Path.Combine(directory, SKeyModelFileName));
+        new[] { TrayKeyModelFileName, MadmomModelFileName, SKeyModelFileName }.Any(name => File.Exists(Path.Combine(directory, name)));
 
     /// <summary>Whether a file is where TrayKey's own key model belongs, the pinned one or not: a copy that has one and cannot use it is broken, and
-    /// one that has none only listens with the other models.</summary>
+    /// one that has none only listens with madmom's.</summary>
     public static bool HasTrayKeyModelFile() => HasTrayKeyModelFile(FindDirectory());
 
     /// <summary>The same, in a given models directory (<c>null</c>: none was found).</summary>
@@ -82,7 +83,7 @@ public static class ModelLocator
         directory is not null && File.Exists(Path.Combine(directory, TrayKeyModelFileName));
 
     /// <summary>Creates the detector of TrayKey's own networks if the model is present and is the one pinned. It is optional: without it the app
-    /// runs S-KEY and madmom's network, an expected state reported in <paramref name="reason"/>, not an error.</summary>
+    /// runs madmom's network, an expected state reported in <paramref name="reason"/>, not an error.</summary>
     public static TrayKeyOnnxKeyDetector? TryCreateTrayKeyDetector(out string reason) =>
         TryCreateTrayKeyDetector(FindDirectory(), out reason);
 
@@ -152,8 +153,8 @@ public static class ModelLocator
         return new SKeyOnnxKeyDetector(model, labels, SKeyLabelsFileName);
     }
 
-    /// <summary>Creates madmom's key detector if its files sit beside S-KEY's. It is optional: without it the app runs S-KEY alone, an expected
-    /// state reported in <paramref name="reason"/>, not an error.</summary>
+    /// <summary>Creates madmom's key detector if its files are there. It is optional: the app needs it only without TrayKey's own networks, so its
+    /// absence is an expected state reported in <paramref name="reason"/>, not an error.</summary>
     public static MadmomOnnxKeyDetector? TryCreateMadmomDetector(out string reason) =>
         TryCreateMadmomDetector(FindDirectory(), out reason);
 

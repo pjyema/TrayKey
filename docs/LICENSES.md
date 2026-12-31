@@ -12,9 +12,8 @@ open source. Licensing is not a blocker: model weights may ship in releases, inc
 non-commercial ones, as long as each travels with its licence file and provenance. The code is
 **GPL-3.0-or-later** (§1), and "non-commercial" is not a term of the code. It is the maintainer's
 intent: TrayKey is given away, never sold by its maintainer, not signed, not in a store. The code may be
-used for any purpose, commercial included; only madmom's model files may not be used commercially, and what may be
-done with S-KEY's is an open question (§3); a copy without them (delete them from `models\`, or leave madmom's out
-with the `-Skip*` switches) has no such limit, and shows the same keys. Each file keeps its own licence. Details in §3 and §3a.
+used for any purpose, commercial included; only madmom's model files may not be used commercially, and a copy
+without them (delete them from `models\`, or leave them out with the `-Skip*` switches) has no such limit, and shows the same keys. Each file keeps its own licence. Details in §3 and §3a.
 
 ---
 
@@ -49,7 +48,7 @@ copy go by another name (GPLv3 §5(a) already makes it say it was changed).
 
 **Model files are separate works (an aggregate), in the same release.** madmom's networks (CC BY-NC-SA 4.0) cannot
 be put under the GPL, and no licence, the GPL included, is listed as compatible with BY-NC-SA 4.0. They stay
-anyway, because the chords and the beat light need them, the key network is part of the fallback when TrayKey's own
+anyway, because the chords and the beat light need them, the key network is the fallback when TrayKey's own
 is missing, and a separate download makes the default app worse for no legal gain. The reasons we read them as separate works: they are separate files in `models\` with their own
 licence file; ONNX Runtime loads them as data; they are fetched and hosted apart (the three prereleases); and
 they are optional at every level (`-SkipMadmom`, `-SkipChords`, `-SkipBeats`; without them the key is the same, as it
@@ -105,7 +104,7 @@ This is an engineer's reading of the licence texts, not legal advice. The points
 | Windows SDK projection (`Microsoft.Windows.SDK.NET.dll`, from `Microsoft.Windows.SDK.NET.Ref` 10.0.19041.57) | 10.0.19041.57 | Microsoft Software License Terms for the Windows SDK | none | The package's `licenseUrl` (`https://aka.ms/WinSDKLicenseURL`); Microsoft's maintainers say it uses the Windows SDK NuGet packages' terms (`microsoft/WindowsAppSDK` discussion 4368, 2026-09-25). The .NET SDK adds it to every app that targets a Windows version, which is the use it is distributed for. Confidence: **Medium** |
 | Microsoft Visual C++ runtime (`vcruntime140.dll`, `vcruntime140_1.dll`, `msvcp140.dll`, `msvcp140_1.dll`; added 2026-12-10) | 14.x, from the building machine's Visual Studio (`tools/release/build-release.ps1` logs it) | Visual Studio's Distributable Code | none | ONNX Runtime's `onnxruntime.dll` imports them (read from its PE import table), and a fresh Windows (Windows Sandbox) has none: 1.0.0 did not start there. Microsoft's redistribution list (`learn.microsoft.com/visualstudio/releases/vs18/redistribution`, "Visual C++ Runtime Files") lets the files under `VC\redist` be copied with a program, unmodified, under Visual Studio's licence terms; the runtime's own end-user licence (*Visual C++ V14 Redistributable and Runtime*, 2025-10-01) gives no right to redistribute, so the right is the Visual Studio licence's (Community is free for an individual). Microsoft documents app-local deployment and prefers the central package because it then cannot service the copy. Our code does not link to them; ONNX Runtime (MIT) does. Under GPLv3 §1 a compiler's runtime library is a System Library (FSF FAQ `WindowsRuntimeAndGPL`), so its source is not part of the Corresponding Source. Confidence: **Medium**; see the open questions in §1 |
 | WDL resampler (vendored *inside* NAudio.Core as `NAudio.Dsp.WdlResampler`) | n/a | covered by NAudio's MIT | `MIT` | Ships as part of the NAudio MIT package; **see the note below** |
-| `skey.onnx` model weights | `aaatmy/skey-onnx`, card updated 2026-09-17 | MIT at the pinned commit; since 2026-10-27 Deezer says **non-commercial research only** | `MIT` (asserted, not declared) | See §3: the decision to ship it needs taking again |
+| `skey.onnx` model weights | `aaatmy/skey-onnx`, card updated 2026-09-17 | MIT at the pinned commit; since 2026-10-27 Deezer says **non-commercial research only** | none: in no release | Fetched by `fetch-models.ps1` to compare detectors; in releases up to 1.1.0. See §3 |
 | `traykey-key.onnx` (TrayKey's own key networks) | made by `tools/models/train-key`, pinned by hash in `fetch-models.ps1` | GPL-3.0-or-later; one of its spectrograms is nnAudio's, MIT | `GPL-3.0-or-later AND MIT` | Ours; nnAudio's licence text is in `models\traykey-key-LICENSE`; see §3b |
 | `madmom-key.onnx` (madmom's 2018 key network, converted to ONNX) | `madmom_models` `7e3dc1b`, pinned by hash in `fetch-models.ps1` | CC BY-NC-SA 4.0 (**non-commercial**) | `CC-BY-NC-SA-4.0` | madmom_models' own licence file, shipped as `models\madmom-LICENSE`; see §3a. Those files may not be used commercially |
 | Beat tracking code (`BeatFrontEnd`, `LstmNetwork`, `BeatDbn`, `MadmomBeatFollower` in `TrayKey.TempoDetection`) | n/a | BSD (2 clauses), madmom's source licence | `BSD-2-Clause` | madmom's `LICENSE` file ("Source code files"); see §3a for why it applies. Its text is in `THIRD-PARTY-NOTICES.txt` |
@@ -129,16 +128,16 @@ binary distributions. Concretely, every release ZIP/installer must contain a
 2. ONNX Runtime — MIT, Copyright (c) Microsoft Corporation
    *(NVorbis — MIT, Copyright (c) 2020 Andrew Ward; Concentus — BSD 3-clause, Copyright (c) Skype Limited, Xiph.Org Foundation, CSIRO, Microsoft Corporation and others; Concentus.OggFile — MIT)*
 3. .NET runtime components — MIT, Copyright (c) .NET Foundation and Contributors
-4. S-KEY weights — MIT, Copyright (c) 2019-present, Deezer SA
+4. S-KEY — code MIT, Copyright (c) 2019-present, Deezer SA; weights for non-commercial research only (§3)
 5. ConvNeXt — MIT, Copyright (c) Meta Platforms, Inc. *(the S-KEY architecture derives from it; the licence file ships with the ONNX export)*
 6. nnAudio — MIT *(the VQT front-end baked into the ONNX graph derives from it; licence file ships with the export)*
 7. madmom's source licence (BSD, 2 clauses), Copyright (c) 2012-2014 Department of Computational Perception, Johannes Kepler University and OFAI *(the beat code in
    `TrayKey.TempoDetection` follows madmom's; §3a)*
 8. `mir_eval` — MIT, Copyright (c) 2014 Colin Raffel *(the scoring in `TrayKey.Evaluation`; in the source, not in the app)*
 
-Items 4–6 apply wherever the model file is. The release ZIP bundles it (the maintainer's decision,
-§3), so those three licence files ship next to it in `models/`. For clones, the fetch
-script writes them there too. They are published alongside the model in the Hugging Face
+Items 4–6 apply wherever S-KEY's file is, which is a clone's `models/` and no release (§3): the fetch
+script writes those three licence files beside it. nnAudio's also covers a part of TrayKey's own networks, and
+travels in `traykey-key-LICENSE` (§3b). S-KEY's three are published alongside the model in the Hugging Face
 repo, so this is a copy, not a reconstruction.
 
 **Generating `THIRD-PARTY-NOTICES.txt` is a build step, not an afterthought** (done 2026-09-25).
@@ -150,14 +149,18 @@ project's lock file gains a package the notices do not name.
 
 ---
 
-## 3. The S-KEY weights: accepted in September 2026, open again since October
+## 3. The S-KEY weights: out of the releases
 
-**Deezer has since said otherwise.** On 2026-10-27, in commit `80d9590`, it added to the README of `deezer/skey`: "The MIT
+**The maintainer's decision (2026-12-30): no release after 1.1.0 carries `skey.onnx`,** and the app never listens with it. Without TrayKey's own
+networks (§3b) it runs madmom's (§3a). The file stays in the source's fetch script, from Hugging Face, to compare key detectors and for the tests:
+that is research, and nothing here hands the weights on. Whoever fetches it does so under Deezer's terms.
+
+**Why.** On 2026-10-27, in commit `80d9590`, Deezer added to the README of `deezer/skey`: "The MIT
 license **does not** apply to the model weights in skey.pt. You may use the model weights only for non-commercial research
 purposes." The copy we pin is from commit `918b83d` (2025-06-09), which says nothing of the kind, and what the statement
-does to a copy taken before it is a question for the maintainer, and a lawyer, not for this file. It reaches `skey.onnx`, in
-every release, and nothing else: `traykey-key.onnx` holds none of those weights (§3b), and the app listens with S-KEY only where that file is missing. The decision below was taken before it, on the condition
-that the model is pulled "if Deezer ever says otherwise": **it needs taking again.** The rest of this section is the reasoning as it stood.
+does to a copy taken before it is a question for a lawyer, not for this file. It reaches `skey.onnx`, in the
+releases up to 1.1.0, and nothing else: `traykey-key.onnx` holds none of those weights (§3b). The decision below was taken before it, on the condition
+that the model is pulled "if Deezer ever says otherwise". The rest of this section is the reasoning as it stood in September 2026.
 
 **What is certain (Confidence: High, read from the sources):**
 
@@ -227,7 +230,7 @@ each repository's licence file (GitHub API) and README.
 | Basic Pitch `nmp.onnx` (Spotify) | Apache-2.0 | Apache-2.0 (in the package) | Include the Apache-2.0 text and Spotify's notice |
 | KeyNet `keynet.pt` (`a1ex90/MusicalKeyCNN`) | MIT | In-tree under the repo's MIT | MIT notice; same "in-tree, not named" situation as S-KEY |
 | OpenKeyScan 3 (`rekordcloud/openkeyscan-analyzer`) | MIT | In-tree under the repo's MIT | As KeyNet |
-| madmom `key/2018/key_cnn.pkl` (CPJKU) | BSD | **CC BY-NC-SA 4.0** | The converted ONNX file is an adaptation, so it is CC BY-NC-SA too. Credit CPJKU and link the licence; those files may not be used commercially (§1). Accepted: it ships beside S-KEY (below). |
+| madmom `key/2018/key_cnn.pkl` (CPJKU) | BSD | **CC BY-NC-SA 4.0** | The converted ONNX file is an adaptation, so it is CC BY-NC-SA too. Credit CPJKU and link the licence; those files may not be used commercially (§1). Accepted: it ships (below). |
 | KeyMyna heads / Myna encoder | none stated | none stated (Google Drive) | Not shippable as-is: there is no licence to follow. Watch list only. |
 
 **madmom's key network (checked 2026-09-28).**
@@ -241,7 +244,7 @@ each repository's licence file (GitHub API) and README.
   `THIRD-PARTY-NOTICES.txt` and a provenance section in `models/PROVENANCE.txt`. Those files may not be used
   commercially, which the maintainer accepted in principle (above); the rest of the release has no such limit.
 - **The code:** unchanged, GPL-3.0-or-later; madmom's own code (BSD) is not used, only its weights, in our graph.
-- **Without it:** nothing changes while TrayKey's own networks are there (§3b); without those too, the app runs S-KEY alone.
+- **Without it:** nothing changes while TrayKey's own networks are there (§3b); without those too, the app has only its basic key detector.
   `fetch-models.ps1 -SkipMadmom` leaves it out.
 
 **madmom's chord network, for whole files.**
@@ -444,6 +447,6 @@ Update this document whenever:
 
 - a dependency is added, removed, or has its version bumped;
 - an upstream project changes its licence (re-check on every major version bump);
-- the S-KEY weights question in §3 is resolved either way;
+- Deezer changes its terms for the S-KEY weights (§3);
 - a release is cut — confirm `THIRD-PARTY-NOTICES.txt` in the artefact matches §2.
 - a new source file is added: it starts with the SPDX header (`.editorconfig` has the C# one; `tools/check-style.ps1` checks the scripts).

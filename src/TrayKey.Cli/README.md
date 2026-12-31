@@ -56,11 +56,11 @@ UI-independent: it runs everything with no UI assembly loaded.
   manifest order: the track, when, the window's length, the truth, the model's 24 scores, and the
   window's chroma, bass chroma (30-250 Hz) and tuning in cents. It changes nothing the run measures; it is
   what `tools/research/` screens and fits on, so the research sees exactly what C# computes.
-- `--key-detector fused`: S-KEY and madmom on every window, fused (`FusedKeyDetector`, what the tray runs when
-  TrayKey's own networks are missing and both models are present): the softmax of their weighted log-probabilities plus a bias on the minor keys.
+- `--key-detector fused`: S-KEY and madmom on every window, fused (`FusedKeyDetector`, what the tray ran before
+  TrayKey had networks of its own): the softmax of their weighted log-probabilities plus a bias on the minor keys.
   `--fusion-weights s,m[,minor]` sets them; 1,1 with no bias is the plain product. With `--cache` each model keeps
   its own readings, so a sweep of the weights runs neither network again.
-- `--key-detector madmom`: madmom's key network alone (`models/madmom-key.onnx`, the fused detector's second opinion), for
+- `--key-detector madmom`: madmom's key network alone (`models/madmom-key.onnx`, what the tray runs without TrayKey's own), for
   its solo scores; `--with madmom` (or `--with skey` beside madmom) runs it on every window the key detector
   analyses and adds its scores to `--export-features`, which is what a fusion is fitted and screened on. With
   `--cache`, each model keeps its own readings file, so a second export costs neither model.

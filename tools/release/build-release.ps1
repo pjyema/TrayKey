@@ -103,24 +103,10 @@ if (Test-Path (Join-Path $app 'TrayKey.Updates.dll')) { throw 'TrayKey.Updates.d
 # 4. The model, with its licences and where it comes from.
 $models = Join-Path $app 'models'
 New-Item -ItemType Directory -Force $models | Out-Null
-foreach ($file in 'skey.onnx', 'skey-keys.json', 'manifest.json', 'LICENSE', 'ConvNeXt-LICENSE', 'nnAudio-LICENSE') {
-    Copy-Item (Join-Path $root "models\$file") $models
-}
-$modelHash = (Get-FileHash (Join-Path $models 'skey.onnx') -Algorithm SHA256).Hash.ToLowerInvariant()
+# S-KEY's files, which fetch-models.ps1 also gets, stay out: Deezer allows its weights for non-commercial research only (docs/LICENSES.md section 3).
 $provenance = @"
-The fallback key model: S-KEY, by Deezer Research
-=================================================
-
-skey.onnx        SHA-256 $modelHash
-
-Paper      Kong, Meseguer-Brocal, Lostanlen, Lagrange, Peeters. "S-KEY: Self-supervised Learning of Major and
-           Minor Keys from Audio." ICASSP 2025. arXiv:2501.12907
-Upstream   https://github.com/deezer/skey, commit 918b83d273568d5041569bb8068843d19a335726,
-           skey/models/skey.pt (SHA-256 78dfd0ad4fa9434bf7cec70a25934b7c575bda9c80e994700140770ad3a5ead4)
-Export     https://huggingface.co/aaatmy/skey-onnx, commit c04b6a2bc1d82e50b46d8669560d056f3a2344ab
-           (manifest.json here records the upstream commit and hash it was built from)
-Licence    MIT, Copyright (c) 2019-present, Deezer SA (LICENSE). The architecture derives from ConvNeXt
-           (ConvNeXt-LICENSE, MIT) and the front end in the graph from nnAudio (nnAudio-LICENSE, MIT).
+The models in this folder
+=========================
 
 Every file here was checked against a pinned SHA-256 (models/fetch-models.ps1 in the source) before it was
 packaged. TrayKey still runs without this folder, with a simpler, less accurate key detector marked "basic".
@@ -150,12 +136,12 @@ Licence    GPL-3.0-or-later, with nnAudio's MIT notice (traykey-key-LICENSE).
 "@
 }
 else {
-    Write-Warning "TrayKey's own key networks are not in models/: this build listens with S-KEY and madmom's key network."
+    Write-Warning "TrayKey's own key networks are not in models/: this build listens with madmom's key network."
     $missingModels += "TrayKey's own key networks (release models-traykey-key-1)"
 }
 
-# madmom's key network, S-KEY's second opinion when the app's own networks are missing: with its licence, which is non-commercial
-# (docs/LICENSES.md section 3).
+# madmom's key network, what the app listens with when its own networks are missing: with its licence, which is non-commercial
+# (docs/LICENSES.md section 3a).
 $madmomFiles = 'madmom-key.onnx', 'madmom-key-keys.json', 'madmom-LICENSE', 'madmom-key-export-manifest.json'
 if (-not ($madmomFiles | Where-Object { -not (Test-Path (Join-Path $root "models\$_")) })) {
     foreach ($file in $madmomFiles) { Copy-Item (Join-Path $root "models\$file") $models }
@@ -163,8 +149,8 @@ if (-not ($madmomFiles | Where-Object { -not (Test-Path (Join-Path $root "models
     $provenance += @"
 
 
-The fallback's second key model: madmom's key network, by CP JKU
-================================================================
+The fallback key model: madmom's key network, by CP JKU
+=======================================================
 
 madmom-key.onnx  SHA-256 $madmomHash
 
@@ -179,7 +165,7 @@ Licence    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (madmom-LIC
 "@
 }
 else {
-    Write-Warning "madmom's key network is not in models/: this build has S-KEY alone."
+    Write-Warning "madmom's key network is not in models/: this build has no fallback for TrayKey's own networks."
     $missingModels += "madmom's key network (release models-madmom-key-2018)"
 }
 

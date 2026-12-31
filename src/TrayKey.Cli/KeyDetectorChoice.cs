@@ -7,7 +7,7 @@ namespace TrayKey.Cli;
 /// <summary>Which key detector <c>--key-detector</c> forces, or <see cref="Auto"/> for the default.</summary>
 internal enum KeyDetectorChoice
 {
-    /// <summary>What the tray runs: TrayKey's own networks; without their file S-KEY and madmom fused, or S-KEY alone; otherwise none.</summary>
+    /// <summary>What the tray runs: TrayKey's own networks; without their file madmom's network; otherwise none.</summary>
     Auto,
 
     /// <summary>Force S-KEY alone; an error (not a silent fallback) if the model is missing.</summary>

@@ -11,7 +11,7 @@ using TrayKey.Tray.Localization;
 
 namespace TrayKey.Tray.Analysis;
 
-/// <summary>The detectors one analysis of a song runs, all new: the key detector the panel uses (the basic one without S-KEY), the tempo
+/// <summary>The detectors one analysis of a song runs, all new: the key detector the panel uses (the basic one without a key model), the tempo
 /// detector, a beat
 /// follower, the chord model when it is here (the window says so when it is not) and a notes profiler. Made on a pool thread, once for each analysis;
 /// the analysis disposes them.</summary>

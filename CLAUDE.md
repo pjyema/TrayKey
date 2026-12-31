@@ -8,7 +8,7 @@ notes that belong to one machine or one person go in an untracked `CLAUDE.local.
 
 A Windows 11 system-tray app (C# on .NET 10, WinForms) that listens to system audio through WASAPI loopback and shows
 the live musical key and BPM. The key comes from TrayKey's own networks (`TrayKeyOnnxKeyDetector`); without
-their file the app fuses S-KEY with madmom's key network (`FusedKeyDetector.Default`), and without S-KEY runs a chroma-template fallback (shown as "basic"). BPM comes from
+their file the app runs madmom's key network, and without that a chroma-template fallback (shown as "basic"). S-KEY is only for comparing: no release carries it. BPM comes from
 spectral-flux pulse analysis; madmom's online beat networks, ported to C#, drive the key tile's beat light. It also
 follows media sessions (now playing, recent tracks), and a switch makes it listen to the microphone instead of the PC's sound.
 Everything runs on the machine: no network, no telemetry, no account, bar one optional installer part that checks GitHub for a newer version and, only when asked, downloads it.

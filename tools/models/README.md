@@ -148,7 +148,7 @@ menv\Scripts\python.exe tools/models/make-beat-fixtures.py --export models --out
 `models/fetch-models.ps1` downloads TrayKey's own key networks and madmom's files from four prereleases of the repository named in its
 `$ReleaseRepository` (`models-traykey-key-1`, `models-madmom-key-2018`, `models-madmom-chords-2016` and `models-madmom-beats-2016`). A repository created anew has none of them, so
 the maintainer creates all four **before the first push**, with byte-identical files (the script pins each by SHA-256 and the notes below list
-them). Without them every clone runs S-KEY alone, with no chords and no beat model, and warns. Run these from a checkout whose `models/` holds the files (made by the exports
+them). Without them every clone has only the basic key detector, with no chords and no beat model, and warns. Run these from a checkout whose `models/` holds the files (made by the exports
 above, or fetched from the old repository's releases):
 
 ```powershell
@@ -172,4 +172,4 @@ pwsh models/fetch-models.ps1      # now fetches and verifies all of them, from t
 
 Each set of notes carries the licence, the source commit and each file's size and SHA-256. A change to an exporter that changes a byte is a
 new export, published under a new release name and pinned in `fetch-models.ps1`. Until a release exists `fetch-models.ps1` warns, and the app
-runs without that model (S-KEY alone; no chords in the song analysis window; a beat light that follows the energy and the peaks).
+runs without that model (no fallback for TrayKey's own key networks; no chords in the song analysis window; a beat light that follows the energy and the peaks).

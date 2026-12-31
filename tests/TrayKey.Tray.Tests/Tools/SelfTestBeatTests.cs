@@ -14,7 +14,7 @@ public class SelfTestBeatTests
     [Fact]
     public void ACopyWithTheBeatModel_FindsTheBeatOfTheSelfTestsClickTrack()
     {
-        Assert.SkipWhen(ModelLocator.TryFindBeatModel(out _) is null || ModelLocator.TryCreateSKeyDetector(out _) is null,
+        Assert.SkipWhen(ModelLocator.TryFindBeatModel(out _) is null || !ModelLocator.HasTrayKeyModelFile(),
             "The beat and key models are not fetched on this machine.");
         using var output = new StringWriter();
 
@@ -30,7 +30,7 @@ public class SelfTestBeatTests
     public void ACopyWithoutTheBeatModel_NotesItAndStillPasses()
     {
         Assert.SkipWhen(ModelLocator.TryFindBeatModel(out _) is not null, "This machine has the beat model: the other test covers it.");
-        Assert.SkipWhen(ModelLocator.TryCreateSKeyDetector(out _) is null, "The key model is not fetched on this machine.");
+        Assert.SkipWhen(!ModelLocator.HasTrayKeyModelFile(), "The key model is not fetched on this machine.");
         using var output = new StringWriter();
 
         int exit = SelfTest.Run(output, countSockets: () => 0);

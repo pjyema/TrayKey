@@ -57,7 +57,7 @@
   <data name="Notes_Heard" xml:space="preserve"><value>[Ñöţéš ĥéåŕð: {0}. ······]</value></data>
   <data name="Notice_ModelMissingTitle" xml:space="preserve"><value>[Ɓåšîç ķéý ðéţéçţîöñ ·······]</value></data>
   <data name="Notice_ModelMissingWhat" xml:space="preserve"><value>[Ţĥé ķéý ṁöðéļ îš ṁîššîñĝ, šö ţĥé ķéý çöṁéš ƒŕöṁ å šîṁþļéŕ ṁéţĥöð ţĥåţ îš ŕîĝĥţ ļéšš öƒţéñ, åñð ţĥé åþþ ðöéš ñöţ šåý ĥöŵ šûŕé îţ îš. ··············································]</value></data>
-  <data name="Notice_RestoreModel" xml:space="preserve"><value>[Ţö ŕéšţöŕé îţ, ŕéîñšţåļļ ŢŕåýĶéý öŕ éẋţŕåçţ îţš ŽÎÞ åĝåîñ, šö ţĥåţ ṁöðéļš\šķéý.öññẋ îš ƀéšîðé ţĥé åþþ, åñð šţåŕţ îţ åĝåîñ. Îñ å çļöñé öƒ ţĥé çöðé, ŕûñ ṁöðéļš\ƒéţçĥ-ṁöðéļš.þš1. ······························································]</value></data>
+  <data name="Notice_RestoreModel" xml:space="preserve"><value>[Ţö ŕéšţöŕé îţ, ŕéîñšţåļļ ŢŕåýĶéý öŕ éẋţŕåçţ îţš ŽÎÞ åĝåîñ, šö ţĥåţ ṁöðéļš\ţŕåýķéý-ķéý.öññẋ îš ƀéšîðé ţĥé åþþ, åñð šţåŕţ îţ åĝåîñ. Îñ å çļöñé öƒ ţĥé çöðé, ŕûñ ṁöðéļš\ƒéţçĥ-ṁöðéļš.þš1. ································································]</value></data>
   <data name="Notice_DefaultOutput" xml:space="preserve"><value>[ţĥé ðéƒåûļţ öûţþûţ ·······]</value></data>
   <data name="Notice_CantHearTitle" xml:space="preserve"><value>[Çåñ&apos;ţ ĥéåŕ {0} ·····]</value></data>
   <data name="Notice_CantHearBody" xml:space="preserve"><value>[{0} šåýš îţ îš þļåýîñĝ, ƀûţ ñö šöûñð îš ŕéåçĥîñĝ {1}, ţĥé öûţþûţ ŢŕåýĶéý ļîšţéñš ţö. ······························]</value></data>

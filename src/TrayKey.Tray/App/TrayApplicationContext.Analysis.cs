@@ -12,7 +12,7 @@ namespace TrayKey.Tray.App;
 internal sealed partial class TrayApplicationContext
 {
     private AnalysisBindings MakeAnalysisBindings(RollingFileLog log) => new(
-        () => settings, () => keyMode, () => CertaintyScale,
+        () => settings, () => keyMode, () => KeyCertaintyScale.Fused,
         () => AnalysisParts.Make(ChooseKeyDetector, beatFollowers, WindowSeconds, log.Record), log.Record)
     {
         MakeKeyAndTempoParts = () => AnalysisParts.MakeKeyAndTempo(ChooseKeyDetector, WindowSeconds),

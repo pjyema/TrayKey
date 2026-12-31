@@ -17,7 +17,7 @@ public class KeyDetectorFactoryTests : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    /// <summary>A models directory as a copy without TrayKey's own networks has it.</summary>
+    /// <summary>A models directory without TrayKey's own networks: madmom's, and S-KEY's as a source checkout has it when it is fetched.</summary>
     private string WithoutItsOwnNetworks()
     {
         foreach (string file in new[]
@@ -26,16 +26,14 @@ public class KeyDetectorFactoryTests : IDisposable
                      ModelLocator.MadmomModelFileName, ModelLocator.MadmomLabelsFileName,
                  })
         {
-            File.Copy(Path.Combine(ModelLocator.FindDirectory()!, file), Path.Combine(folder.FullName, file));
+            string source = Path.Combine(ModelLocator.FindDirectory()!, file);
+            if (File.Exists(source))
+            {
+                File.Copy(source, Path.Combine(folder.FullName, file));
+            }
         }
 
         return folder.FullName;
-    }
-
-    private static bool HasSKey()
-    {
-        using SKeyOnnxKeyDetector? skey = ModelLocator.TryCreateSKeyDetector(out _);
-        return skey is not null;
     }
 
     private static bool HasMadmom()
@@ -68,57 +66,52 @@ public class KeyDetectorFactoryTests : IDisposable
     }
 
     [Fact]
-    public void WithoutTheKeyModel_ACallerWhoWantsNoFallback_GetsNoDetector_AndTheReason()
+    public void WithoutAKeyModel_ACallerWhoWantsNoFallback_GetsNoDetector_AndTheReason()
     {
-        Assert.SkipWhen(HasSKey(), "S-KEY is fetched on this machine.");
-
-        IKeyDetector? detector = KeyDetectorFactory.CreateDefault(out string description, chromaFallback: false);
+        IKeyDetector? detector = KeyDetectorFactory.CreateDefault(folder.FullName, out string description, chromaFallback: false);
 
         Assert.Null(detector);
-        Assert.False(string.IsNullOrWhiteSpace(description));
+        Assert.Contains(ModelLocator.TrayKeyModelFileName, description, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void WithoutTheKeyModel_TheChromaDetectorIsTheFallback_WhenAsked()
+    public void WithoutAKeyModel_TheChromaDetectorIsTheFallback_WhenAsked()
     {
-        Assert.SkipWhen(HasSKey(), "S-KEY is fetched on this machine.");
-
-        using IKeyDetector? detector = KeyDetectorFactory.CreateDefault(out string description, chromaFallback: true);
+        using IKeyDetector? detector = KeyDetectorFactory.CreateDefault(folder.FullName, out string description, chromaFallback: true);
 
         Assert.IsType<ChromaTemplateKeyDetector>(detector);
-        Assert.False(string.IsNullOrWhiteSpace(description));
+        Assert.Contains(ModelLocator.TrayKeyModelFileName, description, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void WithBothModels_AndNotItsOwn_TheDetectorIsTheFusionOfThem()
+    public void WithoutItsOwnNetworks_TheAppListensWithMadmomsAlone_EvenBesideSKey()
     {
-        Assert.SkipUnless(HasSKey() && HasMadmom(), "S-KEY and madmom's key network are not both fetched on this machine.");
-
-        using IKeyDetector? detector = KeyDetectorFactory.CreateDefault(WithoutItsOwnNetworks(), out string description, chromaFallback: false);
-
-        Assert.IsType<FusedKeyDetector>(detector);
-        Assert.Equal("S-KEY + madmom", description);
-    }
-
-    [Fact]
-    public void AWrapper_IsGivenEachModel_AndTheFusionLeavesTheirDisposalToTheCaller()
-    {
-        Assert.SkipUnless(HasSKey() && HasMadmom(), "S-KEY and madmom's key network are not both fetched on this machine.");
+        Assert.SkipUnless(HasMadmom(), "madmom's key network is not on this machine.");
         var wrapped = new List<IKeyDetector>();
 
-        IKeyDetector? detector = KeyDetectorFactory.CreateDefault(WithoutItsOwnNetworks(), out _, chromaFallback: false, wrap: model =>
-        {
-            wrapped.Add(model);
-            return model;
-        });
-        detector?.Dispose();
+        using IKeyDetector? detector = KeyDetectorFactory.CreateDefault(WithoutItsOwnNetworks(), out string description, chromaFallback: true,
+            wrap: model =>
+            {
+                wrapped.Add(model);
+                return model;
+            });
 
-        Assert.Equal(2, wrapped.Count);
-        Assert.Equal(["S-KEY", "madmom"], wrapped.Select(model => model.Name.Contains("madmom",
-            StringComparison.OrdinalIgnoreCase) ? "madmom" : "S-KEY"));
-        foreach (IKeyDetector model in wrapped)
-        {
-            model.Dispose();       // the caller's: the fusion did not (a second dispose of an ONNX session would throw if it had)
-        }
+        Assert.IsType<MadmomOnnxKeyDetector>(detector);
+        Assert.Equal("madmom", description);
+        Assert.Same(detector, Assert.Single(wrapped));
+    }
+
+    [Fact]
+    public void WhenItsOwnNetworksAreRefused_MadmomsRun_AndTheDescriptionSaysWhy()
+    {
+        Assert.SkipUnless(HasMadmom(), "madmom's key network is not on this machine.");
+        string models = WithoutItsOwnNetworks();
+        File.WriteAllText(Path.Combine(models, ModelLocator.TrayKeyModelFileName), "not the pinned file");
+
+        using IKeyDetector? detector = KeyDetectorFactory.CreateDefault(models, out string description, chromaFallback: true);
+
+        Assert.IsType<MadmomOnnxKeyDetector>(detector);
+        Assert.StartsWith("madmom (", description, StringComparison.Ordinal);
+        Assert.Contains("unexpected file", description, StringComparison.Ordinal);
     }
 }

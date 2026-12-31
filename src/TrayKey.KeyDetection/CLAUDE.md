@@ -7,7 +7,7 @@ Module notes for `TrayKey.KeyDetection`. The [root CLAUDE.md](../../CLAUDE.md) h
 - **S-KEY's ONNX graph already contains the VQT/CQT preprocessing,** peak normalisation and frequency cropping. Feed it **raw float32 mono PCM at exactly 22,050 Hz**, shape `[1, N]`.
   Do not implement a constant-Q transform and do not pre-normalise. It needs at least 3 seconds and rejects silence.
 - **`traykey-key.onnx` takes the same input,** normalises inside, and answers in the app's own key order, so it has no label file. Its fusion weights are inside the graph:
-  changing them means a new export (`tools/models/train-key/README.md`) and a new pin, not a constant in C#. `FusedKeyDetector` is what runs without it.
+  changing them means a new export (`tools/models/train-key/README.md`) and a new pin, not a constant in C#. `MadmomOnnxKeyDetector` is what runs without it.
 - **S-KEY's softmax is not calibrated confidence;** its model card says so. Displayed confidence is `KeyTracker`'s share of time-weighted evidence (in `TrayKey.Core`), never a raw score.
 - **The 24 output classes are not ordered the way you would guess.** In the real `skey-keys.json` indices 0-11 are majors starting at **A** (A, Bb, B, C, C#, D, D#, E, F, F#, G, G#) and
   12-23 are minors starting at **B** (B, C, C#, D, D#, E, F, F#, G, G#, A, Bb): a two-semitone offset, not relative-minor pairing. Always read the label file

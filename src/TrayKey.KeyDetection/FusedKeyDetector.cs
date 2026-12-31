@@ -18,7 +18,8 @@ public sealed class FusedKeyDetector : IKeyDetector
     /// <summary>Added to every probability before its logarithm, so a model's hard zero is a strong vote, not a veto.</summary>
     public const float ProbabilityFloor = 1e-6f;
 
-    /// <summary>The fusion the app runs: S-KEY's and madmom's weights and the bias on the minor keys, fitted by <c>tools/research/fit_fusion.py</c>
+    /// <summary>The fusion the app ran before it had networks of its own, kept to compare against: S-KEY's and madmom's weights and the bias on
+    /// the minor keys, fitted by <c>tools/research/fit_fusion.py</c>
     /// on FMAKv2's training songs only (967). Live, it
     /// beat the plain product (1, 1, 0) by +0.0067 pooled over GiantSteps+, GTZAN and FMAKv2-test, and S-KEY alone by +0.041. Weights
     /// under one soften the product of two models, which is overconfident; the bias corrects both models' lean towards major.</summary>
@@ -70,7 +71,7 @@ public sealed class FusedKeyDetector : IKeyDetector
             + (minorBias == 0 ? string.Empty : FormattableString.Invariant($" + {minorBias:0.###} on minor"));
     }
 
-    /// <summary>S-KEY and madmom's network with the fitted weights and bias (<see cref="DefaultSKeyWeight"/>): what the tray runs.</summary>
+    /// <summary>S-KEY and madmom's network with the fitted weights and bias (<see cref="DefaultSKeyWeight"/>), to compare against.</summary>
     public static FusedKeyDetector Default(IKeyDetector skey, IKeyDetector madmom, bool ownsModels = true) =>
         new([(skey, DefaultSKeyWeight), (madmom, DefaultMadmomWeight)], DefaultMinorBias, ownsModels);
 

@@ -232,7 +232,7 @@ internal sealed record CommandLineOptions
     public IReadOnlyList<string> Companions { get; init; } = [];
 
     /// <summary><c>--fusion-weights s,m[,minor]</c>: with <c>--key-detector fused</c>, S-KEY's and madmom's weights in the sum of
-    /// log-probabilities, and a bias added to the minor keys. The default is what the tray runs (<see cref="FusedKeyDetector.Default"/>);
+    /// log-probabilities, and a bias added to the minor keys. The default is the fitted fusion (<see cref="FusedKeyDetector.Default"/>);
     /// 1,1,0 is the plain product.</summary>
     public IReadOnlyList<double> FusionWeights { get; init; } =
         [FusedKeyDetector.DefaultSKeyWeight, FusedKeyDetector.DefaultMadmomWeight, FusedKeyDetector.DefaultMinorBias];
