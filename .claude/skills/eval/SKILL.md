@@ -49,7 +49,7 @@ dotnet run -c Release --project src/TrayKey.Cli -- --eval <target> --jobs 8 --ou
 
 - `--eval` reads the true key (and BPM) from file names (`"Title [Abm].mp3"`, `"8A - 128 - Title.mp3"`) or a `path | key`
   manifest.
-- Quote any path with a space. Add `--transitions` on the key corpora (it needs S-KEY; GTZAN's rows are capped by its 30 s
+- Quote any path with a space. Add `--transitions` on the key corpora (it needs a key model; GTZAN's rows are capped by its 30 s
   clips, so use the full-song corpora for the number).
 - Set `TRAYKEY_MODELS` if `models/` is not next to the build (a worktree, say).
 - `--jobs` is how many tracks run at once; the report is the same for any number. About 8 on a 14-thread laptop runs GTZAN in
