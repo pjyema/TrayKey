@@ -103,7 +103,7 @@ scorer:
 | On GiantSteps Key (604) | Exact | Mean MIREX | On GiantSteps+ (544) |
 |---|---|---|---|
 | Mixed In Key 10.3 (whole files) | 69 % | 0.742 | 0.833 |
-| **TrayKey, live, its own networks** | 71 % | **0.754** | **0.845** |
+| **TrayKey, live, its own networks** | 71 % | **0.752** | **0.845** |
 | TrayKey, live, S-KEY and madmom fused | 68 % | 0.730 | 0.812 |
 | TrayKey, live, S-KEY alone | 63 % | 0.694 | 0.779 |
 | rekordbox 7.12 | 57 % | 0.641 | 0.722 |

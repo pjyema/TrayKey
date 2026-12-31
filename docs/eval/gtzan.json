@@ -1,5 +1,5 @@
 {
-  "GeneratedAt": "2026-12-30T14:54:42.7238692+00:00",
+  "GeneratedAt": "2026-12-31T01:40:06.2517939+00:00",
   "Machine": "12th Gen Intel(R) Core(TM) i7-12700F, 20 threads; Microsoft Windows 10.0.26300; .NET 10.0.16; ONNX Runtime 1.30.0",
   "KeyDetector": "TrayKey (ONNX)",
   "Settings": "defaults",
@@ -114,9 +114,9 @@
       "OnKeyShare": 0,
       "MixableShare": 0,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.4928706257826452,
-      "CamelotConfidence": 0.4997762982266826,
+      "KeyChangesPerMinute": 0,
+      "Confidence": 0.30259311586424664,
+      "CamelotConfidence": 0.32687005992375207,
       "TrueBpm": 68.77,
       "TypicalBpm": 67.6929907103666,
       "BpmAccurate": true,
@@ -161,8 +161,8 @@
       "TypicalBpm": 90.1799724226179,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "Bb minor",
-      "OracleAgrees": false
+      "OracleKey": "Bb major",
+      "OracleAgrees": true
     },
     {
       "Name": "blues.00008",
@@ -301,7 +301,7 @@
       "TypicalBpm": 160.30523980716268,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "Bb minor",
+      "OracleKey": "A minor",
       "OracleAgrees": false
     },
     {
@@ -411,12 +411,12 @@
       "SettledKey": "E minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8721678630939691,
-      "MixableShare": 0.8721678630939691,
+      "OnKeyShare": 1,
+      "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.4963286863383322,
-      "CamelotConfidence": 0.5043100093554018,
+      "KeyChangesPerMinute": 0,
+      "Confidence": 0.37070934553407425,
+      "CamelotConfidence": 0.3799608580614652,
       "TrueBpm": 137.61,
       "TypicalBpm": 135.93069654629448,
       "BpmAccurate": true,
@@ -541,7 +541,7 @@
       "TypicalBpm": 82.79436753029835,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F minor",
+      "OracleKey": "D# minor",
       "OracleAgrees": false
     },
     {
@@ -728,11 +728,11 @@
       "Name": "blues.00036",
       "Folder": "blues",
       "TrueKey": "F minor",
-      "SettledKey": "F minor",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.8721678630939691,
-      "MixableShare": 0.8721678630939691,
+      "SettledKey": "F major",
+      "Relation": "parallel",
+      "Mirex": 0.2,
+      "OnKeyShare": 0.4360839315469847,
+      "MixableShare": 0.4360839315469847,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.221386427211396,
       "Confidence": 0.6714414135485838,
@@ -742,7 +742,7 @@
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
       "OracleKey": "F minor",
-      "OracleAgrees": true
+      "OracleAgrees": false
     },
     {
       "Name": "blues.00037",
@@ -1001,8 +1001,8 @@
       "TypicalBpm": 124.58938984840563,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D# major",
-      "OracleAgrees": true
+      "OracleKey": "Bb minor",
+      "OracleAgrees": false
     },
     {
       "Name": "blues.00050",
@@ -1232,11 +1232,11 @@
       "Relation": "fifth above",
       "Mirex": 0.5,
       "OnKeyShare": 0,
-      "MixableShare": 0.8721678630939691,
+      "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 4.442772854422792,
-      "Confidence": 0.20458327198261383,
-      "CamelotConfidence": 0.2373273242001469,
+      "KeyChangesPerMinute": 2.221386427211396,
+      "Confidence": 0.067086704454823,
+      "CamelotConfidence": 0.09839310158873601,
       "TrueBpm": 131.63,
       "TypicalBpm": 131.34005699821535,
       "BpmAccurate": true,
@@ -1741,7 +1741,7 @@
       "TypicalBpm": 121.78166479883127,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D minor",
+      "OracleKey": "G minor",
       "OracleAgrees": false
     },
     {
@@ -1816,8 +1816,8 @@
       "TypicalBpm": 141.0127939680391,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E major",
-      "OracleAgrees": true
+      "OracleKey": "E minor",
+      "OracleAgrees": false
     },
     {
       "Name": "blues.00091",
@@ -1911,8 +1911,8 @@
       "TypicalBpm": 137.39605009880228,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E major",
-      "OracleAgrees": true
+      "OracleKey": "B minor",
+      "OracleAgrees": false
     },
     {
       "Name": "blues.00096",
@@ -1994,7 +1994,7 @@
     {
       "Name": "classical.00000",
       "Folder": "classical",
-      "SettledKey": "A major",
+      "SettledKey": "D major",
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 4.442772854422792,
       "Confidence": 0.6318963004682745,
@@ -2003,7 +2003,7 @@
       "TypicalBpm": 188.9686596005155,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "A major",
+      "OracleKey": "D major",
       "OracleAgrees": true
     },
     {
@@ -2128,9 +2128,9 @@
       "Folder": "classical",
       "SettledKey": "C minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.23072573861611367,
-      "CamelotConfidence": 0.2810862837694744,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.46416259230249096,
+      "CamelotConfidence": 0.5239953715612533,
       "TrueBpm": 60.13,
       "TypicalBpm": 163.1271982470643,
       "BpmAccurate": false,
@@ -2156,7 +2156,7 @@
     {
       "Name": "classical.00011",
       "Folder": "classical",
-      "SettledKey": "C major",
+      "SettledKey": "F minor",
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.221386427211396,
       "Confidence": 0.5045292592643975,
@@ -2165,7 +2165,7 @@
       "TypicalBpm": 154.27957325059558,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C major",
+      "OracleKey": "F minor",
       "OracleAgrees": true
     },
     {
@@ -2188,15 +2188,15 @@
       "Folder": "classical",
       "SettledKey": "G major",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.28567075239339856,
-      "CamelotConfidence": 0.2952018860858988,
+      "KeyChangesPerMinute": 2.221386427211396,
+      "Confidence": 0.5252329223556909,
+      "CamelotConfidence": 0.5551616098139667,
       "TrueBpm": 125.9,
       "TypicalBpm": 125.93635477247786,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G major",
-      "OracleAgrees": true
+      "OracleKey": "C major",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00014",
@@ -2248,9 +2248,9 @@
       "Folder": "classical",
       "SettledKey": "A minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.3219652165907172,
-      "CamelotConfidence": 0.35249271976871605,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.3958748981462212,
+      "CamelotConfidence": 0.41225032373076126,
       "TrueBpm": 175.06,
       "TypicalBpm": 177.96496857449915,
       "BpmAccurate": true,
@@ -2357,8 +2357,8 @@
       "TypicalBpm": 152.8582197445098,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "Bb major",
-      "OracleAgrees": false
+      "OracleKey": "G minor",
+      "OracleAgrees": true
     },
     {
       "Name": "classical.00025",
@@ -2372,8 +2372,8 @@
       "TypicalBpm": 132.61308266443044,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G minor",
-      "OracleAgrees": true
+      "OracleKey": "Bb major",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00026",
@@ -2459,8 +2459,8 @@
       "TypicalBpm": 166.78853974022056,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "F minor",
-      "OracleAgrees": true
+      "OracleKey": "C minor",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00032",
@@ -2486,8 +2486,8 @@
       "TypicalBpm": 179.23019335253898,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "C# minor",
-      "OracleAgrees": false
+      "OracleKey": "C# major",
+      "OracleAgrees": true
     },
     {
       "Name": "classical.00034",
@@ -2509,9 +2509,9 @@
       "Folder": "classical",
       "SettledKey": "G# minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 4.442772854422792,
-      "Confidence": 0.10276717116979757,
-      "CamelotConfidence": 0.13092985384972639,
+      "KeyChangesPerMinute": 6.664159281634189,
+      "Confidence": 0.24811384939395253,
+      "CamelotConfidence": 0.28583622456939206,
       "TrueBpm": 150.88,
       "TypicalBpm": 149.717155777446,
       "BpmAccurate": true,
@@ -2524,14 +2524,14 @@
       "Folder": "classical",
       "SettledKey": "G minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.20370964332481317,
-      "CamelotConfidence": 0.350610148761316,
+      "KeyChangesPerMinute": 0,
+      "Confidence": 0.07365888848125285,
+      "CamelotConfidence": 0.09478797360123493,
       "TrueBpm": 52.2,
       "TypicalBpm": 209.89774717267892,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "G# minor",
+      "OracleKey": "E major",
       "OracleAgrees": false
     },
     {
@@ -2561,8 +2561,8 @@
       "TypicalBpm": 145.49299804833674,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G major",
-      "OracleAgrees": true
+      "OracleKey": "G minor",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00039",
@@ -2591,7 +2591,7 @@
       "TypicalBpm": 92.22943835532001,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D# minor",
+      "OracleKey": "F# minor",
       "OracleAgrees": false
     },
     {
@@ -2603,7 +2603,7 @@
       "Confidence": 0.18758571831585263,
       "CamelotConfidence": 0.32828177304139317,
       "TrueBpm": 54.87,
-      "OracleKey": "G major",
+      "OracleKey": "C major",
       "OracleAgrees": false
     },
     {
@@ -2656,15 +2656,15 @@
       "Folder": "classical",
       "SettledKey": "E minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.208459920542183,
-      "Confidence": 0.31136258622903523,
-      "CamelotConfidence": 0.4699868387134369,
+      "KeyChangesPerMinute": 0,
+      "Confidence": 0.12432932663158626,
+      "CamelotConfidence": 0.20033756216216836,
       "TrueBpm": 95.33,
       "TypicalBpm": 95.62334002512432,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E minor",
-      "OracleAgrees": true
+      "OracleKey": "A minor",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00046",
@@ -2678,22 +2678,22 @@
       "TypicalBpm": 131.29148913023678,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D minor",
-      "OracleAgrees": true
+      "OracleKey": "D# minor",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00047",
       "Folder": "classical",
       "SettledKey": "C major",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.09673004901888176,
-      "CamelotConfidence": 0.14905675353440656,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.2655997669137514,
+      "CamelotConfidence": 0.29622697374126583,
       "TrueBpm": 49.81,
       "TypicalBpm": 220.05229724640583,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "E minor",
+      "OracleKey": "A major",
       "OracleAgrees": false
     },
     {
@@ -2783,7 +2783,7 @@
       "TypicalBpm": 72.66633372182899,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D minor",
+      "OracleKey": "G minor",
       "OracleAgrees": false
     },
     {
@@ -2840,8 +2840,8 @@
       "TypicalBpm": 103.8768518768745,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "Bb major",
-      "OracleAgrees": true
+      "OracleKey": "C minor",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00058",
@@ -2870,8 +2870,8 @@
       "TypicalBpm": 116.80566445518984,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "A minor",
-      "OracleAgrees": false
+      "OracleKey": "C major",
+      "OracleAgrees": true
     },
     {
       "Name": "classical.00060",
@@ -2885,8 +2885,8 @@
       "TypicalBpm": 119.76927682142139,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F major",
-      "OracleAgrees": true
+      "OracleKey": "C major",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00061",
@@ -3047,7 +3047,7 @@
     {
       "Name": "classical.00072",
       "Folder": "classical",
-      "SettledKey": "C minor",
+      "SettledKey": "Bb major",
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 4.442772854422792,
       "Confidence": 0.6079417874659875,
@@ -3057,16 +3057,16 @@
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
       "OracleKey": "Bb major",
-      "OracleAgrees": false
+      "OracleAgrees": true
     },
     {
       "Name": "classical.00073",
       "Folder": "classical",
       "SettledKey": "F major",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 4.442772854422792,
-      "Confidence": 0.288525929945095,
-      "CamelotConfidence": 0.307417091057152,
+      "KeyChangesPerMinute": 6.664159281634189,
+      "Confidence": 0.5204438732797629,
+      "CamelotConfidence": 0.5759178438262472,
       "TrueBpm": 129,
       "TypicalBpm": 129.27444836433193,
       "BpmAccurate": true,
@@ -3077,7 +3077,7 @@
     {
       "Name": "classical.00074",
       "Folder": "classical",
-      "SettledKey": "F major",
+      "SettledKey": "Bb major",
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.221386427211396,
       "Confidence": 0.6128400773877011,
@@ -3086,7 +3086,7 @@
       "TypicalBpm": 155.1144507840339,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F major",
+      "OracleKey": "Bb major",
       "OracleAgrees": true
     },
     {
@@ -3119,7 +3119,7 @@
     {
       "Name": "classical.00077",
       "Folder": "classical",
-      "SettledKey": "G major",
+      "SettledKey": "D# major",
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 4.442772854422792,
       "Confidence": 0.46701287703052946,
@@ -3128,8 +3128,8 @@
       "TypicalBpm": 136.73773343389385,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "D# minor",
-      "OracleAgrees": false
+      "OracleKey": "D# major",
+      "OracleAgrees": true
     },
     {
       "Name": "classical.00078",
@@ -3151,9 +3151,9 @@
       "Folder": "classical",
       "SettledKey": "D# minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.2759210210719274,
-      "CamelotConfidence": 0.2879995939443759,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.4183413950611016,
+      "CamelotConfidence": 0.44642310097948834,
       "TrueBpm": 99.71,
       "TypicalBpm": 209.437678836168,
       "BpmAccurate": false,
@@ -3311,13 +3311,13 @@
     {
       "Name": "classical.00090",
       "Folder": "classical",
-      "SettledKey": "E major",
+      "SettledKey": "C# minor",
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 4.442772854422792,
       "Confidence": 0.4885113641053922,
       "CamelotConfidence": 0.6418573206492617,
       "TrueBpm": 51.66,
-      "OracleKey": "E major",
+      "OracleKey": "C# minor",
       "OracleAgrees": true
     },
     {
@@ -3347,8 +3347,8 @@
       "TypicalBpm": 177.53749923622166,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "E minor",
-      "OracleAgrees": true
+      "OracleKey": "A minor",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00093",
@@ -3397,15 +3397,15 @@
       "Folder": "classical",
       "SettledKey": "G minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.2596469142713905,
-      "CamelotConfidence": 0.275836423251302,
+      "KeyChangesPerMinute": 2.221386427211396,
+      "Confidence": 0.5618418435678415,
+      "CamelotConfidence": 0.5743801847455933,
       "TrueBpm": 133.12,
       "TypicalBpm": 135.00845239167887,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G minor",
-      "OracleAgrees": true
+      "OracleKey": "D minor",
+      "OracleAgrees": false
     },
     {
       "Name": "classical.00097",
@@ -3809,8 +3809,8 @@
       "TypicalBpm": 87.70946235392229,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G major",
-      "OracleAgrees": true
+      "OracleKey": "D major",
+      "OracleAgrees": false
     },
     {
       "Name": "country.00018",
@@ -3849,8 +3849,8 @@
       "TypicalBpm": 85.53034545926351,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C major",
-      "OracleAgrees": true
+      "OracleKey": "F major",
+      "OracleAgrees": false
     },
     {
       "Name": "country.00020",
@@ -3964,8 +3964,8 @@
       "TypicalBpm": 141.49285067905558,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E minor",
-      "OracleAgrees": false
+      "OracleKey": "G major",
+      "OracleAgrees": true
     },
     {
       "Name": "country.00026",
@@ -4074,18 +4074,18 @@
       "SettledKey": "C major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.12783213690603087,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.286916431956691,
-      "CamelotConfidence": 0.2914168648372829,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.4803896433717587,
+      "CamelotConfidence": 0.4897807640883464,
       "TrueBpm": 110.57,
       "TypicalBpm": 110.22300132595515,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C major",
-      "OracleAgrees": true
+      "OracleKey": "F major",
+      "OracleAgrees": false
     },
     {
       "Name": "country.00032",
@@ -4224,8 +4224,8 @@
       "TypicalBpm": 155.89646102546612,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C major",
-      "OracleAgrees": false
+      "OracleKey": "G major",
+      "OracleAgrees": true
     },
     {
       "Name": "country.00039",
@@ -4714,11 +4714,11 @@
       "SettledKey": "D major",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.12783213690603087,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.308558954642717,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.607592794364264,
       "CamelotConfidence": 0.916151749006981,
       "TrueBpm": 86.07,
       "TypicalBpm": 84.00797882897271,
@@ -4784,8 +4784,8 @@
       "TypicalBpm": 109.73015183010187,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "A major",
-      "OracleAgrees": false
+      "OracleKey": "D major",
+      "OracleAgrees": true
     },
     {
       "Name": "country.00067",
@@ -5024,8 +5024,8 @@
       "TypicalBpm": 139.21418193245552,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "A major",
-      "OracleAgrees": true
+      "OracleKey": "B minor",
+      "OracleAgrees": false
     },
     {
       "Name": "country.00079",
@@ -5434,12 +5434,12 @@
       "SettledKey": "F# major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.12783213690603087,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.2794338585738154,
-      "CamelotConfidence": 0.28770899055264054,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.569961789508208,
+      "CamelotConfidence": 0.5833543380545582,
       "TrueBpm": 146.88,
       "TypicalBpm": 146.7637827678234,
       "BpmAccurate": true,
@@ -5624,7 +5624,7 @@
       "TypicalBpm": 121.96467699218171,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C# major",
+      "OracleKey": "F# major",
       "OracleAgrees": false
     },
     {
@@ -5864,8 +5864,8 @@
       "TypicalBpm": 159.96011360318653,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "B minor",
-      "OracleAgrees": false
+      "OracleKey": "B major",
+      "OracleAgrees": true
     },
     {
       "Name": "disco.00021",
@@ -5984,7 +5984,7 @@
       "TypicalBpm": 119.46124450584003,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "Bb major",
+      "OracleKey": "F major",
       "OracleAgrees": false
     },
     {
@@ -6064,7 +6064,7 @@
       "TypicalBpm": 136.1110434557903,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G major",
+      "OracleKey": "A minor",
       "OracleAgrees": false
     },
     {
@@ -6812,11 +6812,11 @@
       "Relation": "fifth above",
       "Mirex": 0.5,
       "OnKeyShare": 0,
-      "MixableShare": 1,
+      "MixableShare": 0.8731677234705335,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.21251456244181657,
-      "CamelotConfidence": 0.21959720590417015,
+      "KeyChangesPerMinute": 2.2224686032213197,
+      "Confidence": 0.44741036400034473,
+      "CamelotConfidence": 0.47942321988838765,
       "TrueBpm": 106.97,
       "TypicalBpm": 106.22705376429802,
       "BpmAccurate": true,
@@ -6901,8 +6901,8 @@
       "TypicalBpm": 136.6095802723976,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D major",
-      "OracleAgrees": true
+      "OracleKey": "A major",
+      "OracleAgrees": false
     },
     {
       "Name": "disco.00073",
@@ -6976,7 +6976,7 @@
       "TypicalBpm": 127.66908054353672,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D# major",
+      "OracleKey": "A minor",
       "OracleAgrees": false
     },
     {
@@ -7036,7 +7036,7 @@
       "TypicalBpm": 121.05908733879244,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C# major",
+      "OracleKey": "F minor",
       "OracleAgrees": false
     },
     {
@@ -7163,10 +7163,10 @@
       "Name": "disco.00086",
       "Folder": "disco",
       "TrueKey": "C major",
-      "SettledKey": "F major",
-      "Relation": "fifth below",
-      "Mirex": 0,
-      "OnKeyShare": 0.12683227652946655,
+      "SettledKey": "C major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5634161382647331,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.2224686032213197,
@@ -7851,7 +7851,7 @@
       "TypicalBpm": 101.00217897312088,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C# major",
+      "OracleKey": "C minor",
       "OracleAgrees": false
     },
     {
@@ -7906,7 +7906,7 @@
       "TypicalBpm": 101.9065689094285,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G minor",
+      "OracleKey": "D# minor",
       "OracleAgrees": false
     },
     {
@@ -7946,8 +7946,8 @@
       "TypicalBpm": 102.33944781099865,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "B minor",
-      "OracleAgrees": false
+      "OracleKey": "C minor",
+      "OracleAgrees": true
     },
     {
       "Name": "hiphop.00027",
@@ -8066,7 +8066,7 @@
       "TypicalBpm": 102.07552186711487,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G minor",
+      "OracleKey": "B minor",
       "OracleAgrees": false
     },
     {
@@ -8341,7 +8341,7 @@
       "TypicalBpm": 96.15648116942484,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "A major",
+      "OracleKey": "A minor",
       "OracleAgrees": false
     },
     {
@@ -9036,7 +9036,7 @@
       "TypicalBpm": 103.5314634557309,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F# minor",
+      "OracleKey": "D# minor",
       "OracleAgrees": false
     },
     {
@@ -9351,8 +9351,8 @@
       "TypicalBpm": 124.0839917357397,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "C major",
-      "OracleAgrees": true
+      "OracleKey": "A minor",
+      "OracleAgrees": false
     },
     {
       "Name": "jazz.00001",
@@ -9371,7 +9371,7 @@
       "TypicalBpm": 139.71862824394643,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F major",
+      "OracleKey": "C minor",
       "OracleAgrees": false
     },
     {
@@ -9425,8 +9425,8 @@
       "TypicalBpm": 187.50717648572558,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E minor",
-      "OracleAgrees": false
+      "OracleKey": "B minor",
+      "OracleAgrees": true
     },
     {
       "Name": "jazz.00005",
@@ -9475,12 +9475,12 @@
       "SettledKey": "D# major",
       "Relation": "other",
       "Mirex": 0,
-      "OnKeyShare": 0,
-      "MixableShare": 0,
+      "OnKeyShare": 0.12783213690603087,
+      "MixableShare": 0.12783213690603087,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.09118844791774373,
-      "CamelotConfidence": 0.1112949878502633,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.32666341013188505,
+      "CamelotConfidence": 0.4506419090526462,
       "TrueBpm": 62.08,
       "TypicalBpm": 123.08884418641637,
       "BpmAccurate": false,
@@ -9498,9 +9498,9 @@
       "OnKeyShare": 0,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.13804981455620263,
-      "CamelotConfidence": 0.1980830864350267,
+      "KeyChangesPerMinute": 2.221386427211396,
+      "Confidence": 0.36200468929234597,
+      "CamelotConfidence": 0.5423065635863796,
       "TrueBpm": 109.62,
       "TypicalBpm": 109.04534791591034,
       "BpmAccurate": true,
@@ -9570,12 +9570,12 @@
       "SettledKey": "D# major",
       "Relation": "other",
       "Mirex": 0,
-      "OnKeyShare": 0.12783213690603087,
-      "MixableShare": 0.12783213690603087,
+      "OnKeyShare": 0,
+      "MixableShare": 0,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.2757404732303464,
-      "CamelotConfidence": 0.5203192760386356,
+      "KeyChangesPerMinute": 0,
+      "Confidence": 0.10495321149685383,
+      "CamelotConfidence": 0.19641842753700534,
       "TrueBpm": 112.6,
       "TypicalBpm": 112.69133776211417,
       "BpmAccurate": true,
@@ -9718,11 +9718,11 @@
       "Relation": "other",
       "Mirex": 0,
       "OnKeyShare": 0,
-      "MixableShare": 0,
+      "MixableShare": 0.12783213690603087,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 4.442772854422792,
-      "Confidence": 0.10064553333637595,
-      "CamelotConfidence": 0.17076688239322008,
+      "KeyChangesPerMinute": 6.664159281634189,
+      "Confidence": 0.30955158950983497,
+      "CamelotConfidence": 0.3276792825663202,
       "TrueBpm": 106.99,
       "OracleKey": "A minor",
       "OracleAgrees": false
@@ -9851,8 +9851,8 @@
       "TypicalBpm": 141.30227590529063,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C minor",
-      "OracleAgrees": true
+      "OracleKey": "G# major",
+      "OracleAgrees": false
     },
     {
       "Name": "jazz.00028",
@@ -10083,10 +10083,10 @@
       "Name": "jazz.00040",
       "Folder": "jazz",
       "TrueKey": "G# major",
-      "SettledKey": "F minor",
-      "Relation": "relative",
-      "Mirex": 0.3,
-      "OnKeyShare": 0.12783213690603087,
+      "SettledKey": "G# major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5639160684530152,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.221386427211396,
@@ -10096,7 +10096,7 @@
       "TypicalBpm": 100.66922653369431,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F minor",
+      "OracleKey": "G# major",
       "OracleAgrees": true
     },
     {
@@ -10153,8 +10153,8 @@
       "TypicalBpm": 153.91362105297162,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C minor",
-      "OracleAgrees": false
+      "OracleKey": "C major",
+      "OracleAgrees": true
     },
     {
       "Name": "jazz.00044",
@@ -10313,8 +10313,8 @@
       "TypicalBpm": 107.35570830873134,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C major",
-      "OracleAgrees": true
+      "OracleKey": "A minor",
+      "OracleAgrees": false
     },
     {
       "Name": "jazz.00053",
@@ -10570,10 +10570,10 @@
       "Name": "jazz.00067",
       "Folder": "jazz",
       "TrueKey": "G# major",
-      "SettledKey": "F minor",
-      "Relation": "relative",
-      "Mirex": 0.3,
-      "OnKeyShare": 0.12783213690603087,
+      "SettledKey": "G# major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5639160684530152,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.221386427211396,
@@ -10583,7 +10583,7 @@
       "TypicalBpm": 100.66846431695396,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F minor",
+      "OracleKey": "G# major",
       "OracleAgrees": true
     },
     {
@@ -10620,8 +10620,8 @@
       "TypicalBpm": 153.94092535008042,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C minor",
-      "OracleAgrees": false
+      "OracleKey": "C major",
+      "OracleAgrees": true
     },
     {
       "Name": "jazz.00070",
@@ -10687,10 +10687,10 @@
       "Name": "jazz.00073",
       "Folder": "jazz",
       "TrueKey": "F major",
-      "SettledKey": "D minor",
-      "Relation": "relative",
-      "Mirex": 0.3,
-      "OnKeyShare": 0.12783213690603087,
+      "SettledKey": "F major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5639160684530152,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 4.442772854422792,
@@ -10701,7 +10701,7 @@
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
       "OracleKey": "F major",
-      "OracleAgrees": false
+      "OracleAgrees": true
     },
     {
       "Name": "jazz.00074",
@@ -10740,8 +10740,8 @@
       "TypicalBpm": 105.59292942956033,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "Bb major",
-      "OracleAgrees": true
+      "OracleKey": "F minor",
+      "OracleAgrees": false
     },
     {
       "Name": "jazz.00076",
@@ -10760,8 +10760,8 @@
       "TypicalBpm": 221.57009112438865,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "G major",
-      "OracleAgrees": false
+      "OracleKey": "C major",
+      "OracleAgrees": true
     },
     {
       "Name": "jazz.00077",
@@ -10780,8 +10780,8 @@
       "TypicalBpm": 188.82090369850607,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "A minor",
-      "OracleAgrees": false
+      "OracleKey": "D minor",
+      "OracleAgrees": true
     },
     {
       "Name": "jazz.00078",
@@ -10915,8 +10915,8 @@
       "TypicalBpm": 123.06708428717543,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F major",
-      "OracleAgrees": false
+      "OracleKey": "G minor",
+      "OracleAgrees": true
     },
     {
       "Name": "jazz.00085",
@@ -11012,8 +11012,8 @@
       "Confidence": 0.19981911353748621,
       "CamelotConfidence": 0.2324050293072424,
       "TrueBpm": 55.46,
-      "OracleKey": "D minor",
-      "OracleAgrees": true
+      "OracleKey": "A minor",
+      "OracleAgrees": false
     },
     {
       "Name": "jazz.00090",
@@ -11079,7 +11079,7 @@
       "TypicalBpm": 165.17170769829534,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G# minor",
+      "OracleKey": "G# major",
       "OracleAgrees": false
     },
     {
@@ -11145,7 +11145,7 @@
     {
       "Name": "jazz.00097",
       "Folder": "jazz",
-      "SettledKey": "C major",
+      "SettledKey": "G# major",
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.221386427211396,
       "Confidence": 0.309711675665475,
@@ -11169,8 +11169,8 @@
       "TypicalBpm": 162.76181587672397,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "A minor",
-      "OracleAgrees": true
+      "OracleKey": "C minor",
+      "OracleAgrees": false
     },
     {
       "Name": "jazz.00099",
@@ -11821,11 +11821,11 @@
       "Name": "metal.00032",
       "Folder": "metal",
       "TrueKey": "E minor",
-      "SettledKey": "D major",
-      "Relation": "other",
-      "Mirex": 0,
-      "OnKeyShare": 0.12683227652946655,
-      "MixableShare": 0.12683227652946655,
+      "SettledKey": "E minor",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5634161382647331,
+      "MixableShare": 0.5634161382647331,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 4.444937206442639,
       "Confidence": 0.508732320897454,
@@ -11929,7 +11929,7 @@
       "TypicalBpm": 137.09019428701328,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "B major",
+      "OracleKey": "G# minor",
       "OracleAgrees": false
     },
     {
@@ -12192,8 +12192,8 @@
       "Folder": "metal",
       "SettledKey": "B minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.1790277009172541,
+      "KeyChangesPerMinute": 2.221386427211396,
+      "Confidence": 0.38014217272220646,
       "CamelotConfidence": 0.5591698736394606,
       "TrueBpm": 219.12,
       "TypicalBpm": 109.82965968996382,
@@ -12339,8 +12339,8 @@
       "TypicalBpm": 146.64089419231686,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E minor",
-      "OracleAgrees": true
+      "OracleKey": "D major",
+      "OracleAgrees": false
     },
     {
       "Name": "metal.00059",
@@ -12579,8 +12579,8 @@
       "TypicalBpm": 115.55145571298405,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G major",
-      "OracleAgrees": true
+      "OracleKey": "D# minor",
+      "OracleAgrees": false
     },
     {
       "Name": "metal.00071",
@@ -12764,12 +12764,12 @@
       "SettledKey": "E minor",
       "Relation": "other",
       "Mirex": 0,
-      "OnKeyShare": 0,
-      "MixableShare": 0,
+      "OnKeyShare": 0.12683227652946655,
+      "MixableShare": 0.12683227652946655,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.2224686032213197,
-      "Confidence": 0.11536213313709227,
-      "CamelotConfidence": 0.12629190871136511,
+      "KeyChangesPerMinute": 4.444937206442639,
+      "Confidence": 0.335370981131035,
+      "CamelotConfidence": 0.39154573117252345,
       "TrueBpm": 128.87,
       "TypicalBpm": 81.99790418990338,
       "BpmAccurate": false,
@@ -12867,9 +12867,9 @@
       "OnKeyShare": 0,
       "MixableShare": 0,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.2372650220491787,
-      "CamelotConfidence": 0.29848806657508753,
+      "KeyChangesPerMinute": 2.2224686032213197,
+      "Confidence": 0.5110513336341509,
+      "CamelotConfidence": 0.5188213696801258,
       "TrueBpm": 102.44,
       "TypicalBpm": 102.90239950022512,
       "BpmAccurate": true,
@@ -13004,12 +13004,12 @@
       "SettledKey": "A minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8731677234705335,
-      "MixableShare": 0.8731677234705335,
+      "OnKeyShare": 1,
+      "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 6.667405809663959,
-      "Confidence": 0.39782848275208094,
-      "CamelotConfidence": 0.40619081369000826,
+      "KeyChangesPerMinute": 4.444937206442639,
+      "Confidence": 0.18209012784432715,
+      "CamelotConfidence": 0.2154464360379677,
       "TrueBpm": 139.12,
       "TypicalBpm": 116.99970723831618,
       "BpmAccurate": false,
@@ -13034,8 +13034,8 @@
       "TypicalBpm": 171.21346346373366,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E minor",
-      "OracleAgrees": true
+      "OracleKey": "G major",
+      "OracleAgrees": false
     },
     {
       "Name": "metal.00094",
@@ -13094,7 +13094,7 @@
       "TypicalBpm": 172.28014757961685,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": false,
-      "OracleKey": "D# minor",
+      "OracleKey": "A minor",
       "OracleAgrees": false
     },
     {
@@ -13309,8 +13309,8 @@
       "TypicalBpm": 126.78621674100009,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G minor",
-      "OracleAgrees": false
+      "OracleKey": "D major",
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00008",
@@ -13329,8 +13329,8 @@
       "TypicalBpm": 168.13729278098128,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C# major",
-      "OracleAgrees": false
+      "OracleKey": "G# major",
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00009",
@@ -13434,11 +13434,11 @@
       "SettledKey": "F minor",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.12683227652946655,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.20785911824290682,
+      "KeyChangesPerMinute": 2.2224686032213197,
+      "Confidence": 0.4113341085528047,
       "CamelotConfidence": 0.6191932267957115,
       "TrueBpm": 115.84,
       "TypicalBpm": 115.96086274926455,
@@ -13484,8 +13484,8 @@
       "TypicalBpm": 109.99370803311068,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "B major",
-      "OracleAgrees": false
+      "OracleKey": "D# minor",
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00017",
@@ -13511,10 +13511,10 @@
       "Name": "pop.00018",
       "Folder": "pop",
       "TrueKey": "G# major",
-      "SettledKey": "F minor",
-      "Relation": "relative",
-      "Mirex": 0.3,
-      "OnKeyShare": 0.12683227652946655,
+      "SettledKey": "G# major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5634161382647331,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.2224686032213197,
@@ -13525,7 +13525,7 @@
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
       "OracleKey": "G# major",
-      "OracleAgrees": false
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00019",
@@ -13584,8 +13584,8 @@
       "TypicalBpm": 101.05273691705501,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F minor",
-      "OracleAgrees": false
+      "OracleKey": "C minor",
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00022",
@@ -13624,7 +13624,7 @@
       "TypicalBpm": 103.00522592088166,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G major",
+      "OracleKey": "C major",
       "OracleAgrees": false
     },
     {
@@ -13839,8 +13839,8 @@
       "TypicalBpm": 96.00016410388503,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "F major",
-      "OracleAgrees": false
+      "OracleKey": "Bb major",
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00035",
@@ -13941,10 +13941,10 @@
       "Name": "pop.00040",
       "Folder": "pop",
       "TrueKey": "Bb major",
-      "SettledKey": "D# major",
-      "Relation": "fifth below",
-      "Mirex": 0,
-      "OnKeyShare": 0.12683227652946655,
+      "SettledKey": "Bb major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5634161382647331,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 4.444937206442639,
@@ -13954,7 +13954,7 @@
       "TypicalBpm": 129.9288878315921,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D# major",
+      "OracleKey": "Bb major",
       "OracleAgrees": true
     },
     {
@@ -14214,7 +14214,7 @@
       "TypicalBpm": 63.99055098786668,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "B minor",
+      "OracleKey": "C minor",
       "OracleAgrees": false
     },
     {
@@ -14422,9 +14422,9 @@
       "Folder": "pop",
       "SettledKey": "Bb minor",
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 4.444937206442639,
-      "Confidence": 0.18029067077060473,
-      "CamelotConfidence": 0.18911292741842123,
+      "KeyChangesPerMinute": 6.667405809663959,
+      "Confidence": 0.34495102921501114,
+      "CamelotConfidence": 0.4627506093478249,
       "TrueBpm": 135.4,
       "TypicalBpm": 129.9691787801291,
       "BpmAccurate": false,
@@ -14484,8 +14484,8 @@
       "TypicalBpm": 113.47998408217714,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G major",
-      "OracleAgrees": false
+      "OracleKey": "E minor",
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00068",
@@ -14564,8 +14564,8 @@
       "TypicalBpm": 113.47998408217714,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G major",
-      "OracleAgrees": false
+      "OracleKey": "E minor",
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00072",
@@ -14844,8 +14844,8 @@
       "TypicalBpm": 120.10095987940016,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "D minor",
-      "OracleAgrees": false
+      "OracleKey": "G minor",
+      "OracleAgrees": true
     },
     {
       "Name": "pop.00086",
@@ -15364,7 +15364,7 @@
       "TypicalBpm": 125.92129400160069,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "A minor",
+      "OracleKey": "E minor",
       "OracleAgrees": false
     },
     {
@@ -16354,8 +16354,8 @@
       "TypicalBpm": 92.01624959260806,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "C# minor",
-      "OracleAgrees": false
+      "OracleKey": "C# major",
+      "OracleAgrees": true
     },
     {
       "Name": "reggae.00062",
@@ -16796,11 +16796,11 @@
       "SettledKey": "Bb minor",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.12683227652946655,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.2224686032213197,
-      "Confidence": 0.25148666052967017,
+      "KeyChangesPerMinute": 4.444937206442639,
+      "Confidence": 0.614481307644014,
       "CamelotConfidence": 0.8659679681736842,
       "TrueBpm": 100.81,
       "TypicalBpm": 100.69346487793646,
@@ -17286,7 +17286,7 @@
       "TypicalBpm": 88.76929610995015,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E minor",
+      "OracleKey": "A major",
       "OracleAgrees": false
     },
     {
@@ -17396,12 +17396,12 @@
       "SettledKey": "B minor",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.12783213690603087,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.21673956115228432,
-      "CamelotConfidence": 0.2292626969819223,
+      "KeyChangesPerMinute": 2.221386427211396,
+      "Confidence": 0.4193097883808523,
+      "CamelotConfidence": 0.4595566211870743,
       "TrueBpm": 117.24,
       "TypicalBpm": 115.70201816157683,
       "BpmAccurate": true,
@@ -17413,10 +17413,10 @@
       "Name": "rock.00015",
       "Folder": "rock",
       "TrueKey": "G minor",
-      "SettledKey": "D minor",
-      "Relation": "fifth above",
-      "Mirex": 0.5,
-      "OnKeyShare": 0.12783213690603087,
+      "SettledKey": "G minor",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5639160684530152,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 4.442772854422792,
@@ -17427,7 +17427,7 @@
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
       "OracleKey": "D minor",
-      "OracleAgrees": true
+      "OracleAgrees": false
     },
     {
       "Name": "rock.00016",
@@ -17446,8 +17446,8 @@
       "TypicalBpm": 146.64089419231686,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "E minor",
-      "OracleAgrees": true
+      "OracleKey": "D major",
+      "OracleAgrees": false
     },
     {
       "Name": "rock.00017",
@@ -17721,7 +17721,7 @@
       "TypicalBpm": 114.85569225809422,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G# minor",
+      "OracleKey": "A minor",
       "OracleAgrees": false
     },
     {
@@ -18027,7 +18027,7 @@
     {
       "Name": "rock.00046",
       "Folder": "rock",
-      "SettledKey": "C major",
+      "SettledKey": "A major",
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.221386427211396,
       "Confidence": 0.5972473397728002,
@@ -18036,8 +18036,8 @@
       "TypicalBpm": 101.81013185253747,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G minor",
-      "OracleAgrees": false
+      "OracleKey": "A major",
+      "OracleAgrees": true
     },
     {
       "Name": "rock.00047",
@@ -18363,10 +18363,10 @@
       "Name": "rock.00063",
       "Folder": "rock",
       "TrueKey": "C minor",
-      "SettledKey": "C minor",
-      "Relation": "same",
-      "Mirex": 1,
-      "OnKeyShare": 0.8721678630939691,
+      "SettledKey": "F minor",
+      "Relation": "fifth below",
+      "Mirex": 0,
+      "OnKeyShare": 0.4360839315469847,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 6.664159281634189,
@@ -18377,7 +18377,7 @@
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
       "OracleKey": "C minor",
-      "OracleAgrees": true
+      "OracleAgrees": false
     },
     {
       "Name": "rock.00064",
@@ -18389,14 +18389,14 @@
       "OnKeyShare": 0,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 2.221386427211396,
-      "Confidence": 0.15412065711075484,
-      "CamelotConfidence": 0.15794511352617147,
+      "KeyChangesPerMinute": 4.442772854422792,
+      "Confidence": 0.35965415369733555,
+      "CamelotConfidence": 0.3834630749883227,
       "TrueBpm": 152.49,
       "TypicalBpm": 152.08537902926278,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "G minor",
+      "OracleKey": "F major",
       "OracleAgrees": false
     },
     {
@@ -18916,17 +18916,17 @@
       "TypicalBpm": 122.16600343275677,
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "Bb major",
-      "OracleAgrees": false
+      "OracleKey": "F major",
+      "OracleAgrees": true
     },
     {
       "Name": "rock.00091",
       "Folder": "rock",
       "TrueKey": "A major",
-      "SettledKey": "E major",
-      "Relation": "fifth above",
-      "Mirex": 0.5,
-      "OnKeyShare": 0.12783213690603087,
+      "SettledKey": "A major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.5639160684530152,
       "MixableShare": 1,
       "SettleSeconds": 18.527891156462584,
       "KeyChangesPerMinute": 2.221386427211396,
@@ -18937,7 +18937,7 @@
       "BpmAccurate": true,
       "BpmAccurateUpToOctave": true,
       "OracleKey": "A major",
-      "OracleAgrees": false
+      "OracleAgrees": true
     },
     {
       "Name": "rock.00092",
@@ -18996,8 +18996,8 @@
       "TypicalBpm": 224.73628972575602,
       "BpmAccurate": false,
       "BpmAccurateUpToOctave": true,
-      "OracleKey": "B major",
-      "OracleAgrees": false
+      "OracleKey": "F# major",
+      "OracleAgrees": true
     },
     {
       "Name": "rock.00095",
@@ -19104,21 +19104,21 @@
     "TrackCount": 999,
     "Key": {
       "TrackCount": 837,
-      "ExactCount": 595,
-      "ExactShare": 0.7108721624850657,
-      "MeanMirex": 0.7608124253285545,
-      "MeanMirexBothFifths": 0.7757467144563921,
-      "KeySignatureShare": 0.7550776583034647,
-      "MeanOnKeyShare": 0.7128480512506162,
-      "MeanMixableShare": 0.8310756845347925,
+      "ExactCount": 602,
+      "ExactShare": 0.7192353643966547,
+      "MeanMirex": 0.7667861409796894,
+      "MeanMirexBothFifths": 0.7811230585424135,
+      "KeySignatureShare": 0.7586618876941458,
+      "MeanOnKeyShare": 0.7178672591744277,
+      "MeanMixableShare": 0.8316859935161974,
       "MedianSettleSeconds": 18.527891156462584,
-      "KeyChangesPerMinute": 1.4568815848103378,
+      "KeyChangesPerMinute": 1.4781111889605796,
       "ErrorBreakdown": {
-        "other": 85,
-        "parallel": 56,
-        "fifth below": 25,
-        "fifth above": 39,
-        "relative": 37
+        "other": 84,
+        "parallel": 57,
+        "fifth below": 24,
+        "fifth above": 37,
+        "relative": 33
       }
     },
     "Tempo": {
@@ -19130,16 +19130,16 @@
     },
     "Oracle": {
       "TrackCount": 998,
-      "AgreementCount": 520,
-      "AgreementShare": 0.5210420841683366
+      "AgreementCount": 521,
+      "AgreementShare": 0.5220440881763527
     },
     "Groups": [
       {
         "Name": "blues",
         "TrackCount": 100,
         "KeyTrackCount": 98,
-        "KeyExactShare": 0.40816326530612246,
-        "MeanMirex": 0.4867346938775516,
+        "KeyExactShare": 0.3979591836734694,
+        "MeanMirex": 0.4785714285714291,
         "TempoTrackCount": 100,
         "TempoAccurateShare": 0.72,
         "TempoAccurateUpToOctaveShare": 0.93
@@ -19165,8 +19165,8 @@
         "Name": "disco",
         "TrackCount": 100,
         "KeyTrackCount": 98,
-        "KeyExactShare": 0.7653061224489796,
-        "MeanMirex": 0.7959183673469388,
+        "KeyExactShare": 0.7755102040816326,
+        "MeanMirex": 0.8061224489795918,
         "TempoTrackCount": 100,
         "TempoAccurateShare": 0.93,
         "TempoAccurateUpToOctaveShare": 0.99
@@ -19185,8 +19185,8 @@
         "Name": "jazz",
         "TrackCount": 99,
         "KeyTrackCount": 79,
-        "KeyExactShare": 0.5189873417721519,
-        "MeanMirex": 0.6240506329113924,
+        "KeyExactShare": 0.5569620253164557,
+        "MeanMirex": 0.650632911392405,
         "TempoTrackCount": 99,
         "TempoAccurateShare": 0.5555555555555556,
         "TempoAccurateUpToOctaveShare": 0.7878787878787878
@@ -19195,8 +19195,8 @@
         "Name": "metal",
         "TrackCount": 100,
         "KeyTrackCount": 93,
-        "KeyExactShare": 0.7634408602150538,
-        "MeanMirex": 0.7827956989247313,
+        "KeyExactShare": 0.7741935483870968,
+        "MeanMirex": 0.7935483870967743,
         "TempoTrackCount": 100,
         "TempoAccurateShare": 0.67,
         "TempoAccurateUpToOctaveShare": 0.92
@@ -19205,8 +19205,8 @@
         "Name": "pop",
         "TrackCount": 100,
         "KeyTrackCount": 94,
-        "KeyExactShare": 0.8191489361702128,
-        "MeanMirex": 0.8595744680851064,
+        "KeyExactShare": 0.8404255319148937,
+        "MeanMirex": 0.877659574468085,
         "TempoTrackCount": 100,
         "TempoAccurateShare": 0.73,
         "TempoAccurateUpToOctaveShare": 0.98
@@ -19225,7 +19225,7 @@
         "Name": "rock",
         "TrackCount": 100,
         "KeyTrackCount": 98,
-        "KeyExactShare": 0.7346938775510204,
+        "KeyExactShare": 0.7448979591836735,
         "MeanMirex": 0.7989795918367346,
         "TempoTrackCount": 100,
         "TempoAccurateShare": 0.81,
@@ -19237,37 +19237,37 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 1263.6241269841264,
-          "MeanConfidence": 0.21989631483026395,
-          "HitRate": 0.31093670324192996
+          "Seconds": 1197.4402721088438,
+          "MeanConfidence": 0.22035711933055635,
+          "HitRate": 0.3197459978689237
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 1298.3073015873003,
-          "MeanConfidence": 0.3521176934990223,
-          "HitRate": 0.5111747107938505
+          "Seconds": 1305.6483446712004,
+          "MeanConfidence": 0.3521048677796702,
+          "HitRate": 0.5155001749593431
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 1298.5187301587287,
-          "MeanConfidence": 0.44548516928875237,
-          "HitRate": 0.6727682524563688
+          "Seconds": 1326.4719274376396,
+          "MeanConfidence": 0.4447437406679905,
+          "HitRate": 0.6770049929730259
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 1317.3698866213128,
-          "MeanConfidence": 0.5481652610340046,
-          "HitRate": 0.7671600591104304
+          "Seconds": 1345.3362358276615,
+          "MeanConfidence": 0.5480825623529729,
+          "HitRate": 0.7671957450790657
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 1574.770340136048,
-          "MeanConfidence": 0.6499063110941782,
-          "HitRate": 0.8191103329295193
+          "Seconds": 1577.69360544217,
+          "MeanConfidence": 0.649834262593939,
+          "HitRate": 0.8194454984433803
         },
         {
           "Lower": 0.7,
@@ -19295,37 +19295,37 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 687.9234467120198,
-          "MeanConfidence": 0.22901901232582716,
-          "HitRate": 0.2935074513907302
+          "Seconds": 651.1609977324275,
+          "MeanConfidence": 0.229801819275021,
+          "HitRate": 0.29692884155981564
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 907.211791383223,
-          "MeanConfidence": 0.3502898048966436,
-          "HitRate": 0.5269101910515974
+          "Seconds": 909.5310657596405,
+          "MeanConfidence": 0.3509938520436811,
+          "HitRate": 0.5342874352535694
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 1289.4202267573683,
-          "MeanConfidence": 0.4473196884861873,
-          "HitRate": 0.6338709207703142
+          "Seconds": 1297.3652607709737,
+          "MeanConfidence": 0.4474493638174719,
+          "HitRate": 0.6333841648855141
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 1078.2384580498897,
-          "MeanConfidence": 0.5515607256381228,
-          "HitRate": 0.7076736987405091
+          "Seconds": 1099.7279818594127,
+          "MeanConfidence": 0.5516995588330391,
+          "HitRate": 0.7088435227148737
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 1460.5798639455738,
-          "MeanConfidence": 0.6530851763265003,
-          "HitRate": 0.8033711706337516
+          "Seconds": 1465.588480725619,
+          "MeanConfidence": 0.6529188539749836,
+          "HitRate": 0.8040431453846156
         },
         {
           "Lower": 0.7,
@@ -19353,37 +19353,37 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 687.9234467120198,
-          "MeanConfidence": 0.22901901232582716,
-          "HitRate": 0.2935074513907302
+          "Seconds": 651.1609977324275,
+          "MeanConfidence": 0.229801819275021,
+          "HitRate": 0.29692884155981564
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 907.211791383223,
-          "MeanConfidence": 0.3502898048966436,
-          "HitRate": 0.5269101910515974
+          "Seconds": 909.5310657596405,
+          "MeanConfidence": 0.3509938520436811,
+          "HitRate": 0.5342874352535694
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 610.8605895691624,
-          "MeanConfidence": 0.4306369970933636,
-          "HitRate": 0.563155983202315
+          "Seconds": 610.8737414965999,
+          "MeanConfidence": 0.4307433070595563,
+          "HitRate": 0.5655473153728124
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 205.23029478458037,
-          "MeanConfidence": 0.5452689423141257,
-          "HitRate": 0.6499741013248106
+          "Seconds": 195.21306122448965,
+          "MeanConfidence": 0.5442318679273853,
+          "HitRate": 0.6320127458851874
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 102.48371882086171,
-          "MeanConfidence": 0.6489273795214573,
-          "HitRate": 0.8390567872956756
+          "Seconds": 96.02004535147397,
+          "MeanConfidence": 0.6496977141294592,
+          "HitRate": 0.828222753941212
         },
         {
           "Lower": 0.7,
@@ -19395,15 +19395,8 @@
         {
           "Lower": 0.8,
           "Upper": 0.9,
-          "Seconds": 16.480907029478455,
-          "MeanConfidence": 0.8544888569325915,
-          "HitRate": 1
-        },
-        {
-          "Lower": 0.9,
-          "Upper": 1,
-          "Seconds": 1.4682086167800428,
-          "MeanConfidence": 0.916151749006981,
+          "Seconds": 10.017233560090702,
+          "MeanConfidence": 0.8305396706184681,
           "HitRate": 1
         }
       ]
