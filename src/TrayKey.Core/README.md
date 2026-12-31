@@ -15,7 +15,8 @@ architecture; everything else follows from it.
   `InaudiblePlaybackWatch` (a player that says it plays while nothing is heard is reported by name,
   `PlayerNames`), both over `IMediaSessionSource`, so both are tested with a fake.
 - **Smoothing:** `KeyTracker` and `TempoTracker`, over a shared `DecayingEvidence`
-  accumulator - time-based decay, warm-up without hysteresis, hysteresis once settled.
+  accumulator - time-based decay, warm-up without hysteresis, hysteresis once settled (for the key,
+  a lead that grows with how much the latest reading resembles the evidence).
   Confidence is agreement across readings, never a detector's raw score.
 - **The microphone's stage:** `MicrophoneLevel` sits between a microphone and the buffer. It gates what is not sound and brings what is to a
   level the key models read well. A frame counts as sound only if it is above a fixed gate *and* something stands clearly above the room's own

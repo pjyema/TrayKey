@@ -26,9 +26,7 @@ internal static class CommandLineUsage
               -i, --interval <seconds> Seconds between analyses once settled (default 5)
               -d, --duration <seconds> Stop after this long (live mode; default: until Ctrl+C)
                   --memory <seconds>   Key smoothing time constant (default 15)
-                  --margin <share>     Lead a new key needs before the display switches (default 0.1)
                   --settle <seconds>   Evidence needed before a key is called settled (default 8)
-                  --hold <seconds>     How long a challenger must lead before the display switches (default 4)
                   --tempo-preferred <bpm>, --tempo-width <octaves>, --tempo-onset <x>, --tempo-clarity <x>,
                   --tempo-compression <x>
                                        Override the tempo detector's settings (defaults 120, 1.0, 0.25,
@@ -111,7 +109,7 @@ internal static class CommandLineUsage
                                         seconds, e.g. 12.5;40.1;F:maj): also score the key shown against the
                                         key of each moment, for music that modulates
                   --cache <dir>        With --file or --eval, keep the key model's answer for every window of audio in
-                                        this directory and reuse it, so a sweep over --memory or --margin
+                                        this directory and reuse it, so a sweep over --memory or --settle
                                         pays for the model once. Analyses fall on a 2.5 s grid but a run
                                         visits only some of it, so fill the grid first with one run at
                                         --interval 2.5; a different --window cuts different windows. One

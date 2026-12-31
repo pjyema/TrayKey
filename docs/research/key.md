@@ -10,16 +10,19 @@ section 3) keep them out of the releases. The scores below use our MIREX scorer 
 
 | Live, mean MIREX (exact) | GiantSteps+ (544) | GTZAN (837) | FMAKv2-test (640) | GiantSteps Key (604) |
 |---|---|---|---|---|
-| **TrayKey's own networks (ships)** | **0.845** (81.3 %) | **0.761** (71.1 %) | **0.793** (75.0 %) | **0.754** (71.0 %) |
+| **TrayKey's own networks (ships)** | **0.845** (81.1 %) | **0.767** (71.9 %) | **0.795** (75.5 %) | **0.752** (70.7 %) |
 | S-KEY and madmom, fused | 0.812 (77.2 %) | 0.716 (65.8 %) | 0.757 (71.1 %) | 0.730 (68.0 %) |
 | madmom alone (the fallback) | 0.798 (75.6 %) | 0.670 (61.1 %) | 0.726 (66.6 %) | 0.712 (66.4 %) |
 | S-KEY alone | 0.779 (72.6 %) | 0.652 (58.8 %) | 0.732 (68.9 %) | 0.694 (63.6 %) |
-| Chroma fallback | 0.605 | 0.558 | 0.654 | 0.539 |
+| Chroma fallback | 0.605 | 0.573 | 0.654 | 0.529 |
+
+The first row, and the fallback's GTZAN and GiantSteps Key, are with the switching rule that ships ([Track changes](#track-changes)). Everything else on
+this page that does not say so was measured with the rule before it, which moves the scores of this table by less than 0.02 wherever both were run.
 
 Other corpora:
 
-- **BPSD, solo piano:** 0.883, against 0.884 fused and 0.898 for S-KEY alone.
-- **Winterreise, voice and piano:** 0.904, against 0.887 and 0.867; the intervals hold zero.
+- **BPSD, solo piano:** 0.895, against 0.884 fused and 0.898 for S-KEY alone.
+- **Winterreise, voice and piano:** 0.938, against 0.887 and 0.867.
 - **Isophonics, 223 pop and rock songs:** fused 0.760 against S-KEY's 0.686, +0.074 (+0.038 to +0.113). The own networks were not run on it.
 
 ## Choosing the first model: S-KEY
@@ -170,7 +173,8 @@ separate check. Against the first pair no corpus is told apart from no change: o
   imitations made from GTZAN it rose by 0.004 to 0.010, every interval holding zero.
 - **Solo piano lost what the first pair had won:** BPSD 0.884 for the old fusion, 0.912, then 0.883 (-0.029, -0.060 to 0.000 by
   recording, -0.063 to -0.002 by movement). Winterreise stays at 0.904.
-- **Track changes are as before:** announced, the first key shows at a median 3 s and settles at 18 s; unannounced, the new key takes 23-26 s.
+- **Track changes are as before:** announced, the first key shows at a median 3 s and settles at 18 s; unannounced, the new key took 23-26 s until the switching
+  rule changed ([Track changes](#track-changes)).
 - **The cost:** 25 ms of one core for a reading, against 53 ms for the old fusion and 91 ms for the first pair (i7-12700F), so about 0.5 % of one core
   once the key has settled. The networks were never the slow part: ONNX Runtime's Fourier transform was, and the export now does it as matrix products over
   the bins the filters read. The file is 3.8 MB.
@@ -215,7 +219,7 @@ separate check. Against the first pair no corpus is told apart from no change: o
 | A bias on the minor keys fitted on the songs as they come | follows the mix of modes: -0.08 on one fold, +0.25 on another. The major and the minor songs now count half each |
 | A key reading every 1 or 1.5 s, and settling on less evidence | no setting has the right key sooner on both training corpora without losing score |
 | A longer memory, two memories, evidence softened or tempered | gains on whole songs only because the labels fit the openings; on 30 s and 120 s excerpts nothing |
-| A switching margin that follows how far the readings agree | finds an unannounced track change 10 s sooner (18.5 s for 28.5), and is right 0.002 ± 0.006 less of a song's time. An option, not adopted |
+| A switching margin that follows how far the readings agree | finds an unannounced track change 10 s sooner (18.5 s for 28.5), and costs a song nothing. Adopted: see [Track changes](#track-changes) |
 
 **What is left to win.** With these labels a perfect listener would be right about 88 % of the time, against 72 % on the held-out songs. Of the songs it gets
 wrong, a quarter have a label that does not fit, and in 42 % the key shown has the label's notes or all but one of them: the networks hear the notes and miss
@@ -247,9 +251,9 @@ Each word is a measured hit rate of the key on display, pooled by time over Gian
 | Confidence on display | How often the key shown was right: own networks | S-KEY and madmom | Word |
 |---|---|---|---|
 | 0.6 and up | 87 % (52 % of the time) | 83 % | Confident |
-| 0.4 to 0.6 | 63 % | 64-67 % | Fairly sure |
-| below 0.4, and the Camelot confidence 0.4 or more | key or relative right 67 % | 73 % | Could also be the relative |
-| below that | key or relative right 48 % | | Unsure |
+| 0.4 to 0.6 | 64 % | 64-67 % | Fairly sure |
+| below 0.4, and the Camelot confidence 0.4 or more | key or relative right 70 % | 73 % | Could also be the relative |
+| below that | key or relative right 53 % | | Unsure |
 
 Both share one scale (`KeyCertaintyScale.Fused`), since the words stay as true. madmom's network alone, the fallback, shares it too: over GiantSteps+
 and GTZAN it is right 82 %, 61 % and 72 % of the time in the first three rows. "Confident" means more than four times in
@@ -264,7 +268,7 @@ With S-KEY and madmom on solo piano the bands are looser (below 0.4 the key is r
 |---|---|---|---|
 | Announced by the player, hard cut | 3-4 s | about 18 s | 0-3 s per change |
 | Announced, 6 s crossfade | 5-10 s | about 18 s | |
-| Not announced, gapless | 23-28 s on full songs | | most of that time |
+| Not announced, gapless | 16-19 s | | most of that time |
 
 - **An announcement from Windows' media session restarts the analysis at once**, so the old key leaves the screen before the next reading.
   The first key needs 3 s of audio.
@@ -274,8 +278,37 @@ With S-KEY and madmom on solo piano the bands are looser (below 0.4 the key is r
 - **Why no threshold can work:** within a song, 5 s of music differ from the 5 s ten seconds earlier as much as two songs do. That held for
   chroma (cosine distance) and for the fused key distributions (Jensen-Shannon divergence), over thousands of windows. A breakdown, a
   bass-only intro or a bridge in the relative sounds as new as another song.
-- **What could work instead:** a signal a song keeps and a new song changes (timbre and production as well as pitch), or a softer response
-  that only speeds up forgetting for a while.
+- **What works instead is a softer response,** below: nothing is thrown away, and the key on show gives way sooner.
+
+**How soon a settled key gives way.** Another key used to need a lead of 0.10 of the evidence for 4 s. Now the lead it needs follows how much the
+latest reading resembles the evidence, `L` = the sum over the keys of sqrt(evidence share x reading), and there is no wait: the evidence's leader (or, if
+that is the key on show, the reading's own top key) takes over when its lead is more than 1.30 L - 1.05. While the music stays the same that asks for up
+to 0.25, more than before; when it changes, for less than nothing.
+
+Measured on 4,271 FMAKv2 training songs in five folds, each read by networks that never heard it, with 95 % intervals over artists. Folds 0-2 chose the
+constants; folds 3-4 alone say the same. Everything a pass needed was written down before the run.
+
+| | Before | Now | Difference |
+|---|---|---|---|
+| Unannounced cut, new key shown after (median; 9,067 cuts to a song the app hears right) | 28.5 s | **18.5 s** | mean -5.4 s (-5.7 to -5.1) |
+| The same, never within 75 s | 0.7 % | 1.7 % | 60 cuts, now 154 |
+| Time on the right key, over both songs of a cut | 56.0 % | 58.9 % | +2.9 points (+2.6 to +3.1) |
+| Time on the right key, 120 s excerpts / whole songs | 63.9 / 67.4 % | 64.1 / 68.1 % | +0.2 ± 0.2 / +0.7 ± 0.3 points |
+| Key changes a minute, 120 s excerpts / whole songs | 0.61 / 0.53 | 0.55 / 0.47 | -0.06 ± 0.01 / -0.06 ± 0.01 |
+| Mean MIREX in the app, GiantSteps+ and GTZAN pooled | | | +0.003 (-0.003 to +0.010) |
+
+- **Two small costs.** On 120 s excerpts the key shown longest scores 0.003 ± 0.003 less, and in the first 30 s the key changes 3 % more often.
+- **The cuts that never change** are mostly to a song that is hard to read: it names its own key in 53 % of its readings, against 87 % in the other cuts.
+  The key left on screen is then mostly the new one's fifth, relative or parallel (111 of 154). The old rule got there in 110 of the 154, though late.
+- **On whole tracks spliced in the app** (100 pairs of GiantSteps+, the same for both), a hard cut went from a median 23 s to 18 s, a 6 s crossfade from
+  26 s to 16 s. A change the player announces is as before.
+- **The fallbacks lose nothing by it:** pooled over GiantSteps+ and GTZAN, madmom alone gained 0.008 (-0.001 to +0.017) and the chroma fallback 0.008
+  (-0.002 to +0.019), and the time on the right key rose for both. Their key changes 2 to 9 % more often.
+  After a hard cut madmom alone shows the new key in a median 18 s (23 s before) and the chroma fallback in 17 s (27 s); as many of the 100 pairs get
+  there as before, but each run picks its own pairs.
+- **No committed baseline fell clearly.** The largest falls are on GiantSteps Key: -0.003 (-0.012 to +0.007), -0.006 (-0.019 to +0.006) with silences and
+  -0.009 (-0.024 to +0.005) for the chroma fallback. GTZAN with silences, the chroma fallback on GTZAN and Winterreise rose.
+- **Not shown:** how it does in a real DJ mix, where the songs overlap for longer and are matched in tempo and key.
 
 ## Key sections in the song window
 

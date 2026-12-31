@@ -11,7 +11,7 @@ parallel key), with the share exactly right:
 
 | | GiantSteps+ (544 EDM tracks, expert labels) | GTZAN (837 clips, 9 genres) | FMAKv2 (640 full songs, 17 genres) |
 |---|---|---|---|
-| **TrayKey, live** (its own networks) | **0.84** (81 %) | **0.76** (71 %) | **0.79** (75 %) |
+| **TrayKey, live** (its own networks) | **0.85** (81 %) | **0.77** (72 %) | **0.80** (75 %) |
 | TrayKey, live (S-KEY and madmom, without its own) | 0.81 (77 %) | 0.72 (66 %) | 0.76 (71 %) |
 | TrayKey, live (S-KEY alone) | 0.78 (73 %) | 0.65 (59 %) | 0.73 (69 %) |
 | Mixed In Key 10.3 (whole files) | 0.83 (79 %) | - | - |
@@ -21,6 +21,8 @@ Mixed In Key reads each whole file, and on electronic music cannot be told apart
 Key's original labels (604 tracks), TrayKey scores 0.75 (71 %), Mixed In Key 0.74 (69 %) and rekordbox 0.64 (57 %), and again the first
 two cannot be told apart. Those labels are older, and experts re-annotating the
 set disagreed with 18 % of them.
+
+The rows for S-KEY were measured before a settled key gave way sooner to a new song, which moved TrayKey's own row by 0.006 at most.
 
 The networks learned from some of FMAKv2's other songs, by other artists, so its column flatters them a little. None of the
 songs in the table was learned from.
@@ -40,8 +42,8 @@ It is weakest on waltzes and on jazz and classical without a steady beat.
 **Track changes:** with a player that uses Windows' media controls (Spotify, browsers, most players),
 the old key disappears as soon as the next track starts, and the new one shows after about 3 to 4 seconds (5 to 10
 through a slow crossfade) and settles after about 18. With
-no media controls, a gapless change takes about half a minute to show, as the evidence of the old song
-fades. The recent tracks list keeps for each song the key it was in longest and its typical tempo, so a
+no media controls, a gapless change usually takes about 20 seconds to show, as the readings stop resembling the old song's; about
+one change in 60 never shows within 75 s, mostly to a song whose key is hard to hear. The recent tracks list keeps for each song the key it was in longest and its typical tempo, so a
 song with an outro in another key keeps its own key.
 
 **The beat** (the key tile's light), replayed through the live pulse, on the app's own tempo, over GTZAN's 998 clips and Ballroom's 685, scored as the beat-tracking field does (a beat is right within 70 ms; *continuity* asks for a

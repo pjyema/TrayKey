@@ -1,5 +1,5 @@
 {
-  "GeneratedAt": "2026-12-30T15:17:42.0237293+00:00",
+  "GeneratedAt": "2026-12-31T01:44:11.5475238+00:00",
   "Machine": "12th Gen Intel(R) Core(TM) i7-12700F, 20 threads; Microsoft Windows 10.0.26300; .NET 10.0.16; ONNX Runtime 1.30.0",
   "KeyDetector": "TrayKey (ONNX)",
   "Settings": "--key-only --gaps 3:6 --session",
@@ -84,9 +84,9 @@
       "OnKeyShare": 0,
       "MixableShare": 0,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.6895746528411206,
-      "Confidence": 0.47824574575317574,
-      "CamelotConfidence": 0.48504812906198996
+      "KeyChangesPerMinute": 0,
+      "Confidence": 0.3165599523243534,
+      "CamelotConfidence": 0.3409989985626583
     },
     {
       "Name": "blues.00006",
@@ -95,12 +95,12 @@
       "SettledKey": "F minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8361110690515178,
-      "MixableShare": 0.8361110690515178,
+      "OnKeyShare": 1,
+      "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 2.068723958523362,
-      "Confidence": 0.47660084731961944,
-      "CamelotConfidence": 0.48281807284654904
+      "KeyChangesPerMinute": 1.3791493056822413,
+      "Confidence": 0.24768673977952324,
+      "CamelotConfidence": 0.258970415715468
     },
     {
       "Name": "blues.00007",
@@ -392,9 +392,9 @@
       "OnKeyShare": 0,
       "MixableShare": 0,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 2.7582986113644825,
-      "Confidence": 0.3891440308282127,
-      "CamelotConfidence": 0.4126498945332056
+      "KeyChangesPerMinute": 2.068723958523362,
+      "Confidence": 0.21472970367189237,
+      "CamelotConfidence": 0.23880659811524088
     },
     {
       "Name": "blues.00028",
@@ -515,8 +515,8 @@
       "SettledKey": "F minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8361110690515178,
-      "MixableShare": 0.8361110690515178,
+      "OnKeyShare": 0.5972221921796556,
+      "MixableShare": 0.5972221921796556,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6895746528411206,
       "Confidence": 0.6737649715272133,
@@ -571,7 +571,7 @@
       "SettledKey": "C# major",
       "Relation": "fifth below",
       "Mirex": 0,
-      "OnKeyShare": 0.16388893094848228,
+      "OnKeyShare": 0.40277780782034445,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6895746528411206,
@@ -866,11 +866,11 @@
       "Relation": "fifth above",
       "Mirex": 0.5,
       "OnKeyShare": 0,
-      "MixableShare": 0.8361110690515178,
+      "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 2.068723958523362,
-      "Confidence": 0.17864304694291994,
-      "CamelotConfidence": 0.20816830035216644
+      "KeyChangesPerMinute": 1.3791493056822413,
+      "Confidence": 0.07028840329869582,
+      "CamelotConfidence": 0.10489366485007182
     },
     {
       "Name": "blues.00062",
@@ -1134,9 +1134,9 @@
       "OnKeyShare": 0,
       "MixableShare": 0,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 1.3791493056822413,
-      "Confidence": 0.44416860288731386,
-      "CamelotConfidence": 0.5220630296160716
+      "KeyChangesPerMinute": 0.6895746528411206,
+      "Confidence": 0.3015967969890701,
+      "CamelotConfidence": 0.35614091984397167
     },
     {
       "Name": "blues.00081",
@@ -1159,12 +1159,12 @@
       "SettledKey": "A major",
       "Relation": "parallel",
       "Mirex": 0.2,
-      "OnKeyShare": 0,
-      "MixableShare": 0,
+      "OnKeyShare": 0.16388893094848228,
+      "MixableShare": 0.16388893094848228,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.3898732941794648,
-      "CamelotConfidence": 0.39645498302024823
+      "KeyChangesPerMinute": 0.6895746528411206,
+      "Confidence": 0.42886775359191326,
+      "CamelotConfidence": 0.446830832592363
     },
     {
       "Name": "blues.00083",
@@ -1384,11 +1384,11 @@
       "Relation": "relative",
       "Mirex": 0.3,
       "OnKeyShare": 0,
-      "MixableShare": 1,
+      "MixableShare": 0.8347514360989938,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 1.3780675805174787,
-      "Confidence": 0.11569157526240599,
-      "CamelotConfidence": 0.21555822401473293
+      "KeyChangesPerMinute": 2.067101370776218,
+      "Confidence": 0.31091024599318556,
+      "CamelotConfidence": 0.3315533622085974
     },
     {
       "Name": "country.00001",
@@ -1621,7 +1621,7 @@
       "SettledKey": "G major",
       "Relation": "fifth below",
       "Mirex": 0,
-      "OnKeyShare": 0.16388893094848228,
+      "OnKeyShare": 0.40277780782034445,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 1.3791493056822413,
@@ -1856,10 +1856,10 @@
       "Name": "country.00035",
       "Folder": "country",
       "TrueKey": "F major",
-      "SettledKey": "C major",
-      "Relation": "fifth above",
-      "Mirex": 0.5,
-      "OnKeyShare": 0.40277780782034445,
+      "SettledKey": "F major",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.6416666846922068,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6895746528411206,
@@ -2209,12 +2209,12 @@
       "SettledKey": "F major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5972221921796556,
+      "OnKeyShare": 1,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.6895746528411206,
-      "Confidence": 0.42733940195179637,
-      "CamelotConfidence": 0.4438802557455767
+      "KeyChangesPerMinute": 0,
+      "Confidence": 0.41604589735810515,
+      "CamelotConfidence": 0.4345166289687003
     },
     {
       "Name": "country.00061",
@@ -2251,11 +2251,11 @@
       "SettledKey": "D major",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.16388893094848228,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.6895746528411206,
-      "Confidence": 0.3078123699996809,
+      "KeyChangesPerMinute": 1.3791493056822413,
+      "Confidence": 0.607525052343179,
       "CamelotConfidence": 0.9153374223428599
     },
     {
@@ -2755,12 +2755,12 @@
       "SettledKey": "F# major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.16388893094848228,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.6895746528411206,
-      "Confidence": 0.3017524564002786,
-      "CamelotConfidence": 0.3105090421810044
+      "KeyChangesPerMinute": 1.3791493056822413,
+      "Confidence": 0.5459431917029958,
+      "CamelotConfidence": 0.5575780716461416
     },
     {
       "Name": "disco.00000",
@@ -3357,7 +3357,7 @@
       "SettledKey": "D major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.16388893094848228,
+      "OnKeyShare": 0.40277780782034445,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6895746528411206,
@@ -3609,12 +3609,12 @@
       "SettledKey": "F major",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 1,
-      "MixableShare": 1,
+      "OnKeyShare": 0.8363733928795531,
+      "MixableShare": 0.8363733928795531,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.6896789005173375,
-      "Confidence": 0.2911388564008935,
-      "CamelotConfidence": 0.33733684264168456
+      "KeyChangesPerMinute": 1.379357801034675,
+      "Confidence": 0.3537617753449556,
+      "CamelotConfidence": 0.3692864662230806
     },
     {
       "Name": "disco.00061",
@@ -3722,11 +3722,11 @@
       "Relation": "fifth above",
       "Mirex": 0.5,
       "OnKeyShare": 0,
-      "MixableShare": 1,
+      "MixableShare": 0.8363733928795531,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.21612310402543863,
-      "CamelotConfidence": 0.22369368857814428
+      "KeyChangesPerMinute": 0.6896789005173375,
+      "Confidence": 0.40373896669655934,
+      "CamelotConfidence": 0.4337182619870183
     },
     {
       "Name": "disco.00069",
@@ -3959,7 +3959,7 @@
       "SettledKey": "F major",
       "Relation": "fifth below",
       "Mirex": 0,
-      "OnKeyShare": 0.16362660712044683,
+      "OnKeyShare": 0.40259043365746194,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6896789005173375,
@@ -4197,12 +4197,12 @@
       "SettledKey": "D minor",
       "Relation": "fifth below",
       "Mirex": 0,
-      "OnKeyShare": 0.40259043365746194,
+      "OnKeyShare": 0,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 1.379357801034675,
-      "Confidence": 0.5591865433757253,
-      "CamelotConfidence": 0.579188689079096
+      "KeyChangesPerMinute": 0.6896789005173375,
+      "Confidence": 0.3293327585858576,
+      "CamelotConfidence": 0.33785143019336833
     },
     {
       "Name": "hiphop.00006",
@@ -5415,12 +5415,12 @@
       "SettledKey": "D# major",
       "Relation": "other",
       "Mirex": 0,
-      "OnKeyShare": 0.16388893094848228,
-      "MixableShare": 0.16388893094848228,
+      "OnKeyShare": 0,
+      "MixableShare": 0,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.6895746528411206,
-      "Confidence": 0.2561105476564106,
-      "CamelotConfidence": 0.48758887431474174
+      "KeyChangesPerMinute": 0,
+      "Confidence": 0.11507245724557032,
+      "CamelotConfidence": 0.21690162913104027
     },
     {
       "Name": "jazz.00013",
@@ -5500,11 +5500,11 @@
       "Relation": "other",
       "Mirex": 0,
       "OnKeyShare": 0,
-      "MixableShare": 0,
+      "MixableShare": 0.16388893094848228,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 1.3791493056822413,
-      "Confidence": 0.10588077491146951,
-      "CamelotConfidence": 0.16965203373607932
+      "KeyChangesPerMinute": 2.068723958523362,
+      "Confidence": 0.2754155734826023,
+      "CamelotConfidence": 0.29559454790793427
     },
     {
       "Name": "jazz.00022",
@@ -5709,7 +5709,7 @@
       "SettledKey": "F minor",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0.16388893094848228,
+      "OnKeyShare": 0.40277780782034445,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6895746528411206,
@@ -5989,7 +5989,7 @@
       "SettledKey": "F minor",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0.16388893094848228,
+      "OnKeyShare": 0.40277780782034445,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6895746528411206,
@@ -6073,7 +6073,7 @@
       "SettledKey": "D minor",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0.40277780782034445,
+      "OnKeyShare": 0.16388893094848228,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 1.3791493056822413,
@@ -6154,9 +6154,9 @@
       "Name": "jazz.00079",
       "Folder": "jazz",
       "TrueKey": "E major",
-      "SettledKey": "A major",
-      "Relation": "fifth below",
-      "Mirex": 0,
+      "SettledKey": "B major",
+      "Relation": "fifth above",
+      "Mirex": 0.5,
       "OnKeyShare": 0,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
@@ -6423,12 +6423,12 @@
       "SettledKey": "D minor",
       "Relation": "fifth below",
       "Mirex": 0,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.16362660712044683,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.2257879270570151,
-      "CamelotConfidence": 0.245693349350276
+      "KeyChangesPerMinute": 0.6896789005173375,
+      "Confidence": 0.38563519174710703,
+      "CamelotConfidence": 0.3970503913825546
     },
     {
       "Name": "metal.00004",
@@ -6577,12 +6577,12 @@
       "SettledKey": "D# minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 1,
-      "MixableShare": 1,
+      "OnKeyShare": 0.8363733928795531,
+      "MixableShare": 0.8363733928795531,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.1730104763695546,
-      "CamelotConfidence": 0.1787397879726809
+      "KeyChangesPerMinute": 0.6896789005173375,
+      "Confidence": 0.35821490800696393,
+      "CamelotConfidence": 0.3712245659808994
     },
     {
       "Name": "metal.00018",
@@ -6787,8 +6787,8 @@
       "SettledKey": "D major",
       "Relation": "other",
       "Mirex": 0,
-      "OnKeyShare": 0.16362660712044683,
-      "MixableShare": 0.16362660712044683,
+      "OnKeyShare": 0.40259043365746194,
+      "MixableShare": 0.40259043365746194,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 1.379357801034675,
       "Confidence": 0.5018004160603714,
@@ -7082,10 +7082,10 @@
       "Relation": "other",
       "Mirex": 0,
       "OnKeyShare": 0,
-      "MixableShare": 0.16388893094848228,
+      "MixableShare": 0,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 2.068723958523362,
-      "Confidence": 0.4090093820016744,
+      "KeyChangesPerMinute": 1.3791493056822413,
+      "Confidence": 0.22394798423283938,
       "CamelotConfidence": 0.6329573662345138
     },
     {
@@ -7123,8 +7123,8 @@
       "SettledKey": "A minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.5972221921796556,
-      "MixableShare": 0.5972221921796556,
+      "OnKeyShare": 0.8361110690515178,
+      "MixableShare": 0.8361110690515178,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 1.3791493056822413,
       "Confidence": 0.5224395404624363,
@@ -7403,12 +7403,12 @@
       "SettledKey": "E minor",
       "Relation": "other",
       "Mirex": 0,
-      "OnKeyShare": 0.16362660712044683,
-      "MixableShare": 0.16362660712044683,
+      "OnKeyShare": 0,
+      "MixableShare": 0,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 1.379357801034675,
-      "Confidence": 0.3061377139330846,
-      "CamelotConfidence": 0.3697226063079305
+      "KeyChangesPerMinute": 0.6896789005173375,
+      "Confidence": 0.10969141060142393,
+      "CamelotConfidence": 0.12090716116129258
     },
     {
       "Name": "metal.00081",
@@ -7571,12 +7571,12 @@
       "SettledKey": "A minor",
       "Relation": "same",
       "Mirex": 1,
-      "OnKeyShare": 0.8363733928795531,
-      "MixableShare": 0.8363733928795531,
+      "OnKeyShare": 1,
+      "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 2.0690367015520126,
-      "Confidence": 0.3801320899117978,
-      "CamelotConfidence": 0.38857209015018584
+      "KeyChangesPerMinute": 1.379357801034675,
+      "Confidence": 0.1894841760087331,
+      "CamelotConfidence": 0.22179575450586816
     },
     {
       "Name": "metal.00093",
@@ -7876,10 +7876,10 @@
       "Name": "pop.00016",
       "Folder": "pop",
       "TrueKey": "D# minor",
-      "SettledKey": "F# major",
-      "Relation": "relative",
-      "Mirex": 0.3,
-      "OnKeyShare": 0.40259043365746194,
+      "SettledKey": "D# minor",
+      "Relation": "same",
+      "Mirex": 1,
+      "OnKeyShare": 0.6415542601944773,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6896789005173375,
@@ -7977,11 +7977,11 @@
       "SettledKey": "A minor",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0,
+      "OnKeyShare": 0.16362660712044683,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.6896789005173375,
-      "Confidence": 0.26139402229388997,
+      "KeyChangesPerMinute": 1.379357801034675,
+      "Confidence": 0.4966169393964455,
       "CamelotConfidence": 0.7580109616903354
     },
     {
@@ -8187,7 +8187,7 @@
       "SettledKey": "D# major",
       "Relation": "fifth below",
       "Mirex": 0,
-      "OnKeyShare": 0.16362660712044683,
+      "OnKeyShare": 0.40259043365746194,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 1.379357801034675,
@@ -8705,8 +8705,8 @@
       "SettledKey": "C# minor",
       "Relation": "other",
       "Mirex": 0,
-      "OnKeyShare": 0.16362660712044683,
-      "MixableShare": 0.16362660712044683,
+      "OnKeyShare": 0.40259043365746194,
+      "MixableShare": 0.40259043365746194,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6896789005173375,
       "Confidence": 0.5377544364476508,
@@ -8876,8 +8876,8 @@
       "OnKeyShare": 0,
       "MixableShare": 0,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0,
-      "Confidence": 0.24965223714340137,
+      "KeyChangesPerMinute": 0.6896789005173375,
+      "Confidence": 0.4482985489402265,
       "CamelotConfidence": 0.6979507860836279
     },
     {
@@ -10133,7 +10133,7 @@
       "SettledKey": "Bb minor",
       "Relation": "relative",
       "Mirex": 0.3,
-      "OnKeyShare": 0.16362660712044683,
+      "OnKeyShare": 0.40259043365746194,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 1.379357801034675,
@@ -10567,7 +10567,7 @@
       "SettledKey": "D minor",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.16388893094848228,
+      "OnKeyShare": 0.40277780782034445,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 1.3791493056822413,
@@ -10735,12 +10735,12 @@
       "SettledKey": "G# major",
       "Relation": "other",
       "Mirex": 0,
-      "OnKeyShare": 0,
-      "MixableShare": 0,
+      "OnKeyShare": 0.023913537536930828,
+      "MixableShare": 0.023913537536930828,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.7407697734577096,
-      "Confidence": 0.1107691896449166,
-      "CamelotConfidence": 0.12472002812954416
+      "KeyChangesPerMinute": 1.4815395469154191,
+      "Confidence": 0.2757639213610988,
+      "CamelotConfidence": 0.3529061963464322
     },
     {
       "Name": "rock.00028",
@@ -10886,9 +10886,9 @@
       "Name": "rock.00039",
       "Folder": "rock",
       "TrueKey": "A major",
-      "SettledKey": "D minor",
-      "Relation": "other",
-      "Mirex": 0,
+      "SettledKey": "A minor",
+      "Relation": "parallel",
+      "Mirex": 0.2,
       "OnKeyShare": 0,
       "MixableShare": 0,
       "SettleSeconds": 48.080725623582765,
@@ -11228,9 +11228,9 @@
       "OnKeyShare": 0,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.6895746528411206,
-      "Confidence": 0.1604342764397448,
-      "CamelotConfidence": 0.16422026687950866
+      "KeyChangesPerMinute": 1.3791493056822413,
+      "Confidence": 0.33367168300715827,
+      "CamelotConfidence": 0.3572364808562053
     },
     {
       "Name": "rock.00065",
@@ -11603,7 +11603,7 @@
       "SettledKey": "E major",
       "Relation": "fifth above",
       "Mirex": 0.5,
-      "OnKeyShare": 0.16388893094848228,
+      "OnKeyShare": 0.40277780782034445,
       "MixableShare": 1,
       "SettleSeconds": 48.080725623582765,
       "KeyChangesPerMinute": 0.6895746528411206,
@@ -11727,21 +11727,21 @@
     "TrackCount": 837,
     "Key": {
       "TrackCount": 837,
-      "ExactCount": 598,
-      "ExactShare": 0.7144563918757467,
-      "MeanMirex": 0.762604540023895,
-      "MeanMirexBothFifths": 0.7793309438470729,
-      "KeySignatureShare": 0.7586618876941458,
-      "MeanOnKeyShare": 0.719029340898483,
-      "MeanMixableShare": 0.8348394103649606,
+      "ExactCount": 600,
+      "ExactShare": 0.7168458781362007,
+      "MeanMirex": 0.7648745519713263,
+      "MeanMirexBothFifths": 0.7810035842293908,
+      "KeySignatureShare": 0.7598566308243727,
+      "MeanOnKeyShare": 0.723356429072761,
+      "MeanMixableShare": 0.8350466871478108,
       "MedianSettleSeconds": 48.080725623582765,
-      "KeyChangesPerMinute": 0.45551043395993945,
+      "KeyChangesPerMinute": 0.45716083408298275,
       "ErrorBreakdown": {
-        "other": 82,
-        "parallel": 56,
-        "fifth below": 28,
+        "other": 81,
+        "parallel": 57,
+        "fifth below": 27,
         "fifth above": 36,
-        "relative": 37
+        "relative": 36
       }
     },
     "Groups": [
@@ -11756,8 +11756,8 @@
         "Name": "country",
         "TrackCount": 99,
         "KeyTrackCount": 99,
-        "KeyExactShare": 0.8686868686868687,
-        "MeanMirex": 0.9121212121212121
+        "KeyExactShare": 0.8787878787878788,
+        "MeanMirex": 0.9171717171717172
       },
       {
         "Name": "disco",
@@ -11778,7 +11778,7 @@
         "TrackCount": 79,
         "KeyTrackCount": 79,
         "KeyExactShare": 0.5189873417721519,
-        "MeanMirex": 0.6202531645569619
+        "MeanMirex": 0.6265822784810126
       },
       {
         "Name": "metal",
@@ -11791,8 +11791,8 @@
         "Name": "pop",
         "TrackCount": 94,
         "KeyTrackCount": 94,
-        "KeyExactShare": 0.8191489361702128,
-        "MeanMirex": 0.8574468085106383
+        "KeyExactShare": 0.8297872340425532,
+        "MeanMirex": 0.8648936170212765
       },
       {
         "Name": "reggae",
@@ -11806,7 +11806,7 @@
         "TrackCount": 98,
         "KeyTrackCount": 98,
         "KeyExactShare": 0.7244897959183674,
-        "MeanMirex": 0.786734693877551
+        "MeanMirex": 0.7887755102040817
       }
     ],
     "Calibration": {
@@ -11814,37 +11814,37 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 4394.430113378739,
-          "MeanConfidence": 0.217386989727874,
-          "HitRate": 0.3348519189164424
+          "Seconds": 4283.6424489796445,
+          "MeanConfidence": 0.2180325344816561,
+          "HitRate": 0.3421114605287027
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 4923.063945578299,
-          "MeanConfidence": 0.3518129450821601,
-          "HitRate": 0.5347543093013208
+          "Seconds": 4936.850521542017,
+          "MeanConfidence": 0.35179782475991045,
+          "HitRate": 0.5393481834067254
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 4801.759002267639,
-          "MeanConfidence": 0.45007272602247106,
-          "HitRate": 0.6770239885447845
+          "Seconds": 4831.771247165598,
+          "MeanConfidence": 0.4500261927779209,
+          "HitRate": 0.6874489185132442
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 4833.861496598698,
-          "MeanConfidence": 0.5472647010780429,
-          "HitRate": 0.7578906273117918
+          "Seconds": 4893.978049886682,
+          "MeanConfidence": 0.5472453622413975,
+          "HitRate": 0.758817796865555
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 5468.9286167801165,
-          "MeanConfidence": 0.6517490084369622,
-          "HitRate": 0.8114087952126255
+          "Seconds": 5475.80090702955,
+          "MeanConfidence": 0.6516935060789666,
+          "HitRate": 0.8116454826889955
         },
         {
           "Lower": 0.7,
@@ -11872,37 +11872,37 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 2506.8621315192845,
-          "MeanConfidence": 0.23021310476622367,
-          "HitRate": 0.3485578179874878
+          "Seconds": 2425.810158730167,
+          "MeanConfidence": 0.23077948566583256,
+          "HitRate": 0.3601757920312527
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 3550.214149659901,
-          "MeanConfidence": 0.3540396612674333,
-          "HitRate": 0.5167399310663354
+          "Seconds": 3591.7795918367733,
+          "MeanConfidence": 0.354230746048582,
+          "HitRate": 0.5146673545563926
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 4268.518004535202,
-          "MeanConfidence": 0.44922865725367983,
-          "HitRate": 0.6563923549243934
+          "Seconds": 4264.777505668988,
+          "MeanConfidence": 0.44924130266646284,
+          "HitRate": 0.6656259493467863
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 4049.12417233565,
-          "MeanConfidence": 0.5492477587638133,
-          "HitRate": 0.7229853172357565
+          "Seconds": 4082.3339682540186,
+          "MeanConfidence": 0.5495347115728937,
+          "HitRate": 0.7269222541584598
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 5354.631927437714,
-          "MeanConfidence": 0.6521042288106214,
-          "HitRate": 0.7819980029750909
+          "Seconds": 5364.649160997805,
+          "MeanConfidence": 0.6520104501569502,
+          "HitRate": 0.7824050709594507
         },
         {
           "Lower": 0.7,
@@ -11930,57 +11930,50 @@
         {
           "Lower": 0,
           "Upper": 0.3,
-          "Seconds": 2506.8621315192845,
-          "MeanConfidence": 0.23021310476622367,
-          "HitRate": 0.3485578179874878
+          "Seconds": 2425.810158730167,
+          "MeanConfidence": 0.23077948566583256,
+          "HitRate": 0.3601757920312527
         },
         {
           "Lower": 0.3,
           "Upper": 0.4,
-          "Seconds": 3550.214149659901,
-          "MeanConfidence": 0.3540396612674333,
-          "HitRate": 0.5167399310663354
+          "Seconds": 3591.7795918367733,
+          "MeanConfidence": 0.354230746048582,
+          "HitRate": 0.5146673545563926
         },
         {
           "Lower": 0.4,
           "Upper": 0.5,
-          "Seconds": 1990.6258503401368,
-          "MeanConfidence": 0.4364377082336859,
-          "HitRate": 0.6408056810492717
+          "Seconds": 1976.8812698412708,
+          "MeanConfidence": 0.4365461785259876,
+          "HitRate": 0.6468518451565021
         },
         {
           "Lower": 0.5,
           "Upper": 0.6,
-          "Seconds": 644.767981859411,
-          "MeanConfidence": 0.54447011265368,
-          "HitRate": 0.5552175283710484
+          "Seconds": 634.7507482993204,
+          "MeanConfidence": 0.544414449223279,
+          "HitRate": 0.548198253618432
         },
         {
           "Lower": 0.6,
           "Upper": 0.7,
-          "Seconds": 502.468752834468,
-          "MeanConfidence": 0.6474092542886629,
-          "HitRate": 0.7271806976456195
+          "Seconds": 502.4819047619055,
+          "MeanConfidence": 0.6465216821736851,
+          "HitRate": 0.7271616644671532
         },
         {
           "Lower": 0.7,
           "Upper": 0.8,
-          "Seconds": 85.63120181405894,
-          "MeanConfidence": 0.744326596753863,
+          "Seconds": 78.77206349206348,
+          "MeanConfidence": 0.7431350200985506,
           "HitRate": 1
         },
         {
           "Lower": 0.8,
           "Upper": 0.9,
-          "Seconds": 30.051700680272113,
-          "MeanConfidence": 0.8738245254982345,
-          "HitRate": 1
-        },
-        {
-          "Lower": 0.9,
-          "Upper": 1,
-          "Seconds": 6.872290249433107,
-          "MeanConfidence": 0.9153374223428599,
+          "Seconds": 10.017233560090702,
+          "MeanConfidence": 0.8972559589696231,
           "HitRate": 1
         }
       ]

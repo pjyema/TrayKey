@@ -17,10 +17,9 @@ internal static class CommandLineValidation
     private static string? Shared(CommandLineOptions options)
     {
         if (options.WindowSeconds <= 0 || options.IntervalSeconds <= 0
-            || options.MemorySeconds <= 0 || options.SwitchMargin < 0
-            || options.SettledEvidenceSeconds < 0 || options.SwitchHoldSeconds < 0)
+            || options.MemorySeconds <= 0 || options.SettledEvidenceSeconds < 0)
         {
-            return "--window, --interval and --memory must be positive; --margin, --settle and --hold must not be negative.";
+            return "--window, --interval and --memory must be positive; --settle must not be negative.";
         }
 
         if (options.FilePath is not null && options.EvalPath is not null)

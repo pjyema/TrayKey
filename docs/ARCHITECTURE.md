@@ -77,7 +77,8 @@ capture ──► ListeningBuffer ──► LiveAnalyzer.Analyze(now) ──► 
   alone while it does not. It reads a window of *music* (the audible blocks, joined, for the key; the window of time for the tempo, since a beat needs
   real time), runs the detectors, and feeds the trackers.
 - **The trackers** (`KeyTracker`, `TempoTracker`) turn many detector readings into what is shown: confidence is agreement across readings, never a
-  detector's own score, and a settled answer is held steady rather than flickering between related keys.
+  detector's own score, and a settled answer is held steady rather than flickering between related keys. A settled key gives way to another
+  the sooner the less the latest reading resembles the evidence, so a new song nobody announced shows without waiting for the old one to fade.
 - **Media sessions** (`MediaSessionWatcher` in Audio, `TrackFollower` in Core) tell the loop when a player moves to a different track, so the old key
   leaves at once and the new one starts from nothing, even with no gap. `TrackHistory` joins what was announced to what was heard, and files each
   track with the key it was in longest (`DisplayTally`, the same definition the evaluation scores).
@@ -133,6 +134,19 @@ The window then works on that report, never on the samples:
 
 The live loop is not changed by any of this: `LiveAnalyzer` gives the same readings it always did.
 
+## A folder of songs, and their tags
+
+*Analyse a folder…* finds the key and BPM of every song in a folder and can write them into the files' tags. Two parts, neither
+knowing the other's work:
+
+- **Finding them** is the song window's first stage and nothing more: `BatchRunner` (Tray) reads each file through the same `AnalysisEngine` and calls
+  `SongAnalyzer.AnalyzeKeyAndTempo`, which `Analyze` runs first too, so the two windows cannot disagree about a file. Several files run at once on
+  pool threads; `BatchHost` keeps the one window and the one job, and results reach the window by posts to the UI thread.
+- **Writing them** is `TagWriter` (Audio, `Tags/`, with TagLibSharp behind it), called only by the window's *Write tags* button and only with values
+  shown without a `?` (`BatchTags`). It never edits a song: it copies it beside itself, tags the copy, flushes it, and swaps it in (`File.Replace`,
+  with a backup until the swap is done) only if `TagSnapshot`, which reads both files' structure without the tag library, finds nothing
+  changed but the two tags. Every failure is an outcome of that one file (`TagWriteOutcome`), and the original stays byte for byte.
+
 ## The tray
 
 | Folder | What is in it |
@@ -144,6 +158,7 @@ The live loop is not changed by any of this: `LiveAnalyzer` gives the same readi
 | `Animation` | the frame clock, easing, the tile's light, the pulse driver, the panel's rise |
 | `Preferences` | the Settings window |
 | `Analysis` | the song analysis window and `AnalysisHost`, which keeps the one window and the one analysis running behind it |
+| `Batch` | the folder window and `BatchHost`, which keeps it and the one job behind it: finding the songs, analysing them, writing their tags |
 | `Onboarding` | the welcome window and its first page's live hero |
 | `Shell` | the tray menu, the toast, notifications, shell launches |
 | `Updating` | the optional update check and install: loads `TrayKey.Updates.dll` by path when it is there, schedules the look on a one-shot timer, tells the menu and the toast, asks in its own window (`UpdateWindow`, kept by `UpdateHost`) and starts Setup once the download is checked |

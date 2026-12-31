@@ -46,7 +46,14 @@ Worth knowing when you assess a report:
 - What the app writes: settings and a small log (no song titles) in `%LOCALAPPDATA%\TrayKey`; start with Windows is the
   current user's Run entry. The installer
   adds a Start menu entry (and a desktop icon if asked) and the "Open with" keys under the user's own
-  `Software\Classes`; the uninstaller removes them. Nothing else is written outside the app's folder.
+  `Software\Classes`; the uninstaller removes them. An update writes its setup where the section on the update checker says. Nothing else
+  is written outside the app's folder, bar the songs you tag:
+- **Tags in your own songs** are written only when you press *Write tags* in the folder window (*Analyse a folder…*), and only a key and a
+  BPM, into MP3, FLAC, Ogg Vorbis, Opus and M4A files. A song is never edited where it lies: it is copied beside itself
+  (`~traykey-….tmp`), the copy is tagged, the app compares the two files' structure itself, and only a copy whose audio and other tags are
+  unchanged takes the original's place, which is kept as `….traykey-backup` until the swap is done. A stopped write can leave one of those
+  two files behind, never a damaged song. A song that is a link is followed, so the file it names is the one replaced. The files are read by
+  TagLibSharp, so a crafted song reaches that library as soon as its folder is opened.
 - If the app hits an error it cannot recover from, it starts itself again once; a copy that fails again within ten minutes of
   starting is not restarted.
 - Only Windows' own libraries are loaded from outside the app's folder, each by its full System32 path; the key, chord and beat models are loaded only

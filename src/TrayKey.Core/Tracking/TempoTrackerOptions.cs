@@ -4,7 +4,7 @@
 
 namespace TrayKey.Core.Tracking;
 
-/// <summary>Tuning for <see cref="TempoTracker"/>. Same meanings as <see cref="KeyTrackerOptions"/>.</summary>
+/// <summary>Tuning for <see cref="TempoTracker"/>. What <see cref="KeyTrackerOptions"/> also has means the same here.</summary>
 public sealed record TempoTrackerOptions
 {
     public double MemorySeconds { get; init; } = 15.0;
@@ -12,6 +12,7 @@ public sealed record TempoTrackerOptions
     /// <summary>Lead a different tempo needs, in share of evidence, before the display jumps to it.</summary>
     public double SwitchMargin { get; init; } = 0.10;
 
+    /// <summary>How long it must hold that lead, in seconds of music heard. With readings every 5 s, 4 s means "two readings in a row".</summary>
     public double SwitchHoldSeconds { get; init; } = 4.0;
 
     public double SettledEvidenceSeconds { get; init; } = 8.0;

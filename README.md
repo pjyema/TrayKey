@@ -116,7 +116,7 @@ share exactly right:
 
 | | GiantSteps+ (544 EDM tracks) | GTZAN (837 clips, 9 genres) | FMAKv2 (640 songs, 17 genres) |
 |---|---|---|---|
-| **TrayKey, live** | **0.84** (81 %) | **0.76** (71 %) | **0.79** (75 %) |
+| **TrayKey, live** | **0.85** (81 %) | **0.77** (72 %) | **0.80** (75 %) |
 | Mixed In Key 10.3, whole files | 0.83 (79 %) | - | - |
 | rekordbox 7.12, whole files | 0.72 (65 %) | - | - |
 

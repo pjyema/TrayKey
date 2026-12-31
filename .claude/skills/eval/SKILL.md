@@ -49,7 +49,7 @@ dotnet run -c Release --project src/TrayKey.Cli -- --eval <target> --jobs 8 --ou
 
 - `--eval` reads the true key (and BPM) from file names (`"Title [Abm].mp3"`, `"8A - 128 - Title.mp3"`) or a `path | key`
   manifest.
-- Quote any path with a space. Add `--transitions` on the key corpora (it needs S-KEY; GTZAN's rows are capped by its 30 s
+- Quote any path with a space. Add `--transitions` on the key corpora (it needs a key model; GTZAN's rows are capped by its 30 s
   clips, so use the full-song corpora for the number).
 - Set `TRAYKEY_MODELS` if `models/` is not next to the build (a worktree, say).
 - `--jobs` is how many tracks run at once; the report is the same for any number. About 8 on a 14-thread laptop runs GTZAN in
@@ -77,7 +77,7 @@ style (read it first): the table for this run, then bullets each graded High, Me
 dates, pull request numbers or plan codes: say what was tried, the numbers, and what was adopted or not. Say what the numbers show and
 what they cannot show, and what the sample size supports.
 
-If accuracy looks poor, name the likely knob (`KeyTracker` memory or margin, `MinimumOnsetStrength`,
+If accuracy looks poor, name the likely knob (`KeyTracker` memory or likeness constants, `MinimumOnsetStrength`,
 `MinimumPulseClarity`, the 120 BPM preference). Do not change it here: tuning is its own change, measured before and after,
 and a decision for the maintainer.
 
