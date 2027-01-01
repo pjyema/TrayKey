@@ -4,10 +4,11 @@ Module notes for `TrayKey.ChordDetection`. The [root CLAUDE.md](../../CLAUDE.md)
 
 ## Gotchas
 
-- **Two graphs, not one, and the caller fills the window.** The front end turns audio into spectrogram frames and the network turns 23 of them into scores; what a window lacks
-  at the ends of a file is filled *between* the two, by `ChordOffline.Scores`, because a fill of frames cannot be made by a graph that takes audio. Do not fold them into one.
-- **Frames are not centred.** Frame `i` of `Frames(audio)` spans samples `i * 2,205` to `i * 2,205 + 4,096`: the caller puts the audio where it wants a frame centred (a frame
-  centred on sample `c` needs `c - 2,048` to `c + 2,048`, zeros outside the audio), as `ChordOffline.Scores` does. madmom's own frames are centred and padded.
+- **A window of audio in, scores out.** `ChordOffline.Scores` (Core) cuts a file into windows of `WindowFrames` frames that overlap, puts silence before the first and after the last, and takes
+  each frame from a window where it is at least `EdgeFrames` from the ends, unless the file ends there. A detector only ever sees whole windows. Frame `i` of a window spans samples `i * 2,205` to
+  `i * 2,205 + FrameSamples`, and stands for the middle one.
+- **madmom's model is two graphs, and the frames it lacks are filled between them.** Its front end turns audio into spectrogram frames and its network reads 23 of them for each; beyond a window
+  the detector puts frames of zeros, which is also what its front end makes of silence, so a file reads as madmom reads it.
 - **A detector is not thread-safe** (it reuses its input buffers between calls and owns two sessions): one analysis, one detector.
 - **The scores are CRF potentials, not probabilities.** `x W + c` from madmom's CRF, in the network's own scale: only `ChordOffline.Decode` turns them into a chord path, and only `ChordOffline.Posteriors` into probabilities.
 - **Sessions are opened through `KeyDetection`'s `OnnxRuntimeSetup`,** the one place the runtime's own telemetry is switched off first (this project sees it through

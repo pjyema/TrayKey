@@ -87,13 +87,11 @@ public class SongAnalyzerTests
 
         public int HopSamples => 2205;
 
-        public int Bands => 113;
+        public int WindowFrames => 60;
 
-        public int Field => 23;
+        public int EdgeFrames => 5;
 
-        public float[] Frames(ReadOnlySpan<float> audio) => throw new InvalidOperationException("the chord model broke");
-
-        public float[] Score(ReadOnlySpan<float> windows) => throw new InvalidOperationException("the chord model broke");
+        public ChordFrames Score(ReadOnlySpan<float> audio) => throw new InvalidOperationException("the chord model broke");
     }
 
     private static float[] Music(MusicalKey key, double seconds) => new FakeKeyDetector(Rate).Encode(key, seconds);

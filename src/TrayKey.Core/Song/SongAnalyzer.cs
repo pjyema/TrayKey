@@ -115,7 +115,7 @@ public static class SongAnalyzer
 
         KeyAndTempoResult? keyAndTempo = null;
         IReadOnlyList<double> beatSeconds = [];
-        float[]? chordScores = null;
+        ChordFrames? chordFrames = null;
         Waveform? waveform = null;
         NotesTimeline? notes = null;
 
@@ -137,14 +137,14 @@ public static class SongAnalyzer
 
         if (chords)
         {
-            stages.Add(Start(linked, reporter, SongStage.Chords, () => chordScores = ChordOffline.Scores(made.Chords!, samples, token)));
+            stages.Add(Start(linked, reporter, SongStage.Chords, () => chordFrames = ChordOffline.Scores(made.Chords!, samples, token)));
         }
 
         Wait(stages, cancellation);
         cancellation.ThrowIfCancellationRequested();
 
         // The chords are made only now, with the beats in hand: their slow part was the network, and the Viterbi and the snapping take milliseconds.
-        IReadOnlyList<ChordSegment>? chordSegments = chordScores is null ? null : Chords(chordScores, duration, made, beatSeconds);
+        IReadOnlyList<ChordSegment>? chordSegments = chordFrames is null ? null : Chords(chordFrames.Chords, duration, made, beatSeconds);
 
         reporter.Report(SongStage.Done, finished: true);
         return new SongReport(

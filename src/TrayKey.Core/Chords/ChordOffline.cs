@@ -2,68 +2,72 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // With the additional permissions in LICENSE-EXCEPTION.txt (GPL 3, section 7).
 
+using TrayKey.Core.Music;
+
 namespace TrayKey.Core.Chords;
 
 /// <summary>
-/// The chord model read the way madmom reads a whole file: frames centred on every 2,205th sample with zeros before the first and after the last,
-/// every window of 23 frames complete, and the CRF's Viterbi over all of it. It needs the end of the song to decide the start, so it is for a whole
-/// file and not for the live panel.
+/// A chord model over a whole file: frames centred on every 2,205th sample with silence before the first and after the last, read in windows that
+/// overlap, and a CRF's Viterbi over all of them. It needs the end of the song to decide the start, so it is for a whole file and not for the live
+/// panel.
 /// </summary>
 public static class ChordOffline
 {
     /// <summary>
-    /// The model's score for every frame and chord of <paramref name="samples"/>, <c>frames * 25</c> values in the model's class order (<see
-    /// cref="ChordClasses"/>).
-    /// There are <c>ceil(samples / hop)</c> frames, as madmom's. <paramref name="cancellationToken"/> is looked at before the front end and
-    /// before every batch of windows, so a cancelled song stops within a batch (a quarter of a minute of music).
+    /// What the model says of every frame of <paramref name="samples"/>, of which there are <c>ceil(samples / hop)</c>. Each frame is taken from a
+    /// window that has music on both sides of it, as far as the file has any. <paramref name="cancellationToken"/> is looked at before every
+    /// window, so a cancelled song stops within one (under half a minute of music).
     /// </summary>
-    public static float[] Scores(IChordDetector detector, ReadOnlySpan<float> samples, CancellationToken cancellationToken = default)
+    public static ChordFrames Scores(IChordDetector detector, ReadOnlySpan<float> samples, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(detector);
         int hop = detector.HopSamples;
         int half = detector.FrameSamples / 2;
+        int window = detector.WindowFrames;
         int frames = (samples.Length + hop - 1) / hop;
-        if (frames == 0)
-        {
-            return [];
-        }
-
-        cancellationToken.ThrowIfCancellationRequested();
-        var padded = new float[(hop * (frames - 1)) + detector.FrameSamples];
-        samples[..Math.Min(samples.Length, padded.Length - half)].CopyTo(padded.AsSpan(half));
-        float[] spectrogram = detector.Frames(padded);
-
-        int field = detector.Field;
-        int side = field / 2;
-        int bands = detector.Bands;
-        int size = field * bands;
-        var scores = new float[frames * ChordClasses.Count];
-        var windows = new float[256 * size];
-        for (int first = 0; first < frames; first += 256)
+        var chords = new float[frames * ChordClasses.Count];
+        float[] keys = [];
+        var audio = new float[((window - 1) * hop) + detector.FrameSamples];
+        int done = 0;
+        for (int start = 0; done < frames; start += window - (2 * detector.EdgeFrames))
         {
             cancellationToken.ThrowIfCancellationRequested();
-            int count = Math.Min(256, frames - first);
-            Array.Clear(windows);
-            for (int i = 0; i < count; i++)
+
+            // The last window ends with the file and not past it: silence inside a window would change how loud the rest of it seems.
+            bool last = start + window >= frames;
+            int first = last ? Math.Max(0, frames - window) : start;
+            int from = (first * hop) - half;
+            int skipped = Math.Max(0, -from);
+            Array.Clear(audio);
+            ReadOnlySpan<float> heard = samples[Math.Max(0, from)..];
+            heard[..Math.Min(heard.Length, audio.Length - skipped)].CopyTo(audio.AsSpan(skipped));
+
+            ChordFrames found = detector.Score(audio);
+            if (found.Chords.Length != window * ChordClasses.Count || (found.Keys.Length != 0 && found.Keys.Length != window * MusicalKey.Count))
             {
-                for (int p = 0; p < field; p++)
-                {
-                    int frame = first + i - side + p;
-                    if (frame >= 0 && frame < frames)
-                    {
-                        Array.Copy(spectrogram, frame * bands, windows, (i * size) + (p * bands), bands);
-                    }
-                }
+                throw new InvalidOperationException(
+                    $"The chord model gave {found.Chords.Length} chord and {found.Keys.Length} key scores for a window of {window} frames.");
             }
 
-            detector.Score(windows.AsSpan(0, count * size)).CopyTo(scores.AsSpan(first * ChordClasses.Count));
+            int end = last ? frames : first + window - detector.EdgeFrames;
+            Copy(found.Chords, chords, ChordClasses.Count);
+            if (found.Keys.Length > 0)
+            {
+                keys = keys.Length == 0 ? new float[frames * MusicalKey.Count] : keys;
+                Copy(found.Keys, keys, MusicalKey.Count);
+            }
+
+            done = end;
+
+            void Copy(float[] scores, float[] whole, int classes) =>
+                Array.Copy(scores, (done - first) * classes, whole, done * classes, (end - done) * classes);
         }
 
-        return scores;
+        return new ChordFrames(chords, keys);
     }
 
     /// <summary>
-    /// madmom's whole-file decoding of <paramref name="scores"/> (<c>frames * 25</c>): the Viterbi path through all the frames from the CRF's start
+    /// The whole-file decoding of <paramref name="scores"/> (<c>frames * 25</c>): the Viterbi path through all the frames from the CRF's start
     /// potential, its final potential added
     /// at the last, traced back. One class for each frame.
     /// </summary>

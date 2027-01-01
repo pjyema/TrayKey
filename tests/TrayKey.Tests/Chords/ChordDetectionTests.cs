@@ -8,7 +8,7 @@ using TrayKey.KeyDetection;
 namespace TrayKey.Tests;
 
 /// <summary>
-/// madmom's chord network over ONNX Runtime: the shapes its two graphs promise, and a whole synthetic progression read the way a whole file is. They
+/// madmom's chord network over ONNX Runtime: the scores it promises for a window, and a whole synthetic progression read the way a whole file is. They
 /// run when the model
 /// has been fetched (<c>models/fetch-models.ps1</c>) and are skipped otherwise, like the key models' tests.
 /// </summary>
@@ -29,35 +29,18 @@ public class ChordDetectionTests
     }
 
     [Fact]
-    public void TheFrontEnd_GivesAFrameOf113BandsForEveryHop_AndNoneForLessThanAFrameOfAudio()
+    public void AWindow_IsScoredForTwentyFiveChordsAFrame_AndNothingElseIsAWindow()
     {
         using MadmomOnnxChordDetector? detector = TryCreate(out _, out string reason);
         Assert.SkipWhen(detector is null, reason);
+        int samples = ((detector!.WindowFrames - 1) * detector.HopSamples) + detector.FrameSamples;
 
-        float[] tone = ToneFixtures.Sine(440f, Rate, seconds: 3.0);
-        int expectedFrames = ((tone.Length - detector!.FrameSamples) / detector.HopSamples) + 1;
+        ChordFrames found = detector.Score(ToneFixtures.Sine(440f, Rate, seconds: 60).AsSpan(0, samples));
 
-        float[] frames = detector.Frames(tone);
-
-        Assert.Equal(expectedFrames * detector.Bands, frames.Length);
-        Assert.All(frames, value => Assert.True(float.IsFinite(value) && value >= 0f));
-        Assert.Empty(detector.Frames(new float[detector.FrameSamples - 1]));
-        Assert.True(frames.Max() > 0.5f, "a tone at a level a person would play it at lights some bands");
-    }
-
-    [Fact]
-    public void TheNetwork_ScoresEveryWindow_ForTwentyFiveChords_AndRefusesWholeWindowsOnly()
-    {
-        using MadmomOnnxChordDetector? detector = TryCreate(out _, out string reason);
-        Assert.SkipWhen(detector is null, reason);
-        var windows = new float[3 * detector!.Field * detector.Bands];
-
-        float[] scores = detector.Score(windows);
-
-        Assert.Equal(3 * ChordClasses.Count, scores.Length);
-        Assert.All(scores, score => Assert.True(float.IsFinite(score)));
-        Assert.Throws<ArgumentException>(() => detector.Score(new float[(detector.Field * detector.Bands) + 1]));
-        Assert.Empty(detector.Score([]));
+        Assert.Equal(detector.WindowFrames * ChordClasses.Count, found.Chords.Length);
+        Assert.All(found.Chords, score => Assert.True(float.IsFinite(score)));
+        Assert.Empty(found.Keys);
+        Assert.Throws<ArgumentException>(() => detector.Score(new float[samples - 1]));
     }
 
     [Fact]
@@ -67,7 +50,7 @@ public class ChordDetectionTests
         Assert.SkipWhen(detector is null, reason);
         float[] audio = ToneFixtures.RenderProgression(ToneFixtures.AMinorProgression, Rate, secondsPerChord: 2.0, repeats: 3);
 
-        int[] path = ChordOffline.Decode(crf!, ChordOffline.Scores(detector!, audio, TestContext.Current.CancellationToken));
+        int[] path = ChordOffline.Decode(crf!, ChordOffline.Scores(detector!, audio, TestContext.Current.CancellationToken).Chords);
 
         // A run of half a second or more is a chord and not a flicker; a frame is a tenth of a second.
         string[] shown = [.. ChordSegments.Runs(path).Where(run => run.Length >= 5).Select(run => ChordClasses.Labels[run.Class])];

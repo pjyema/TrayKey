@@ -12,11 +12,11 @@ namespace TrayKey.ChordDetection;
 /// madmom's 2016 chord network (Korzeniowski and Widmer, "A Fully Convolutional Deep Auditory Model for Musical Chord Recognition", MLSP 2016),
 /// exported to two ONNX graphs by
 /// <c>tools/models/export-madmom-chords.py</c>: the front end, audio at 22,050 Hz to spectrogram frames of 113 bands, and the network with the CRF's
-/// observation weights, 23 frames to a score for each of 25 chords. <see cref="ChordOffline"/> builds each window.
+/// observation weights, 23 frames to a score for each of 25 chords.
 /// </summary>
 /// <remarks>
 /// One thread each way, as the key's models. Its weights are CC BY-NC-SA 4.0 (docs/LICENSES.md, section 3a).
-/// Not thread-safe: it reuses one input buffer between calls, and belongs to the one analysis that uses it.
+/// Not thread-safe: it reuses its buffers between calls, and belongs to the one analysis that uses it.
 /// </remarks>
 public sealed class MadmomOnnxChordDetector : IChordDetector, IDisposable
 {
@@ -30,8 +30,8 @@ public sealed class MadmomOnnxChordDetector : IChordDetector, IDisposable
     private readonly string[] frontEndOutput;
     private readonly string[] networkInput;
     private readonly string[] networkOutput;
-    private float[] audioBuffer = [];
-    private float[] windowBuffer = [];
+    private readonly float[] spectrogram;
+    private readonly float[] windows;
 
     /// <param name="model">What <c>ModelLocator.TryReadChordModel</c> read and checked. The CRF is not used here: <see cref="ChordOffline.Decode"/>
     /// reads it.</param>
@@ -56,6 +56,8 @@ public sealed class MadmomOnnxChordDetector : IChordDetector, IDisposable
         frontEndOutput = [frontEnd.OutputMetadata.Keys.First()];
         networkInput = [network.InputMetadata.Keys.First()];
         networkOutput = [network.OutputMetadata.Keys.First()];
+        spectrogram = new float[(WindowFrames + Field - 1) * Bands];
+        windows = new float[WindowFrames * Field * Bands];
     }
 
     public int SampleRate => ModelSampleRate;
@@ -64,68 +66,46 @@ public sealed class MadmomOnnxChordDetector : IChordDetector, IDisposable
 
     public int HopSamples => 2205;
 
-    public int Bands => 113;
+    public int WindowFrames => 256 + Field - 1;
 
-    public int Field => 23;
+    public int EdgeFrames => Field / 2;
 
-    public float[] Frames(ReadOnlySpan<float> audio)
+    /// <summary>Spectrogram bands in a frame.</summary>
+    private const int Bands = 113;
+
+    /// <summary>Frames the network reads to label the one in the middle.</summary>
+    private const int Field = 23;
+
+    public ChordFrames Score(ReadOnlySpan<float> audio)
     {
-        if (audio.Length < FrameSamples)
+        int samples = ((WindowFrames - 1) * HopSamples) + FrameSamples;
+        if (audio.Length != samples)
         {
-            return [];
+            throw new ArgumentException($"A window is {samples} samples, not {audio.Length}.", nameof(audio));
         }
 
-        if (audioBuffer.Length < audio.Length)
+        // The network labels the middle of 23 frames, so the spectrogram gets 11 frames of silence before it and after it: zeros, as madmom fills
+        // what a file's first and last frames are missing.
+        int frame = Field * Bands;
+        Array.Clear(spectrogram);
+        Run(frontEnd, frontEndInput, frontEndOutput, audio, [1, samples], WindowFrames * Bands).CopyTo(spectrogram.AsSpan(EdgeFrames * Bands));
+        for (int i = 0; i < WindowFrames; i++)
         {
-            audioBuffer = new float[audio.Length];
+            spectrogram.AsSpan(i * Bands, frame).CopyTo(windows.AsSpan(i * frame));
         }
 
-        audio.CopyTo(audioBuffer);
-        using OrtValue input = OrtValue.CreateTensorValueFromMemory(
-            OrtMemoryInfo.DefaultInstance, audioBuffer.AsMemory(0, audio.Length), [1, audio.Length]);
-        using IDisposableReadOnlyCollection<OrtValue> results = frontEnd.Run(runOptions, frontEndInput, [input], frontEndOutput);
-        ReadOnlySpan<float> frames = results[0].GetTensorDataAsSpan<float>();
-        if (frames.Length % Bands != 0)
-        {
-            throw new InvalidOperationException(
-                $"The chord front end returned {frames.Length} values, not whole frames of {Bands} bands. Wrong model file?");
-        }
-
-        return frames.ToArray();
+        return new ChordFrames(
+            Run(network, networkInput, networkOutput, windows, [WindowFrames, Field, Bands], WindowFrames * ChordClasses.Count), []);
     }
 
-    public float[] Score(ReadOnlySpan<float> windows)
+    private float[] Run(InferenceSession session, string[] input, string[] output, ReadOnlySpan<float> values, long[] shape, int expected)
     {
-        int size = Field * Bands;
-        if (windows.Length % size != 0)
-        {
-            throw new ArgumentException(
-                $"Windows are {Field} frames of {Bands} bands: {windows.Length} values are not whole windows.", nameof(windows));
-        }
-
-        int count = windows.Length / size;
-        if (count == 0)
-        {
-            return [];
-        }
-
-        if (windowBuffer.Length < windows.Length)
-        {
-            windowBuffer = new float[windows.Length];
-        }
-
-        windows.CopyTo(windowBuffer);
-        using OrtValue input = OrtValue.CreateTensorValueFromMemory(
-            OrtMemoryInfo.DefaultInstance, windowBuffer.AsMemory(0, windows.Length), [count, Field, Bands]);
-        using IDisposableReadOnlyCollection<OrtValue> results = network.Run(runOptions, networkInput, [input], networkOutput);
-        ReadOnlySpan<float> scores = results[0].GetTensorDataAsSpan<float>();
-        if (scores.Length != count * ChordClasses.Count)
-        {
-            throw new InvalidOperationException(
-                $"The chord network returned {scores.Length} scores for {count} windows; expected {count * ChordClasses.Count}. Wrong model file?");
-        }
-
-        return scores.ToArray();
+        using OrtValue tensor = OrtValue.CreateTensorValueFromMemory(OrtMemoryInfo.DefaultInstance, values.ToArray().AsMemory(), shape);
+        using IDisposableReadOnlyCollection<OrtValue> results = session.Run(runOptions, input, [tensor], output);
+        ReadOnlySpan<float> found = results[0].GetTensorDataAsSpan<float>();
+        return found.Length == expected
+            ? found.ToArray()
+            : throw new InvalidOperationException($"The chord model returned {found.Length} values where {expected} were expected. Wrong model file?");
     }
 
     public void Dispose()
