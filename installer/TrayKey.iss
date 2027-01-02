@@ -226,9 +226,9 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
 Name: "updates"; Description: "{cm:TaskUpdates}"; Flags: unchecked
 
 [Files]
-; The chord model (madmom-chords*: the front end, the network, the CRF's weights and the export's manifest) is the analyser's, so the core leaves it out.
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "models\madmom-chords*"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#SourceDir}\models\madmom-chords*"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist; Tasks: analyser
+; The chord model (traykey-chords*: the network, what its CRF charges and the licence) is the analyser's, so the core leaves it out.
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "models\traykey-chords*"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourceDir}\models\traykey-chords*"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist; Tasks: analyser
 ; The update checker: an optional DLL the tray loads by path if it is there. Staged outside the app folder, so the portable ZIP never holds it.
 Source: "{#UpdatesDll}"; DestDir: "{app}"; Flags: ignoreversion; Tasks: updates
 ; The list of what this install puts in the folder, so that the next one can remove exactly that and nothing else (see CurStepChanged).

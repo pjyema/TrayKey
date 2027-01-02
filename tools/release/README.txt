@@ -69,7 +69,7 @@ Licences
   LICENSE-EXCEPTION.txt). It comes with NO WARRANTY, to the extent the law allows. The
   components it is built on and its models are listed with their own licences in
   THIRD-PARTY-NOTICES.txt and in the models folder. The models are TrayKey's own
-  key networks, and madmom's key, chord and beat networks, by the Institute of
+  key and chord networks, and madmom's key and beat networks, by the Institute of
   Computational Perception, JKU Linz.
 
   madmom's networks are licensed for non-commercial use only (CC BY-NC-SA 4.0), so those
