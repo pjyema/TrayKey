@@ -33,9 +33,10 @@ internal sealed class FakeChordDetector : IChordDetector
     public ChordFrames Score(ReadOnlySpan<float> audio)
     {
         Windows.Add(audio.ToArray());
-        var chords = new float[WindowFrames * ChordClasses.Count];
-        var keys = new float[Key is null ? 0 : WindowFrames * MusicalKey.Count];
-        for (int frame = 0; frame < WindowFrames; frame++)
+        int frames = ((audio.Length - FrameSamples) / HopSamples) + 1;
+        var chords = new float[frames * ChordClasses.Count];
+        var keys = new float[Key is null ? 0 : frames * MusicalKey.Count];
+        for (int frame = 0; frame < frames; frame++)
         {
             float level = audio[(frame * HopSamples) + (FrameSamples / 2)] * 100f;
             int chordClass = level < 0.5f ? ChordClasses.NoChord : (int)MathF.Round(level) - 1;

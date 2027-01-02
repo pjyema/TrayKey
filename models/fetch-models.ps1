@@ -5,7 +5,7 @@
 
 <#
 .SYNOPSIS
-    Downloads the pretrained models and their licence files: TrayKey's own key networks and madmom's (the key), madmom's chord and beat networks, and S-KEY (to compare against).
+    Downloads the pretrained models and their licence files: TrayKey's own key and chord networks, madmom's key and beat networks, and, to compare against, madmom's chord network and S-KEY.
 
 .DESCRIPTION
     This is the only network access a build of this project needs, and it is invoked
@@ -47,7 +47,7 @@ param(
     # Leave madmom's beat networks out; the key's light then follows the energy and the peaks, with no beat.
     [switch]$SkipBeats,
 
-    # Leave madmom's chord network out; the song analysis window then shows no chords.
+    # Leave the chord networks out, TrayKey's own and the one of madmom's it is compared with; the song analysis window then shows no chords.
     [switch]$SkipChords
 )
 
@@ -126,7 +126,8 @@ Write-Host "OK - all six files verified against revision $PinnedRevision" -Foreg
 # tools/models/export-madmom-key.py) and the 2016 chord network (Korzeniowski and Widmer, MLSP 2016; tools/models/export-madmom-chords.py),
 # both from madmom_models commit 7e3dc1b0cad499792767074d03c38b194b9b0a79, and the online beat networks. Their weights are
 # CC BY-NC-SA 4.0 (madmom-LICENSE, docs/LICENSES.md sections 2 and 3a). Each is optional: without the key's nothing stands in for TrayKey's own,
-# without the chord's the song analysis shows no chords, without the beat's the light has no beat, so a failure here is a warning.
+# without the beat's the light has no beat, so a failure here is a warning. The chord network is only for comparing: the app never reads chords with
+# it, and no release carries it.
 $ReleaseRepository = 'pjyema/TrayKey'
 # TrayKey's own key networks: two small networks trained from nothing for live windows, one graph
 # (tools/models/train-key, docs/LICENSES.md section 3b). Optional: without it the app runs madmom's, below.
@@ -134,6 +135,14 @@ $TrayKeyRelease    = 'models-traykey-key-1'
 $TrayKeyFiles = [ordered]@{
     'traykey-key.onnx'    = '05af047c9a2f2304a83dc960f9812f04a84551b4cf5e483a6bbb3f992a83c510'
     'traykey-key-LICENSE' = '709d811a2761f8309b25600515df00572a6ee82f5d0794dfc75102ce415dd3c2'
+}
+# TrayKey's own chord network, for the song analysis window, and its CRF (tools/models/train-chords, docs/LICENSES.md section 3c). Optional:
+# without it the window shows no chords.
+$TrayKeyChordsRelease = 'models-traykey-chords-1'
+$TrayKeyChordsFiles = [ordered]@{
+    'traykey-chords.onnx'     = '9e6fae0faae14bc1cef5bd67c829f41840f41843f009844a1fd51644445d4358'
+    'traykey-chords-crf.json' = 'e20ef070507f9fed88f78b62501c9d5838e71019dad8e622b9e518b4dc8fb16f'
+    'traykey-chords-LICENSE'  = 'b03803d3fb86ba3f4d8e94e284e2161f029c62de60a29d3080a8c6d9069ecb40'
 }
 $MadmomRelease     = 'models-madmom-key-2018'
 $MadmomFiles = [ordered]@{
@@ -250,10 +259,11 @@ else {
 
 if ($SkipChords) {
     Write-Host ""
-    Write-Host "Skipping madmom's chord network (-SkipChords): the song analysis will show no chords." -ForegroundColor Yellow
+    Write-Host "Skipping the chord networks (-SkipChords): the song analysis will show no chords." -ForegroundColor Yellow
 }
 else {
-    Install-ReleaseFiles $ChordsRelease $ChordsFiles "madmom's chord network" "the song analysis will show no chords. Run this script again, or pass -SkipChords."
+    Install-ReleaseFiles $TrayKeyChordsRelease $TrayKeyChordsFiles "TrayKey's own chord network" "the song analysis will show no chords. Run this script again, or pass -SkipChords."
+    Install-ReleaseFiles $ChordsRelease $ChordsFiles "madmom's chord network" "there is nothing to compare TrayKey's own with, and the app does not need it. Run this script again, or pass -SkipChords."
 }
 
 Write-Host "See docs/LICENSES.md for attribution obligations."

@@ -7,10 +7,9 @@ using System.Text.Json;
 namespace TrayKey.Core.Chords;
 
 /// <summary>
-/// The linear-chain CRF that goes with madmom's chord network, as the model's export writes it (<c>madmom-chords-crf.json</c>): the start potential
-/// <c>pi</c>, the transition potentials <c>A</c> (row = from, column = to) and the final potential <c>tau</c>, over <see cref="ChordClasses"/>. The
-/// frame scores
-/// come from the network; <see cref="ChordOffline.Decode"/> reads these.
+/// The linear-chain CRF that goes with a chord network, as the model's export writes it in JSON: the start potential <c>pi</c>, the transition
+/// potentials <c>A</c> (row = from, column = to) and the final potential <c>tau</c>, over <see cref="ChordClasses"/>. The frame scores come from
+/// the network; <see cref="ChordOffline.Decode"/> reads these.
 /// </summary>
 public sealed class ChordCrf
 {

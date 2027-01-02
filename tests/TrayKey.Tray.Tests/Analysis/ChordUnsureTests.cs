@@ -12,12 +12,12 @@ public sealed class ChordUnsureTests
     private static readonly Chord Am = new(9, ChordQuality.Minor);
     private static readonly Chord F = new(5, ChordQuality.Major);
 
-    /// <summary>Four blocks of 4 s: sure (0.9), just under the level (0.49), exactly at it (0.5), and unsure with no chord at all.</summary>
+    /// <summary>Four blocks of 4 s: sure (0.9), just under the level, exactly at it, and unsure with no chord at all.</summary>
     private static readonly ChordSegment[] Mixed =
     [
         new(0, 4, Am, 0.9),
-        new(4, 8, F, 0.49),
-        new(8, 12, Am, 0.5),
+        new(4, 8, F, ChordSegments.UnsureBelow - 0.01),
+        new(8, 12, Am, ChordSegments.UnsureBelow),
         new(12, 16, null, 0.1),
     ];
 
@@ -157,10 +157,10 @@ public sealed class ChordUnsureTests
         window.ShowAnalysing(@"C:\music\Strobe.flac");
         var line = Find<Label>(window, "AnalysisChordsUnsure");
 
-        window.ShowReport(Report(new ChordSegment(0, 5, Am, 0.9), new ChordSegment(5, 10, F, 0.5)));
+        window.ShowReport(Report(new ChordSegment(0, 5, Am, 0.9), new ChordSegment(5, 10, F, ChordSegments.UnsureBelow)));
         Assert.False(line.Visible);
 
-        window.ShowReport(Report(new ChordSegment(0, 5, Am, 0.9), new ChordSegment(5, 10, F, 0.49)));
+        window.ShowReport(Report(new ChordSegment(0, 5, Am, 0.9), new ChordSegment(5, 10, F, ChordSegments.UnsureBelow - 0.01)));
         Assert.True(line.Visible);
         Assert.Equal("A dashed block is a chord the app is unsure of", line.Text);
         Assert.True(line.Height > 0 && line.Bottom <= line.Parent!.ClientSize.Height, "it has room inside the card");

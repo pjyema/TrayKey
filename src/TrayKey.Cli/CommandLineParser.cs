@@ -128,6 +128,10 @@ internal static class CommandLineParser
                 options = options with { ChordPairs = chordPairs };
                 return Taken.FlagAndValue;
 
+            case "--chord-model" when value is "traykey" or "madmom":
+                options = options with { MadmomChords = value == "madmom" };
+                return Taken.FlagAndValue;
+
             case "--chord-beats" when TryChordBeats(value, out ChordBeatUse chordBeats):
                 options = options with { ChordBeats = chordBeats };
                 return Taken.FlagAndValue;

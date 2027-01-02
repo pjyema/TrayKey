@@ -30,10 +30,14 @@ public static class ModelLocator
 
     public const string BeatModelFileName = "madmom-beats.json";
 
-    /// <summary>madmom's chord network: optional too, three files beside the key's.</summary>
-    public const string ChordFrontEndFileName = "madmom-chords-frontend.onnx";
-    public const string ChordNetworkFileName = "madmom-chords.onnx";
-    public const string ChordCrfFileName = "madmom-chords-crf.json";
+    /// <summary>TrayKey's own chord network: optional too, two files beside the key's.</summary>
+    public const string ChordNetworkFileName = "traykey-chords.onnx";
+    public const string ChordCrfFileName = "traykey-chords-crf.json";
+
+    /// <summary>madmom's chord network, for comparing in a source checkout: the app never reads chords with it and no release carries it.</summary>
+    public const string MadmomChordFrontEndFileName = "madmom-chords-frontend.onnx";
+    public const string MadmomChordNetworkFileName = "madmom-chords.onnx";
+    public const string MadmomChordCrfFileName = "madmom-chords-crf.json";
 
     /// <summary>The file that marks the root of a source checkout, whose <c>models/</c> folder a development build uses.</summary>
     public const string SolutionFileName = "TrayKey.slnx";
@@ -207,7 +211,7 @@ public static class ModelLocator
         return read;
     }
 
-    /// <summary>Whether the three chord model files are all there: a look at the folder, not a read, so a menu can ask it at every start. This
+    /// <summary>Whether the two chord model files are both there: a look at the folder, not a read, so a menu can ask it at every start. This
     /// is how the app knows the song analyser was left out of the install (setup's component, <c>installer/TrayKey.iss</c>); a file that is
     /// there but wrong is still the rarer case <see cref="TryReadChordModel(out ChordModelData?, out string)"/> reports.</summary>
     public static bool HasChordModelFiles() => HasChordModelFiles(FindDirectory());
@@ -215,12 +219,12 @@ public static class ModelLocator
     /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
     public static bool HasChordModelFiles(string? directory) =>
         directory is not null
-        && new[] { ChordFrontEndFileName, ChordNetworkFileName, ChordCrfFileName }.All(name => File.Exists(Path.Combine(directory, name)));
+        && new[] { ChordNetworkFileName, ChordCrfFileName }.All(name => File.Exists(Path.Combine(directory, name)));
 
     /// <summary>
-    /// Reads madmom's chord model beside the key's files, each file once and checked against its pin. It is optional: without it the app shows no
-    /// chords for a song, an expected state reported in <paramref name="reason"/>, not an error. A partial set is as good as none: the three files
-    /// are used together. It is also false, with the reason, when ONNX Runtime itself cannot load, since the model could not run.
+    /// Reads TrayKey's chord model beside the key's files, each file once and checked against its pin. It is optional: without it the app shows no
+    /// chords for a song, an expected state reported in <paramref name="reason"/>, not an error. One file without the other is as good as none. It
+    /// is also false, with the reason, when ONNX Runtime itself cannot load, since the model could not run.
     /// </summary>
     public static bool TryReadChordModel([NotNullWhen(true)] out ChordModelData? model, out string reason) =>
         TryReadChordModel(FindDirectory(), out model, out reason);
@@ -228,39 +232,71 @@ public static class ModelLocator
     /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
     public static bool TryReadChordModel(string? directory, [NotNullWhen(true)] out ChordModelData? model, out string reason)
     {
-        model = null;
+        model = TryReadChordFiles(directory, [ChordNetworkFileName], ChordCrfFileName, out byte[][] graphs, out ChordCrf? crf, out reason)
+            ? new ChordModelData(graphs[0], crf)
+            : null;
+        return model is not null;
+    }
+
+    /// <summary>Reads madmom's chord model, the same way: for comparing it with TrayKey's own.</summary>
+    public static bool TryReadMadmomChordModel([NotNullWhen(true)] out MadmomChordModelData? model, out string reason) =>
+        TryReadMadmomChordModel(FindDirectory(), out model, out reason);
+
+    /// <summary>The same, from a given models directory (<c>null</c>: none was found).</summary>
+    public static bool TryReadMadmomChordModel(string? directory, [NotNullWhen(true)] out MadmomChordModelData? model, out string reason)
+    {
+        model = TryReadChordFiles(
+            directory, [MadmomChordFrontEndFileName, MadmomChordNetworkFileName], MadmomChordCrfFileName, out byte[][] graphs, out ChordCrf? crf,
+            out reason)
+            ? new MadmomChordModelData(graphs[0], graphs[1], crf)
+            : null;
+        return model is not null;
+    }
+
+    /// <summary>The graphs and the CRF of a chord model, all of them or none.</summary>
+    private static bool TryReadChordFiles(
+        string? directory, string[] graphNames, string crfName, out byte[][] graphs, [NotNullWhen(true)] out ChordCrf? crf, out string reason)
+    {
+        graphs = [];
+        crf = null;
         if (directory is null)
         {
             reason = "No models directory was found. Run models/fetch-models.ps1.";
             return false;
         }
 
-        string[] paths = [.. new[] { ChordFrontEndFileName, ChordNetworkFileName, ChordCrfFileName }.Select(name => Path.Combine(directory, name))];
-        foreach (string path in paths)
+        string[] names = [.. graphNames, crfName];
+        if (names.FirstOrDefault(name => !File.Exists(Path.Combine(directory, name))) is { } missing)
         {
-            if (!File.Exists(path))
-            {
-                reason = $"No {Path.GetFileName(path)} in '{directory}'. Run models/fetch-models.ps1.";
-                return false;
-            }
+            reason = $"No {missing} in '{directory}'. Run models/fetch-models.ps1.";
+            return false;
         }
 
-        if (!KnownModels.TryRead(paths[0], out byte[]? frontEnd, out reason)
-            || !KnownModels.TryRead(paths[1], out byte[]? network, out reason)
-            || !KnownModels.TryRead(paths[2], out byte[]? crf, out reason)
-            || !OnnxRuntimeSetup.TryLoadRuntime(out reason))
+        var contents = new List<byte[]>();
+        foreach (string name in names)
+        {
+            if (!KnownModels.TryRead(Path.Combine(directory, name), out byte[]? content, out reason))
+            {
+                return false;
+            }
+
+            contents.Add(content);
+        }
+
+        if (!OnnxRuntimeSetup.TryLoadRuntime(out reason))
         {
             return false;
         }
 
         try
         {
-            model = new ChordModelData(frontEnd, network, ChordCrf.Parse(KnownModels.Text(crf)));
+            crf = ChordCrf.Parse(KnownModels.Text(contents[^1]));
+            graphs = [.. contents[..^1]];
             return true;
         }
         catch (Exception exception) when (exception is InvalidDataException or ArgumentException)
         {
-            reason = $"{ChordCrfFileName} in '{directory}' is not readable: {exception.Message}";
+            reason = $"{crfName} in '{directory}' is not readable: {exception.Message}";
             return false;
         }
     }

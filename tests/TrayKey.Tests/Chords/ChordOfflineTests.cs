@@ -4,7 +4,8 @@
 
 namespace TrayKey.Tests;
 
-/// <summary>A chord model over a whole file: every frame scored once, from a window with music on both sides, and the CRF's path through them.</summary>
+/// <summary>A chord model over a whole file: every frame scored once, from a window with music on both sides, and the CRF's path through
+/// them.</summary>
 public class ChordOfflineTests
 {
     private const int K = ChordClasses.Count;
@@ -32,7 +33,7 @@ public class ChordOfflineTests
     }
 
     [Fact]
-    public void AFileShorterThanAWindow_HasSilenceBeforeItsStartAndAfterItsEnd_AndOnlyItsOwnFramesCount()
+    public void AFileShorterThanAWindow_IsGivenAtItsOwnLength_AndNotFilledUpWithSilence()
     {
         var detector = new FakeChordDetector();
 
@@ -40,10 +41,9 @@ public class ChordOfflineTests
 
         float[] window = Assert.Single(detector.Windows);
         int half = detector.FrameSamples / 2;
-        Assert.Equal(((detector.WindowFrames - 1) * detector.HopSamples) + detector.FrameSamples, window.Length);
+        Assert.Equal((9 * detector.HopSamples) + detector.FrameSamples, window.Length);
         Assert.All(window[..half], sample => Assert.Equal(0f, sample));
-        Assert.All(window[half..(half + Rate)], sample => Assert.Equal(FakeChordDetector.Level(4), sample));
-        Assert.All(window[(half + Rate)..], sample => Assert.Equal(0f, sample));
+        Assert.All(window[half..], sample => Assert.Equal(FakeChordDetector.Level(4), sample));
         Assert.Equal([.. Enumerable.Repeat(4, 10)], Chosen(found.Chords));
     }
 

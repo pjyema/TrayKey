@@ -6,7 +6,6 @@ using System.Globalization;
 using TrayKey.Audio;
 using TrayKey.Cli.Reports;
 using TrayKey.Cli.Scoring;
-using TrayKey.Core.Chords;
 using TrayKey.Core.Song;
 using TrayKey.Evaluation;
 using TrayKey.KeyDetection;
@@ -24,7 +23,7 @@ internal static class ChordCommand
 
     public static int Run(string evalPath, CommandLineOptions options, KeyDetectors detectors)
     {
-        if (!ModelLocator.TryReadChordModel(out ChordModelData? chordModel, out string chordReason))
+        if (!ChordModel.TryRead(options, out ChordModel? chordModel, out string chordReason))
         {
             Console.Error.WriteLine($"No chord model: {chordReason}");
             return 2;
@@ -54,7 +53,7 @@ internal static class ChordCommand
             workers.Add(detectors.Create(worker, out _));
         }
 
-        Console.WriteLine($"Chords      : madmom 2016 chord CNN (ONNX), whole file{(beatNote is null ? string.Empty : $"; beats: {beatNote}")}");
+        Console.WriteLine($"Chords      : {chordModel.Name}, whole file{(beatNote is null ? string.Empty : $"; beats: {beatNote}")}");
         Console.WriteLine($"Evaluation  : {Path.GetFileName(evalPath)}, {entries.Count} track(s), {options.Jobs} worker(s)");
         Console.WriteLine();
         Console.WriteLine($"{"MajMin",6} {"Root",6} {"Over",6} {"Under",6} {"Chg/min",7} {"Return",6} {"OnBeat",6} {"Diaton",6}  Track");
@@ -221,7 +220,7 @@ internal static class ChordCommand
         return entries;
     }
 
-    private static Outcome? EvaluateTrack(Entry entry, IKeyDetector? key, ChordModelData chordModel, BeatModel? beatModel, CommandLineOptions options)
+    private static Outcome? EvaluateTrack(Entry entry, IKeyDetector? key, ChordModel chordModel, BeatModel? beatModel, CommandLineOptions options)
     {
         string name = Path.GetFileName(entry.AudioPath);
         try

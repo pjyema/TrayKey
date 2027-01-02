@@ -153,8 +153,13 @@ internal static class CommandLineValidation
                 || options.ChordPairs is not null)
             && options.AnalysePath is null && !options.Chords)
         {
-            return "--chord-shift, --chord-shortest, --chord-beats, --chord-fold, --chord-fold-share, --chord-fold-length and " +
-                "--chord-pairs belong to --analyse and to --eval with --chords.";
+            return "--chord-shift, --chord-shortest, --chord-beats, --chord-fold, --chord-fold-share, --chord-fold-length " +
+                "and --chord-pairs belong to --analyse and to --eval with --chords.";
+        }
+
+        if (options.MadmomChords && options.AnalysePath is null && !options.Chords && options.SectionsEvalPath is null)
+        {
+            return "--chord-model belongs to --analyse, to --eval with --chords and to --sections-eval.";
         }
 
         if (options.ChordShortest is < 0 || options.ChordFold is < 0 || options.ChordFoldShare is < 0 || options.ChordFoldLength is < 0

@@ -5,7 +5,6 @@
 using System.Diagnostics;
 using System.Text.Json;
 using TrayKey.Audio;
-using TrayKey.ChordDetection;
 using TrayKey.Cli.Scoring;
 using TrayKey.Core.Chords;
 using TrayKey.Core.Song;
@@ -63,8 +62,7 @@ internal static class AnalyseCommand
 
         TimeSpan read = total.Elapsed;
         MadmomBeatFollower? beats = MakeBeatFollower(notes);
-        ChordModelData? chordModel = ModelLocator.TryReadChordModel(out ChordModelData? model, out string chordReason) ? model : null;
-        if (chordModel is null)
+        if (!ChordModel.TryRead(options, out ChordModel? chordModel, out string chordReason))
         {
             notes.WriteLine($"Chords      : no chord model ({chordReason})");
         }
@@ -114,12 +112,12 @@ internal static class AnalyseCommand
     /// <summary>The detectors one analysis runs. The analysis disposes what it is given, so the key detector is lent and the rest are made for
     /// each song by the caller.</summary>
     internal static SongAnalyzerParts MakeParts(
-        IKeyDetector? keyDetector, ITempoDetector tempoDetector, MadmomBeatFollower? beats, ChordModelData? chordModel, CommandLineOptions options) =>
+        IKeyDetector? keyDetector, ITempoDetector tempoDetector, MadmomBeatFollower? beats, ChordModel? chordModel, CommandLineOptions options) =>
         new(
             keyDetector is null ? null : new LentKeyDetector(keyDetector),
             tempoDetector,
             beats,
-            chordModel is null ? null : new MadmomOnnxChordDetector(chordModel),
+            chordModel?.Create(),
             chordModel?.Crf,
             new ChromaProfiler(KeyCommand.AnalysisSampleRate),
             options.ToAnalyzerOptions(),

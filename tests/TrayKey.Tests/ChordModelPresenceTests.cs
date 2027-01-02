@@ -17,9 +17,9 @@ public sealed class ChordModelPresenceTests : IDisposable
     public void Dispose() => Directory.Delete(folder, recursive: true);
 
     [Fact]
-    public void ThreeFilesArePresent_AnyOneMissingIsAbsent_AndNoFolderIsAbsent()
+    public void BothFilesArePresent_EitherMissingIsAbsent_AndNoFolderIsAbsent()
     {
-        string[] names = [ModelLocator.ChordFrontEndFileName, ModelLocator.ChordNetworkFileName, ModelLocator.ChordCrfFileName];
+        string[] names = [ModelLocator.ChordNetworkFileName, ModelLocator.ChordCrfFileName];
 
         Assert.False(ModelLocator.HasChordModelFiles(null));
         Assert.False(ModelLocator.HasChordModelFiles(folder));
@@ -29,7 +29,7 @@ public sealed class ChordModelPresenceTests : IDisposable
             Assert.Equal(name == names[^1], ModelLocator.HasChordModelFiles(folder));
         }
 
-        File.Delete(Path.Combine(folder, names[1]));
+        File.Delete(Path.Combine(folder, names[0]));
         Assert.False(ModelLocator.HasChordModelFiles(folder));
     }
 
@@ -38,6 +38,6 @@ public sealed class ChordModelPresenceTests : IDisposable
     {
         Assert.False(ModelLocator.TryReadChordModel(folder, out ChordModelData? model, out string reason));
         Assert.Null(model);
-        Assert.Contains(ModelLocator.ChordFrontEndFileName, reason, StringComparison.Ordinal);
+        Assert.Contains(ModelLocator.ChordNetworkFileName, reason, StringComparison.Ordinal);
     }
 }

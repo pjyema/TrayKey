@@ -15,7 +15,8 @@ namespace TrayKey.ChordDetection;
 /// observation weights, 23 frames to a score for each of 25 chords.
 /// </summary>
 /// <remarks>
-/// One thread each way, as the key's models. Its weights are CC BY-NC-SA 4.0 (docs/LICENSES.md, section 3a).
+/// Only for comparing: the app reads chords with <see cref="TrayKeyOnnxChordDetector"/>. One thread, as the key's models. Its weights are
+/// CC BY-NC-SA 4.0 (docs/LICENSES.md, section 3a).
 /// Not thread-safe: it reuses its buffers between calls, and belongs to the one analysis that uses it.
 /// </remarks>
 public sealed class MadmomOnnxChordDetector : IChordDetector, IDisposable
@@ -33,9 +34,9 @@ public sealed class MadmomOnnxChordDetector : IChordDetector, IDisposable
     private readonly float[] spectrogram;
     private readonly float[] windows;
 
-    /// <param name="model">What <c>ModelLocator.TryReadChordModel</c> read and checked. The CRF is not used here: <see cref="ChordOffline.Decode"/>
-    /// reads it.</param>
-    public MadmomOnnxChordDetector(ChordModelData model)
+    /// <param name="model">What <c>ModelLocator.TryReadMadmomChordModel</c> read and checked. The CRF is not used here:
+    /// <see cref="ChordOffline.Decode"/> reads it.</param>
+    public MadmomOnnxChordDetector(MadmomChordModelData model)
     {
         ArgumentNullException.ThrowIfNull(model);
 
@@ -78,24 +79,24 @@ public sealed class MadmomOnnxChordDetector : IChordDetector, IDisposable
 
     public ChordFrames Score(ReadOnlySpan<float> audio)
     {
-        int samples = ((WindowFrames - 1) * HopSamples) + FrameSamples;
-        if (audio.Length != samples)
-        {
-            throw new ArgumentException($"A window is {samples} samples, not {audio.Length}.", nameof(audio));
-        }
+        int frames = ChordWindow.Frames(this, audio.Length);
+
+        // Its two graphs are run a whole window at a time: what a short file lacks of one is silence, and its answer is dropped.
+        var whole = new float[((WindowFrames - 1) * HopSamples) + FrameSamples];
+        audio.CopyTo(whole);
 
         // The network labels the middle of 23 frames, so the spectrogram gets 11 frames of silence before it and after it: zeros, as madmom fills
         // what a file's first and last frames are missing.
         int frame = Field * Bands;
         Array.Clear(spectrogram);
-        Run(frontEnd, frontEndInput, frontEndOutput, audio, [1, samples], WindowFrames * Bands).CopyTo(spectrogram.AsSpan(EdgeFrames * Bands));
+        Run(frontEnd, frontEndInput, frontEndOutput, whole, [1, whole.Length], WindowFrames * Bands).CopyTo(spectrogram.AsSpan(EdgeFrames * Bands));
         for (int i = 0; i < WindowFrames; i++)
         {
             spectrogram.AsSpan(i * Bands, frame).CopyTo(windows.AsSpan(i * frame));
         }
 
-        return new ChordFrames(
-            Run(network, networkInput, networkOutput, windows, [WindowFrames, Field, Bands], WindowFrames * ChordClasses.Count), []);
+        float[] scores = Run(network, networkInput, networkOutput, windows, [WindowFrames, Field, Bands], WindowFrames * ChordClasses.Count);
+        return new ChordFrames(scores[..(frames * ChordClasses.Count)], []);
     }
 
     private float[] Run(InferenceSession session, string[] input, string[] output, ReadOnlySpan<float> values, long[] shape, int expected)
@@ -105,7 +106,8 @@ public sealed class MadmomOnnxChordDetector : IChordDetector, IDisposable
         ReadOnlySpan<float> found = results[0].GetTensorDataAsSpan<float>();
         return found.Length == expected
             ? found.ToArray()
-            : throw new InvalidOperationException($"The chord model returned {found.Length} values where {expected} were expected. Wrong model file?");
+            : throw new InvalidOperationException(
+                $"The chord model returned {found.Length} values where {expected} were expected. Wrong model file?");
     }
 
     public void Dispose()

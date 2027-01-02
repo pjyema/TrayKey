@@ -23,11 +23,11 @@ public static class ChordOffline
         ArgumentNullException.ThrowIfNull(detector);
         int hop = detector.HopSamples;
         int half = detector.FrameSamples / 2;
-        int window = detector.WindowFrames;
         int frames = (samples.Length + hop - 1) / hop;
+        int window = Math.Min(detector.WindowFrames, frames);
         var chords = new float[frames * ChordClasses.Count];
         float[] keys = [];
-        var audio = new float[((window - 1) * hop) + detector.FrameSamples];
+        var audio = new float[(Math.Max(0, window - 1) * hop) + detector.FrameSamples];
         int done = 0;
         for (int start = 0; done < frames; start += window - (2 * detector.EdgeFrames))
         {
@@ -35,7 +35,7 @@ public static class ChordOffline
 
             // The last window ends with the file and not past it: silence inside a window would change how loud the rest of it seems.
             bool last = start + window >= frames;
-            int first = last ? Math.Max(0, frames - window) : start;
+            int first = last ? frames - window : start;
             int from = (first * hop) - half;
             int skipped = Math.Max(0, -from);
             Array.Clear(audio);

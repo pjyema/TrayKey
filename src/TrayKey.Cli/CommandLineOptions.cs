@@ -29,6 +29,9 @@ internal sealed record CommandLineOptions
     /// <summary><c>--lab &lt;file&gt;</c>: with <see cref="AnalysePath"/>, write the song's chords as a <c>.lab</c> file.</summary>
     public string? LabPath { get; init; }
 
+    /// <summary><c>--chord-model madmom</c>: read the chords with madmom's network instead of TrayKey's own, to compare the two.</summary>
+    public bool MadmomChords { get; init; }
+
     /// <summary><c>--chord-shift &lt;seconds&gt;</c>: moves every chord boundary (<see cref="ChordOptions.BoundaryShiftSeconds"/>); <c>null</c> keeps
     /// the default.</summary>
     public double? ChordShift { get; init; }
@@ -315,6 +318,11 @@ internal sealed record CommandLineOptions
         get
         {
             List<string> parts = [];
+            if (MadmomChords)
+            {
+                parts.Add("--chord-model madmom");
+            }
+
             if (ChordShift is { } shift)
             {
                 parts.Add(Invariant.Format($"--chord-shift {shift}"));

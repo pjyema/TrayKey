@@ -20,7 +20,7 @@ public interface IChordDetector
     /// <summary>Samples between frames: 2,205 (0.1 s).</summary>
     int HopSamples { get; }
 
-    /// <summary>Frames in a window.</summary>
+    /// <summary>The most frames a window holds, and what every window of a longer file does hold.</summary>
     int WindowFrames { get; }
 
     /// <summary>Frames at each end of a window that hear too little of what is beyond it: where the music goes on, the next window answers for
@@ -28,8 +28,9 @@ public interface IChordDetector
     int EdgeFrames { get; }
 
     /// <summary>
-    /// The scores of the <see cref="WindowFrames"/> frames of <paramref name="audio"/>, which is exactly
-    /// <c>(WindowFrames - 1) * HopSamples + FrameSamples</c> samples: frame <c>i</c> spans <c>FrameSamples</c> of them from <c>i * HopSamples</c> on.
+    /// The scores of the frames of <paramref name="audio"/>, from one to <see cref="WindowFrames"/> of them: <c>n</c> frames are exactly
+    /// <c>(n - 1) * HopSamples + FrameSamples</c> samples, and frame <c>i</c> spans <c>FrameSamples</c> of them from <c>i * HopSamples</c> on. A file
+    /// shorter than a window is given at its own length, because silence after it would change how loud its music seems.
     /// </summary>
     ChordFrames Score(ReadOnlySpan<float> audio);
 }
