@@ -63,7 +63,9 @@ None of the audio is in the repository. `tools/datasets/` fetches each corpus ou
 | Ballroom | 698 | eight dance styles, 30 s | tempo, beats | tempo and beat, **reported, not judged** (see below) |
 | GuitarSet | 180 comping excerpts | one acoustic guitar | the lead sheet's chords | chords |
 | AAM | 300 seeded pieces | synthetic, rendered from samples | exact chords | chords |
-| BPSD, Schubert Winterreise | 128 and 48 recordings | solo piano; voice and piano | global and local keys | classical, modulation |
+| RWC-Pop | 100 songs | pop recorded for research, sung | chords | chords, **reported beside**: madmom's network learned from these songs |
+| Our own songs | 40 written for it, 34 styles, each also as heard in a room, over noise and over people talking | synthetic | every chord and change set beforehand | chords in rough sound |
+| BPSD, Schubert Winterreise | 128 and 48 recordings | solo piano; voice and piano | global and local keys, chords | classical, modulation, chords |
 | Isophonics | 223 songs, with the listener's own audio | 1960s-1970s pop and rock | main key, local keys | full-length pop and rock |
 | A private set | 28 full songs | mixed genres | key by ear | veto and smoke test |
 

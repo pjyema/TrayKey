@@ -312,23 +312,46 @@ constants; folds 3-4 alone say the same. Everything a pass needed was written do
 
 ## Key sections in the song window
 
-The song window decodes the replay's own fused readings, with no second pass of the model. It is a Viterbi over the 24 keys with no cost
-to stay and **20 nats to switch**. Sections shorter than **30 s** are given to their longer neighbour, and neighbours in **relative keys are
-joined** (`KeySections`).
+The sections are read from two kinds of evidence, half each (`KeySections`): the replay's own readings, and the chord network's answer for the key of
+each tenth of a second. Two questions are asked apart. **Does the song change key at all?** Only if the likeliest path through the 24 keys explains it
+**20 nats** better than the best single key does. **Where?** Along that path, where a change costs **5 nats** and the shortest section is **15 s**.
+Relative keys are different keys. Before, one switch of 20 nats answered both questions, sections under 30 s were folded away and relatives were joined.
 
-| Setting | Changes per GiantSteps+ clip (single-key, so each is wrong) | Spliced cuts found within 25-30 s |
-|---|---|---|
-| 8 nats, 20 s minimum | 0.156 | 99 % |
-| 20 nats, 30 s | 0.026 | 97 % |
-| **20 nats, 30 s, relatives joined (ships)** | **0.022**, and 0.013 with the own networks | **84 % of 50 hard cuts in C#, and 92 % with the own networks** |
+| Right local key, share of the time | RUBATO (113) | AAM (72) | Composed (79) | False changes a single-key clip | Cuts found within 30 s |
+|---|---|---|---|---|---|
+| the rule before, readings alone | 0.734 | 0.492 | 0.776 | 0.033 | 66 of 75 |
+| the two questions apart, readings alone | 0.785 | 0.557 | 0.794 | 0.020 | 68 of 75 |
+| **and the chord network's half (ships)** | **0.814** | **0.831** | **0.899** | **0.026** | **67 of 75** |
+
+These are pieces no network of ours heard: recordings of works kept out of training, and Beatport clips. The sets that judge it were read once:
+
+| | Before | Now | Change (95 % interval by piece) |
+|---|---|---|---|
+| Winterreise, right local key | 0.664 | **0.723** | +0.058 (+0.017 to +0.112) |
+| BPSD, right local key | 0.571 | **0.785** | +0.214 (+0.175 to +0.256) |
+| GiantSteps+, false changes in 544 single-key clips | 7 | 7 | |
+| GiantSteps+, spliced cuts found within 30 s | 46 of 50 | 46 of 50 | within 5 s: 38, now 39 |
+
+- **Songs that change key now show more changes.** On FMAKv2's 640 test songs, which have one label each, 103 show a change (92 before), with 299 changes
+  between them (107 before). Nobody has labelled where those songs change, so how many are real is not known.
+- **The constants** were searched over together on those pieces. More of the network than half helps the synthetic sets and adds false changes; less
+  than half loses on all of them. A margin of 16 nats brings back the false changes of the rule before.
+- **Silence is no evidence.** The network names a key for silence too, so its frames are left out where the replay rested, and a reading counts for less
+  the more of its window was rest.
+- **Without the chord network** the readings answer alone, by the same rule.
 
 **Where a boundary is drawn.** A reading is stamped with the end of its 15 s window, so a section used to start 9-15 s late. `KeyBoundaryFit`
-moves each decided boundary to the time that makes the readings within 40 s of it likeliest, where a window holds a growing share of the new
-key's music. On 190 spliced cuts the median error went from +8.7 s to -0.4 s. On six songs with a change heard by ear, it went from 6-16 s
-late to within -1.6 to +6.2 s. Which keys a song is in, and how many changes it has, did not move.
+moves each decided boundary to the time that makes the readings within 40 s of it, and what the network heard there, likeliest. A change is placed
+0.3 s early on the median, 3.6 s off on average, and 58 of the 67 cuts found lie within 5 s.
 
-**Not found, by design.** A key change shorter than 30 s, such as a 30 s stretch in the parallel major, is blurred by the 15 s window into a
-reading weaker than the switch costs. Lowering the cost finds it, and also invents changes in single-key clips (0.156 per clip at 8 nats).
+| Also tried | Result |
+|---|---|
+| The chords themselves as evidence for the key (how often each chord comes in each key) | AAM +0.045, but seven times the false changes: rejected |
+| The margin asked of the sections left after folding, not of the path | the same or lower at all 12 settings |
+| One key for the whole file from sums over it, not the display's tally | on FMAKv2 sums that trust the start gain 0.051, since its labels were made by people who heard the start; lower on RUBATO and on Beatport: rejected |
+| The same with the network's half | synthetic sets up, Beatport 0.02 to 0.05 down: rejected |
+
+**Not found, by design.** A key change shorter than 15 s, or one that the evidence does not favour by 20 nats over the whole song.
 
 **The display does not chase modulations.** On BPSD, Winterreise and Isophonics songs with several key regions, the share of time on the key
 of that moment is lower than the share on the main key: 42 % against 49 % on 44 modulating pop songs. The detector settles on one key

@@ -9,7 +9,7 @@ the page for that part first, so the same experiment is not run again by acciden
 | [Measuring](measuring.md) | The scores, the corpora and their label problems, the paired intervals, and how a run is reproduced |
 | [Key](key.md) | S-KEY, madmom's key network and their fusion; the networks trained for the app; the chroma fallback; what was tried and dropped; the certainty words; key sections |
 | [Tempo and beat](tempo-and-beat.md) | The spectral-flux tempo, its clarity gate, the beat light's tracker, and the tempo through a whole song |
-| [Chords](chords.md) | The chord network, where a change is drawn, the unsure mark, and the rules that tidy the chords |
+| [Chords](chords.md) | The chord network and what it learned from, where a change is drawn, the unsure mark, and the rules that tidy the chords |
 | [Choices made on purpose](on-purpose.md) | Behaviour that looks odd until you know why: silence, the microphone's room check, the light's delay, the first key at 3 s and more |
 | [Components](components.md) | Why NAudio, ONNX Runtime, WinForms and a portable ZIP plus installer, and what was rejected |
 | [Audits](audits.md) | What the code audits found and the lessons they left |
