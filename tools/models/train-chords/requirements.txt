@@ -1,0 +1,11 @@
+# tools/models/train-chords. torch comes from PyTorch's own index, which has the CUDA builds.
+--extra-index-url https://download.pytorch.org/whl/cu130
+mido==1.3.3
+pretty_midi==0.2.11.post0
+numpy==2.2.6
+onnx==1.23.0
+onnxruntime==1.30.0
+pyyaml==6.0.5
+soundfile==0.14.0
+soxr==1.1.0
+torch==2.14.0+cu130
