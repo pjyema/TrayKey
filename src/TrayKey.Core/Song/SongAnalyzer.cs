@@ -17,9 +17,9 @@ namespace TrayKey.Core.Song;
 /// </summary>
 /// <remarks>
 /// After the samples are decoded the stages run side by side on the thread pool, each with the detectors of its own: nothing here is
-/// thread-safe and nothing needs to be. Only the last step of the chords waits for the others, since it puts each chord change on a beat.
-/// No thread exists before the call or after it. One token stops all of them: a stage that fails cancels the others at once, and its
-/// exception is the one that comes out.
+/// thread-safe and nothing needs to be. Only the last steps wait for the others: each chord change is put on a beat, and where the key changes is
+/// read from what the key's and the chords' networks heard together. No thread exists before the call or after it. One token stops all of them: a
+/// stage that fails cancels the others at once, and its exception is the one that comes out.
 /// </remarks>
 public static class SongAnalyzer
 {
@@ -115,7 +115,7 @@ public static class SongAnalyzer
 
         KeyAndTempoResult? keyAndTempo = null;
         IReadOnlyList<double> beatSeconds = [];
-        float[]? chordScores = null;
+        ChordFrames? chordFrames = null;
         Waveform? waveform = null;
         NotesTimeline? notes = null;
 
@@ -137,22 +137,24 @@ public static class SongAnalyzer
 
         if (chords)
         {
-            stages.Add(Start(linked, reporter, SongStage.Chords, () => chordScores = ChordOffline.Scores(made.Chords!, samples, token)));
+            stages.Add(Start(linked, reporter, SongStage.Chords, () => chordFrames = ChordOffline.Scores(made.Chords!, samples, token)));
         }
 
         Wait(stages, cancellation);
         cancellation.ThrowIfCancellationRequested();
 
-        // The chords are made only now, with the beats in hand: their slow part was the network, and the Viterbi and the snapping take milliseconds.
-        IReadOnlyList<ChordSegment>? chordSegments = chordScores is null ? null : Chords(chordScores, duration, made, beatSeconds);
+        // The chords are made only now, with the beats in hand, and the key sections, with what the chord network heard: the slow part of both was
+        // the networks, and what is left takes milliseconds.
+        IReadOnlyList<ChordSegment>? chordSegments = chordFrames is null ? null : Chords(chordFrames.Chords, duration, made, beatSeconds);
+        IReadOnlyList<KeySection> sections = KeySections.Decode(keyAndTempo!.Readings, duration, KeyFrames.Of(made.Chords, chordFrames));
 
         reporter.Report(SongStage.Done, finished: true);
         return new SongReport(
-            duration, keyAndTempo!.Key, keyAndTempo.Tempo, keyAndTempo.Sections, keyAndTempo.Curve, beatSeconds, chordSegments, waveform!, notes!);
+            duration, keyAndTempo.Key, keyAndTempo.Tempo, sections, keyAndTempo.Curve, beatSeconds, chordSegments, waveform!, notes!);
     }
 
     private sealed record KeyAndTempoResult(
-        KeyEstimate? Key, TempoEstimate? Tempo, IReadOnlyList<KeySection> Sections, IReadOnlyList<TempoPoint> Curve);
+        KeyEstimate? Key, TempoEstimate? Tempo, IReadOnlyList<TimedReading> Readings, IReadOnlyList<TempoPoint> Curve);
 
     private static KeyAndTempoResult KeyAndTempo(
         float[] samples, int sampleRate, double duration, SongAnalyzerParts made, CancellationToken cancellation)
@@ -178,7 +180,7 @@ public static class SongAnalyzer
 
         TempoPoint[] curve =
             [.. readings.Where(timed => timed.Reading.Tempo is not null).Select(timed => new TempoPoint(timed.AtSeconds, timed.Reading.Tempo!.Bpm))];
-        return new KeyAndTempoResult(tally.Key, tally.Tempo, KeySections.Decode(readings, duration), curve);
+        return new KeyAndTempoResult(tally.Key, tally.Tempo, readings, curve);
     }
 
     private static IReadOnlyList<ChordSegment> Chords(float[] scores, double duration, SongAnalyzerParts made, IReadOnlyList<double> beatSeconds)

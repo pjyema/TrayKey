@@ -247,8 +247,8 @@ internal static class SelfTest
 
         try
         {
-            using var detector = new MadmomOnnxChordDetector(model);
-            int[] path = ChordOffline.Decode(model.Crf, ChordOffline.Scores(detector, music));
+            using var detector = new TrayKeyOnnxChordDetector(model);
+            int[] path = ChordOffline.Decode(model.Crf, ChordOffline.Scores(detector, music).Chords);
             string[] heard =
                 [.. ChordSegments.Runs(path).Where(run => run.Length >= MinimumChordFrames).Select(run => ChordClasses.Labels[run.Class])];
             string[] expected = ["A:min", "D:min", "E:maj", "A:min"];

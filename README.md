@@ -42,7 +42,7 @@ It listens to what Windows is playing, through the same loopback any recorder us
 
 | File | What it is |
 |---|---|
-| `TrayKey-<version>-setup.exe` | **Installer.** Installs for you alone, with no administrator rights, adds a Start menu entry, and can start the app when you sign in. Its options page lets you leave out the song analyser (the experimental chord model, about 4 MB, and Explorer's *Open with* entries), which is ticked by default, and the update checker (see *Privacy*), which is not; running setup again adds or removes either. It speaks English or Spanish, by Windows' display language. Uninstall it from the app's own Settings (*Uninstall…*) or from Windows' Settings > Apps. |
+| `TrayKey-<version>-setup.exe` | **Installer.** Installs for you alone, with no administrator rights, adds a Start menu entry, and can start the app when you sign in. Its options page lets you leave out the song analyser (the experimental chord model, about 6 MB, and Explorer's *Open with* entries), which is ticked by default, and the update checker (see *Privacy*), which is not; running setup again adds or removes either. It speaks English or Spanish, by Windows' display language. Uninstall it from the app's own Settings (*Uninstall…*) or from Windows' Settings > Apps. |
 | `TrayKey-<version>-win-x64.zip` | **Portable.** Unzip it into a folder of its own (not loose in Downloads) and run `TrayKey.exe`. It never has the update checker. |
 | `SHA256SUMS.txt` | The checksums of both. |
 
@@ -194,8 +194,8 @@ sound wakes it.
 
 ## Credits
 
-Key detection fuses two small networks of our own; **madmom**'s key network stands in for them in a copy without
-their file, and madmom's chord and beat networks name the chords and time the key tile's light. Audio capture is [NAudio](https://github.com/naudio/NAudio), inference [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+Key detection fuses two small networks of our own, and a third names a song's chords; **madmom**'s key network stands in
+for the first two in a copy without their file, and its beat networks time the key tile's light. Audio capture is [NAudio](https://github.com/naudio/NAudio), inference [ONNX Runtime](https://github.com/microsoft/onnxruntime).
 
 <details>
 <summary>Every component, its authors, its paper and its licence</summary>
@@ -203,6 +203,10 @@ their file, and madmom's chord and beat networks name the chords and time the ke
 **Key detection** fuses two small networks in one file, both of our own and trained from nothing
 ([`tools/models/train-key`](tools/models/train-key/README.md)). They learned from the key labels of FMAKv2 (Kong), FMAK (Wong and Hernandez) and Beatport EDM Key
 (Faraldo), and from clips of the [Free Music Archive](https://github.com/mdeff/fma) (Defferrard et al.). A copy without that file listens with madmom's key network, as below.
+
+**The chords** in the song window (an experimental feature) come from a network of our own too, trained from nothing ([`tools/models/train-chords`](tools/models/train-chords/README.md)).
+It learned from the chords, keys or notes of AAM (Ostermann et al.), RUBATO (Venohr et al.), MusicNet (Thickstun et al.), Slakh2100 (Manilow et al.) and Guitar-TECHS (Pedroza et al.),
+from FMAKv2 and Beatport EDM Key above, and from tracks composed for it. A copy without that file shows no chords.
 
 **S-KEY** by Deezer Research was the app's first key network, up to version 1.1.0. No release carries it now; the source can still fetch it to compare against, as a pinned ONNX export
 ([`aaatmy/skey-onnx`](https://huggingface.co/aaatmy/skey-onnx)) of
@@ -218,7 +222,7 @@ licensed CC BY-NC-SA 4.0, for non-commercial use.
 
 > Korzeniowski, F., Widmer, G. *Genre-Agnostic Key Classification with Convolutional Neural Networks.* ISMIR 2018.
 
-**madmom's chord network**, which names the chords in the song window (an experimental feature), comes from the same place, converted to ONNX the same way and under the same licence.
+**madmom's chord network** named the chords in the song window up to version 1.1.0. No release carries it now; the source can still fetch it to compare against.
 
 > Korzeniowski, F., Widmer, G. *A Fully Convolutional Deep Auditory Model for Musical Chord Recognition.* MLSP 2016.
 
@@ -246,14 +250,15 @@ in [`docs/LICENSES.md`](docs/LICENSES.md).
 |---|---|
 | The code | GPL-3.0-or-later |
 | TrayKey's own key networks | GPL-3.0-or-later; one of their spectrograms is nnAudio's, MIT |
-| madmom's key, chord and beat networks | CC BY-NC-SA 4.0: non-commercial; separate files the app can run without |
+| TrayKey's own chord network | GPL-3.0-or-later |
+| madmom's key and beat networks | CC BY-NC-SA 4.0: non-commercial; separate files the app can run without |
 
 The code is [GPL-3.0-or-later](LICENSE), with the additional permissions in [`LICENSE-EXCEPTION.txt`](LICENSE-EXCEPTION.txt); it comes with
 no warranty. Each release has its source beside it (`TrayKey-<version>-source.zip`). The licence covers the
 code, not the name: if you change TrayKey and pass it on, please give your copy another name.
 
-The release also carries madmom's key, chord and beat networks, which are separate files under their own licence: their weights may be used for
+The release also carries madmom's key and beat networks, which are separate files under their own licence: their weights may be used for
 non-commercial purposes only (CC BY-NC-SA 4.0), so those files may not be used commercially. Built
-without the key file (`pwsh models/fetch-models.ps1 -SkipMadmom`) nothing changes while the app's own key networks are there, without the chord files (`-SkipChords`) the song window shows no chords, and without the beat files (`-SkipBeats`) the light has no beat; a copy without them has no such limit.
+without the key file (`pwsh models/fetch-models.ps1 -SkipMadmom`) nothing changes while the app's own key networks are there, and without the beat files (`-SkipBeats`) the light has no beat; a copy without them has no such limit.
 
 A personal project, given away free; each release's page says what it changed.

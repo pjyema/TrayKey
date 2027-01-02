@@ -30,6 +30,15 @@ madmom's key network):
 | `traykey-key.onnx` | 3,830,791 bytes | TrayKey's own two networks, with their front ends and their fusion, opset 17 |
 | `traykey-key-LICENSE` | small | GPL-3.0-or-later, with nnAudio's MIT notice |
 
+and, from this repository's release `models-traykey-chords-1` (the chords of the song analysis window, and half of where it finds a change of key;
+`-SkipChords` leaves it out; if the release cannot be fetched the script warns and the window shows no chords):
+
+| File | Size | Purpose |
+|---|---|---|
+| `traykey-chords.onnx` | 5,642,558 bytes | TrayKey's own chord network with its front end, opset 17: audio in, a score for each of 25 chords and 24 keys out for each frame of 0.1 s |
+| `traykey-chords-crf.json` | small | what a change of chord costs, and the 25 classes' order (majors from A, minors from A, then no chord) |
+| `traykey-chords-LICENSE` | small | GPL-3.0-or-later, with credits to the corpora it learned from |
+
 and, from this repository's release `models-madmom-key-2018` (what the app listens with when its own networks are missing;
 `-SkipMadmom` leaves it out):
 
@@ -40,8 +49,8 @@ and, from this repository's release `models-madmom-key-2018` (what the app liste
 | `madmom-LICENSE` | small | CC BY-NC-SA 4.0, shared by madmom's key, chord and beat networks (`docs/LICENSES.md` section 3a) |
 | `madmom-key-export-manifest.json` | small | where the export came from and the checks it passed |
 
-and, from this repository's release `models-madmom-chords-2016` (the chords of the song analysis window; `-SkipChords` leaves it out; if the release
-cannot be fetched the script warns and the window shows no chords):
+and, from this repository's release `models-madmom-chords-2016` (only to compare TrayKey's own chord network with: the app never reads chords with it and
+no release of the app carries it; `-SkipChords` leaves it out too):
 
 | File | Size | Purpose |
 |---|---|---|

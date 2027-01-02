@@ -6,16 +6,13 @@ using TrayKey.KeyDetection;
 
 namespace TrayKey.Tests;
 
-/// <summary>Finding madmom's chord model: three files beside the key's, each checked against its pin and read once. It is optional like madmom's key
+/// <summary>Finding the chord models: files beside the key's, each checked against its pin and read once. It is optional like madmom's key
 /// network, so its absence is a state to report and not an error.</summary>
 public class ChordModelLocatorTests
 {
-    private static readonly string[] FileNames =
-    [
-        "madmom-chords-frontend.onnx",
-        "madmom-chords.onnx",
-        "madmom-chords-crf.json",
-    ];
+    private static readonly string[] FileNames = ["traykey-chords.onnx", "traykey-chords-crf.json"];
+
+    private static readonly string[] MadmomFileNames = ["madmom-chords-frontend.onnx", "madmom-chords.onnx", "madmom-chords-crf.json"];
 
     private static DirectoryInfo Folder(params string[] files)
     {
@@ -31,14 +28,16 @@ public class ChordModelLocatorTests
     [Fact]
     public void TheFileNames_AreTheOnesTheExportWrites_AndEachIsPinned()
     {
-        Assert.Equal(FileNames, new[] { ModelLocator.ChordFrontEndFileName, ModelLocator.ChordNetworkFileName, ModelLocator.ChordCrfFileName });
-        Assert.All(FileNames, name => Assert.Contains(name, KnownModels.Hashes.Keys));
+        Assert.Equal(FileNames, new[] { ModelLocator.ChordNetworkFileName, ModelLocator.ChordCrfFileName });
+        Assert.Equal(
+            MadmomFileNames,
+            new[] { ModelLocator.MadmomChordFrontEndFileName, ModelLocator.MadmomChordNetworkFileName, ModelLocator.MadmomChordCrfFileName });
+        Assert.All(FileNames.Concat(MadmomFileNames), name => Assert.Contains(name, KnownModels.Hashes.Keys));
     }
 
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
-    [InlineData(2)]
     public void WithAFileMissing_ThereIsNoChordModel_AndTheReasonSaysWhichAndWhatToRun(int missing)
     {
         DirectoryInfo folder = Folder([.. FileNames.Where((_, index) => index != missing)]);
@@ -57,7 +56,7 @@ public class ChordModelLocatorTests
     }
 
     [Fact]
-    public void AllThreeFilesThatAreNotThePinnedOnes_AreAnUnexpectedFile_NotAModel()
+    public void FilesThatAreNotThePinnedOnes_AreAnUnexpectedFile_NotAModel()
     {
         DirectoryInfo folder = Folder(FileNames);
         try
@@ -85,8 +84,24 @@ public class ChordModelLocatorTests
     {
         Assert.SkipWhen(!ModelLocator.TryReadChordModel(out ChordModelData? model, out string reason), reason);
 
-        Assert.NotEmpty(model!.FrontEnd);
-        Assert.NotEmpty(model.Network);
+        Assert.NotEmpty(model!.Network);
         Assert.Equal(ChordClasses.Count, model.Crf.Start.Length);
+    }
+
+    [Fact]
+    public void WithoutMadmomsFiles_ThereIsNothingToCompareWith_AndTheReasonSaysWhichIsMissing()
+    {
+        DirectoryInfo folder = Folder(FileNames);
+        try
+        {
+            Assert.False(ModelLocator.TryReadMadmomChordModel(folder.FullName, out MadmomChordModelData? model, out string reason));
+
+            Assert.Null(model);
+            Assert.Contains(MadmomFileNames[0], reason, StringComparison.Ordinal);
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
     }
 }

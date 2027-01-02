@@ -121,12 +121,12 @@ public partial class InstallerRegistryTests
     {
         string[] files = Section("Files");
         string core = Assert.Single(files, line => line.Contains(@"{#SourceDir}\*", StringComparison.Ordinal));
-        Assert.Contains(@"Excludes: ""models\madmom-chords*""", core, StringComparison.Ordinal);
+        Assert.Contains(@"Excludes: ""models\traykey-chords*""", core, StringComparison.Ordinal);
         Assert.DoesNotContain("Tasks:", core, StringComparison.Ordinal);                              // the core is installed whatever is ticked
         string analyser = Assert.Single(files, line => line.Contains("Tasks: analyser", StringComparison.Ordinal));
-        Assert.Contains(@"{#SourceDir}\models\madmom-chords*", analyser, StringComparison.Ordinal);
+        Assert.Contains(@"{#SourceDir}\models\traykey-chords*", analyser, StringComparison.Ordinal);
         // The one other optional file is the update checker's DLL (InstallerUpdateCheckerTests).
-        Assert.All(files.Where(line => !line.Contains("madmom-chords*\"; DestDir", StringComparison.Ordinal)
+        Assert.All(files.Where(line => !line.Contains("traykey-chords*\"; DestDir", StringComparison.Ordinal)
                 && !line.Contains("{#UpdatesDll}", StringComparison.Ordinal)),
             line => Assert.DoesNotContain("Tasks:", line, StringComparison.Ordinal));
     }

@@ -87,13 +87,11 @@ public class SongAnalyzerTests
 
         public int HopSamples => 2205;
 
-        public int Bands => 113;
+        public int WindowFrames => 60;
 
-        public int Field => 23;
+        public int EdgeFrames => 5;
 
-        public float[] Frames(ReadOnlySpan<float> audio) => throw new InvalidOperationException("the chord model broke");
-
-        public float[] Score(ReadOnlySpan<float> windows) => throw new InvalidOperationException("the chord model broke");
+        public ChordFrames Score(ReadOnlySpan<float> audio) => throw new InvalidOperationException("the chord model broke");
     }
 
     private static float[] Music(MusicalKey key, double seconds) => new FakeKeyDetector(Rate).Encode(key, seconds);
@@ -145,6 +143,17 @@ public class SongAnalyzerTests
         Assert.Equal(2, report.KeySections.Count);
         Assert.Equal(0, report.KeySections[0].StartSeconds);
         Assert.Equal(audio.Length / (double)Rate, report.KeySections[^1].EndSeconds, precision: 6);
+    }
+
+    [Fact]
+    public void TheSections_AreReadFromWhatTheChordNetworkHearsOfTheKeyToo()
+    {
+        float[] audio = [.. Music(CMajor, 100), .. Music(KeyNotation.Parse("E major"), 40)];
+        SongAnalyzerParts With(MusicalKey? heard) =>
+            KeyAndTempoOnly() with { Chords = new FakeChordDetector { Key = heard }, Crf = FlatCrf };
+
+        Assert.Equal(2, Analyze(audio, () => With(null)).KeySections.Count);
+        Assert.Equal(CMajor, Assert.Single(Analyze(audio, () => With(CMajor)).KeySections).Key);
     }
 
     [Fact]

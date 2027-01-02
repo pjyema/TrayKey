@@ -5,6 +5,7 @@
 using System.Diagnostics;
 using TrayKey.Audio;
 using TrayKey.Cli.Scoring;
+using TrayKey.Core.Chords;
 using TrayKey.Core.Song;
 using TrayKey.Evaluation;
 using TrayKey.TempoDetection;
@@ -19,7 +20,7 @@ internal static class SectionsCommand
     /// <summary>How far from a cut, before or after it, a section boundary still counts as finding it.</summary>
     private const double FoundWithinSeconds = 30;
 
-    private sealed record Worker(IKeyDetector Key, ITempoDetector Tempo);
+    private sealed record Worker(IKeyDetector Key, ITempoDetector Tempo, IChordDetector? Chords);
 
     private sealed record TrackOutcome(string Name, double Seconds, IReadOnlyList<KeySection> Sections, string? Problem);
 
@@ -45,15 +46,20 @@ internal static class SectionsCommand
             return 3;
         }
 
-        List<Worker> workers = [new Worker(active, tempo)];
+        // As in the app: without the chord model's files the key's readings answer alone.
+        ChordModel.TryRead(options, out ChordModel? chords, out string noChords);
+        List<Worker> workers = [new Worker(active, tempo, chords?.Create())];
         for (int worker = 1; worker < options.Jobs; worker++)
         {
             workers.Add(new Worker(
-                detectors.Create(worker, out _)!, new SpectralFluxTempoDetector(KeyCommand.AnalysisSampleRate, options.ToTempoOptions())));
+                detectors.Create(worker, out _)!, new SpectralFluxTempoDetector(KeyCommand.AnalysisSampleRate, options.ToTempoOptions()),
+                chords?.Create()));
         }
 
         LiveAnalyzerOptions analyzerOptions = options.ToAnalyzerOptions();
-        Console.WriteLine(Invariant.Format($"Key sections: switch cost {KeySections.SwitchCost} nats, shortest {KeySections.ShortestSeconds} s."));
+        Console.WriteLine(Invariant.Format($"Key sections: switch cost {KeySections.SwitchCost} nats, margin over one key ") +
+            Invariant.Format($"{KeySections.ChangeMargin} nats, shortest {KeySections.ShortestSeconds} s."));
+        Console.WriteLine($"Chord model : {chords?.Name ?? $"none ({noChords})"}");
         Console.WriteLine($"{tracks.Count} track(s), each replayed as a media session playing it from its first sample.");
         Console.WriteLine();
 
@@ -79,6 +85,7 @@ internal static class SectionsCommand
         }
 
         detectors.ReportCaches();
+        workers.ForEach(worker => (worker.Chords as IDisposable)?.Dispose());
         return 0;
     }
 
@@ -96,15 +103,16 @@ internal static class SectionsCommand
         }
     }
 
-    /// <summary>The sections the analysis would find in <paramref name="samples"/>: the replay SongAnalyzer runs for the key, read the same
-    /// way.</summary>
+    /// <summary>The sections the analysis would find in <paramref name="samples"/>: the replay SongAnalyzer runs for the key and the chord network's
+    /// own answers, read the same way.</summary>
     private static IReadOnlyList<KeySection> SectionsOf(
         float[] samples, Worker worker, CommandLineOptions options, LiveAnalyzerOptions analyzerOptions)
     {
         IReadOnlyList<TimedReading> readings = AudioReplay.Run(
             samples, KeyCommand.AnalysisSampleRate, worker.Key, worker.Tempo, options.WindowSeconds, analyzerOptions,
             continuity: TrackContinuity.Playing);
-        return KeySections.Decode(readings, (double)samples.Length / KeyCommand.AnalysisSampleRate);
+        KeyFrames? network = worker.Chords is null ? null : KeyFrames.Of(worker.Chords, ChordOffline.Scores(worker.Chords, samples));
+        return KeySections.Decode(readings, (double)samples.Length / KeyCommand.AnalysisSampleRate, network);
     }
 
     private static void PrintTracks(TrackOutcome[] outcomes, TimeSpan took)
@@ -146,8 +154,7 @@ internal static class SectionsCommand
         Console.WriteLine(Invariant.Format($"Cuts found within {FoundWithinSeconds:F0} s : {found} of {cut.Length} ({foundShare:F1} %)"));
         if (errors.Length > 0)
         {
-            // Signed: a boundary after the cut is late. The window's own length means a boundary put where the first reading names the new key is
-            // about 9 s late; one placed by KeyBoundaryFit is near 0.
+            // Signed: a boundary after the cut is late.
             double meanAbsolute = errors.Average(Math.Abs);
             double median = errors[errors.Length / 2];
             Console.WriteLine(Invariant.Format($"Boundary minus cut     : median {median:+0.0;-0.0} s, mean absolute {meanAbsolute:F1} s"));

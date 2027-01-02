@@ -5,8 +5,8 @@
 namespace TrayKey.Core.Chords;
 
 /// <summary>
-/// The 25 classes madmom's chord model scores: the twelve majors from A, the twelve minors from A, then no chord. This is the model's own
-/// order, not <see cref="Chord"/>'s (which starts at C): the translation is here, at the boundary, and nowhere else.
+/// The 25 classes a chord model scores, TrayKey's own and madmom's: the twelve majors from A, the twelve minors from A, then no chord. This is
+/// the models' own order, not <see cref="Chord"/>'s (which starts at C): the translation is here, at the boundary, and nowhere else.
 /// </summary>
 public static class ChordClasses
 {

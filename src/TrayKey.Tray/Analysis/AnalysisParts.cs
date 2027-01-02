@@ -26,11 +26,11 @@ internal static class AnalysisParts
 
     public static SongAnalyzerParts Make(KeyDetectorMaker key, Func<IBeatFollower> beats, double windowSeconds, Action<string, string> log)
     {
-        MadmomOnnxChordDetector? chords = null;
+        TrayKeyOnnxChordDetector? chords = null;
         ChordCrf? crf = null;
         if (ModelLocator.TryReadChordModel(out ChordModelData? model, out string reason))
         {
-            chords = new MadmomOnnxChordDetector(model);
+            chords = new TrayKeyOnnxChordDetector(model);
             crf = model.Crf;
         }
         else

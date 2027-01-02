@@ -1,0 +1,31 @@
+traykey-chords.onnx, traykey-chords-crf.json: TrayKey's own chord network
+=========================================================================
+
+Copyright (C) 2027 TrayKey contributors. Licensed under the GNU General Public License, version 3 or
+(at your option) any later version, like the app it is made for: https://github.com/pjyema/TrayKey,
+where tools/models/train-chords holds the scripts that made it. It comes with no warranty.
+
+It learned from these collections, with thanks to the people who made them. None of their music or labels
+is in these files.
+
+AAM: Artificial Audio Multitracks, by F. Ostermann, I. Vatolkin and M. Ebeling (EURASIP Journal on Audio,
+Speech, and Music Processing, 2023), https://zenodo.org/records/5794629, CC BY 4.0
+
+RUBATO, by Venohr, Schafferhans, Ding, Schwär and Weiß (2026), https://zenodo.org/records/23472735,
+CC BY 3.0; only its recordings that are themselves CC0, public domain, CC BY or CC BY-SA
+
+MusicNet, by J. Thickstun, Z. Harchaoui and S. Kakade (ICLR 2017), https://zenodo.org/records/5120004, CC BY 4.0
+
+Slakh2100, by E. Manilow, G. Wichern, P. Seetharaman and J. Le Roux (WASPAA 2019),
+https://zenodo.org/records/4599666, CC BY 4.0
+
+Guitar-TECHS, by Pedroza, Abreu, Corey and Roman (ICASSP 2025), https://zenodo.org/records/14963133, CC BY 4.0
+
+FMAKv2, by Kong, and FMAK, by Wong and Hernandez, CC BY 4.0: the keys of songs of the Free Music Archive
+(Defferrard, Benzi, Vandergheynst and Bresson, ISMIR 2017, https://github.com/mdeff/fma), each song under the
+Creative Commons licence its artist chose
+
+Beatport EDM Key, by A. Faraldo, CC BY-SA 4.0
+
+Tracks composed by program for TrayKey, rendered with the MuseScore General and FreePats soundfonts
+and, for some, the Surge XT synthesizer (https://surge-synthesizer.github.io, GPL-3.0)

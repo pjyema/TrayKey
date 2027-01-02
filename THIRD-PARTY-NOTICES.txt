@@ -29,15 +29,14 @@ It is built on the work below. Each component keeps its own licence; the texts f
     networks (when this copy carries them)
   madmom's key network (CP JKU), converted     CC BY-NC-SA 4.0               models\madmom-key.onnx
     to ONNX (when this copy carries it)          (non-commercial)              models\madmom-LICENSE
-  madmom's chord network (CP JKU), converted   CC BY-NC-SA 4.0               models\madmom-chords.onnx
-    to ONNX (when this copy carries it)          (non-commercial)              models\madmom-chords-frontend.onnx,
-                                                                               models\madmom-chords-crf.json
   madmom's beat networks (CP JKU), converted   CC BY-NC-SA 4.0               models\madmom-beats.json
     to JSON (when this copy carries it)          (non-commercial)              models\madmom-LICENSE
   Beat tracking code written after madmom's    BSD, 2 clauses               TrayKey.TempoDetection.dll
   mir_eval's scoring, in the source only       MIT                           (TrayKey.Evaluation: not in the app)
   S-KEY key model (Deezer Research), which     non-commercial research only  (models\skey.onnx: not in the app)
     the source's script can fetch
+  madmom's chord network (CP JKU), which the   CC BY-NC-SA 4.0               (models\madmom-chords*: not in the
+    source's script can fetch                    (non-commercial)              app)
 
 The models' own licence files are in the models folder, beside the models, with a note on
 where they come from (models\PROVENANCE.txt). madmom's weights are licensed for non-commercial
@@ -48,9 +47,6 @@ Research this app relies on:
 
   Korzeniowski, F., Widmer, G. "Genre-Agnostic Key Classification with Convolutional Neural
   Networks." ISMIR 2018. https://github.com/CPJKU/madmom
-
-  Korzeniowski, F., Widmer, G. "A Fully Convolutional Deep Auditory Model for Musical Chord
-  Recognition." MLSP 2016. https://github.com/CPJKU/madmom
 
   Ellis, D. P. W. "Beat Tracking by Dynamic Programming." Journal of New Music Research 36(1),
   51-60, 2007. (The tempo detector is our own implementation of the approach.)
@@ -803,6 +799,15 @@ models\traykey-key-LICENSE has its notice in full.
 
 
 -------------------------------------------------------------------------------
+TrayKey's own chord network (models\traykey-chords.onnx), when this copy carries it
+-------------------------------------------------------------------------------
+
+models\traykey-chords-crf.json goes with it: what a change of chord costs when
+the song is read. They hold nothing of madmom's. models\traykey-chords-LICENSE credits the
+corpora they learned from; none of their music is in them.
+
+
+-------------------------------------------------------------------------------
 madmom's key network (models\madmom-key.onnx), when this copy carries it
 -------------------------------------------------------------------------------
 
@@ -819,21 +824,18 @@ commercial use, madmom's authors ask that Gerhard Widmer (CP JKU) be contacted.
 
 
 -------------------------------------------------------------------------------
-madmom's chord network (models\madmom-chords.onnx), when this copy carries it
+madmom's chord network (models\madmom-chords*): not in the app
 -------------------------------------------------------------------------------
 
-The 2016 chord model of madmom_models (https://github.com/CPJKU/madmom_models,
-commit 7e3dc1b0cad499792767074d03c38b194b9b0a79, chords/2016/chords_cnnfeat.pkl
-and chords_cnncrf.pkl), by the Institute of Computational Perception, Johannes
-Kepler University Linz (Korzeniowski and Widmer, MLSP 2016). Licensed under
-Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (models\madmom-LICENSE,
-http://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
-
-Changes: TrayKey converted the network to ONNX (madmom's front end at 22,050
-Hz in one graph, the network with the CRF's observation weights in another) and
-wrote the CRF's transitions to a JSON file (models\madmom-chords-crf.json); the
-conversion is under the same licence. For commercial use, madmom's authors ask that
-Gerhard Widmer (CP JKU) be contacted.
+No copy of the app carries its files (models\madmom-chords.onnx,
+models\madmom-chords-frontend.onnx, models\madmom-chords-crf.json).
+models/fetch-models.ps1 in the source fetches them to compare chord models: the 2016
+chord model of madmom_models
+(https://github.com/CPJKU/madmom_models, commit
+7e3dc1b0cad499792767074d03c38b194b9b0a79), by the Institute of Computational
+Perception, Johannes Kepler University Linz (Korzeniowski and Widmer, MLSP 2016),
+converted to ONNX. Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+(http://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
 
 
 -------------------------------------------------------------------------------

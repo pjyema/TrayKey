@@ -111,6 +111,18 @@ public class ChordCommandTests
     }
 
     [Fact]
+    public void TheChordModelFlag_PicksMadmom_WhereThereAreChordsToRead()
+    {
+        CommandLineOptions madmom = Parse("--eval", "songs", "--chords", "--chord-model", "madmom")!;
+
+        Assert.True(madmom.MadmomChords);
+        Assert.Equal("--chord-model madmom", madmom.ChordSettings);
+        Assert.False(Parse("--analyse", "song.flac", "--chord-model", "traykey")!.MadmomChords);
+        Assert.Null(Parse("--eval", "songs", "--chords", "--chord-model", "other"));
+        Assert.Null(Parse("--file", "song.flac", "--chord-model", "madmom"));
+    }
+
+    [Fact]
     public void TheModePairAndLengthFlags_SetTheirOptions_AndNameThemselvesInTheSettings()
     {
         CommandLineOptions eval = Parse("--eval", "songs", "--chords", "--chord-pairs", "3", "--chord-fold-length", "0.5")!;
@@ -131,7 +143,7 @@ public class ChordCommandTests
         Assert.Equal(new ChordOptions(FoldRareSeconds: 2, FoldRareShare: 0.3), eval.ToChordOptions());
         Assert.Equal(0, off.ToChordOptions().FoldRareSeconds);
         Assert.Equal("--chord-fold 2 --chord-fold-share 0.3", eval.ChordSettings);
-        Assert.Equal(ChordRareFold.DefaultSeconds, Parse("--eval", "songs", "--chords")!.ToChordOptions().FoldRareSeconds);
+        Assert.Equal(0, Parse("--eval", "songs", "--chords")!.ToChordOptions().FoldRareSeconds);
     }
 
     [Fact]

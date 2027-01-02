@@ -4,8 +4,9 @@
 
 namespace TrayKey.Tests;
 
-/// <summary>The key changes of a whole song, read from the replay's own readings: a Viterbi over the 24 keys that charges for every switch, then
-/// the sections too short to be a key of their own, and the relative keys real music confuses, folded away. Synthetic readings, no audio.</summary>
+/// <summary>The key changes of a whole song, read from the replay's own readings: a Viterbi over the 24 keys that charges for every switch, believed
+/// only where it explains the song much better than one key does, then the sections too short to be a key of their own folded away. Synthetic
+/// readings, no audio.</summary>
 public class KeySectionsTests
 {
     private const double Step = 2.5;
@@ -65,12 +66,12 @@ public class KeySectionsTests
     [Fact]
     public void AKeyThatLastsLessThanTheShortestSection_IsFoldedIntoItsNeighbour_EvenWhenTheEvidenceIsStrongEnoughToSwitch()
     {
-        // Twenty-five seconds of E minor: ten readings each 5.3 nats better, more than the two switches cost, but under 30 s.
-        IReadOnlyList<KeySection> sections = KeySections.Decode(Readings((AMinor, 90), (EMinor, 25), (AMinor, 90)), 205);
+        List<TimedReading> readings = Readings((AMinor, 90), (EMinor, 25), (AMinor, 90));
 
-        KeySection only = Assert.Single(sections);
+        KeySection only = Assert.Single(KeySections.Decode(readings, 205, changeMargin: 10, shortestSeconds: 30));
         Assert.Equal(AMinor, only.Key);
         Assert.Equal((0, 205), (only.StartSeconds, only.EndSeconds));
+        Assert.Equal(3, KeySections.Decode(readings, 205, changeMargin: 10, shortestSeconds: 15).Count);
     }
 
     /// <summary>What a detector reads every 2.5 s through a song whose key changes at <paramref name="change"/> seconds: each reading is of the 15 s
@@ -116,7 +117,7 @@ public class KeySectionsTests
         IReadOnlyList<KeySection> sections = KeySections.Decode(ReadingsOfAChange(AMinor, EMinor, change, 200), 200);
 
         Assert.Equal([AMinor, EMinor], sections.Select(section => section.Key));
-        Assert.InRange(sections[1].StartSeconds, change - Step, change + Step);
+        Assert.InRange(sections[1].StartSeconds, change - 1, change + 1);
         Assert.Equal(sections[0].EndSeconds, sections[1].StartSeconds);
     }
 
@@ -137,7 +138,7 @@ public class KeySectionsTests
         IReadOnlyList<KeySection> sections = KeySections.Decode(readings, 200);
 
         Assert.Equal(2, sections.Count);
-        Assert.InRange(sections[1].StartSeconds, 100 - Step, 100 + Step);
+        Assert.InRange(sections[1].StartSeconds, 99, 101);
     }
 
     [Fact]
@@ -162,15 +163,121 @@ public class KeySectionsTests
     }
 
     [Fact]
-    public void ARelativeKey_IsNotAChange_BecauseRealMusicConfusesTheTwoConstantly()
+    public void AChangeToTheRelativeKey_IsAChange_PlacedWhereItHappened()
     {
+        // The two share a Camelot number, and so every note: only each key's own probability says where one became the other.
         Assert.Equal(AMinor.CamelotNumber, CMajor.CamelotNumber);
 
-        IReadOnlyList<KeySection> sections = KeySections.Decode(Readings((AMinor, 90), (CMajor, 90)), 180);
+        IReadOnlyList<KeySection> sections = KeySections.Decode(ReadingsOfAChange(AMinor, CMajor, 90, 180), 180);
 
-        KeySection only = Assert.Single(sections);
-        Assert.Contains(only.Key, new[] { AMinor, CMajor });
-        Assert.Equal((0, 180), (only.StartSeconds, only.EndSeconds));
+        Assert.Equal([AMinor, CMajor], sections.Select(section => section.Key));
+        Assert.InRange(sections[1].StartSeconds, 89, 91);
+    }
+
+    [Fact]
+    public void ASongThatWavers_IsInTheOneKeyThatExplainsItBest_HoweverCheapEachSwitchIs()
+    {
+        // Ten seconds of another key now and then are each worth a switch, and together not worth saying that the song changes key.
+        List<TimedReading> readings = Readings((AMinor, 60), (EMinor, 15), (AMinor, 60));
+
+        Assert.Equal(AMinor, Assert.Single(KeySections.Decode(readings, 135)).Key);
+        Assert.Equal(3, KeySections.Decode(readings, 135, changeMargin: 0).Count);
+    }
+
+    [Fact]
+    public void ReadingsTakenTwiceAsOften_AreNotTwiceTheEvidence()
+    {
+        List<TimedReading> readings = Readings((AMinor, 60), (EMinor, 20));
+        List<TimedReading> doubled = [.. readings.SelectMany(timed => new[] { timed with { AtSeconds = timed.AtSeconds - (Step / 2) }, timed })];
+
+        // Just enough for a change, or just too little, whichever way the same 80 s were read: E minor is worth about 16 nats in both, and would be
+        // worth 38 if each reading counted in full.
+        foreach (double margin in new[] { 10.0, 20.0, 40.0 })
+        {
+            Assert.Equal(
+                KeySections.Decode(readings, 80, changeMargin: margin).Count, KeySections.Decode(doubled, 80, changeMargin: margin).Count);
+        }
+    }
+
+    /// <summary>What a chord network says of a song: a frame every tenth of a second, <paramref name="sure"/> of it on the key of each part in
+    /// turn.</summary>
+    private static KeyFrames Network(float sure, params (MusicalKey Key, double Seconds)[] parts)
+    {
+        var frames = new List<float>();
+        foreach ((MusicalKey key, double seconds) in parts)
+        {
+            for (int frame = 0; frame < (int)Math.Round(seconds * 10); frame++)
+            {
+                var keys = new float[MusicalKey.Count];
+                Array.Fill(keys, MathF.Log((1 - sure) / (MusicalKey.Count - 1)));
+                keys[key.Index] = MathF.Log(sure);
+                frames.AddRange(keys);
+            }
+        }
+
+        return new KeyFrames([.. frames], 0.1);
+    }
+
+    [Fact]
+    public void AChangeTheReadingsAreTooWeakToTell_IsTold_WhenTheChordNetworkHearsItToo()
+    {
+        // The first reading to name E minor is taken at 62.5 s, and the middle of what it heard is 55 s into the song.
+        List<TimedReading> readings = Readings((AMinor, 60), (EMinor, 22.5));
+
+        Assert.Single(KeySections.Decode(readings, 82.5));
+        Assert.Equal(
+            [AMinor, EMinor],
+            KeySections.Decode(readings, 82.5, Network(0.9999f, (AMinor, 55), (EMinor, 27.5))).Select(section => section.Key));
+    }
+
+    [Fact]
+    public void AChangeTheChordNetworkContradicts_IsNotTold()
+    {
+        List<TimedReading> readings = Readings((AMinor, 90), (EMinor, 40));
+
+        Assert.Equal(2, KeySections.Decode(readings, 130).Count);
+        Assert.Equal(AMinor, Assert.Single(KeySections.Decode(readings, 130, Network(0.9f, (AMinor, 130)))).Key);
+    }
+
+    /// <summary>The readings say the change came at 90 s, as they do when a bridge belongs to neither key; the network, which hears each moment
+    /// apart, says 96.</summary>
+    [Fact]
+    public void AChange_IsPlacedByWhatTheChordNetworkHeardToo()
+    {
+        List<TimedReading> readings = ReadingsOfAChange(AMinor, EMinor, 90, 200);
+
+        Assert.InRange(KeySections.Decode(readings, 200)[1].StartSeconds, 89, 91);
+        Assert.InRange(KeySections.Decode(readings, 200, Network(0.999f, (AMinor, 96), (EMinor, 104)))[1].StartSeconds, 94, 96.5);
+    }
+
+    /// <summary>A song of one key with a long silent end, which a network that must name a key for every moment calls D major.</summary>
+    [Theory]
+    [InlineData(ListeningState.Quiet)]
+    [InlineData(ListeningState.Idle)]
+    public void WhatTheChordNetworkHearsInSilence_IsNoEvidence(ListeningState state)
+    {
+        List<TimedReading> readings = Readings((AMinor, 90));
+        for (double at = 92.5; at <= 300; at += Step)
+        {
+            readings.Add(Reading(at, AMinor, state, withScores: false));
+        }
+
+        KeyFrames network = Network(0.99f, (AMinor, 90), (KeyNotation.Parse("D major"), 210));
+
+        Assert.Equal(AMinor, Assert.Single(KeySections.Decode(readings, 300, network)).Key);
+    }
+
+    [Fact]
+    public void ARest_AddsNothingToTheReadingAfterIt()
+    {
+        // The reading that ends the rest has heard 2.5 s of E minor, and not the 30 s the clock has moved.
+        List<TimedReading> readings = Readings((AMinor, 60));
+        readings.Add(Reading(62.5, AMinor, ListeningState.Quiet, withScores: false));
+        readings.Add(Reading(92.5, EMinor));
+
+        Assert.Single(KeySections.Decode(readings, 110, changeMargin: 1, shortestSeconds: 0));
+        readings.RemoveAt(readings.Count - 2);
+        Assert.Equal(2, KeySections.Decode(readings, 110, changeMargin: 1, shortestSeconds: 0).Count);
     }
 
     [Fact]

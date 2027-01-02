@@ -41,7 +41,7 @@ UI-independent: it runs everything with no UI assembly loaded.
   scores as `mir_eval.chord` gives them (`ChordScoring`), and where the wrong time went (`ChordConfusion`: parallel, relative, fifth, semitone, missed, false, other). With or without one: how steady the
   chords are (`ChordSteadiness`: changes a minute, short chords, flicker, changes on the beat, no chord, share on the key's own triads). `--compare` reads a baseline (`docs/eval/chords-*.json`) and gives the
   change in time-weighted major-minor score and in segmentation with their 95 % intervals over tracks; it exits 4 when the whole major-minor interval lies below -0.005. Reports hold file names, never paths.
-  Needs the chord model (`models/madmom-chords-*`); without the beat model the beat-based measures are left out.
+  Needs the chord model (`models/traykey-chords*`; `--chord-model madmom` reads with madmom's, `models/madmom-chords*`, instead); without the beat model the beat-based measures are left out.
 - `--sections-eval <manifest> [--splices <n>]`: research. Replays each labelled track as a session plays it and counts the key changes
   `KeySections` finds (a clip of one key should have none); with `--splices` it also joins pairs of tracks in unrelated keys with a hard cut and
   reports how many cuts are found within 30 s. `--jobs` and `--cache` work as for `--eval`.

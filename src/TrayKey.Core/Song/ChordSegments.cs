@@ -13,14 +13,14 @@ public static class ChordSegments
 {
     /// <summary>The shortest stretch that is a chord and not a flicker of the model (<see cref="ChordOptions.ShortestSeconds"/> says why this
     /// long).</summary>
-    public const double ShortestSeconds = 0.5;
+    public const double ShortestSeconds = 0.3;
 
     /// <summary>The certainty under which a chord counts as unsure (<see cref="ChordSegment.Unsure"/>): the top of the highest tenth of
-    /// certainty, among those holding at least 1 % of the scored time, in which the chord was right less than half the time. On GuitarSet's
-    /// 180 excerpts a chord of certainty 0.4 to 0.5 was right 39 % of the time (152 s) and one of 0.5 to 0.6 52 % (215 s), rising to 91 % at
-    /// 0.9 and over; under 0.5 lies 8 % of the time shown there, and 1.5 % of it on 28 full songs. A rule fixed before the run, on one corpus
-    /// of one guitar: change it only with a new measurement.</summary>
-    public const double UnsureBelow = 0.5;
+    /// certainty, among those holding at least 1 % of the scored time, in which the chord was right less than half the time. On 259 pieces
+    /// that had not taught the network a chord of certainty 0.7 to 0.8 was right just under half of the time (998 s) and one of 0.8 to 0.9 61 %
+    /// (2,584 s), rising to 91 % at 0.9 and over; 4.3 % of the time shown there lies under 0.8. A rule fixed before the run: change the level only
+    /// with a new measurement, and with the network, since each is sure in its own way.</summary>
+    public const double UnsureBelow = 0.8;
 
     /// <summary>The runs of one class in <paramref name="path"/>, as the class, the frame it starts at and the frames it holds; nothing
     /// folded.</summary>

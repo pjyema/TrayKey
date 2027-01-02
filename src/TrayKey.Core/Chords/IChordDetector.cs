@@ -5,40 +5,32 @@
 namespace TrayKey.Core.Chords;
 
 /// <summary>
-/// The chord model, as <see cref="ChordOffline"/> needs it: audio in, spectrogram frames out, and 23-frame windows of those in, a score for each
-/// of the 25 classes (<see cref="ChordClasses"/>) out. Two calls, not one, because the caller fills in what a window is missing, which only the
-/// frames, not the audio, allow. Implemented over ONNX Runtime by <c>TrayKey.ChordDetection</c>; tests use a fake.
+/// A chord model, as <see cref="ChordOffline"/> needs it: a window of audio in, and for every frame of it a score for each of the 25 classes
+/// (<see cref="ChordClasses"/>) out. Implemented over ONNX Runtime by <c>TrayKey.ChordDetection</c>; tests use a fake.
 /// </summary>
-/// <remarks>Not thread-safe: a detector (one ONNX session each) belongs to the one analysis that uses it, as the key's does.</remarks>
+/// <remarks>Not thread-safe: a detector (its own ONNX sessions) belongs to the one analysis that uses it, as the key's does.</remarks>
 public interface IChordDetector
 {
-    /// <summary>The rate of the audio <see cref="Frames"/> reads: the buffer's, 22,050 Hz.</summary>
+    /// <summary>The rate of the audio <see cref="Score"/> reads: the buffer's, 22,050 Hz.</summary>
     int SampleRate { get; }
 
-    /// <summary>Samples in one spectrogram frame: 4,096 (0.186 s).</summary>
+    /// <summary>Samples one frame looks at, the middle one being the moment it stands for.</summary>
     int FrameSamples { get; }
 
     /// <summary>Samples between frames: 2,205 (0.1 s).</summary>
     int HopSamples { get; }
 
-    /// <summary>Spectrogram bands in a frame: 113.</summary>
-    int Bands { get; }
+    /// <summary>The most frames a window holds, and what every window of a longer file does hold.</summary>
+    int WindowFrames { get; }
 
-    /// <summary>Frames the network reads for one: 23, 11 either side of the one it labels.</summary>
-    int Field { get; }
-
-    /// <summary>
-    /// The spectrogram of <paramref name="audio"/>: frame <c>i</c> spans samples <c>i * HopSamples</c> to <c>i * HopSamples + FrameSamples</c>, not
-    /// centred, and there are
-    /// <c>(audio.Length - FrameSamples) / HopSamples + 1</c> of them (none for shorter audio). Returns <c>frames * Bands</c> values, a frame after a
-    /// frame.
-    /// </summary>
-    float[] Frames(ReadOnlySpan<float> audio);
+    /// <summary>Frames at each end of a window that hear too little of what is beyond it: where the music goes on, the next window answers for
+    /// them.</summary>
+    int EdgeFrames { get; }
 
     /// <summary>
-    /// The score of each class for each of the <c>n</c> windows in <paramref name="windows"/> (<c>n * Field * Bands</c> values, frames in time
-    /// order): <c>n * 25</c>
-    /// values, <c>n</c> rows of the classes in <see cref="ChordClasses"/>' order.
+    /// The scores of the frames of <paramref name="audio"/>, from one to <see cref="WindowFrames"/> of them: <c>n</c> frames are exactly
+    /// <c>(n - 1) * HopSamples + FrameSamples</c> samples, and frame <c>i</c> spans <c>FrameSamples</c> of them from <c>i * HopSamples</c> on. A file
+    /// shorter than a window is given at its own length, because silence after it would change how loud its music seems.
     /// </summary>
-    float[] Score(ReadOnlySpan<float> windows);
+    ChordFrames Score(ReadOnlySpan<float> audio);
 }

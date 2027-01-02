@@ -15,7 +15,7 @@ graph TD
     Audio[TrayKey.Audio<br/>WASAPI capture, media sessions]
     Key[TrayKey.KeyDetection<br/>own networks, S-KEY, madmom, chroma]
     Tempo[TrayKey.TempoDetection<br/>pulse, beat networks]
-    Chord[TrayKey.ChordDetection<br/>madmom chord network]
+    Chord[TrayKey.ChordDetection<br/>our chord network]
     Eval[TrayKey.Evaluation<br/>replay and scoring]
     Updates[TrayKey.Updates<br/>optional: asks GitHub for the latest release<br/>and, when asked, downloads it]
     Core[TrayKey.Core<br/>depends on nothing]
@@ -114,7 +114,7 @@ window) both call `SongAnalyzer.Analyze` in Core, so the two show the same numbe
   - `AudioReplay` with `TrackContinuity.Playing`, so a rest inside the song is a rest and not the end of the music; `DisplayTally` summarises its
     readings into the key, the BPM and the `KeySections`;
   - `BeatReplay`, for the beats;
-  - `ChordOffline`, madmom's chord network over the whole file (the live panel never runs it);
+  - `ChordOffline`, TrayKey's own chord network over the whole file (the live panel never runs it);
   - `Waveform` and `NotesTimeline`, for the overview and the notes.
 
   The chords are the one exception to "independent": the network runs beside the rest, but the chords are cut into segments after the beats are known, so each change can be put on a beat (a change within 0.12 s of a beat or half beat moves onto it), a change is placed 0.05 s earlier and a chord must last 0.5 s. The model's probability for each chord is kept, and a chord under half of it is marked unsure; the model knows only major and minor, and its input is neither lifted in level nor corrected for tuning.

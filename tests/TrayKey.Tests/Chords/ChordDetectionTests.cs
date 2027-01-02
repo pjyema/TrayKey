@@ -8,71 +8,99 @@ using TrayKey.KeyDetection;
 namespace TrayKey.Tests;
 
 /// <summary>
-/// madmom's chord network over ONNX Runtime: the shapes its two graphs promise, and a whole synthetic progression read the way a whole file is. They
-/// run when the model
-/// has been fetched (<c>models/fetch-models.ps1</c>) and are skipped otherwise, like the key models' tests.
+/// The chord networks over ONNX Runtime: the scores each promises for a window, and a whole synthetic progression read the way a whole file is. Each
+/// runs when its model has been fetched (<c>models/fetch-models.ps1</c>) and is skipped otherwise, like the key models' tests.
 /// </summary>
 public class ChordDetectionTests
 {
-    private const int Rate = MadmomOnnxChordDetector.ModelSampleRate;
+    private const int Rate = TrayKeyOnnxChordDetector.ModelSampleRate;
 
-    private static MadmomOnnxChordDetector? TryCreate(out ChordCrf? crf, out string reason)
+    /// <summary>TrayKey's own network, or madmom's, which the command line can compare it with. Both are optional files.</summary>
+    private static IChordDetector? TryCreate(bool madmom, out ChordCrf? crf, out string reason)
     {
         crf = null;
-        if (!ModelLocator.TryReadChordModel(out ChordModelData? model, out reason))
+        if (madmom)
+        {
+            if (!ModelLocator.TryReadMadmomChordModel(out MadmomChordModelData? theirs, out reason))
+            {
+                return null;
+            }
+
+            crf = theirs.Crf;
+            return new MadmomOnnxChordDetector(theirs);
+        }
+
+        if (!ModelLocator.TryReadChordModel(out ChordModelData? own, out reason))
         {
             return null;
         }
 
-        crf = model.Crf;
-        return new MadmomOnnxChordDetector(model);
+        crf = own.Crf;
+        return new TrayKeyOnnxChordDetector(own);
     }
 
-    [Fact]
-    public void TheFrontEnd_GivesAFrameOf113BandsForEveryHop_AndNoneForLessThanAFrameOfAudio()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AWindow_IsScoredForTwentyFiveChordsAFrame_AtAnyWholeNumberOfFramesUpToItsOwn(bool madmom)
     {
-        using MadmomOnnxChordDetector? detector = TryCreate(out _, out string reason);
+        IChordDetector? detector = TryCreate(madmom, out _, out string reason);
         Assert.SkipWhen(detector is null, reason);
+        using var owner = (IDisposable)detector!;
+        int samples = ((detector!.WindowFrames - 1) * detector.HopSamples) + detector.FrameSamples;
 
-        float[] tone = ToneFixtures.Sine(440f, Rate, seconds: 3.0);
-        int expectedFrames = ((tone.Length - detector!.FrameSamples) / detector.HopSamples) + 1;
+        ChordFrames found = detector.Score(ToneFixtures.Sine(440f, Rate, seconds: 60).AsSpan(0, samples));
 
-        float[] frames = detector.Frames(tone);
-
-        Assert.Equal(expectedFrames * detector.Bands, frames.Length);
-        Assert.All(frames, value => Assert.True(float.IsFinite(value) && value >= 0f));
-        Assert.Empty(detector.Frames(new float[detector.FrameSamples - 1]));
-        Assert.True(frames.Max() > 0.5f, "a tone at a level a person would play it at lights some bands");
+        Assert.Equal(detector.WindowFrames * ChordClasses.Count, found.Chords.Length);
+        Assert.All(found.Chords, score => Assert.True(float.IsFinite(score)));
+        Assert.Equal(madmom ? 0 : detector.WindowFrames * MusicalKey.Count, found.Keys.Length);
+        Assert.Throws<ArgumentException>(() => detector.Score(new float[samples - 1]));
+        Assert.Throws<ArgumentException>(() => detector.Score(new float[samples + detector.HopSamples]));
+        foreach (int frames in (int[])[1, 2, 7])
+        {
+            Assert.Equal(
+                frames * ChordClasses.Count,
+                detector.Score(new float[((frames - 1) * detector.HopSamples) + detector.FrameSamples]).Chords.Length);
+        }
     }
 
-    [Fact]
-    public void TheNetwork_ScoresEveryWindow_ForTwentyFiveChords_AndRefusesWholeWindowsOnly()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ASyntheticProgression_AmDmEAm_IsFoundInOrder_ReadAsAWholeFile(bool madmom)
     {
-        using MadmomOnnxChordDetector? detector = TryCreate(out _, out string reason);
+        IChordDetector? detector = TryCreate(madmom, out ChordCrf? crf, out string reason);
         Assert.SkipWhen(detector is null, reason);
-        var windows = new float[3 * detector!.Field * detector.Bands];
-
-        float[] scores = detector.Score(windows);
-
-        Assert.Equal(3 * ChordClasses.Count, scores.Length);
-        Assert.All(scores, score => Assert.True(float.IsFinite(score)));
-        Assert.Throws<ArgumentException>(() => detector.Score(new float[(detector.Field * detector.Bands) + 1]));
-        Assert.Empty(detector.Score([]));
-    }
-
-    [Fact]
-    public void ASyntheticProgression_AmDmEAm_IsFoundInOrder_ReadAsAWholeFile()
-    {
-        using MadmomOnnxChordDetector? detector = TryCreate(out ChordCrf? crf, out string reason);
-        Assert.SkipWhen(detector is null, reason);
+        using var owner = (IDisposable)detector!;
         float[] audio = ToneFixtures.RenderProgression(ToneFixtures.AMinorProgression, Rate, secondsPerChord: 2.0, repeats: 3);
 
-        int[] path = ChordOffline.Decode(crf!, ChordOffline.Scores(detector!, audio, TestContext.Current.CancellationToken));
+        int[] path = ChordOffline.Decode(crf!, ChordOffline.Scores(detector!, audio, TestContext.Current.CancellationToken).Chords);
 
         // A run of half a second or more is a chord and not a flicker; a frame is a tenth of a second.
         string[] shown = [.. ChordSegments.Runs(path).Where(run => run.Length >= 5).Select(run => ChordClasses.Labels[run.Class])];
         string[] progression = ["A:min", "D:min", "E:maj", "A:min"];
         Assert.True(IsInOrder(progression, shown), $"the progression Am Dm E Am was not found in order in: {string.Join(' ', shown)}");
+    }
+
+    /// <summary>The keys leave the graph in the order of <see cref="MusicalKey.Index"/>, which no shape says: another order would name another key
+    /// for every song.</summary>
+    [Theory]
+    [InlineData(0, "A minor")]
+    [InlineData(3, "C minor")]
+    [InlineData(-4, "F minor")]
+    public void TheKeysOfOurOwnNetwork_AreInTheOrderOfMusicalKey(int semitones, string expected)
+    {
+        IChordDetector? detector = TryCreate(madmom: false, out _, out string reason);
+        Assert.SkipWhen(detector is null, reason);
+        using var owner = (IDisposable)detector!;
+        (int Bass, int[] Chord)[] progression =
+            [.. ToneFixtures.AMinorProgression.Select(part => (part.Bass + semitones, part.Chord.Select(note => note + semitones).ToArray()))];
+        float[] audio = ToneFixtures.RenderProgression(progression, Rate, secondsPerChord: 2.0, repeats: 3);
+
+        float[] keys = ChordOffline.Scores(detector!, audio, TestContext.Current.CancellationToken).Keys;
+
+        float[] total = [.. Enumerable.Range(0, MusicalKey.Count).Select(key => keys.Where((_, i) => i % MusicalKey.Count == key).Sum())];
+        Assert.Equal(KeyNotation.Parse(expected), MusicalKey.FromIndex(Array.IndexOf(total, total.Max())));
     }
 
     /// <summary>Whether <paramref name="wanted"/> occurs as a subsequence of <paramref name="shown"/>: the chords it hears in the order they are

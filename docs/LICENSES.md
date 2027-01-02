@@ -48,11 +48,11 @@ copy go by another name (GPLv3 §5(a) already makes it say it was changed).
 
 **Model files are separate works (an aggregate), in the same release.** madmom's networks (CC BY-NC-SA 4.0) cannot
 be put under the GPL, and no licence, the GPL included, is listed as compatible with BY-NC-SA 4.0. They stay
-anyway, because the chords and the beat light need them, the key network is the fallback when TrayKey's own
+anyway, because the beat light needs them, the key network is the fallback when TrayKey's own
 is missing, and a separate download makes the default app worse for no legal gain. The reasons we read them as separate works: they are separate files in `models\` with their own
-licence file; ONNX Runtime loads them as data; they are fetched and hosted apart (the three prereleases); and
-they are optional at every level (`-SkipMadmom`, `-SkipChords`, `-SkipBeats`; without them the key is the same, as it
-comes from TrayKey's own networks, and there are no chords and no beat). The GPL does not reach separate and
+licence file; the app loads them as data; they are fetched and hosted apart (a prerelease each); and
+they are optional at every level (`-SkipMadmom`, `-SkipBeats`; without them the key and the chords are the same, as they
+come from TrayKey's own networks, and there is no beat). The GPL does not reach separate and
 independent works put on the same medium (GPLv3 §5, last paragraph; FAQ `MereAggregation`). Even read as part of the program, their source in the
 preferred form is public (`madmom_models` `7e3dc1b`, pinned) and our exporters are in `tools/models/`. The
 converted files stay CC BY-NC-SA 4.0, and the C# that runs them is not an adaptation of the weights.
@@ -106,9 +106,10 @@ This is an engineer's reading of the licence texts, not legal advice. The points
 | WDL resampler (vendored *inside* NAudio.Core as `NAudio.Dsp.WdlResampler`) | n/a | covered by NAudio's MIT | `MIT` | Ships as part of the NAudio MIT package; **see the note below** |
 | `skey.onnx` model weights | `aaatmy/skey-onnx`, card updated 2026-09-17 | MIT at the pinned commit; since 2026-10-27 Deezer says **non-commercial research only** | none: in no release | Fetched by `fetch-models.ps1` to compare detectors; in releases up to 1.1.0. See §3 |
 | `traykey-key.onnx` (TrayKey's own key networks) | made by `tools/models/train-key`, pinned by hash in `fetch-models.ps1` | GPL-3.0-or-later; one of its spectrograms is nnAudio's, MIT | `GPL-3.0-or-later AND MIT` | Ours; nnAudio's licence text is in `models\traykey-key-LICENSE`; see §3b |
+| `traykey-chords.onnx`, `traykey-chords-crf.json` (TrayKey's own chord network and what its CRF charges; for the song analysis window) | made by `tools/models/train-chords`, pinned by hash in `fetch-models.ps1` | GPL-3.0-or-later | `GPL-3.0-or-later` | Ours; `models\traykey-chords-LICENSE` credits the corpora it learned from; see §3c |
 | `madmom-key.onnx` (madmom's 2018 key network, converted to ONNX) | `madmom_models` `7e3dc1b`, pinned by hash in `fetch-models.ps1` | CC BY-NC-SA 4.0 (**non-commercial**) | `CC-BY-NC-SA-4.0` | madmom_models' own licence file, shipped as `models\madmom-LICENSE`; see §3a. Those files may not be used commercially |
 | Beat tracking code (`BeatFrontEnd`, `LstmNetwork`, `BeatDbn`, `MadmomBeatFollower` in `TrayKey.TempoDetection`) | n/a | BSD (2 clauses), madmom's source licence | `BSD-2-Clause` | madmom's `LICENSE` file ("Source code files"); see §3a for why it applies. Its text is in `THIRD-PARTY-NOTICES.txt` |
-| `madmom-chords-frontend.onnx`, `madmom-chords.onnx` and `madmom-chords-crf.json` (madmom's 2016 chord network, converted to ONNX; for the song analysis window) | `madmom_models` `7e3dc1b`, pinned by hash in `fetch-models.ps1` | CC BY-NC-SA 4.0 (**non-commercial**) | `CC-BY-NC-SA-4.0` | madmom_models' own licence file, shipped as `models\madmom-LICENSE`; see §3a. Adds files to the same non-commercial limit as the key network |
+| `madmom-chords-frontend.onnx`, `madmom-chords.onnx` and `madmom-chords-crf.json` (madmom's 2016 chord network, converted to ONNX) | `madmom_models` `7e3dc1b`, pinned by hash in `fetch-models.ps1` | CC BY-NC-SA 4.0 (**non-commercial**) | none: in no release after 1.1.0 | Fetched by `fetch-models.ps1` to compare chord models; see §3a |
 | `madmom-beats.json` (madmom's 2016 online beat networks, re-laid out as JSON) | `madmom_models` `7e3dc1b`, pinned by hash in `fetch-models.ps1` | CC BY-NC-SA 4.0 (**non-commercial**) | `CC-BY-NC-SA-4.0` | madmom_models' own licence file, shipped as `models\madmom-LICENSE`; see §3a. Adds a file to the same non-commercial limit |
 
 ### Note on the WDL resampler
@@ -247,17 +248,14 @@ each repository's licence file (GitHub API) and README.
 - **Without it:** nothing changes while TrayKey's own networks are there (§3b); without those too, the app has only its basic key detector.
   `fetch-models.ps1 -SkipMadmom` leaves it out.
 
-**madmom's chord network, for whole files.**
+**madmom's chord network, for comparing.** It named the chords of the song window until TrayKey's own (§3c) took its place, and releases up to 1.1.0 carry it.
 
 - **The files:** `tools/models/export-madmom-chords.py` converts `chords/2016/chords_cnnfeat.pkl` and `chords_cnncrf.pkl` (madmom_models `7e3dc1b`, the same commit as the key's, pinned by
   SHA-256 in the script) into `madmom-chords-frontend.onnx`, `madmom-chords.onnx` and `madmom-chords-crf.json`. The conversion is an adaptation, so it is CC BY-NC-SA 4.0 as the weights are.
-- **How it reaches people:** hosted as assets of this repository's prerelease `models-madmom-chords-2016`, with `madmom-LICENSE` and the export's manifest, never in git (`tools/models/README.md` says how the release is re-created, and
-  `tools/models/madmom-chords-release-notes.md` holds its notes). `models/fetch-models.ps1` fetches it, pinned by SHA-256; if the
-  release cannot be fetched the script warns and the song analysis window shows no chords.
-- **What a release carries:** `madmom-LICENSE`, an attribution in `THIRD-PARTY-NOTICES.txt` and a provenance section in `models/PROVENANCE.txt` (`tools/release/build-release.ps1`). The chord's weights add files to
-  the same non-commercial limit as the key network (§1).
+- **How it reaches people:** it does not. It is hosted as assets of this repository's prerelease `models-madmom-chords-2016`, with `madmom-LICENSE` and the export's manifest, never in git
+  (`tools/models/README.md` says how the release is re-created, and `tools/models/madmom-chords-release-notes.md` holds its notes). `models/fetch-models.ps1` fetches it, pinned by SHA-256, for the
+  tests and for `--chord-model madmom`; the app never reads chords with it and `tools/release/build-release.ps1` leaves it out.
 - **The code:** unchanged, GPL-3.0-or-later; madmom's own code (BSD) is not used, only its weights, in our graphs.
-- **Without it:** no chords are shown, and `fetch-models.ps1 -SkipChords` leaves it out.
 
 **madmom's online beat networks (checked 2026-10-04).**
 
@@ -289,6 +287,33 @@ each repository's licence file (GitHub API) and README.
 - **What it did not learn from:** another model's answers. The clips were labelled by networks trained here on the songs' labels alone (`teacher.py`), so nothing
   of S-KEY's or madmom's weights is distilled in it.
 - **How it reaches people:** as an asset of the prerelease `models-traykey-key-1`, with its licence, never in git; `fetch-models.ps1` pins both by SHA-256.
+
+## 3c. TrayKey's own chord network
+
+`traykey-chords.onnx` and `traykey-chords-crf.json` are made by this project (`tools/models/train-chords`), and name the chords in the song window. Added 2027-01-02.
+
+- **What is in it:** one network of our own, from random weights, behind a spectrogram of our own. The CRF file holds the class names and one number, what
+  a change of chord costs. No part of madmom's or of anyone else's weights is in either.
+- **Its licence:** GPL-3.0-or-later, as the code is (`tools/models/train-chords/LICENSE-MODEL.txt`, shipped as `traykey-chords-LICENSE`). It has no
+  non-commercial limit.
+- **What it learned from**, all of it offered under licences that allow commercial use:
+
+| Collection | Licence | What it taught |
+|---|---|---|
+| AAM: Artificial Audio Multitracks (Ostermann, Vatolkin and Ebeling, EURASIP JASMP 2023; [Zenodo 5794629](https://zenodo.org/records/5794629)), 700 pieces | CC BY 4.0 | chords, keys, notes |
+| RUBATO (Venohr, Schafferhans, Ding, Schwär and Weiß, 2026; [Zenodo 23472735](https://zenodo.org/records/23472735)), the 309 recordings that have a chord annotation and are CC0, public domain, CC BY or CC BY-SA themselves | CC BY 3.0 | chords, keys, notes |
+| MusicNet (Thickstun, Harchaoui and Kakade, ICLR 2017; [Zenodo 5120004](https://zenodo.org/records/5120004)), 237 recordings | CC BY 4.0 | notes, and chords worked out from them |
+| Slakh2100 (Manilow, Wichern, Seetharaman and Le Roux, WASPAA 2019; [Zenodo 4599666](https://zenodo.org/records/4599666)), 1,633 mixes, without the works of its set that the scored sets hold | CC BY 4.0 | notes, and chords worked out from them |
+| Guitar-TECHS (Pedroza, Abreu, Corey and Roman, ICASSP 2025; [Zenodo 14963133](https://zenodo.org/records/14963133)) | CC BY 4.0 | chords, notes |
+| FMAKv2 (Kong) and FMAK (Wong and Hernandez), 4,249 songs; Beatport EDM Key (Faraldo), 1,344 clips | CC BY 4.0; CC BY-SA 4.0 | keys; the songs of FMAKv2 also chords, as an earlier network of ours names them |
+| Tracks composed by program for this project, 3,000 of a minute and 2,993 of 30 s to 3 minutes whose every chord was set beforehand | ours; played by free soundfonts, by synthesizers of our own and by the factory sounds of Surge XT (GPL-3.0), none of which is in the files | chords, keys, notes |
+
+- **The FMA recordings** behind FMAKv2's labels are each under the Creative Commons licence its artist chose, some of them NonCommercial or
+  NoDerivatives, as for the key networks (§3b). The audio was read on one machine and none of it is in the files or the repository. That trained weights are not a
+  copy or an adaptation of what they learned from is this project's reading (§6), not a settled point of law.
+- **What it did not learn from:** another model's answers, but those of networks trained here on the same collections. Nothing of madmom's or S-KEY's is
+  distilled in it.
+- **How it reaches people:** as assets of the prerelease `models-traykey-chords-1`, with its licence, never in git; `fetch-models.ps1` pins each by SHA-256.
 
 ---
 
@@ -431,9 +456,10 @@ For the chords of the song analysis window (`traykey --eval --chords`; checked 2
 | Dataset | What it is | Terms |
 |---|---|---|
 | GuitarSet (Xi, Bittner, Pauwels, Ye, Bello; Zenodo 3371780, v1.1.0) | 360 excerpts of acoustic guitar with the chords as the lead sheet gave them and as played; the 180 comping excerpts are scored | CC BY 4.0, annotations and audio. Used only to evaluate: `tools/datasets/fetch-guitarset.ps1` writes `.lab` files outside the repository |
-| AAM (Ostermann, Vatolkin, Ebeling; Zenodo 5794629, v1.1.0) | 3,000 algorithmic pieces rendered from real instrument samples, with exact chords, keys and beats; a seeded sample of 300 of the first 1,000 is scored | CC BY 4.0. The audio stays outside the repository |
-| Beethoven Piano Sonata Dataset (Zeitler, Weiß, Konz, Müller; Zenodo 12783403, v2) | The first movements of the 32 piano sonatas in four public-domain recordings, with global and local keys; all 128 recordings are scored for key | CC BY 3.0. Used only to evaluate: `tools/datasets/fetch-bpsd.ps1`; the audio stays outside the repository |
-| Schubert Winterreise Dataset (Weiß et al.; Zenodo 10839767, v2.1) | 24 songs in two recordings, with global and local keys; all 48 are scored for key | CC BY 3.0; the SC06 performance may not be redistributed in modified form. `tools/datasets/fetch-winterreise.ps1`; the audio stays outside the repository |
+| AAM (Ostermann, Vatolkin, Ebeling; Zenodo 5794629, v1.1.0) | 3,000 algorithmic pieces rendered from real instrument samples, with exact chords, keys and beats; a seeded sample of 300 of the first 1,000 is scored, and the chord network learned from the other 700 (§3c) | CC BY 4.0. The audio stays outside the repository |
+| Beethoven Piano Sonata Dataset (Zeitler, Weiß, Konz, Müller; Zenodo 12783403, v2) | The first movements of the 32 piano sonatas in four public-domain recordings, with global and local keys and chords; all 128 recordings are scored for key and chords | CC BY 3.0. Used only to evaluate: `tools/datasets/fetch-bpsd.ps1`; the audio stays outside the repository |
+| Schubert Winterreise Dataset (Weiß et al.; Zenodo 10839767, v2.1) | 24 songs in two recordings, with global and local keys and chords; all 48 are scored for key and chords | CC BY 3.0; the SC06 performance may not be redistributed in modified form. `tools/datasets/fetch-winterreise.ps1`; the audio stays outside the repository |
+| RWC Music Database: Popular Music (Goto et al., ISMIR 2002; audio Zenodo 17177919, chords [`rwc-music/rwc-annotations`](https://github.com/rwc-music/rwc-annotations)) | 100 pop songs recorded for research, with chords; all are scored | CC BY-NC 4.0. Used only to evaluate, never to teach or to choose: nothing of it is in the repository or a release |
 
 What is committed of our runs is `docs/eval/*.json`: per-track file names, the labels the datasets supply (key and BPM) and our own results, never audio. [`docs/eval/README.md`](eval/README.md)
 says which dataset each file scores and under what terms its labels are used. GiantSteps Key and Tempo, Ballroom and GTZAN's tempo labels carry no licence: they appear as numbers beside our

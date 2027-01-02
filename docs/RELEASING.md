@@ -79,7 +79,7 @@ last chance. The release's notes can still be edited.
 
 ## Building by hand
 
-The installer has two optional parts, the song analyser and the update checker, a tick box among the options (`installer/TrayKey.iss`: the task `analyser`; the chord model's `madmom-chords*` files and the *Open with*
+The installer has two optional parts, the song analyser and the update checker, a tick box among the options (`installer/TrayKey.iss`: the task `analyser`; the chord model's `traykey-chords*` files and the *Open with*
 registry entries are tagged `Tasks: analyser`). The staged folder, and so the ZIP, always holds everything, and `TrayKey.files` lists every staged file whatever an
 install took, so an upgrade removes the optional files of an earlier install before it writes the ticked ones. To check a change to it, run the setup silently into a throwaway
 folder with `/DIR=<folder> /VERYSILENT /TASKS=""` (no chord model, no registry entries) and again with `/TASKS=analyser`, then uninstall it

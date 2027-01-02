@@ -232,7 +232,7 @@ public class ChordRareFoldTests
         Assert.Equal(1.5, ChordRareFold.DefaultSeconds);
         Assert.Equal(0.35, ChordRareFold.DefaultShare);
         Assert.Equal(0.4, ChordRareFold.DefaultLength);
-        Assert.Equal(ChordRareFold.DefaultSeconds, ChordOptions.Default.FoldRareSeconds);
+        Assert.Equal(0, ChordOptions.Default.FoldRareSeconds);
         Assert.Equal(ChordRareFold.DefaultShare, ChordOptions.Default.FoldRareShare);
         Assert.Equal(ChordRareFold.DefaultLength, ChordOptions.Default.FoldRareLength);
     }

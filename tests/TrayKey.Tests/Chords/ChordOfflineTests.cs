@@ -4,7 +4,8 @@
 
 namespace TrayKey.Tests;
 
-/// <summary>The model read the way madmom reads a whole file:.</summary>
+/// <summary>A chord model over a whole file: every frame scored once, from a window with music on both sides, and the CRF's path through
+/// them.</summary>
 public class ChordOfflineTests
 {
     private const int K = ChordClasses.Count;
@@ -15,31 +16,90 @@ public class ChordOfflineTests
     private static float[] Music(params (int Class, double Seconds)[] parts) =>
         [.. parts.SelectMany(part => Enumerable.Repeat(FakeChordDetector.Level(part.Class), (int)Math.Round(part.Seconds * Rate)))];
 
-    [Fact]
-    public void TheScores_AreOneForEveryFrameCentredOnEveryHop_ForAsManyFramesAsMadmomMakes()
-    {
-        float[] audio = Music((3, 1.0), (5, 1.0));          // 44,100 samples: 20 frames
-
-        float[] scores = ChordOffline.Scores(new FakeChordDetector(), audio, TestContext.Current.CancellationToken);
-
-        Assert.Equal(20 * K, scores.Length);
-        int[] chosen = [.. Enumerable.Range(0, 20).Select(frame => Array.IndexOf(scores[(frame * K)..((frame + 1) * K)], 10f))];
-        Assert.Equal([.. Enumerable.Repeat(3, 10), .. Enumerable.Repeat(5, 10)], chosen);
-        Assert.Empty(ChordOffline.Scores(new FakeChordDetector(), [], TestContext.Current.CancellationToken));
-    }
+    private static int[] Chosen(float[] scores) =>
+        [.. Enumerable.Range(0, scores.Length / K).Select(frame => Array.IndexOf(scores[(frame * K)..((frame + 1) * K)], 10f))];
 
     [Fact]
-    public void AWholeFileWindow_IsCompleteOnBothSides_WithZeroFramesBeyondTheEnds()
+    public void TheScores_AreOneForEveryFrameCentredOnEveryHop_HoweverManyWindowsTheFileTakes()
     {
         var detector = new FakeChordDetector();
 
-        ChordOffline.Scores(detector, Music((4, 1.0)), TestContext.Current.CancellationToken);
+        ChordFrames found = ChordOffline.Scores(detector, Music((3, 7.0), (5, 8.0), (1, 2.5)), TestContext.Current.CancellationToken);
 
-        float[] first = detector.Windows[0];
-        float[] last = detector.Windows[^1];
-        Assert.All(Enumerable.Range(0, 11), position => Assert.Equal(0f, first[position * 113]));
-        Assert.All(Enumerable.Range(11, 10), position => Assert.NotEqual(0f, first[position * 113]));        // frames 0 to 9 exist; 10 frames
-        Assert.All(Enumerable.Range(12, 11), position => Assert.Equal(0f, last[position * 113]));    // after the last frame: zeros, as madmom pads
+        Assert.Equal([.. Enumerable.Repeat(3, 70), .. Enumerable.Repeat(5, 80), .. Enumerable.Repeat(1, 25)], Chosen(found.Chords));
+        Assert.Empty(found.Keys);
+        Assert.True(detector.Windows.Count > 2);
+        Assert.Empty(ChordOffline.Scores(new FakeChordDetector(), [], TestContext.Current.CancellationToken).Chords);
+    }
+
+    [Fact]
+    public void AFileShorterThanAWindow_IsGivenAtItsOwnLength_AndNotFilledUpWithSilence()
+    {
+        var detector = new FakeChordDetector();
+
+        ChordFrames found = ChordOffline.Scores(detector, Music((4, 1.0)), TestContext.Current.CancellationToken);
+
+        float[] window = Assert.Single(detector.Windows);
+        int half = detector.FrameSamples / 2;
+        Assert.Equal((9 * detector.HopSamples) + detector.FrameSamples, window.Length);
+        Assert.All(window[..half], sample => Assert.Equal(0f, sample));
+        Assert.All(window[half..], sample => Assert.Equal(FakeChordDetector.Level(4), sample));
+        Assert.Equal([.. Enumerable.Repeat(4, 10)], Chosen(found.Chords));
+    }
+
+    [Theory]
+    [InlineData(6.0)]
+    [InlineData(6.1)]
+    [InlineData(11.0)]
+    [InlineData(16.3)]
+    public void OnlyTheFilesOwnEnds_ComeFromTheEdgeOfAWindow_AndNoWindowRunsPastTheFile(double seconds)
+    {
+        var detector = new DetectorThatNamesItsFrames();
+
+        float[] chords = ChordOffline.Scores(detector, new float[(int)Math.Round(seconds * Rate)], TestContext.Current.CancellationToken).Chords;
+
+        int frames = (int)Math.Round(seconds * 10);
+        int[] place = [.. Enumerable.Range(0, frames).Select(frame => (int)chords[frame * K])];
+        int edge = detector.EdgeFrames;
+        Assert.Equal(Enumerable.Range(0, edge), place[..edge]);
+        Assert.Equal(Enumerable.Range(detector.WindowFrames - edge, edge), place[^edge..]);
+        Assert.All(place[edge..^edge], at => Assert.InRange(at, edge, detector.WindowFrames - edge - 1));
+    }
+
+    [Fact]
+    public void AModelThatKnowsKeys_GivesThemForEveryFrameToo()
+    {
+        var key = KeyNotation.Parse("E minor");
+
+        ChordFrames found = ChordOffline.Scores(new FakeChordDetector { Key = key }, Music((3, 15.0)), TestContext.Current.CancellationToken);
+
+        Assert.Equal(150 * MusicalKey.Count, found.Keys.Length);
+        Assert.All(Enumerable.Range(0, 150), frame => Assert.Equal(-0.01f, found.Keys[(frame * MusicalKey.Count) + key.Index]));
+    }
+
+    /// <summary>Scores the first class of each frame with the frame's place in its window.</summary>
+    private sealed class DetectorThatNamesItsFrames : IChordDetector
+    {
+        public int SampleRate => Rate;
+
+        public int FrameSamples => 4096;
+
+        public int HopSamples => 2205;
+
+        public int WindowFrames => 60;
+
+        public int EdgeFrames => 5;
+
+        public ChordFrames Score(ReadOnlySpan<float> audio)
+        {
+            var chords = new float[WindowFrames * K];
+            for (int frame = 0; frame < WindowFrames; frame++)
+            {
+                chords[frame * K] = frame;
+            }
+
+            return new ChordFrames(chords, []);
+        }
     }
 
     [Fact]
@@ -113,7 +173,7 @@ public class ChordOfflineTests
     [Fact]
     public void OnScoresThatLeaveNoDoubt_TheDecodedClassIsAlmostCertain()
     {
-        float[] scores = ChordOffline.Scores(new FakeChordDetector(), Music((3, 1.0), (5, 1.0)), TestContext.Current.CancellationToken);
+        float[] scores = ChordOffline.Scores(new FakeChordDetector(), Music((3, 1.0), (5, 1.0)), TestContext.Current.CancellationToken).Chords;
 
         int[] path = ChordOffline.Decode(Flat, scores);
         float[] posteriors = ChordOffline.Posteriors(Flat, scores);

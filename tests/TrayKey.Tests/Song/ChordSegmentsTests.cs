@@ -43,24 +43,24 @@ public class ChordSegmentsTests
     }
 
     [Fact]
-    public void AFlickerUnderHalfASecond_IsFoldedIntoTheLongerNeighbour()
+    public void AFlickerUnderTheShortestChord_IsFoldedIntoTheLongerNeighbour()
     {
-        IReadOnlyList<ChordSegment> segments = ChordSegments.FromPath(Path((C, 30), (F, 4), (G, 20)), Hop, durationSeconds: 5.4);
+        IReadOnlyList<ChordSegment> segments = ChordSegments.FromPath(Path((C, 30), (F, 2), (G, 20)), Hop, durationSeconds: 5.2);
 
         Assert.Equal(2, segments.Count);
         Assert.Equal(new Chord(0, ChordQuality.Major), segments[0].Chord);
-        Assert.Equal(3.4, segments[0].EndSeconds, precision: 9);          // the longer neighbour took the flicker
+        Assert.Equal(3.2, segments[0].EndSeconds, precision: 9);          // the longer neighbour took the flicker
         Assert.Equal(new Chord(7, ChordQuality.Major), segments[1].Chord);
     }
 
     [Fact]
-    public void AChordOfHalfASecond_IsKept_AndOneOfFourTenthsIsKeptOnlyWhenTheShortestIsLower()
+    public void AChordOfThreeTenths_IsKept_AndOneOfTwoTenthsIsKeptOnlyWhenTheShortestIsLower()
     {
-        int[] path = Path((C, 30), (F, 5), (G, 20));
+        int[] path = Path((C, 30), (F, 3), (G, 20));
 
-        Assert.Equal(3, ChordSegments.FromPath(path, Hop, durationSeconds: 5.5).Count);
-        Assert.Equal(2, ChordSegments.FromPath(Path((C, 30), (F, 4), (G, 20)), Hop, durationSeconds: 5.4).Count);
-        Assert.Equal(3, ChordSegments.FromPath(Path((C, 30), (F, 4), (G, 20)), Hop, durationSeconds: 5.4, shortestSeconds: 0.3).Count);
+        Assert.Equal(3, ChordSegments.FromPath(path, Hop, durationSeconds: 5.3).Count);
+        Assert.Equal(2, ChordSegments.FromPath(Path((C, 30), (F, 2), (G, 20)), Hop, durationSeconds: 5.2).Count);
+        Assert.Equal(3, ChordSegments.FromPath(Path((C, 30), (F, 2), (G, 20)), Hop, durationSeconds: 5.2, shortestSeconds: 0.1).Count);
     }
 
     [Fact]
@@ -220,13 +220,13 @@ public class ChordSegmentsTests
     [Fact]
     public void TheFramesAFoldGaveToASegment_CountWithTheProbabilityOfTheChordThatTookThem()
     {
-        int[] path = Path((C, 30), (F, 4), (G, 20));
-        float[] posteriors = Posteriors(path, frame => frame < 30 ? (C, 0.9f) : frame < 34 ? (C, 0.1f) : (G, 1f));
+        int[] path = Path((C, 30), (F, 2), (G, 20));
+        float[] posteriors = Posteriors(path, frame => frame < 30 ? (C, 0.9f) : frame < 32 ? (C, 0.1f) : (G, 1f));
 
-        IReadOnlyList<ChordSegment> segments = ChordSegments.FromPath(path, Hop, durationSeconds: 5.4, posteriors: posteriors);
+        IReadOnlyList<ChordSegment> segments = ChordSegments.FromPath(path, Hop, durationSeconds: 5.2, posteriors: posteriors);
 
         Assert.Equal(2, segments.Count);
-        Assert.Equal(((30 * 0.9) + (4 * 0.1)) / 34, segments[0].Confidence, precision: 6);
+        Assert.Equal(((30 * 0.9) + (2 * 0.1)) / 32, segments[0].Confidence, precision: 6);
         Assert.Equal(1.0, segments[1].Confidence, precision: 6);
     }
 

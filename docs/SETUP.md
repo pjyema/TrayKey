@@ -15,7 +15,7 @@ winget install Git.Git                     # if git is not installed yet
 git clone https://github.com/pjyema/TrayKey.git
 cd TrayKey
 
-pwsh models/fetch-models.ps1               # once: TrayKey's own key networks, S-KEY, and madmom's key, chord and beat networks, each hash-checked
+pwsh models/fetch-models.ps1               # once: TrayKey's own key and chord networks, S-KEY, and madmom's key, chord and beat networks, each hash-checked
 dotnet build
 dotnet test                                # passes with no audio device and even without the models
 dotnet run --project src/TrayKey.Tray  # the tray app; needs a real audio output device
@@ -110,15 +110,19 @@ database, and a known vulnerability at any severity fails it (`NU1901`-`NU1904`,
 TrayKey's own key networks (`traykey-key.onnx`) are what the app listens with. They are trained by `tools/models/train-key` and fetched from the
 prerelease `models-traykey-key-1`; without them the app listens with madmom's key network.
 
+TrayKey's own chord network (`traykey-chords.onnx`, with its CRF in `traykey-chords-crf.json`) names the chords of the song analysis window and helps to
+find where a song changes key. It is trained by `tools/models/train-chords` and fetched from the prerelease `models-traykey-chords-1`; without it the
+window shows no chords.
+
 S-KEY (Deezer Research, ICASSP 2025) comes from a community ONNX export, [`aaatmy/skey-onnx`](https://huggingface.co/aaatmy/skey-onnx),
 pinned to a commit (not `main`). It is there to compare detectors and for the tests: the app never listens with it and no release carries it,
 since Deezer allows the weights for non-commercial research only ([`LICENSES.md`](LICENSES.md), section 3). Madmom's key, chord and beat networks are this project's own exports, fetched
 from three prereleases of the repository (`models-madmom-key-2018`, `models-madmom-chords-2016`, `models-madmom-beats-2016`) under
-CC BY-NC-SA 4.0 (non-commercial). Each is optional: without TrayKey's own networks and madmom's key network the tray falls back to the basic chroma-template detector; without the chord network the song analysis shows no chords; without the beat networks the key's light follows
+CC BY-NC-SA 4.0 (non-commercial). Each is optional: without TrayKey's own key networks and madmom's key network the tray falls back to the basic chroma-template detector; madmom's chord network is there only to compare TrayKey's own with (`--chord-model madmom`), and no release carries it; without the beat networks the key's light follows
 the energy and the peaks and finds no beat. [`models/README.md`](../models/README.md) lists every file, its size and its purpose, and
 the script's `-SkipTrayKey`, `-SkipMadmom`, `-SkipChords` and `-SkipBeats` leave each set out on purpose.
 
-The input of both, S-KEY's and TrayKey's own, is raw mono float32 PCM at exactly 22,050 Hz, shape `[1, N]`, at least 3 s. S-KEY's chain is: upstream
+The input of both key models, S-KEY's and TrayKey's own, is raw mono float32 PCM at exactly 22,050 Hz, shape `[1, N]`, at least 3 s. S-KEY's chain is: upstream
 checkpoint (`deezer/skey`, file `skey/models/skey.pt`, pinned by commit and SHA-256 in the export's `manifest.json`),
 then the community export, then our pinned files. Each link is pinned by a commit or a hash, so a change anywhere
 fails the fetch instead of passing silently. `tools/models/README.md` says how the exports are made and checked.
@@ -166,7 +170,7 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"      # also silences the .NET SDK's own C
 
 ```powershell
 dotnet --version                                         # 10.0.4xx
-pwsh models/fetch-models.ps1                             # "OK - all six files verified", then one "OK - ... verified." line each for TrayKey's own key networks and madmom's key, chord and beat networks
+pwsh models/fetch-models.ps1                             # "OK - all six files verified", then one "OK - ... verified." line each for TrayKey's own key and chord networks and madmom's key, chord and beat networks
 dotnet build                                             # 0 warnings, 0 errors
 dotnet test                                              # all pass; the model-dependent tests are skipped only without models/
 pwsh tools/check-tracked-files.ps1                       # "ok N tracked files: no model weights, no audio."

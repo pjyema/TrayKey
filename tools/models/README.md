@@ -2,7 +2,8 @@
 
 Development-only Python. It exports S-KEY from Deezer's own checkpoint and madmom's key, chord and beat networks from their pickles, and
 checks the exports. The app never
-runs it, and nothing here ships. `train-key/` trains TrayKey's own key networks, which do ([its README](train-key/README.md)). The export was made for an experiment in transposition averaging, which was
+runs it, and nothing here ships. `train-key/` and `train-chords/` train TrayKey's own key and chord networks, which do
+([train-key](train-key/README.md), [train-chords](train-chords/README.md)). The export was made for an experiment in transposition averaging, which was
 not adopted; the app ships the community export, which gives the same key on every track checked
 (`docs/research/key.md`). The tooling stays for later work on S-KEY's front end.
 
@@ -93,7 +94,7 @@ Its weights are CC BY-NC-SA 4.0, and so is the export (`docs/LICENSES.md`, secti
 
 ## madmom's chord network
 
-`export-madmom-chords.py` converts madmom's 2016 chord CNN (Korzeniowski and Widmer, MLSP 2016) and its CRF into the model the song analysis window reads whole files with. Two graphs and a JSON file, since a caller
+`export-madmom-chords.py` converts madmom's 2016 chord CNN (Korzeniowski and Widmer, MLSP 2016) and its CRF into the model TrayKey's own chord network is compared with (`--chord-model madmom`). Two graphs and a JSON file, since a caller
 fills the unheard side of a window itself and so the network cannot sit inside one graph:
 
 | File | Input | Output |
@@ -146,15 +147,19 @@ menv\Scripts\python.exe tools/models/make-beat-fixtures.py --export models --out
 
 ### Publishing the model releases in a new repository
 
-`models/fetch-models.ps1` downloads TrayKey's own key networks and madmom's files from four prereleases of the repository named in its
-`$ReleaseRepository` (`models-traykey-key-1`, `models-madmom-key-2018`, `models-madmom-chords-2016` and `models-madmom-beats-2016`). A repository created anew has none of them, so
-the maintainer creates all four **before the first push**, with byte-identical files (the script pins each by SHA-256 and the notes below list
+`models/fetch-models.ps1` downloads TrayKey's own networks and madmom's files from five prereleases of the repository named in its
+`$ReleaseRepository` (`models-traykey-key-1`, `models-traykey-chords-1`, `models-madmom-key-2018`, `models-madmom-chords-2016` and `models-madmom-beats-2016`). A repository created anew has none of them, so
+the maintainer creates all five **before the first push**, with byte-identical files (the script pins each by SHA-256 and the notes below list
 them). Without them every clone has only the basic key detector, with no chords and no beat model, and warns. Run these from a checkout whose `models/` holds the files (made by the exports
 above, or fetched from the old repository's releases):
 
 ```powershell
 gh release create models-traykey-key-1 --repo pjyema/TrayKey --prerelease --title "Model files: TrayKey's own key networks" `
     --notes-file tools/models/traykey-key-release-notes.md models\traykey-key.onnx models\traykey-key-LICENSE
+
+gh release create models-traykey-chords-1 --repo pjyema/TrayKey --prerelease --title "Model files: TrayKey's own chord network" `
+    --notes-file tools/models/traykey-chords-release-notes.md `
+    models\traykey-chords.onnx models\traykey-chords-crf.json models\traykey-chords-LICENSE
 
 gh release create models-madmom-key-2018 --repo pjyema/TrayKey --prerelease --title "Model files: madmom's 2018 key network" `
     --notes-file tools/models/madmom-key-release-notes.md `
@@ -173,4 +178,4 @@ pwsh models/fetch-models.ps1      # now fetches and verifies all of them, from t
 
 Each set of notes carries the licence, the source commit and each file's size and SHA-256. A change to an exporter that changes a byte is a
 new export, published under a new release name and pinned in `fetch-models.ps1`. Until a release exists `fetch-models.ps1` warns, and the app
-runs without that model (no fallback for TrayKey's own key networks; no chords in the song analysis window; a beat light that follows the energy and the peaks).
+runs without that model (no fallback for TrayKey's own key networks; no chords in the song analysis window without TrayKey's own chord network; a beat light that follows the energy and the peaks).

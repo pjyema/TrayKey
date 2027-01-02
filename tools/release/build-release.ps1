@@ -103,14 +103,15 @@ if (Test-Path (Join-Path $app 'TrayKey.Updates.dll')) { throw 'TrayKey.Updates.d
 # 4. The model, with its licences and where it comes from.
 $models = Join-Path $app 'models'
 New-Item -ItemType Directory -Force $models | Out-Null
-# S-KEY's files, which fetch-models.ps1 also gets, stay out: Deezer allows its weights for non-commercial research only (docs/LICENSES.md section 3).
+# S-KEY's files and madmom's chord network, which fetch-models.ps1 also gets, stay out: both are only for comparing. Deezer allows S-KEY's weights for
+# non-commercial research only (docs/LICENSES.md section 3).
 $provenance = @"
 The models in this folder
 =========================
 
 Every file here was checked against a pinned SHA-256 (models/fetch-models.ps1 in the source) before it was
 packaged. TrayKey still runs without this folder, with a simpler, less accurate key detector marked "basic".
-A copy made by the installer with the song analyser left out has no madmom-chords* files, though they are described here.
+A copy made by the installer with the song analyser left out has no traykey-chords* files, though they are described here.
 "@
 
 # TrayKey's own key networks, what the app listens with, when fetch-models.ps1 got them (docs/LICENSES.md section 3b).
@@ -169,36 +170,29 @@ else {
     $missingModels += "madmom's key network (release models-madmom-key-2018)"
 }
 
-# madmom's chord network, for the song analysis window's chords, when fetch-models.ps1 got it: the same licence.
-$chordFiles = 'madmom-chords-frontend.onnx', 'madmom-chords.onnx', 'madmom-chords-crf.json', 'madmom-LICENSE', 'madmom-chords-export-manifest.json'
+# TrayKey's own chord network, for the song analysis window's chords, when fetch-models.ps1 got it (docs/LICENSES.md section 3c).
+$chordFiles = 'traykey-chords.onnx', 'traykey-chords-crf.json', 'traykey-chords-LICENSE'
 if (-not ($chordFiles | Where-Object { -not (Test-Path (Join-Path $root "models\$_")) })) {
     foreach ($file in $chordFiles) { Copy-Item (Join-Path $root "models\$file") $models }
-    $chordHash = (Get-FileHash (Join-Path $models 'madmom-chords.onnx') -Algorithm SHA256).Hash.ToLowerInvariant()
-    $frontEndHash = (Get-FileHash (Join-Path $models 'madmom-chords-frontend.onnx') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $chordHash = (Get-FileHash (Join-Path $models 'traykey-chords.onnx') -Algorithm SHA256).Hash.ToLowerInvariant()
     $provenance += @"
 
 
-The chord model: madmom's chord network, by CP JKU
-==================================================
+TrayKey's own chord network: the chords of the song window
+==========================================================
 
-madmom-chords.onnx           SHA-256 $chordHash
-madmom-chords-frontend.onnx  SHA-256 $frontEndHash
+traykey-chords.onnx  SHA-256 $chordHash
 
-Paper      Korzeniowski, Widmer. "A Fully Convolutional Deep Auditory Model for Musical Chord Recognition."
-           MLSP 2016.
-Upstream   https://github.com/CPJKU/madmom_models, commit 7e3dc1b0cad499792767074d03c38b194b9b0a79,
-           chords/2016/chords_cnnfeat.pkl (SHA-256 59ac731a514880d7ec22ed9ee33935fc1683d2a03d8a7b4b81d26a3da944ce7d) and
-           chords_cnncrf.pkl (SHA-256 4b8a63b4bb5bea076cf1babc76d5cb0a3618e6125d9a3a998f441d61308676af)
-Changed    Converted to two ONNX graphs (madmom's front end at 22,050 Hz, and the network with the CRF's observation
-           weights folded in) and a JSON file of the CRF's transitions, by tools/models/export-madmom-chords.py in
-           TrayKey's source (madmom-chords-export-manifest.json here records the checks). It gives madmom's own
-           chord on every track checked.
-Licence    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (madmom-LICENSE): not for commercial use.
+What       One network trained from nothing for whole songs, with its spectrogram in the same graph; it also names the key
+           around each moment, which helps to find where a song changes key. traykey-chords-crf.json says what a change of chord costs.
+Trained    On the chords, keys and notes of AAM, RUBATO, MusicNet, Slakh2100, Guitar-TECHS, FMAKv2 and Beatport EDM Key, and of
+           tracks composed by program for it (tools/models/train-chords in the source). Never on another project's model.
+Licence    GPL-3.0-or-later (traykey-chords-LICENSE, which credits the corpora).
 "@
 }
 else {
-    Write-Warning "madmom's chord network is not in models/: this build shows no chords for a song."
-    $missingModels += "madmom's chord network (release models-madmom-chords-2016)"
+    Write-Warning "TrayKey's own chord network is not in models/: this build shows no chords for a song."
+    $missingModels += "TrayKey's own chord network (release models-traykey-chords-1)"
 }
 
 # madmom's online beat networks, for the tile's beat light, when fetch-models.ps1 got them: the same licence.

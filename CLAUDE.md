@@ -8,13 +8,13 @@ notes that belong to one machine or one person go in an untracked `CLAUDE.local.
 
 A Windows 11 system-tray app (C# on .NET 10, WinForms) that listens to system audio through WASAPI loopback and shows
 the live musical key and BPM. The key comes from TrayKey's own networks (`TrayKeyOnnxKeyDetector`); without
-their file the app runs madmom's key network, and without that a chroma-template fallback (shown as "basic"). S-KEY is only for comparing: no release carries it. BPM comes from
+their file the app runs madmom's key network, and without that a chroma-template fallback (shown as "basic"). S-KEY and madmom's chord network are only for comparing: no release carries them. BPM comes from
 spectral-flux pulse analysis; madmom's online beat networks, ported to C#, drive the key tile's beat light. It also
 follows media sessions (now playing, recent tracks), and a switch makes it listen to the microphone instead of the PC's sound.
 Everything runs on the machine: no network, no telemetry, no account, bar one optional installer part that checks GitHub for a newer version and, only when asked, downloads it.
 
 Projects (`src/`): `Core` (interfaces, value types, buffers, smoothing, the listening loop), `Audio` (WASAPI capture),
-`KeyDetection`, `TempoDetection`, `ChordDetection` (madmom's chord network, for whole files), `Evaluation` (replaying and scoring runs, used only by the CLI and the tests), `Tray` (the
+`KeyDetection`, `TempoDetection`, `ChordDetection` (TrayKey's own chord network, for whole files), `Evaluation` (replaying and scoring runs, used only by the CLI and the tests), `Tray` (the
 WinForms UI), `Cli` (console harness), `Updates` (the optional update checker: the only code that may touch the network). Tests are in `tests/`. How they fit together: `docs/ARCHITECTURE.md`; how the code
 is written: `docs/CODE_STYLE.md`; how a change is made: `CONTRIBUTING.md`.
 
@@ -53,7 +53,7 @@ is written: `docs/CODE_STYLE.md`; how a change is made: `CONTRIBUTING.md`.
 `dotnet` may not be on `PATH`. Full setup and every dependency: `docs/SETUP.md`.
 
 ```powershell
-pwsh models/fetch-models.ps1                  # once: TrayKey's own key networks, S-KEY and madmom's, each pinned by SHA-256
+pwsh models/fetch-models.ps1                  # once: TrayKey's own networks, madmom's and S-KEY, each pinned by SHA-256
 dotnet build                                  # all projects; warnings are errors (analyzers at latest-recommended)
 dotnet test                                   # must pass with no audio device; skips model-dependent tests without models/
 dotnet format --verify-no-changes

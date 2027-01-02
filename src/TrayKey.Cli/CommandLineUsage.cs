@@ -52,26 +52,31 @@ internal static class CommandLineUsage
                                         (parallel, relative, fifth, semitone, missed, false). With no reference,
                                         or a folder, report how steady the chords are instead. --jobs, --out and
                                         --compare work as for keys
+                  --chord-model traykey|madmom
+                                       With --analyse or --eval --chords, the network the chords are read with:
+                                        TrayKey's own (the default, as the app) or madmom's, to compare them.
+                                        madmom's hears no key: with --sections-eval the readings answer alone
                   --chord-shift <seconds>
                                        With --analyse or --eval --chords, move every chord boundary by this many
                                         seconds (default -0.05, half a frame)
                   --chord-shortest <seconds>
                                        With --analyse or --eval --chords, the shortest chord kept; a shorter one
-                                        is given to its longer neighbour (default 0.5)
+                                        is given to its longer neighbour (default 0.3)
                   --chord-fold <seconds>
                                        With --analyse or --eval --chords, the longest stretch of a rare chord taken
                                         back into the chord beside it when it is that chord's relative or parallel
-                                        (an E-flat after a C minor); 0 turns it off (default 1.5)
+                                        (an E-flat after a C minor); 0, the default, turns it
+                                        and --chord-pairs off (1.5 suits madmom's network)
                   --chord-fold-share <share>
                                        With --chord-fold, how small a part of the song that chord must be next to its
-                                        neighbour's (default 0.5)
+                                        neighbour's (default 0.35)
                   --chord-fold-length <share>
                                        With --chord-fold, how long that chord may be next to its neighbour's
                                         stretch, as a share of it (default 0.4)
                   --chord-pairs <times>
-                                       With --analyse or --eval --chords, a chord split into two modes of one root
-                                        (an A major of a second beside an A minor) joins into the mode the song has
-                                        at least this many times more of; 0 turns it off (default 2)
+                                       With --chord-fold, a chord split into two modes of one root (an A major of a
+                                        second beside an A minor) joins into the mode the song has at least this many
+                                        times more of; 0 turns it off (default 2)
                   --chord-beats none|snap
                                        With --analyse or --eval --chords, whether the beats the analysis found
                                         decide where a chord changes: snap (the default) moves each change to the
