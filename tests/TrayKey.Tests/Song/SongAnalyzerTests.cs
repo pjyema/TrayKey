@@ -146,6 +146,17 @@ public class SongAnalyzerTests
     }
 
     [Fact]
+    public void TheSections_AreReadFromWhatTheChordNetworkHearsOfTheKeyToo()
+    {
+        float[] audio = [.. Music(CMajor, 100), .. Music(KeyNotation.Parse("E major"), 40)];
+        SongAnalyzerParts With(MusicalKey? heard) =>
+            KeyAndTempoOnly() with { Chords = new FakeChordDetector { Key = heard }, Crf = FlatCrf };
+
+        Assert.Equal(2, Analyze(audio, () => With(null)).KeySections.Count);
+        Assert.Equal(CMajor, Assert.Single(Analyze(audio, () => With(CMajor)).KeySections).Key);
+    }
+
+    [Fact]
     public void TheChords_AreRunsOfOneClass_AFlickerIsFoldedIntoTheLongerNeighbour_AndTheLastEndsWithTheSong()
     {
         var c = new Chord(0, ChordQuality.Major);
